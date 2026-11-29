@@ -1063,6 +1063,46 @@ p, li, dd { text-wrap: pretty; }
 .opts .opt { white-space: nowrap; }
 .meter { grid-template-columns: 5.4em 1fr 3.6em; }
 .meter span { white-space: nowrap; }
+/* ===== ログインボーナス演出 ===== */
+.lbxov { position: fixed; inset: 0; z-index: 100010; display: grid; place-items: center; padding: 16px; overflow: auto; background: radial-gradient(circle at 50% 36%, #5a3a86 0%, #2a1646 55%, #120a24 100%); animation: lbxFade 0.4s ease-out both; }
+.lbxov.out { animation: lbxOut 0.32s ease-in both; }
+.lbxov .lbrays { position: fixed; left: 50%; top: 34%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; background: repeating-conic-gradient(from 0deg, rgba(255, 214, 120, 0.2) 0 7deg, transparent 7deg 20deg); -webkit-mask-image: radial-gradient(circle, #000 4%, transparent 52%); mask-image: radial-gradient(circle, #000 4%, transparent 52%); animation: lbxSpin 38s linear infinite; pointer-events: none; }
+.lbxov.full .lbrays { background: repeating-conic-gradient(from 0deg, rgba(255, 120, 170, 0.28) 0 6deg, rgba(255, 214, 90, 0.28) 6deg 12deg, rgba(120, 220, 160, 0.26) 12deg 18deg, rgba(110, 190, 255, 0.28) 18deg 24deg, rgba(190, 140, 255, 0.28) 24deg 30deg); animation-duration: 22s; }
+.lbxbox { position: relative; width: min(100%, 372px); display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; color: #fff6e4; animation: lbxPop 0.65s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.lbxbox.shake { animation: lbxShake 0.42s ease-in-out; }
+.lbxbox .lbhd { font-size: 1.55rem; font-weight: 900; letter-spacing: 0.06em; color: #ffd96b; text-shadow: 0 2px 0 #7a4a00, 0 0 20px rgba(255, 200, 80, 0.75); animation: lbxDrop 0.6s 0.1s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.lbxbox .lbdate { font-size: 13px; font-weight: 700; opacity: 0.85; letter-spacing: 0.08em; }
+.lbcard { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; width: 100%; padding: 14px 10px; border-radius: 20px; background: rgba(255, 250, 236, 0.1); border: 2px solid rgba(255, 214, 120, 0.55); box-shadow: inset 0 0 26px rgba(255, 214, 120, 0.14), 0 6px 24px rgba(0, 0, 0, 0.35); }
+.lbcard i { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-weight: 900; font-size: 15px; color: rgba(255, 246, 228, 0.6); border: 2px dashed rgba(255, 246, 228, 0.38); animation: lbxIn 0.35s calc(0.35s + var(--i) * 0.07s) both; }
+.lbcard i.on { color: #5a3300; background: radial-gradient(circle at 35% 30%, #fff1b0, #f2b530 62%, #c4801a); border: 2px solid #fff3c4; box-shadow: 0 0 10px rgba(255, 200, 80, 0.55); }
+.lbcard i.now:not(.on) { border-color: #ffd96b; color: #ffd96b; animation: lbxIn 0.35s calc(0.35s + var(--i) * 0.07s) both, lbxBlink 0.9s 0.8s ease-in-out infinite; }
+.lbcard i.tk { font-size: 18px; transform: scale(1.14); }
+.lbcard i.slam { animation: lbxStamp 0.55s cubic-bezier(0.2, 1.7, 0.4, 1) both; }
+.lbxday { font-size: 17px; font-weight: 900; animation: lbxUp 0.5s 1.3s both; } .lbxday b { font-size: 30px; color: #ffd96b; margin-right: 2px; }
+.lbrw { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.lbrw p { margin: 0; padding: 8px 12px; border-radius: 14px; background: rgba(255, 250, 236, 0.13); border: 1px solid rgba(255, 214, 120, 0.4); font-size: 14px; font-weight: 700; line-height: 1.6; animation: lbxUp 0.5s calc(var(--d, 1.7)) both; }
+.lbrw p b { color: #ffe08a; } .lbrw p small { font-size: 12px; opacity: 0.8; }
+.lbch { display: flex; align-items: flex-end; gap: 8px; width: 100%; justify-content: center; animation: lbxUp 0.6s var(--d, 1.5s) both; }
+.lbch img { width: 84px; height: auto; max-height: 104px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(255, 214, 120, 0.8)) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.4)); animation: lbxBob 2.4s ease-in-out infinite; pointer-events: none; }
+.lbch .lbsay { position: relative; flex: 0 1 auto; max-width: 15em; padding: 10px 13px; border-radius: 16px; background: #fffdf8; color: #3b2f29; font-size: 14px; font-weight: 700; line-height: 1.6; text-align: left; margin-bottom: 14px; }
+.lbch .lbsay::before { content: ""; position: absolute; left: -6px; bottom: 12px; width: 12px; height: 12px; background: #fffdf8; transform: rotate(45deg); }
+.lbxbox .lbnx { margin: 0; font-size: 12px; opacity: 0.85; line-height: 1.7; animation: lbxUp 0.5s 2.2s both; } .lbxbox .lbnx b { font-variant-numeric: tabular-nums; color: #ffe08a; }
+.lbxbox .lbact { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 2px; animation: lbxUp 0.5s var(--d, 2.6s) both; }
+.lbxbox .lbact .btn { border: 0; border-radius: 99px; padding: 12px 22px; font-size: 15px; font-weight: 900; line-height: 1.3; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+.lbxbox .lbact .btn.gold { background: linear-gradient(90deg, #ffcf5a, #ff9f3a); color: #4a2400; }
+.lbxbox .lbact .btn.ghost { background: rgba(255, 250, 236, 0.14); color: #fff6e4; box-shadow: inset 0 0 0 2px rgba(255, 214, 120, 0.65); }
+@keyframes lbxFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lbxOut { to { opacity: 0; transform: scale(1.04); } }
+@keyframes lbxPop { from { opacity: 0; transform: scale(0.6) translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes lbxDrop { from { opacity: 0; transform: translateY(-40px) scale(1.4); } to { opacity: 1; transform: none; } }
+@keyframes lbxIn { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; } }
+@keyframes lbxUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes lbxStamp { 0% { transform: scale(4.2) rotate(-28deg); opacity: 0; } 55% { transform: scale(0.82) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes lbxShake { 0%, 100% { transform: none; } 20% { transform: translate(-4px, 3px); } 40% { transform: translate(4px, -3px); } 60% { transform: translate(-3px, -2px); } 80% { transform: translate(3px, 2px); } }
+@keyframes lbxBlink { 50% { box-shadow: 0 0 14px rgba(255, 217, 107, 0.9); } }
+@keyframes lbxBob { 50% { transform: translateY(-6px); } }
+@keyframes lbxSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lbxov .lbrays, .lbch img { animation: none; } }
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -3436,7 +3476,11 @@ function openCview(html, nm0) {
 var ACC = [[1, "✨", "きらきら", "top:-8px;right:-2px"], [2, "🎀", "リボン", "top:-12px;left:4px;transform:rotate(-15deg)"], [3, "🌸", "お花", "bottom:-8px;left:-4px"], [4, "⭐", "星", "top:30%;right:-12px"], [5, "🧣", "マフラー", "bottom:-12px;right:8px"], [7, "👑", "王冠", "top:-26px;left:42%"], [10, "🌈", "にじ", "top:48%;left:-16px"], [14, "🦋", "ちょうちょ", "top:12%;left:-14px"]];
 function meVisit() {
   var d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
-  ME.days = ME.days || []; if (ME.days.indexOf(k) < 0) { ME.days.push(k); window.LB_NEW = true; meSave(); }
+  ME.days = ME.days || [];
+  if (ME.days.indexOf(k) < 0) {
+    try { var lp = ME.days.length ? String(ME.days[ME.days.length - 1]).split("-") : null; window.LB_GAP = lp ? Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(+lp[0], +lp[1] - 1, +lp[2])) / 86400000) : 0; } catch (e) { window.LB_GAP = 0; }
+    ME.days.push(k); window.LB_NEW = true; meSave();
+  }
 }
 function accHTML() {
   var n = (ME.days || []).length, h = "";
@@ -5171,7 +5215,7 @@ document.addEventListener("click", function (e) {
 })();
 var hello4 = hello;
 hello = function () { hello4(); addMyRes(); try { var hh = $("hello"); if (false) { hh.querySelectorAll(".ibcard").forEach(function (x) { x.remove(); }); var z = hh.querySelector(".link[data-zk]"); hh.insertBefore(xEl("div", "ibcard", ibCard()), z ? z.nextSibling : null); } } catch (er) {} };
-addMyRes(); window.setTimeout(tkCelebrate, 1200);
+addMyRes(); window.setTimeout(function () { tkCelebrate(); }, 1200);
 /* 入力画面にも「前回の結果をすぐ見る」を出す */
 var renderSelf6 = renderSelf;
 renderSelf = function () {
@@ -5523,23 +5567,86 @@ function lbConfetti(n) {
   var cl = ["#ff5a8a", "#ffc233", "#4ec3ff", "#7be07b", "#b07bff", "#ff8a3d"], i;
   for (i = 0; i < n; i++) { (function (k) { var e = document.createElement("i"); e.className = "lbcf"; e.style.left = (Math.random() * 100) + "vw"; e.style.background = cl[k % cl.length]; e.style.animationDuration = (2.2 + Math.random() * 2.2) + "s"; e.style.animationDelay = (Math.random() * 1.2) + "s"; e.style.borderRadius = k % 3 ? "2px" : "50%"; document.body.appendChild(e); setTimeout(function () { try { e.remove(); } catch (x) {} }, 6000); })(i); }
 }
+function lbStreak() {
+  var d = new Date(), c = 0;
+  while (c < 400) { var k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); if ((ME.days || []).indexOf(k) < 0) break; c++; d.setDate(d.getDate() - 1); }
+  return c;
+}
+function lbLeft() {
+  var t = new Date(), nx = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1, 0, 0, 0), ms = Math.max(0, nx - t), h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, sc = Math.floor(ms / 1000) % 60;
+  return h + ":" + (m < 10 ? "0" : "") + m + ":" + (sc < 10 ? "0" : "") + sc;
+}
+function lbClose(ov) {
+  if (!ov || ov._closing) return; ov._closing = true; ov.classList.add("out");
+  try { document.querySelectorAll(".lbcf").forEach(function (x) { x.remove(); }); } catch (er) {}
+  window.setTimeout(function () { try { ov.remove(); } catch (er) {} try { addMyRes(); } catch (er) {} }, 320);
+}
 function lbShow() {
   try {
-    var n = (ME.days || []).length, isNew = !!window.LB_NEW, earn = Math.floor(n / 7), got = earn > (ME.tn || 0);
-    if (!isNew && !got) return; window.LB_NEW = false;
-    if (document.querySelector(".lbov")) return;
-    var r = n % 7, full = n > 0 && r === 0, fill = full ? 7 : r, g = "", i;
-    for (i = 1; i <= 7; i++) g += '<i class="' + (i <= fill ? "on" : "") + (i === fill && isNew ? " pop" : "") + (i === 7 ? " tk" : "") + '">' + (i === 7 ? "🎟" : (i <= fill ? "✔" : i)) + '</i>';
-    var head = full ? "🎉 7日達成！" : "🎁 ログインボーナス", day = full ? "🌟 SSR以上確定ガチャ券を<br>1枚プレゼント！" : n + " 日目のログイン！", foot = full ? "さらに今日のガチャ券🎟も 1 枚！<br>「キャラ替えガチャ」で引けます" : "🎟 ガチャ券を 1 枚ゲット！<br>あと " + (7 - r) + " 日で「🌟 SSR以上確定券」";
-    if (got) { ME.tn = earn; meSave(); }
-    var ov = xEl("div", "lbov", '<div class="lbbox"><h2>' + head + '</h2><div class="lbday">' + day + '</div>' + (full ? '<div class="lbt">🎟</div>' : '') + '<div class="lbg">' + g + '</div><p>' + foot + '</p><div class="actions" style="margin-top:10px"><button type="button" class="btn gold" data-lbok="1" data-gx="1">🎰 ガチャを引く</button><button type="button" class="btn ghost" data-lbok="1">あとで</button></div></div>');
+    if (!window.LB_NEW) return;
+    if (document.querySelector(".lbxov")) return;
+    window.LB_NEW = false;
+    var n = (ME.days || []).length, r = n % 7, full = n > 0 && r === 0, fill = full ? 7 : r, streak = lbStreak(), gap = window.LB_GAP || 0, i, g = "", rows = [];
+    var td = new Date(), WD = ["日", "月", "火", "水", "木", "金", "土"];
+    ME.tn = Math.max(ME.tn || 0, Math.floor(n / 7)); meSave();
+    for (i = 1; i <= 7; i++) {
+      var on = i < fill, now = i === fill;
+      g += '<i class="' + (on ? "on " : "") + (now ? "now " : "") + (i === 7 ? "tk" : "") + '" style="--i:' + i + '">' + (i === 7 ? "🎟" : on ? "✔" : i) + '</i>';
+    }
+    var tk = 0, sg = 0; try { tk = tkAvail(); sg = sgAvail(); } catch (e) {}
+    rows.push("🎟 ガチャ券　<b>＋1枚</b>　<small>（いま " + tk + " 枚）</small>");
+    if (full) rows.push("🌟 7日達成！　<b>SSR以上確定券 ＋1枚</b>　<small>（いま " + sg + " 枚）</small>");
+    var acc = null; ACC.forEach(function (x) { if (x[0] === n) acc = x; });
+    if (acc) rows.push(acc[1] + " 新しい小物　<b>「" + acc[2] + "」</b>　をもらいました！");
+    if (streak >= 2) rows.push("🔥 <b>連続 " + streak + " 日</b>　ログイン中");
+    if (!full) rows.push("あと <b>" + (7 - r) + " 日</b>で　🌟 SSR以上確定券");
+    var rw = ""; rows.forEach(function (x, k) { rw += '<p style="--d:' + (1.7 + k * 0.45) + 's">' + x + "</p>"; });
+    var a = null; try { if (ME.A && ME.A.date) a = analyze(ME.A); } catch (e) {}
+    var ci = 0; try { ci = a ? pickChar(a) : fzPool()[hashStr("lbx" + ymdKey()) % fzPool().length]; } catch (e) { ci = 0; }
+    var HI = ["今日も来てくれて、ありがとう！", "会えてうれしいです", "今日も、いい日になりますように", "ゆっくりしていってね", "いっしょに、今日もはじめましょう"];
+    var say = n === 1 ? "はじめまして！毎日来てくれると、いいことがあるよ" : gap >= 2 ? gap + "日ぶりですね！おかえりなさい" : full ? "7日そろったね！すごい、すごい！" : HI[hashStr("lbs" + ymdKey()) % HI.length];
+    var head = full ? "🎉 7日達成！" : "🎁 ログインボーナス";
+    var ov = xEl("div", "lbxov" + (full ? " full" : ""),
+      '<div class="lbrays"></div><div class="lbxbox"><div class="lbhd">' + head + '</div><div class="lbdate">' + (td.getMonth() + 1) + "月" + td.getDate() + "日（" + WD[td.getDay()] + "）</div>" +
+      '<div class="lbcard">' + g + '</div><div class="lbxday"><b>' + n + '</b> 日目のログイン！</div><div class="lbrw">' + rw + "</div>" +
+      '<div class="lbch" style="--d:' + (1.5) + 's"><img src="' + CHR[ci].s + '" alt="" draggable="false"><span class="lbsay">' + esc(say) + "</span></div>" +
+      '<p class="lbnx">次のボーナスは <b>0:00</b> に出ます　あと <b id="lbcd">' + lbLeft() + '</b></p>' +
+      '<div class="actions lbact" style="--d:' + (2.2 + rows.length * 0.2) + 's"><button type="button" class="btn gold" data-lbok="1">うけとる</button>' + (full || tk > 0 ? '<button type="button" class="btn ghost" data-lbok="1" data-gx="1">🎰 ガチャを引く</button>' : "") + "</div></div>");
     document.body.appendChild(ov);
-    try { sfx("tap"); } catch (e) {}
-    window.setTimeout(function () { try { xBurst(window.innerWidth / 2, window.innerHeight / 2, full ? 20 : 8); } catch (e) {} if (full) { lbConfetti(70); window.setTimeout(function () { try { xBurst(window.innerWidth * .25, window.innerHeight * .3, 14); xBurst(window.innerWidth * .75, window.innerHeight * .3, 14); lbConfetti(40); } catch (e) {} }, 900); } }, 700);
+    var cd = window.setInterval(function () { var e = document.getElementById("lbcd"); if (!e) { window.clearInterval(cd); return; } e.textContent = lbLeft(); }, 1000);
+    window.setTimeout(function () { try { sfx("tap"); } catch (e) {} }, 350);
+    window.setTimeout(function () {
+      var slot = ov.querySelector("i.now"); if (!slot) return;
+      slot.classList.add("on", "slam"); slot.textContent = fill === 7 ? "🎟" : "✔";
+      var bx = ov.querySelector(".lbxbox"); bx.classList.add("shake");
+      var rc = slot.getBoundingClientRect();
+      try { sfx("tab"); } catch (e) {}
+      try { xBurst(rc.left + rc.width / 2, rc.top + rc.height / 2, full ? 22 : 10); } catch (e) {}
+      if (full) { window.setTimeout(function () { lbConfetti(80); try { xBurst(window.innerWidth * .25, window.innerHeight * .3, 14); xBurst(window.innerWidth * .75, window.innerHeight * .3, 14); } catch (e) {} }, 350); }
+      else if (streak >= 3 || acc) { lbConfetti(24); }
+    }, 1000);
+    ov.addEventListener("click", function (e) { if (e.target === ov) lbClose(ov); });
   } catch (e) {}
 }
+/* 0:00 になったら日付が切り替わる（開いたままでも、あとで開き直しても） */
+function lbRoll() {
+  try { meVisit(); try { hello(); } catch (e) {} try { addMyRes(); } catch (e) {} lbShow(); } catch (e) {}
+  lbArm();
+}
+function lbArm() {
+  try {
+    var t = new Date(), nx = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1, 0, 0, 1);
+    window.clearTimeout(window.LB_T); window.LB_T = window.setTimeout(lbRoll, Math.max(1000, nx - t));
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) return;
+  var d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  if ((ME.days || []).indexOf(k) < 0 && ME.days) lbRoll(); else lbArm();
+});
+lbArm();
 tkCelebrate = function () { lbShow(); };
-document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-lbok]") : null; if (!b) return; var o = b.closest(".lbov"); if (o) o.remove(); try { document.querySelectorAll(".lbcf").forEach(function (x) { x.remove(); }); } catch (er) {} try { addMyRes(); } catch (er) {} });
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-lbok]") : null; if (!b) return; lbClose(b.closest(".lbxov")); });
 
 /* ===== 今日の運勢（URキャラが吹き出しで語る）===== */
 var FZ_MSG = [
