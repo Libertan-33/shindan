@@ -1103,6 +1103,23 @@ p, li, dd { text-wrap: pretty; }
 @keyframes lbxBob { 50% { transform: translateY(-6px); } }
 @keyframes lbxSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lbxov .lbrays, .lbch img { animation: none; } }
+/* ===== 入口（音の選択）===== */
+.gate { position: fixed; inset: 0; z-index: 100030; display: grid; place-items: center; padding: 16px; overflow: auto; background: radial-gradient(circle at 50% 30%, #5a3a86 0%, #2a1646 58%, #120a24 100%); transition: opacity 0.55s ease, transform 0.55s ease; }
+.gate.out { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.gate .gaterays { position: fixed; left: 50%; top: 30%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; background: repeating-conic-gradient(from 0deg, rgba(255, 214, 120, 0.18) 0 7deg, transparent 7deg 20deg); -webkit-mask-image: radial-gradient(circle, #000 4%, transparent 52%); mask-image: radial-gradient(circle, #000 4%, transparent 52%); animation: lbxSpin 40s linear infinite; pointer-events: none; }
+.gatebox { position: relative; width: min(100%, 360px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; color: #fff6e4; animation: lbxPop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.gateimg { width: 150px; height: 150px; object-fit: cover; border-radius: 28px; border: 3px solid #f0c45a; filter: drop-shadow(0 0 14px rgba(255, 214, 120, 0.7)); animation: lbxBob 2.6s ease-in-out infinite; pointer-events: none; }
+.gatett { margin: 0; font-size: 1.5rem; font-weight: 900; letter-spacing: 0.06em; color: #ffd96b; text-shadow: 0 2px 0 #7a4a00, 0 0 18px rgba(255, 200, 80, 0.7); }
+.gateq { margin: 2px 0 6px; font-size: 1.15rem; font-weight: 700; line-height: 1.7; }
+.gbtns { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.gb { display: block; width: 100%; padding: 14px 12px; border: 0; border-radius: 18px; cursor: pointer; font-family: inherit; text-align: center; box-shadow: 0 5px 16px rgba(0, 0, 0, 0.35); -webkit-tap-highlight-color: transparent; }
+.gb b { display: block; font-size: 1.1rem; font-weight: 900; line-height: 1.5; }
+.gb small { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; opacity: 0.85; }
+.gb.on { background: linear-gradient(90deg, #ffcf5a, #ff9f3a); color: #4a2400; animation: lbxBlink 1.6s ease-in-out infinite; }
+.gb.off { background: rgba(255, 250, 236, 0.14); color: #fff6e4; box-shadow: inset 0 0 0 2px rgba(255, 214, 120, 0.6); }
+.gb:active { transform: scale(0.97); }
+.gatenote { margin: 2px 0 0; font-size: 12px; opacity: 0.75; }
+body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !important; }
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1115,6 +1132,19 @@ p, li, dd { text-wrap: pretty; }
   </svg>
 </button>
 
+<div class="gate" id="gate" role="dialog" aria-label="音の設定">
+  <div class="gaterays" aria-hidden="true"></div>
+  <div class="gatebox">
+    <img src="top.webp" width="200" height="200" alt="" draggable="false" class="gateimg">
+    <p class="gatett">ワタス解体新書</p>
+    <p class="gateq">音を出しても<br>いいですか？</p>
+    <div class="gbtns">
+      <button type="button" class="gb on" data-gate="on"><b>🔊 音ありではじめる</b><small>BGM＋ログインボーナスの音</small></button>
+      <button type="button" class="gb off" data-gate="off"><b>🔇 音なしではじめる</b><small>静かに、ゆっくり見る</small></button>
+    </div>
+    <p class="gatenote">あとから右上の ♪ で切り替えられます</p>
+  </div>
+</div>
 <div class="wrap" id="app" data-stage="title">
   <div class="gbar" id="gbar"><button type="button" data-stage="title" aria-label="トップにもどる"><small>🏠</small>ワタス解体新書</button></div>
   <header class="mast" id="title">
@@ -5577,13 +5607,13 @@ function lbLeft() {
   return h + ":" + (m < 10 ? "0" : "") + m + ":" + (sc < 10 ? "0" : "") + sc;
 }
 function lbClose(ov) {
-  if (!ov || ov._closing) return; ov._closing = true; ov.classList.add("out");
+  if (!ov || ov._closing) return; ov._closing = true; lbSnd("close"); ov.classList.add("out");
   try { document.querySelectorAll(".lbcf").forEach(function (x) { x.remove(); }); } catch (er) {}
   window.setTimeout(function () { try { ov.remove(); } catch (er) {} try { addMyRes(); } catch (er) {} }, 320);
 }
 function lbShow() {
   try {
-    if (!window.LB_NEW) return;
+    if (!window.LB_NEW || !window.GATE_DONE) return;
     if (document.querySelector(".lbxov")) return;
     window.LB_NEW = false;
     var n = (ME.days || []).length, r = n % 7, full = n > 0 && r === 0, fill = full ? 7 : r, streak = lbStreak(), gap = window.LB_GAP || 0, i, g = "", rows = [];
@@ -5614,13 +5644,14 @@ function lbShow() {
       '<div class="actions lbact" style="--d:' + (2.2 + rows.length * 0.2) + 's"><button type="button" class="btn gold" data-lbok="1">うけとる</button>' + (full || tk > 0 ? '<button type="button" class="btn ghost" data-lbok="1" data-gx="1">🎰 ガチャを引く</button>' : "") + "</div></div>");
     document.body.appendChild(ov);
     var cd = window.setInterval(function () { var e = document.getElementById("lbcd"); if (!e) { window.clearInterval(cd); return; } e.textContent = lbLeft(); }, 1000);
-    window.setTimeout(function () { try { sfx("tap"); } catch (e) {} }, 350);
+    window.setTimeout(function () { lbSnd("open"); }, 120);
+    rows.forEach(function (x, k) { window.setTimeout(function () { lbSnd("pi", k); }, (1700 + k * 450) * 1); });
     window.setTimeout(function () {
       var slot = ov.querySelector("i.now"); if (!slot) return;
       slot.classList.add("on", "slam"); slot.textContent = fill === 7 ? "🎟" : "✔";
       var bx = ov.querySelector(".lbxbox"); bx.classList.add("shake");
       var rc = slot.getBoundingClientRect();
-      try { sfx("tab"); } catch (e) {}
+      try { lbSnd("stamp"); if (full) window.setTimeout(function () { lbSnd("fanfare"); }, 280); } catch (e) {}
       try { xBurst(rc.left + rc.width / 2, rc.top + rc.height / 2, full ? 22 : 10); } catch (e) {}
       if (full) { window.setTimeout(function () { lbConfetti(80); try { xBurst(window.innerWidth * .25, window.innerHeight * .3, 14); xBurst(window.innerWidth * .75, window.innerHeight * .3, 14); } catch (e) {} }, 350); }
       else if (streak >= 3 || acc) { lbConfetti(24); }
@@ -5645,6 +5676,48 @@ document.addEventListener("visibilitychange", function () {
   if ((ME.days || []).indexOf(k) < 0 && ME.days) lbRoll(); else lbArm();
 });
 lbArm();
+/* ===== ログインボーナスの音（ブラウザ内で合成）===== */
+function lbTone(f, t, d, type, v, f2) {
+  var c = laughCtx(); if (!c) return;
+  var o = c.createOscillator(), g = c.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v || 0.15, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+}
+function lbNoise(t, d, v) {
+  var c = laughCtx(); if (!c) return;
+  var len = Math.floor(c.sampleRate * d), buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0), i;
+  for (i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = buf; f.type = "highpass"; f.frequency.value = 1500; g.gain.value = v || 0.2;
+  s.connect(f); f.connect(g); g.connect(c.destination); s.start(t);
+}
+function lbSnd(kind, k) {
+  try {
+    if (!Au.on) return; var c = laughCtx(); if (!c) return; if (c.state !== "running") { try { c.resume(); } catch (e) {} }
+    var t = c.currentTime + 0.03, i;
+    if (kind === "open") { lbTone(280, t, 0.55, "sine", 0.1, 1300); [1319, 1568, 1976].forEach(function (f, j) { lbTone(f, t + 0.3 + j * 0.09, 0.3, "triangle", 0.09); }); try { bgmDuck(3200); } catch (e) {} }
+    else if (kind === "stamp") { lbTone(150, t, 0.26, "sine", 0.55, 42); lbNoise(t, 0.09, 0.28); lbTone(1760, t + 0.07, 0.4, "triangle", 0.11); lbTone(2349, t + 0.12, 0.35, "sine", 0.06); }
+    else if (kind === "pi") { var n = [784, 988, 1175, 1397, 1568, 1760][(k || 0) % 6]; lbTone(n, t, 0.24, "triangle", 0.15); lbTone(n * 2, t + 0.03, 0.18, "sine", 0.05); }
+    else if (kind === "fanfare") { [523, 659, 784, 1047].forEach(function (f, j) { lbTone(f, t + j * 0.11, j === 3 ? 1.0 : 0.3, "triangle", 0.16); lbTone(f / 2, t + j * 0.11, j === 3 ? 1.0 : 0.3, "sine", 0.1); }); [1568, 2093, 2637, 3136].forEach(function (f, j) { lbTone(f, t + 0.5 + j * 0.07, 0.4, "sine", 0.05); }); }
+    else if (kind === "hello") { lbTone(880, t, 0.14, "triangle", 0.12); lbTone(1318, t + 0.1, 0.3, "triangle", 0.12); }
+    else if (kind === "close") { lbTone(900, t, 0.28, "sine", 0.08, 320); }
+  } catch (e) {}
+}
+/* ===== 入口：音を選んでから、トップが始まる ===== */
+window.GATE_DONE = !document.getElementById("gate");
+try { if (!window.GATE_DONE) document.body.classList.add("gate-on"); } catch (e) {}
+function gateGo(on) {
+  var g = document.getElementById("gate"); if (!g || g._go) return; g._go = true;
+  try { var c = laughCtx(); if (c && c.state !== "running") c.resume(); } catch (e) {}
+  try { bgmSet(on); } catch (e) {}
+  if (on) lbSnd("hello");
+  g.classList.add("out"); document.body.classList.remove("gate-on"); window.GATE_DONE = true;
+  window.setTimeout(function () { try { g.remove(); } catch (e) {} }, 700);
+  window.setTimeout(function () { try { tkCelebrate(); } catch (e) {} }, on ? 1000 : 800);
+}
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-gate]") : null; if (b) gateGo(b.dataset.gate === "on"); });
+try { if (document.getElementById("gate") && !bgmPref()) { var gbo = document.querySelector(".gb.off"), gbn = document.querySelector(".gb.on"); if (gbo && gbn) { gbn.style.animation = "none"; gbo.style.background = "linear-gradient(90deg,#ffcf5a,#ff9f3a)"; gbo.style.color = "#4a2400"; gbo.style.boxShadow = "0 5px 16px rgba(0,0,0,.35)"; } } } catch (e) {}
+
 tkCelebrate = function () { lbShow(); };
 document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-lbok]") : null; if (!b) return; lbClose(b.closest(".lbxov")); });
 
