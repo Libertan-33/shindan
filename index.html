@@ -1120,6 +1120,110 @@ p, li, dd { text-wrap: pretty; }
 .gb:active { transform: scale(0.97); }
 .gatenote { margin: 2px 0 0; font-size: 12px; opacity: 0.75; }
 body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !important; }
+
+/* ===== 深層編 ===== */
+.dband{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 14px;padding:10px 12px;border-radius:16px;border:1.5px solid #d9b24e;background:linear-gradient(135deg,#2a1f4a,#43306e);color:#fff3d6;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(60,40,110,.28)}
+.dband i{font-style:normal;font-size:24px}
+.dband span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dband b{font-size:14px;color:#ffe29a}
+.dband small{font-size:11.5px;line-height:1.5;color:#e9dcff}
+.dband em{font-style:normal;font-size:12.5px;font-weight:800;color:#2a1f4a;background:#f3c969;border-radius:999px;padding:6px 11px;white-space:nowrap}
+.dfabw{position:sticky;bottom:0;height:0;z-index:20;pointer-events:none}
+.dfab{pointer-events:auto;position:absolute;right:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 13px;border-radius:999px;border:1.5px solid #f3c969;background:linear-gradient(135deg,#2a1f4a,#43306e);color:#ffe29a;font:800 13px/1.25 inherit;box-shadow:0 6px 16px rgba(30,15,70,.4);cursor:pointer}
+.dfab small{font-size:10px;font-weight:700;color:#e9dcff}
+.dp .kw,.dp .em,.dp .pos,.dp .neg{color:#ffe29a;background:linear-gradient(transparent 62%,rgba(243,201,105,.3) 62%)}
+.dp{--dg:#f3c969;--dp1:#1c1432;--dp2:#2d2150;--dt:#f1e9ff;--dm:#cdbfee;position:relative;margin:0 -2px;padding:16px 8px 24px;border-radius:22px;background:linear-gradient(180deg,var(--dp1),var(--dp2));color:var(--dt);text-align:center}
+.dp h2,.dp h3,.dp h4,.dp p{color:inherit}
+.dpop h2{margin:6px 0 10px;font-size:26px;line-height:1.35;color:var(--dg);letter-spacing:.04em}
+.dpk{display:inline-block;font-size:11px;letter-spacing:.24em;font-weight:800;color:#2a1f4a;background:var(--dg);padding:3px 10px;border-radius:999px}
+.dpop p{margin:8px 0;font-size:14px;line-height:1.95}
+.dpphil{padding:10px 8px;border-top:1px dashed rgba(243,201,105,.5);border-bottom:1px dashed rgba(243,201,105,.5);color:#ffe9b0}
+.dpgift,.dptoc{margin:16px 0;padding:14px 10px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(243,201,105,.35)}
+.dpgift h3,.dptoc h3{margin:0 0 10px;font-size:15px;color:var(--dg)}
+.dpg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dpg3>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.08)}
+.dpg3 b{font-size:22px}
+.dpg3 span{font-size:12px;font-weight:800;line-height:1.4;color:#fff3d6}
+.dpg3 small{font-size:10.5px;line-height:1.5;color:var(--dm)}
+.dpsil{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin:12px 0 4px}
+.dpsil img{width:100%;height:auto;filter:brightness(0) invert(.75) sepia(1) saturate(2) hue-rotate(215deg);opacity:.55}
+.dpnote{margin:6px 0 0;font-size:11.5px;color:var(--dm)}
+.dptoc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.dptoc a{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.07);text-decoration:none;color:var(--dt);text-align:left}
+.dptoc b{font-size:13.5px;color:#fff3d6}
+.dptoc span{font-size:11.5px;line-height:1.55;color:var(--dm)}
+.dp .lk{transition:filter 1.4s ease,opacity 1.4s ease}
+.dp.lock .lk{filter:blur(6px);opacity:.75;pointer-events:none;user-select:none;-webkit-user-select:none}
+.dpch{margin:18px 0;padding:14px 6px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.dpchh{margin-bottom:8px}
+.dpn{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#2a1f4a;background:var(--dg);padding:2px 9px;border-radius:999px}
+.dpch h3,.dpgacha h3{margin:6px 0 4px;font-size:19px;line-height:1.45;color:#fff3d6}
+.dpl{margin:2px 0 6px;font-size:12.5px;line-height:1.8;color:var(--dm)}
+.dpsub{margin:10px 0;padding:10px 4px;border-radius:12px;background:rgba(0,0,0,.18);text-align:center}
+.dpsub h4{margin:0 0 6px;font-size:14px;color:var(--dg)}
+.dpsub p{margin:0;font-size:13.5px;line-height:1.95}
+.dptr{margin:0 0 10px;padding-bottom:10px;border-bottom:1px dotted rgba(255,255,255,.2)}
+.dptr:last-child{border:0;padding-bottom:0;margin-bottom:0}
+.dpveil{position:relative;margin:-8px 0 -40px;padding:56px 12px 56px;text-align:center;z-index:3;background:linear-gradient(180deg,rgba(28,20,50,0),rgba(28,20,50,.92) 38%,rgba(28,20,50,.92) 70%,rgba(28,20,50,0))}
+.dpveil p{margin:0 0 10px;font-size:13px;line-height:1.9;color:#ffe9b0}
+.dp:not(.lock) .dpveil{display:none}
+.dpbtn{display:inline-block;margin:6px 4px 0;padding:10px 16px;border-radius:999px;border:1.5px solid var(--dg);background:transparent;color:var(--dg);font:800 13.5px/1.4 inherit;cursor:pointer}
+.dpbtn.big{padding:12px 22px;font-size:15px}
+.dpbtn.gold{background:linear-gradient(135deg,#f6d27a,#e5a93a);color:#2a1f4a;border-color:#f6d27a;box-shadow:0 6px 16px rgba(229,169,58,.35)}
+.dpbtn:disabled{opacity:.5}
+.dpcard{margin:12px 0 4px;padding:12px;border-radius:14px;background:#fff3d6;color:#4a3320;text-align:center}
+.dpcard b{display:block;margin-bottom:4px;font-size:14px;color:#6b4513}
+.dpcard p{margin:0 0 4px;font-size:12.5px;line-height:1.85;color:#4a3320}
+.dpcard .dpbtn{color:#6b4513;border-color:#b98a2c}
+.dpcta{margin-top:10px;text-align:center}
+.dpcta p{margin:0 0 4px;font-size:12.5px;line-height:1.85;color:var(--dm)}
+.dpdays{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.dpday{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--dt);font:inherit;text-align:left;cursor:pointer}
+.dpday i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--dg);font-style:normal;font-size:12px;font-weight:800;color:var(--dg)}
+.dpday span{flex:1;min-width:0;font-size:13px;line-height:1.6}
+.dpday.on{background:rgba(243,201,105,.2);border-color:var(--dg)}
+.dpday.on i{background:var(--dg);color:#2a1f4a}
+.dpday.on i::after{content:"✓"}
+.dpday.on i{font-size:0}
+.dpday.on i::after{font-size:14px}
+.dpgacha{margin:18px 0;padding:14px 10px;border-radius:18px;background:rgba(243,201,105,.1);border:1px solid rgba(243,201,105,.5)}
+.dprow{display:flex;justify-content:center;gap:5px;margin:10px 0}
+.dpthumb{flex:1;max-width:62px;aspect-ratio:3/4;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.08);color:var(--dm);font-weight:800}
+.dpthumb img{width:100%;height:100%;object-fit:contain}
+.dpthumb.me{outline:2px solid var(--dg);background:rgba(243,201,105,.2)}
+.dpthumb.empty{border:1.5px dashed rgba(255,255,255,.3)}
+.dpown{display:flex;flex-direction:column;align-items:center;gap:2px}
+.dpbig{width:min(62vw,230px);height:auto}
+.dpown b,.dpgres b{font-size:17px;color:#fff3d6}
+.dpown small,.dpgres small{font-size:12px;color:var(--dm)}
+.dppick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dppick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;border-radius:14px;border:1.5px solid rgba(243,201,105,.5);background:rgba(255,255,255,.07);color:var(--dt);font:inherit;cursor:pointer}
+.dppick img{width:70%;height:auto}
+.dppick b{font-size:13px;color:#fff3d6}
+.dppick small{font-size:11px;color:var(--dm)}
+.dppick em{margin-top:4px;font-style:normal;font-size:12px;font-weight:800;color:#2a1f4a;background:var(--dg);padding:4px 12px;border-radius:999px}
+.dpgov{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(15,8,35,.9);color:#fff3d6;text-align:center}
+.dpgov .dpgt{margin-top:14px;font-size:15px}
+.dpcap{width:96px;height:96px;border-radius:50%;background:linear-gradient(180deg,#f3c969 50%,#fff 50%);box-shadow:0 0 0 4px #2a1f4a,0 0 30px rgba(243,201,105,.7);animation:dpshake .35s ease-in-out infinite}
+.dpgov:not(.open){flex-direction:column}
+@keyframes dpshake{0%,100%{transform:rotate(-12deg) translateX(-4px)}50%{transform:rotate(12deg) translateX(4px)}}
+.dpgres{display:flex;flex-direction:column;align-items:center;gap:4px;animation:dppop .6s cubic-bezier(.2,1.4,.4,1)}
+.dpgres .dpbtn{margin-top:14px}
+.dpcnt{margin-top:4px;font-size:12px;color:var(--dg)}
+@keyframes dppop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.dpfb{margin:18px 0 0;padding:14px 10px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.dpfb h3{margin:0 0 4px;font-size:16px;color:#fff3d6}
+.dpfbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.dpfbs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--dt);font:800 22px/1 inherit;cursor:pointer}
+.dpfbs button span{font-size:11.5px;line-height:1.4}
+.dpfbs button[aria-pressed="true"]{border-color:var(--dg);background:rgba(243,201,105,.2)}
+.dpfr p{margin:8px 0;font-size:13px;line-height:1.95}
+.dpfr label{display:block;margin:8px 0;font-size:12px;color:var(--dm);text-align:left}
+.dpfr input,.dpfr textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:14px}
+.dpfr textarea{min-height:76px;resize:vertical}
+.dp.reveal .dpch,.dp.reveal .dpgacha{animation:dpfade 1.2s ease}
+@keyframes dpfade{0%{opacity:.4}100%{opacity:1}}
+#res-self .dp ~ .sup{display:none}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -5799,6 +5903,280 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("[data-mesave]")) setTimeout(upd, 400); }, true);
   } catch (e) {}
 })();
+
+/* ===== 深層編（お気持ち制：ぜんぶ読める／払うかは読んだ人が決める） ===== */
+var DPAY = "https://qr.paypay.ne.jp/p2p01_siuOfOivPRJeYxxa";
+var DK = [
+  ["da_vinci", "ダ・ヴィンチ", "好奇心のかたまり"], ["newton", "ニュートン", "ひらめきは足もとに"], ["gandhi", "ガンジー", "しずかに、ぶれない"], ["einstein", "アインシュタイン", "想像する力が武器"], ["cleopatra", "クレオパトラ", "場を動かす魅力"],
+  ["napoleon", "ナポレオン", "決めたら、まっすぐ"], ["confucius", "孔子", "学び続ける人"], ["socrates", "ソクラテス", "問いかける人"], ["jeanne", "ジャンヌ・ダルク", "信じた道を行く"], ["elizabeth", "エリザベス1世", "堂々と、したたかに"],
+  ["curie", "マリー・キュリー", "探究をやめない"], ["hatshepsut", "ハトシェプスト", "道をひらく人"], ["catherine", "エカチェリーナ2世", "大きく構える人"], ["nightingale", "ナイチンゲール", "そっと灯りをともす"], ["kahlo", "フリーダ・カーロ", "痛みも色にする"]
+];
+PG_SELF.push(["deep", "深層編", "--num"]);
+PG_DESC.deep = "ここだけの、もう一歩ふかい話";
+var DP_OPP = { "火": "水", "水": "火", "地": "風", "風": "地" };
+var DP_FLIP = { E: "I", I: "E", S: "N", N: "S", T: "F", F: "T", J: "P", P: "J" };
+function dpFlip(t, idx) { return t.split("").map(function (c, i) { return idx.indexOf(i) >= 0 ? DP_FLIP[c] : c; }).join(""); }
+function dpGroup(t) { return t.charAt(1) === "N" ? (t.charAt(2) === "T" ? "NT" : "NF") : (t.charAt(3) === "J" ? "SJ" : "SP"); }
+function dpSub(t, body) { return '<div class="dpsub lk"><h4>' + t + '</h4><p>' + esc(body) + '</p></div>'; }
+function dpCh(n, title, lead, subs, extra) {
+  return '<section class="dpch" id="dpc' + n + '"><div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + '</section>';
+}
+/* 第1章 */
+var DP1 = {
+  ei: { E: "しんどくなると、予定を詰めたり、しゃべり続けたりしがちです⏎ほんとうは余裕がないのに、元気そうに見えるタイプです⏎まわりも本人も、限界に気づきにくいのが難点です⏎", I: "しんどくなると、返信が遅くなり、ひとりの世界にこもります⏎休んでいるようで、頭の中は休めていないことも多いです⏎まわりから見て、元気がないと分かりにくい人です⏎" },
+  sn: { S: "からだのサインが、先に出ます⏎眠れない、食べすぎる（食べられない）、肩や首のこりなどです⏎「最近ずっとこうだな」が、いちばん確かな合図です⏎", N: "頭の中で、悪い想像が先に膨らみます⏎まだ起きていないことまで、何通りも考えてしまいます⏎「想像」と「事実」を分けるだけで、だいぶ軽くなります⏎" },
+  tf: { T: "「原因をつぶせば解決する」と、問題探しを続けること⏎解決できない種類のしんどさも、世の中にはあります⏎そのときは、直さずに「そうなんだな」と置いておきましょう⏎", F: "人の表情や空気を、ぜんぶ受け取ってしまうこと⏎相手の機嫌は、あなたの責任ではありません⏎「それは相手のもの」と、心の中で区切る練習をしましょう⏎" },
+  jp: { J: "予定を詰めて、気合いで立て直そうとすること⏎しんどい週は、予定を二割へらすのが先です⏎立て直す時間も、ちゃんと予定に入れてあげましょう⏎", P: "逃げ道を増やして、気をそらし続けること⏎先延ばしが増えたら、疲れが溜まっている合図です⏎「今日はこれ一つだけ」と決めると、動きやすくなります⏎" },
+  gr: {
+    NT: "ひとりで考える時間を、先に確保すること⏎そのあと、整理した結果だけを信頼できる人に話すと楽です⏎感情の相談より、「状況の整理」を頼むほうが向いています⏎",
+    NF: "気持ちを言葉にして、聞いてもらうこと⏎アドバイスはいらず、「分かるよ」の一言で十分な人です⏎書くこと、描くことも、いい薬になります⏎",
+    SJ: "いつものリズム（食事・睡眠・散歩）に戻すこと⏎小さな「やることリスト」を一つ終えると、気持ちが整います⏎頼れる人に任せることも、立派な仕事のうちです⏎",
+    SP: "体を動かしたり、場所を変えたりすること⏎外の空気を吸うだけで、ぐっと軽くなる人です⏎好きなことに、ごほうびとして時間を使いましょう⏎"
+  },
+  askE: "「いま余裕ないんだ」と、先に一言だけ伝えておく⏎黙って離れるより、ずっと誤解されません⏎",
+  askI: "「返信が遅くても、嫌いになったわけじゃないよ」と伝えておく⏎それだけで、まわりの不安がだいぶ減ります⏎",
+  askT: "「解決策はいらない、聞いてほしい日」を、先に教えておく⏎アドバイスが欲しい日は、「意見をください」と言い分ける⏎",
+  askF: "「いまは何も言わず、そばにいてほしい」と、具体的に頼んでみる⏎察してもらうより、言葉にしたほうが確実に届きます⏎",
+  sE: "予定を詰める・しゃべり続ける", sI: "返信が遅くなる・こもる", sS: "眠れない・食欲が変わる", sN: "悪い想像が止まらない",
+  cNT: "ひとりで整理する時間", cNF: "気持ちを聞いてもらう", cSJ: "いつものリズムに戻す", cSP: "体を動かす・場所を変える",
+  wT: "解決策より、まず聞いてほしい日がある", wF: "何も言わず、そばにいてくれれば十分"
+};
+function dpCard1(a) {
+  var T = a.type, who = a.nm ? a.nm : "あなた";
+  return "【" + who + "の取扱説明書】\nしんどいサイン：" + DP1["s" + T.charAt(0)] + "／" + DP1["s" + T.charAt(1)] + "\n効くこと：" + DP1["c" + dpGroup(T)] + "\nお願い：" + DP1["w" + T.charAt(2)] + "\n（ワタス解体新書）";
+}
+function dpC1(a) {
+  var T = a.type, who = a.nm ? a.nm : "あなた";
+  var s = dpSub("限界の「サイン」", DP1.ei[T.charAt(0)] + DP1.sn[T.charAt(1)]);
+  s += dpSub("やってはいけない回復法", DP1.tf[T.charAt(2)] + DP1.jp[T.charAt(3)]);
+  s += dpSub("ほんとうに効くこと", DP1.gr[dpGroup(T)]);
+  s += dpSub("まわりにお願いしておくこと", DP1[T.charAt(0) === "E" ? "askE" : "askI"] + DP1[T.charAt(2) === "T" ? "askT" : "askF"]);
+  var card = '<div class="dpcard lk"><b>🧾 ' + esc(who) + 'の取扱説明書</b><p>' + esc(dpCard1(a).split("\n").slice(1, 4).join("\n")).replace(/\n/g, "<br>") + '</p><button type="button" class="dpbtn" data-dpcopy="1">この説明書をコピーする</button></div>';
+  return dpCh(1, "しんどいときの<wbr>取扱説明書", "しんどい日の自分を、一枚の説明書にしました", s, card);
+}
+/* 第2章 */
+function dpTug(l1, e1, l2, e2) {
+  if (!e1 || !e2) return "";
+  if (e1 === e2) return l1 + "も" + l2 + "も、「" + e1 + "」の質です⏎迷いが少なく、ぶれにくい組み合わせです⏎ただ、同じクセが重なる分、気づきにくい盲点も重なります⏎ときどき「" + DP_OPP[e1] + "」の質（" + EL_TR[DP_OPP[e1]] + "）を、意識して取り入れましょう⏎";
+  return l1 + "は「" + e1 + "」（" + EL_TR[e1] + "）、" + l2 + "は「" + e2 + "」（" + EL_TR[e2] + "）です⏎だから、頭ではこうしたいのに、心が向かない日が出ます⏎どちらかが間違いなのではなく、どちらもあなたです⏎" + l1 + "で決めて、" + l2 + "で味つけするくらいが、ちょうどいいです⏎";
+}
+var DP2G = {
+  NT: ["「人に頼りたくない」と「分かってくれる人がほしい」", "強くいたい気持ちと、本当は理解されたい気持ちが同居しています⏎ひとりに絞って、本音を少しずつ見せると楽になります⏎"],
+  NF: ["「みんなに優しくしたい」と「自分を優先したい」", "人の気持ちを大切にするほど、自分の願いが後回しになります⏎週に一度、自分の願いを先に叶える日をつくりましょう⏎"],
+  SJ: ["「ちゃんとしたい」と「もう少し自由でいたい」", "責任感が強いほど、息抜きに罪悪感が出やすい人です⏎休むことも、役目のうちだと決めてしまいましょう⏎"],
+  SP: ["「今を楽しみたい」と「先のことも不安」", "自由でいたいのに、ふとした夜に将来が気になります⏎不安は敵ではなく、「準備しておいで」という合図と受け取りましょう⏎"]
+};
+function dpC2(a) {
+  var T = a.type, g = DP2G[dpGroup(T)], s = "";
+  s += dpSub("考え方 と 心の中", dpTug("考え方（" + T + "）", a.mEl, "心の中（月）", a.moEl));
+  s += dpSub("表の顔 と 運命数", dpTug("表の顔（太陽）", a.sEl, "運命数", a.nEl));
+  if (a.laEl) s += dpSub("第一印象 と 心の中", dpTug("第一印象（ラグナ）", a.laEl, "心の中（月）", a.moEl));
+  s += dpSub("ずっと抱えやすい綱引き", g[0] + "⏎" + g[1]);
+  return dpCh(2, "内なる矛盾の<wbr>読み解き", "「自分でも分からない自分」の、正体をほどきます", s);
+}
+/* 第3章 */
+var DP3 = {
+  E: ["「いいね、行こう！」", "勢いだけに見えることがあります", "ほんとうは、心から楽しんでいます"],
+  I: ["「考えておくね」", "やんわり断られた、と思われがち", "ほんとうは、ちゃんと考えています"],
+  S: ["「具体的には？」", "疑われた、と感じる人もいます", "ほんとうは、イメージを合わせたいだけ"],
+  N: ["「要するに、こういうこと？」", "話を取られた、と感じる人もいます", "ほんとうは、理解して進みたいだけ"],
+  T: ["「それなら、こうしたら？」", "否定された、と受け取る人もいます", "ほんとうは、力になりたいだけ"],
+  F: ["「大丈夫、気にしないで」", "本音を隠された、と感じる人もいます", "ほんとうは、安心させたいだけ"],
+  J: ["「早めに決めちゃおう」", "急かされた、と感じる人もいます", "ほんとうは、不安を減らしたいだけ"],
+  P: ["「まあ、なんとかなるよ」", "他人事に聞こえることもあります", "ほんとうは、気持ちを軽くしたいだけ"]
+};
+function dpC3(a) {
+  var T = a.type, s1 = "", s2 = "";
+  T.split("").forEach(function (c) { var r = DP3[c]; s1 += r[0] + "⏎→ " + r[1] + "⏎→ " + r[2] + "⏎⏏"; });
+  T.split("").forEach(function (c) { var r = DP3[DP_FLIP[c]]; s2 += r[0] + "と言われたら⏎→ " + r[2] + "⏎⏏"; });
+  var ex = function (s) { return s.replace(/⏎⏏$/, ""); };
+  var m1 = ex(s1).split("⏎⏏"), m2 = ex(s2).split("⏎⏏"), h1 = "", h2 = "";
+  m1.forEach(function (t) { h1 += '<p class="dptr">' + esc(t) + '</p>'; });
+  m2.forEach(function (t) { h2 += '<p class="dptr">' + esc(t) + '</p>'; });
+  return dpCh(3, "人間関係の<wbr>翻訳表", "あなたの言葉は、こう届いています　相手の言葉の「ほんとう」も訳します",
+    '<div class="dpsub lk"><h4>あなたの言葉 → 相手への届き方</h4>' + h1 + '</div><div class="dpsub lk"><h4>反対タイプの言葉を、あなた向けに翻訳</h4>' + h2 + '</div>');
+}
+/* 第4章 */
+var DP4 = {
+  work: { TJ: "段取りと成果で、信頼を得るタイプです⏎任せるのが苦手で、抱え込みやすいのが弱点です⏎「七割の出来で人に渡す」を、練習しましょう⏎", TP: "仕組みやアイデアを考えるのが得意なタイプです⏎締め切り前に集中が来るので、途中経過の共有を忘れがちです⏎期限を前倒しで、先に宣言しておくと安定します⏎", FJ: "人を支え、チームをまとめるのが得意なタイプです⏎頼まれると断れず、引き受けすぎてしまいます⏎「今は手いっぱい」と言う練習が、いちばんの仕事術です⏎", FP: "共感力と柔軟さで、場をやわらげるタイプです⏎好きなことには驚くほど力が出ますが、興味が薄いと動けません⏎「好き」を一つ入れた仕事選びが、長続きの鍵です⏎" },
+  money: { SJ: "貯める・守るが得意で、管理が上手なタイプです⏎安心のために貯めすぎて、使う楽しみが減ることがあります⏎「自分への年一回のごほうび枠」を、先に決めましょう⏎", SP: "今を楽しむために使うのが、上手なタイプです⏎気分で出費がふえ、月末に驚くことがあります⏎使う前に「一晩おく」ルールが、よく効きます⏎", NJ: "将来への投資や、仕組みづくりが得意なタイプです⏎理想のプランに寄りすぎて、現実の出費を見落とすことがあります⏎月に一度、実際の数字を見る日をつくりましょう⏎", NP: "好きなことや学びに、すぱっと使えるタイプです⏎管理が後回しになり、「なんとなく」が積み重なります⏎自動で貯まる仕組みを、一つだけ作っておきましょう⏎" },
+  love: { EF: "好意をはっきり伝えられる、あたたかいタイプです⏎相手の反応が薄いと、不安が大きくなりがちです⏎返事の速さではなく、会ったときの様子を信じましょう⏎", ET: "行動で愛情を示す、頼れるタイプです⏎気持ちの言葉が足りず、冷めたと誤解されることがあります⏎「うれしい」「ありがとう」を、一日一回だけ口にしてみましょう⏎", IF: "深く、一人を大切にするタイプです⏎気持ちを言う前に、相手が察してくれるのを待ちがちです⏎小さな本音を、小分けにして伝える練習をしましょう⏎", IT: "ゆっくり信頼を育てる、誠実なタイプです⏎感情を見せるのが苦手で、距離があると思われることがあります⏎「あなたといると落ち着く」の一言が、大きく効きます⏎" }
+};
+function dpC4(a) {
+  var T = a.type, s = "";
+  s += dpSub("仕事：あなたの勝ち筋と落とし穴", DP4.work[T.charAt(2) + T.charAt(3)]);
+  s += dpSub("お金：使い方のクセ", DP4.money[T.charAt(1) + T.charAt(3)]);
+  s += dpSub("恋愛：愛し方のクセ", DP4.love[T.charAt(0) + T.charAt(2)]);
+  return dpCh(4, "仕事・お金・恋愛の<wbr>深掘り", "得意と落とし穴を、ひとつずつ", s);
+}
+/* 第5章 */
+function dpC5(a) {
+  var T = a.type, rows = [
+    ["安心できる相手", dpFlip(T, [0]), "考え方がそっくりで、言葉が少なくても通じます⏎ただ、似すぎて刺激が少なくなることもあります⏎"],
+    ["刺激をくれる相手", dpFlip(T, [1]), "見ている世界が違うので、会話に発見があります⏎ときどき話がかみ合わないのも、この組み合わせの味です⏎"],
+    ["補い合う相手", dpFlip(T, [2, 3]), "あなたの苦手な部分を、自然に担ってくれます⏎進め方は違いますが、組むと一人では出せない力になります⏎"],
+    ["すれ違いやすい相手", dpFlip(T, [1, 2]), "大事にするものが、ちょうど反対です⏎「なんで？」と思ったら、「この人はこう見えているんだ」と訳しましょう⏎"]
+  ], s = "";
+  rows.forEach(function (r) { s += dpSub(r[0] + "：" + r[1] + "（" + (MB[r[1]] ? MB[r[1]][0] : "") + "）", r[2]); });
+  var cta = '<div class="dpcta lk"><p>身近な人の生年月日とMBTIを入れると、<br>このタイプ別の話が、二人だけの話になります</p><button type="button" class="dpbtn" data-goto="duo">ふたりの相性を診る →</button></div>';
+  return dpCh(5, "ふたりの深層<br>（相性編）", "どんな相手と、どう付き合うと楽になるか", s, cta);
+}
+/* 第6章 */
+function dpPY(a, y) {
+  var p = a.p.date.split("-").map(Number), r = function (n) { while (n > 9) n = String(n).split("").reduce(function (s, c) { return s + (+c); }, 0); return n; };
+  return r(r(p[1]) + r(p[2]) + r(y));
+}
+var DP6 = {
+  1: ["はじまりの年", "新しいことを始めると、流れに乗りやすい年です", "迷っていたことは、小さく始めて確かめましょう", "避けたいのは、「準備ができてから」と待ち続けること"],
+  2: ["育てる年", "急がず、人との関係や仕事の土台を育てる年です", "協力や相談が、うまくいきやすい時期です", "避けたいのは、ひとりで抱えて焦ること"],
+  3: ["ひろがる年", "表現・発信・遊びで、世界が広がる年です", "出会いや、楽しいお誘いが増えます", "避けたいのは、手を広げすぎて散らかること"],
+  4: ["土台の年", "コツコツと、基盤を固める年です", "生活・お金・健康の整備に追い風が吹きます", "避けたいのは、がんばりすぎて固くなること"],
+  5: ["変化の年", "環境や考え方が動きやすい年です", "旅・引っ越し・転機が起こりやすい時期です", "避けたいのは、勢いだけで全部を変えること"],
+  6: ["つながりの年", "家族・恋愛・仲間など、愛情が主役の年です", "頼られることや、責任が増えます", "避けたいのは、自分を後回しにしすぎること"],
+  7: ["ふりかえりの年", "内面を見つめて、学びを深める年です", "ひとりの時間が、あとで実りになります", "避けたいのは、孤立して抱え込むこと"],
+  8: ["実りの年", "仕事・お金・立場で、結果が出やすい年です", "大きな挑戦や、交渉に向いています", "避けたいのは、数字と成果だけで走り切ること"],
+  9: ["おわりと準備の年", "手放して整理し、次の段階に備える年です", "不要な縁・物・習慣を整えると、軽くなります", "避けたいのは、終わりを恐れて抱え続けること"]
+};
+function dpC6(a) {
+  var now = new Date(), y = now.getFullYear(), s = "";
+  [y, y + 1].forEach(function (yy, i) {
+    var n = dpPY(a, yy), r = DP6[n];
+    s += dpSub((i ? "来年（" : "今年（") + yy + "年）は「" + r[0] + "」", r[1] + "⏎" + r[2] + "⏎" + r[3] + "⏎");
+  });
+  var cur = null; try { cur = curDash(a); } catch (e) {}
+  if (cur && PL[cur.k]) {
+    var p = PL[cur.k], yrs = Math.max(1, Math.round((cur.e - Date.now()) / YM));
+    s += dpSub("いまの大きな周期", "いまは「" + p[0] + "期」です⏎テーマは「" + p[2] + "」で、あと約" + yrs + "年続きます⏎光：" + p[3] + "⏎影：" + p[4] + "⏎");
+  }
+  return dpCh(6, "この先1年の<wbr>地図", "今年と来年のテーマ、そして避けたいこと", s);
+}
+/* 第7章 */
+var DP7 = [
+  ["体と暮らしを整える", ["朝、カーテンを開けて深呼吸を三回", "今日の睡眠時間をメモする", "水を、いつもより一杯多く飲む", "机か鞄の中を、五分だけ片づける", ["10分だけ外を歩く（誰かと一緒でもOK）", "10分だけ、ひとりで外を歩く"], "食事を一食だけ、ていねいに味わう", "この一週間でできたことを、三つ数える"]],
+  ["人との距離をととのえる", [["気になる人に、短い連絡を一つ送る", "ゆっくり返せる人に、短い返信を一つ書く"], "「ありがとう」を、いつもより一つ多く言う", "断りたかったことを一つ、やわらかく断る", ["友だちと、15分だけ話す", "信頼できる人と、短くやりとりする"], "苦手な人のいいところを、一つ探す", "気持ちを一言で伝える（「実はね、〜なんだ」）", "今週うれしかった会話を、思い出す"]],
+  ["願いを、動かす", ["やりたいことを、紙に五つ書く", "その中の一つを、10分だけやってみる", "やらなくていいことを、一つ手放す", "行ってみたい場所を、一つ調べる", "小さな買い物をして、気持ちを動かす", "「いつか」を、日付つきの予定にする", "自分に、小さな約束を一つする"]],
+  ["定着と、ごほうび", ["一日のうち30分、スマホから離れる", "寝る前に、今日よかったことを一つ書く", "自分をほめる一言を、声に出す", "好きな飲み物を、ゆっくり味わう", "この三週間で変わったことを書く", "お世話になった人に、お礼を伝える", "自分に、小さなごほうびを贈る"]]
+];
+function dpC7(a) {
+  var ei = a.type.charAt(0) === "E" ? 0 : 1, done = (ME.dpa || []), d = 0, s = "";
+  DP7.forEach(function (w, wi) {
+    var h = '<div class="dpsub lk"><h4>第' + (wi + 1) + '週：' + w[0] + '</h4><ul class="dpdays">';
+    w[1].forEach(function (t) {
+      d++; var txt = Array.isArray(t) ? t[ei] : t, on = done.indexOf(d) >= 0;
+      h += '<li><button type="button" class="dpday' + (on ? ' on' : '') + '" data-dpday="' + d + '" aria-pressed="' + on + '"><i>' + d + '</i><span>' + esc(txt) + '</span></button></li>';
+    });
+    s += h + '</ul></div>';
+  });
+  s += '<div class="dpsub lk"><h4>29〜30日目</h4><ul class="dpdays">' + [["いちばん続けたい習慣を、一つ選ぶ"], ["30日、おつかれさまでした　次の30日の一歩を決める"]].map(function (t, i) {
+    var dd = 29 + i, on = done.indexOf(dd) >= 0; return '<li><button type="button" class="dpday' + (on ? ' on' : '') + '" data-dpday="' + dd + '" aria-pressed="' + on + '"><i>' + dd + '</i><span>' + esc(t[0]) + '</span></button></li>';
+  }).join("") + '</ul></div>';
+  return dpCh(7, "30日<wbr>アクション表", "毎日ひとつだけ　できた日は、タップでチェック", s);
+}
+/* ガチャ */
+function dpImg(i, cls) { return '<img class="' + (cls || "") + '" src="chars/deep/' + DK[i][0] + '.webp" alt="' + esc(DK[i][1]) + '" loading="lazy" decoding="async" draggable="false">'; }
+function dpGachaHTML() {
+  var K = ME.dk || { p: [], s: null }, n = K.p.length, h = '<div class="dpgacha lk"><span class="dpn">特典</span><h3>深層限定キャラ ガチャ</h3>';
+  if (K.s != null) {
+    h += '<p class="dpl">あなたの深層キャラが決まりました</p><div class="dpown">' + dpImg(K.s, "dpbig") + '<b>' + esc(DK[K.s][1]) + '</b><small>' + esc(DK[K.s][2]) + '</small></div>';
+    h += '<div class="dprow">' + K.p.map(function (i) { return '<span class="dpthumb' + (i === K.s ? ' me' : '') + '">' + dpImg(i) + '</span>'; }).join("") + '</div><p class="dpnote">ひいた5体のうち、1体を選びました</p>';
+  } else if (n >= 5) {
+    h += '<p class="dpl">5体そろいました　いちばん気に入った1体を選んでください</p><div class="dppick">' + K.p.map(function (i) { return '<button type="button" data-dppick="' + i + '">' + dpImg(i) + '<b>' + esc(DK[i][1]) + '</b><small>' + esc(DK[i][2]) + '</small><em>この子にする</em></button>'; }).join("") + '</div>';
+  } else {
+    h += '<p class="dpl">全15体の中から、ランダムで5回ひけます<br>5回ひいたら、その中から好きな1体を選べます</p>';
+    h += '<div class="dprow">' + K.p.map(function (i) { return '<span class="dpthumb">' + dpImg(i) + '</span>'; }).join("") + new Array(5 - n + 1).join('<span class="dpthumb empty">？</span>') + '</div>';
+    h += '<button type="button" class="dpbtn big gold" data-dpgo="1">ガチャを回す（あと' + (5 - n) + '回）</button>';
+  }
+  return h + '</div>';
+}
+function dpPull() {
+  var K = ME.dk || { p: [], s: null }; if (K.s != null || K.p.length >= 5) return;
+  var rest = []; DK.forEach(function (x, i) { if (K.p.indexOf(i) < 0) rest.push(i); });
+  var pick = rest[Math.floor(Math.random() * rest.length)]; K.p.push(pick); ME.dk = K; try { meSave(); } catch (e) {}
+  var ov = document.createElement("div"); ov.className = "dpgov"; ov.setAttribute("role", "dialog");
+  ov.innerHTML = '<div class="dpcap"><i></i></div><p class="dpgt">ガラガラ…</p>';
+  document.body.appendChild(ov); try { lbSnd("stamp"); } catch (e) {}
+  window.setTimeout(function () {
+    ov.classList.add("open");
+    ov.innerHTML = '<div class="dpgres">' + dpImg(pick, "dpbig") + '<b>' + esc(DK[pick][1]) + '</b><small>' + esc(DK[pick][2]) + '</small><span class="dpcnt">' + K.p.length + ' / 5 体め</span><button type="button" class="dpbtn big" data-dpgx="1">' + (K.p.length >= 5 ? "5体そろった！ 選びにいく" : "つぎへ") + '</button></div>';
+    try { lbSnd("open"); } catch (e) {} try { xBurst(window.innerWidth / 2, window.innerHeight / 2, 22); } catch (e) {}
+  }, 1500);
+}
+/* 本体 */
+var DP_FB = '<div class="dpfb lk"><h3>ここまで読んで、どうでしたか？</h3><p class="dpl">ぜんぶ読めました　ここからは、感じたままで</p>' +
+  '<div class="dpfbs"><button type="button" data-dpf="y">💗<span>ぐっときた</span></button><button type="button" data-dpf="m">🙂<span>まあまあ</span></button><button type="button" data-dpf="n">🤔<span>ピンとこなかった</span></button></div>' +
+  '<div class="dpfr" data-dpr="y" hidden><p>ありがとうございます<br>価値は、読んだあなたが決めるものです<br>もし気持ちが動いたら、お気持ちを受け取ります<br>払わなくても、大丈夫です</p>' +
+  '<label>お名前（ニックネームでも、空でもOK）<input type="text" id="dpnm" maxlength="20" autocomplete="off"></label>' +
+  '<label>ひとこと（空でもOK）<textarea id="dpms" maxlength="300" placeholder="いちばん刺さったところや、ひとことメッセージなど"></textarea></label>' +
+  '<button type="button" class="dpbtn big gold" data-dpsend="pay">PayPayで気持ちを送る 💌</button><button type="button" class="dpbtn" data-dpsend="msg">メッセージだけ送る</button><p class="dpnote" data-dpsm></p></div>' +
+  '<div class="dpfr" data-dpr="m" hidden><p>合う・合わないは、あって当然です<br>読んでくれて、ありがとうございます<br>合いそうな友だちに、よければ教えてあげてください</p>' + "" + '</div>' +
+  '<div class="dpfr" data-dpr="n" hidden><p>正直に教えてくれて、ありがとうございます<br>どこが合わなかったか、教えてもらえると助かります</p><button type="button" class="dpbtn" data-ib="1">ご意見箱で伝える</button></div></div>';
+function dpPage(a) {
+  var rv = !!ME.dpv, who = a.nm ? a.nm : "あなた";
+  var chs = [["しんどいときの取扱説明書", "限界のサイン／やってはいけない回復法／ほんとうに効くこと"], ["内なる矛盾の読み解き", "「自分でも分からない自分」の正体をほどく"], ["人間関係の翻訳表", "あなたの言葉は、こう届いている"], ["仕事・お金・恋愛の深掘り", "得意と落とし穴を、ひとつずつ"], ["ふたりの深層（相性編）", "安心できる型／刺激をくれる型／すれ違う型"], ["この先1年の地図", "今年と来年のテーマ、避けたいこと"], ["30日アクション表", "毎日ひとつ、チェックしながら進める"]];
+  var h = '<div class="dp' + (rv ? '' : ' lock') + '">';
+  h += '<div class="dpop"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>『深層編』</h2><p>ここまでの診断より、もう一歩ふかく⏎「しんどい日」「人間関係」「この先1年」まで⏎' + esc(who) + 'の型に合わせて、書きました⏎</p>' +
+    '<p class="dpphil">価値を決めるのは、読んだあなたです⏎のぞいてみて、つまらなければ、払わなくて大丈夫⏎ぜんぶ、ほんとうに読めます⏎</p></div>';
+  h += '<div class="dpgift"><h3>この章のごほうび</h3><div class="dpg3"><div><b>🧾</b><span>取扱説明書カード</span><small>しんどい日の自分を、一枚に</small></div><div><b>📅</b><span>30日アクション表</span><small>チェックしながら進める</small></div><div><b>🎁</b><span>深層限定キャラ</span><small>5回ガチャ→好きな1体を選べる</small></div></div>' +
+    '<div class="dpsil" aria-hidden="true">' + DK.map(function (x, i) { return dpImg(i); }).join("") + '</div><small class="dpnote">全15体　誰が出るかは、お楽しみ</small></div>';
+  h += '<div class="dptoc"><h3>もくじ</h3><ol>' + chs.map(function (c, i) { return '<li><a href="#dpc' + (i + 1) + '" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章　<span class="nb">' + c[0] + '</span></b><span' + (i >= 2 ? ' class="lk"' : '') + '>' + c[1] + '</span></a></li>'; }).join("") + '</ol></div>';
+  h += '<div class="dpbody">' + dpC1(a).replace('<div class="dpsub lk"><h4>ほんとうに効くこと', '<div class="dpveil"><p>この先は、ぼかしの向こうです<br>のぞいてみると、ぜんぶ読めます</p><button type="button" class="dpbtn big gold" data-dpv="1">👀 のぞいてみる</button></div><div class="dpsub lk"><h4>ほんとうに効くこと') + dpC2(a) + dpC3(a) + dpC4(a) + dpC5(a) + dpC6(a) + dpC7(a) + '</div>';
+  h += dpGachaHTML() + DP_FB + '</div>';
+  return h;
+}
+/* ひとつ目と二つ目の中身は、ぼかさず見せる */
+(function () {
+  var f = dpC1;
+  dpC1 = function (a) { var h = f(a); return h.replace(/<div class="dpsub lk"><h4>限界の/, '<div class="dpsub"><h4>限界の').replace(/<div class="dpsub lk"><h4>やってはいけない/, '<div class="dpsub"><h4>やってはいけない'); };
+})();
+var selfPage9 = selfPage;
+selfPage = function (a, key) {
+  if (key === "deep") return dpPage(a);
+  var h = selfPage9(a, key);
+  if (key === "overview") h = '<button type="button" class="dband" data-page="self:deep"><i>🔓</i><span><b>深層編があります</b><small>しんどい日の取扱説明書・30日表・限定キャラ ほか全7章</small></span><em>のぞく →</em></button>' + h;
+  return h;
+};
+var renderSelf9 = renderSelf;
+renderSelf = function () {
+  renderSelf9();
+  try {
+    var box = $("res-self"), old = box.querySelector(".dfabw"); if (old) old.remove();
+    if (!box.hidden && S.page.self !== "deep" && S.page.self !== "in") box.insertAdjacentHTML("beforeend", '<div class="dfabw"><button type="button" class="dfab" data-page="self:deep">🔓 深層編<small>のぞく</small></button></div>');
+    if (S.page.self === "deep") try { document.body.classList.add("dpon"); } catch (e) {}
+    else document.body.classList.remove("dpon");
+  } catch (e) {}
+};
+document.addEventListener("click", function (e) {
+  var T = e.target && e.target.closest ? e.target.closest("[data-dpv],[data-dpgo],[data-dpgx],[data-dppick],[data-dpf],[data-dpsend],[data-dpcopy],[data-dpday],[data-dptoc]") : null; if (!T) return;
+  var d = T.dataset;
+  if (d.dpv) {
+    var root = T.closest(".dp"); if (!root) return; ME.dpv = 1; try { meSave(); } catch (er) {}
+    root.classList.remove("lock"); root.classList.add("reveal"); try { lbSnd("open"); } catch (er) {} try { var r = T.getBoundingClientRect(); xBurst(r.left + r.width / 2, r.top, 26); } catch (er) {}
+    window.setTimeout(function () { root.classList.remove("reveal"); }, 1600); return;
+  }
+  if (d.dptoc) { e.preventDefault(); var t = document.getElementById("dpc" + d.dptoc); if (t) { try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (er) { t.scrollIntoView(); } } return; }
+  if (d.dpgo) { dpPull(); return; }
+  if (d.dpgx) { var ov = T.closest(".dpgov"); if (ov) ov.remove(); renderSelf(); return; }
+  if (d.dppick != null) { var K = ME.dk || { p: [], s: null }; K.s = +d.dppick; ME.dk = K; try { meSave(); } catch (er) {} try { lbSnd("stamp"); var r2 = T.getBoundingClientRect(); xBurst(r2.left + r2.width / 2, r2.top + 40, 24); } catch (er) {} var y0 = window.scrollY; renderSelf(); try { window.scrollTo(0, y0); } catch (er) {} return; }
+  if (d.dpf) {
+    var fb = T.closest(".dpfb"); fb.querySelectorAll("[data-dpf]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === T)); });
+    fb.querySelectorAll(".dpfr").forEach(function (p) { p.hidden = p.dataset.dpr !== d.dpf; });
+    var sh = fb.querySelector('[data-dpr="m"]'); if (d.dpf === "m" && sh && !sh.querySelector(".share")) sh.insertAdjacentHTML("beforeend", shareHTML());
+    return;
+  }
+  if (d.dpcopy) { var a2 = null; try { a2 = analyze(S.A); } catch (er) {} if (!a2) return; var tx = dpCard1(a2); var ok = function () { T.textContent = "コピーしました ✓"; window.setTimeout(function () { T.textContent = "この説明書をコピーする"; }, 2200); }; try { navigator.clipboard.writeText(tx).then(ok, function () { window.prompt("コピーしてください", tx); }); } catch (er) { window.prompt("コピーしてください", tx); } return; }
+  if (d.dpday) { var n = +d.dpday, L = ME.dpa || [], i = L.indexOf(n); if (i >= 0) L.splice(i, 1); else L.push(n); ME.dpa = L; try { meSave(); } catch (er) {} var on = L.indexOf(n) >= 0; T.classList.toggle("on", on); T.setAttribute("aria-pressed", String(on)); try { if (on) lbSnd("pi", n % 6); } catch (er) {} return; }
+  if (d.dpsend) {
+    var box = T.closest(".dpfr"), nm = box.querySelector("#dpnm").value.trim(), ms = box.querySelector("#dpms").value.trim(), sm = box.querySelector("[data-dpsm]"), pay = d.dpsend === "pay";
+    var go = function () { if (pay) { try { window.open(DPAY, "_blank", "noopener"); } catch (er) { window.location.href = DPAY; } } };
+    if (!nm && !ms) { sm.textContent = pay ? "ありがとうございます　PayPayを開きます" : "名前かひとことを、どちらか書いてください"; if (pay) go(); return; }
+    var tk = todayKey(), L2 = []; try { L2 = JSON.parse(window.localStorage.getItem("hkk-dp") || "[]").filter(function (x) { return x === tk; }); } catch (er) {}
+    if (L2.length >= 3) { sm.textContent = "今日は、もう届いています　ありがとうございます"; go(); return; }
+    var fd = new URLSearchParams(); fd.append(IB.t, "その他"); fd.append(IB.m, "【お気持ち" + (pay ? "・PayPayへ" : "") + "】名前：" + (nm || "（なし）") + "／ひとこと：" + (ms || "（なし）")); fd.append(IB.c, "深層編");
+    T.disabled = true;
+    var fin2 = function () { try { L2.push(tk); window.localStorage.setItem("hkk-dp", JSON.stringify(L2)); } catch (er) {} T.disabled = false; sm.textContent = "届きました　ありがとうございます💌"; go(); };
+    try { window.fetch("https://docs.google.com/forms/d/e/" + IB.id + "/formResponse", { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd.toString() }).then(fin2, fin2); } catch (er) { fin2(); }
+  }
+});
 </script>
 
 
