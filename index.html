@@ -1224,6 +1224,25 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dp.reveal .dpch,.dp.reveal .dpgacha{animation:dpfade 1.2s ease}
 @keyframes dpfade{0%{opacity:.4}100%{opacity:1}}
 #res-self .dp ~ .sup{display:none}
+
+/* ===== 深層の間（VIPルーム）===== */
+#dproom{position:fixed;inset:0;z-index:0;pointer-events:none;background:#120c26}
+#dproom i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+#dproom i.on{opacity:1}
+#dproom::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,7,28,.35),rgba(12,7,28,.55))}
+body.dpon .bg{opacity:0}
+body.dpon .wrap{position:relative;z-index:1}
+body.dpon .dp{background:transparent}
+body.dpon .dpop,body.dpon .dpgift,body.dpon .dptoc,body.dpon .dpch,body.dpon .dpgacha,body.dpon .dpfb{background:rgba(18,11,40,.7);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-color:rgba(243,201,105,.38)}
+body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
+.dpdoor{position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;background:#120c26 center/cover no-repeat;color:#fff3d6;text-align:center;transition:opacity 1.2s ease}
+.dpdoor.out{opacity:0;pointer-events:none}
+.dpdoor::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(12,7,28,.2),rgba(12,7,28,.78))}
+.dpdoor>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 20px;animation:dpdin 1.4s ease both}
+.dpdoor small{font-size:12px;letter-spacing:.3em;color:#f3c969}
+.dpdoor b{font-size:28px;letter-spacing:.1em;color:#ffe29a;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.dpdoor p{margin:6px 0 0;font-size:14px;line-height:2;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+@keyframes dpdin{0%{opacity:0;transform:translateY(14px) scale(.96)}100%{opacity:1;transform:none}}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -3916,7 +3935,7 @@ var PN_VOL = 0.5;
 function pnBuild() {
   if (Au.pn) return true; if (!Au.ctx) return false;
   try {
-    var a = new Audio("bgm.mp3"); a.loop = true; a.preload = "auto"; a.crossOrigin = "anonymous";
+    var a = new Audio(Au.cur || "bgm.mp3"); a.loop = true; a.preload = "auto"; a.crossOrigin = "anonymous";
     var src = Au.ctx.createMediaElementSource(a), g = Au.ctx.createGain(); g.gain.value = 0; src.connect(g); g.connect(Au.ctx.destination);
     Au.pn = a; Au.pg = g; return true;
   } catch (e) { return false; }
@@ -5919,7 +5938,7 @@ function dpFlip(t, idx) { return t.split("").map(function (c, i) { return idx.in
 function dpGroup(t) { return t.charAt(1) === "N" ? (t.charAt(2) === "T" ? "NT" : "NF") : (t.charAt(3) === "J" ? "SJ" : "SP"); }
 function dpSub(t, body) { return '<div class="dpsub lk"><h4>' + t + '</h4><p>' + esc(body) + '</p></div>'; }
 function dpCh(n, title, lead, subs, extra) {
-  return '<section class="dpch" id="dpc' + n + '"><div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + '</section>';
+  return '<section class="dpch" id="dpc' + n + '" data-room="' + DP_RM[n] + '"><div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + '</section>';
 }
 /* 第1章 */
 var DP1 = {
@@ -6075,7 +6094,7 @@ function dpC7(a) {
 /* ガチャ */
 function dpImg(i, cls) { return '<img class="' + (cls || "") + '" src="chars/deep/' + DK[i][0] + '.webp" alt="' + esc(DK[i][1]) + '" loading="lazy" decoding="async" draggable="false">'; }
 function dpGachaHTML() {
-  var K = ME.dk || { p: [], s: null }, n = K.p.length, h = '<div class="dpgacha lk"><span class="dpn">特典</span><h3>深層限定キャラ ガチャ</h3>';
+  var K = ME.dk || { p: [], s: null }, n = K.p.length, h = '<div class="dpgacha lk" data-room="hall"><span class="dpn">特典</span><h3>深層限定キャラ ガチャ</h3>';
   if (K.s != null) {
     h += '<p class="dpl">あなたの深層キャラが決まりました</p><div class="dpown">' + dpImg(K.s, "dpbig") + '<b>' + esc(DK[K.s][1]) + '</b><small>' + esc(DK[K.s][2]) + '</small></div>';
     h += '<div class="dprow">' + K.p.map(function (i) { return '<span class="dpthumb' + (i === K.s ? ' me' : '') + '">' + dpImg(i) + '</span>'; }).join("") + '</div><p class="dpnote">ひいた5体のうち、1体を選びました</p>';
@@ -6102,7 +6121,7 @@ function dpPull() {
   }, 1500);
 }
 /* 本体 */
-var DP_FB = '<div class="dpfb lk"><h3>ここまで読んで、どうでしたか？</h3><p class="dpl">ぜんぶ読めました　ここからは、感じたままで</p>' +
+var DP_FB = '<div class="dpfb lk" data-room="hall"><h3>ここまで読んで、どうでしたか？</h3><p class="dpl">ぜんぶ読めました　ここからは、感じたままで</p>' +
   '<div class="dpfbs"><button type="button" data-dpf="y">💗<span>ぐっときた</span></button><button type="button" data-dpf="m">🙂<span>まあまあ</span></button><button type="button" data-dpf="n">🤔<span>ピンとこなかった</span></button></div>' +
   '<div class="dpfr" data-dpr="y" hidden><p>ありがとうございます<br>価値は、読んだあなたが決めるものです<br>もし気持ちが動いたら、お気持ちを受け取ります<br>払わなくても、大丈夫です</p>' +
   '<label>お名前（ニックネームでも、空でもOK）<input type="text" id="dpnm" maxlength="20" autocomplete="off"></label>' +
@@ -6111,14 +6130,14 @@ var DP_FB = '<div class="dpfb lk"><h3>ここまで読んで、どうでしたか
   '<div class="dpfr" data-dpr="m" hidden><p>合う・合わないは、あって当然です<br>読んでくれて、ありがとうございます<br>合いそうな友だちに、よければ教えてあげてください</p>' + "" + '</div>' +
   '<div class="dpfr" data-dpr="n" hidden><p>正直に教えてくれて、ありがとうございます<br>どこが合わなかったか、教えてもらえると助かります</p><button type="button" class="dpbtn" data-ib="1">ご意見箱で伝える</button></div></div>';
 function dpPage(a) {
-  var rv = !!ME.dpv, who = a.nm ? a.nm : "あなた";
+  var rv = !!ME.dpv, who = a.nm ? a.nm : "あなた"; window.__dpnm = who;
   var chs = [["しんどいときの取扱説明書", "限界のサイン／やってはいけない回復法／ほんとうに効くこと"], ["内なる矛盾の読み解き", "「自分でも分からない自分」の正体をほどく"], ["人間関係の翻訳表", "あなたの言葉は、こう届いている"], ["仕事・お金・恋愛の深掘り", "得意と落とし穴を、ひとつずつ"], ["ふたりの深層（相性編）", "安心できる型／刺激をくれる型／すれ違う型"], ["この先1年の地図", "今年と来年のテーマ、避けたいこと"], ["30日アクション表", "毎日ひとつ、チェックしながら進める"]];
   var h = '<div class="dp' + (rv ? '' : ' lock') + '">';
-  h += '<div class="dpop"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>『深層編』</h2><p>ここまでの診断より、もう一歩ふかく⏎「しんどい日」「人間関係」「この先1年」まで⏎' + esc(who) + 'の型に合わせて、書きました⏎</p>' +
+  h += '<div class="dpop" data-room="carpet"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>『深層編』</h2><p>ここまでの診断より、もう一歩ふかく⏎「しんどい日」「人間関係」「この先1年」まで⏎' + esc(who) + 'の型に合わせて、書きました⏎</p>' +
     '<p class="dpphil">価値を決めるのは、読んだあなたです⏎のぞいてみて、つまらなければ、払わなくて大丈夫⏎ぜんぶ、ほんとうに読めます⏎</p></div>';
-  h += '<div class="dpgift"><h3>この章のごほうび</h3><div class="dpg3"><div><b>🧾</b><span>取扱説明書カード</span><small>しんどい日の自分を、一枚に</small></div><div><b>📅</b><span>30日アクション表</span><small>チェックしながら進める</small></div><div><b>🎁</b><span>深層限定キャラ</span><small>5回ガチャ→好きな1体を選べる</small></div></div>' +
+  h += '<div class="dpgift" data-room="carpet"><h3>この章のごほうび</h3><div class="dpg3"><div><b>🧾</b><span>取扱説明書カード</span><small>しんどい日の自分を、一枚に</small></div><div><b>📅</b><span>30日アクション表</span><small>チェックしながら進める</small></div><div><b>🎁</b><span>深層限定キャラ</span><small>5回ガチャ→好きな1体を選べる</small></div></div>' +
     '<div class="dpsil" aria-hidden="true">' + DK.map(function (x, i) { return dpImg(i); }).join("") + '</div><small class="dpnote">全15体　誰が出るかは、お楽しみ</small></div>';
-  h += '<div class="dptoc"><h3>もくじ</h3><ol>' + chs.map(function (c, i) { return '<li><a href="#dpc' + (i + 1) + '" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章　<span class="nb">' + c[0] + '</span></b><span' + (i >= 2 ? ' class="lk"' : '') + '>' + c[1] + '</span></a></li>'; }).join("") + '</ol></div>';
+  h += '<div class="dptoc" data-room="carpet"><h3>もくじ</h3><ol>' + chs.map(function (c, i) { return '<li><a href="#dpc' + (i + 1) + '" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章　<span class="nb">' + c[0] + '</span></b><span' + (i >= 2 ? ' class="lk"' : '') + '>' + c[1] + '</span></a></li>'; }).join("") + '</ol></div>';
   h += '<div class="dpbody">' + dpC1(a).replace('<div class="dpsub lk"><h4>ほんとうに効くこと', '<div class="dpveil"><p>この先は、ぼかしの向こうです<br>のぞいてみると、ぜんぶ読めます</p><button type="button" class="dpbtn big gold" data-dpv="1">👀 のぞいてみる</button></div><div class="dpsub lk"><h4>ほんとうに効くこと') + dpC2(a) + dpC3(a) + dpC4(a) + dpC5(a) + dpC6(a) + dpC7(a) + '</div>';
   h += dpGachaHTML() + DP_FB + '</div>';
   return h;
@@ -6177,6 +6196,55 @@ document.addEventListener("click", function (e) {
     try { window.fetch("https://docs.google.com/forms/d/e/" + IB.id + "/formResponse", { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd.toString() }).then(fin2, fin2); } catch (er) { fin2(); }
   }
 });
+
+/* ===== 深層の間：背景・BGM・入室演出 ===== */
+var DP_RM = { 1: "hall", 2: "moon", 3: "pool", 4: "sakura", 5: "tree", 6: "crystal", 7: "carpet" };
+var DP_TRK = { carpet: "deep/room-a.mp3", hall: "deep/room-a.mp3", pool: "deep/room-a.mp3", moon: "deep/room-a.mp3", sakura: "deep/room-b.mp3", tree: "deep/room-b.mp3", crystal: "deep/room-b.mp3" };
+var DPR = { inRoom: false, room: "", idx: 0, trk: "" };
+function roomBgm(src) {
+  try {
+    if (Au.cur === src) return; Au.cur = src;
+    if (!Au.pn || !Au.ctx) return;
+    var c = Au.ctx, t = c.currentTime; Au.pg.gain.cancelScheduledValues(t); Au.pg.gain.setTargetAtTime(0, t, 0.3);
+    window.clearTimeout(DPR.sw);
+    DPR.sw = window.setTimeout(function () {
+      try {
+        Au.pn.src = src; Au.pn.load();
+        if (Au.on) { var pr = Au.pn.play(); if (pr && pr.catch) pr.catch(function () {}); Au.pg.gain.setTargetAtTime(PN_VOL, Au.ctx.currentTime, 1.4); }
+      } catch (e) {}
+    }, 800);
+  } catch (e) {}
+}
+function dpSetRoom(name) {
+  var L = document.getElementById("dproom"); if (!L || DPR.room === name) return;
+  DPR.room = name; var ly = L.querySelectorAll("i"), nx = ly[1 - DPR.idx], pv = ly[DPR.idx];
+  nx.style.backgroundImage = "url(deep/" + name + ".webp)"; nx.classList.add("on"); pv.classList.remove("on"); DPR.idx = 1 - DPR.idx;
+  if (DP_TRK[name] && DPR.trk !== DP_TRK[name]) { DPR.trk = DP_TRK[name]; roomBgm(DPR.trk); }
+}
+function dpDoor() {
+  var nm = window.__dpnm || "あなた", d = document.createElement("div"); d.className = "dpdoor"; d.style.backgroundImage = "url(deep/carpet.webp)";
+  d.innerHTML = '<div><small>DEEP ROOM</small><b>深層の間</b><p>' + esc(nm) + 'さん、ようこそ<br>ここからは、あなただけの部屋です</p></div>';
+  document.body.appendChild(d); try { lbSnd("open"); } catch (e) {}
+  window.setTimeout(function () { d.classList.add("out"); }, 2600); window.setTimeout(function () { d.remove(); }, 4000);
+}
+function dpRoomTick() {
+  var box = document.getElementById("res-self"), on = !!(box && !box.hidden && box.querySelector(".dp") && S.page && S.page.self === "deep");
+  if (on && !DPR.inRoom) {
+    DPR.inRoom = true; document.body.classList.add("dpon");
+    ["hall", "carpet", "pool", "sakura", "moon", "tree", "crystal"].forEach(function (n) { var im = new Image(); im.src = "deep/" + n + ".webp"; });
+    var L = document.createElement("div"); L.id = "dproom"; L.setAttribute("aria-hidden", "true"); L.innerHTML = "<i></i><i></i>"; document.body.insertBefore(L, document.body.firstChild);
+    DPR.room = ""; DPR.idx = 0; DPR.trk = ""; dpSetRoom("carpet"); dpDoor();
+  } else if (!on && DPR.inRoom) {
+    DPR.inRoom = false; document.body.classList.remove("dpon"); var o = document.getElementById("dproom"); if (o) o.remove();
+    DPR.trk = ""; roomBgm("bgm.mp3");
+  }
+  if (on) {
+    var els = box.querySelectorAll("[data-room]"), mid = window.innerHeight * 0.5, hit = "";
+    for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) hit = els[i].dataset.room; }
+    if (hit) dpSetRoom(hit);
+  }
+}
+window.setInterval(dpRoomTick, 300);
 </script>
 
 
