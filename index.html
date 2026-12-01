@@ -1213,8 +1213,10 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 @keyframes dppop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 .dpfb{margin:18px 0 0;padding:14px 10px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 .dpfb h3{margin:0 0 4px;font-size:16px;color:#fff3d6}
-.dpfbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
-.dpfbs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--dt);font:800 22px/1 inherit;cursor:pointer}
+.dpfbs{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.dpqr{display:block;width:168px;height:168px;margin:10px auto;padding:8px;border-radius:14px;background:#fff;box-sizing:content-box}
+.dpreset{display:block;margin:18px auto 0;padding:6px 12px;border:none;background:none;color:var(--dm);font-size:11px;text-decoration:underline;cursor:pointer}
+.dpfbs button{display:block;width:100%;padding:13px 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--dt);font:800 14px/1.4 inherit;cursor:pointer}
 .dpfbs button span{font-size:11.5px;line-height:1.4}
 .dpfbs button[aria-pressed="true"]{border-color:var(--dg);background:rgba(243,201,105,.2)}
 .dpfr p{margin:8px 0;font-size:13px;line-height:1.95}
@@ -6140,20 +6142,24 @@ function dpPull() {
   }, 1500);
 }
 /* 本体 */
-var DP_FB = '<div class="dpfb lk" data-room="hall"><h3>ここまで読んで、どうでしたか？</h3><p class="dpl">ぜんぶ読めました　ここからは、感じたままで</p>' +
-  '<div class="dpfbs"><button type="button" data-dpf="y">💗<span>ぐっときた</span></button><button type="button" data-dpf="m">🙂<span>まあまあ</span></button><button type="button" data-dpf="n">🤔<span>ピンとこなかった</span></button></div>' +
-  '<div class="dpfr" data-dpr="y" hidden><p>ありがとうございます<br>価値は、読んだあなたが決めるものです<br>もし気持ちが動いたら、お気持ちを受け取ります<br>払わなくても、大丈夫です</p>' +
-  '<label>お名前（ニックネームでも、空でもOK）<input type="text" id="dpnm" maxlength="20" autocomplete="off"></label>' +
-  '<label>ひとこと（空でもOK）<textarea id="dpms" maxlength="300" placeholder="いちばん刺さったところや、ひとことメッセージなど"></textarea></label>' +
-  '<button type="button" class="dpbtn big gold" data-dpsend="pay">PayPayで気持ちを送る 💌</button><button type="button" class="dpbtn" data-dpsend="msg">メッセージだけ送る</button><p class="dpnote" data-dpsm></p></div>' +
-  '<div class="dpfr" data-dpr="m" hidden><p>合う・合わないは、あって当然です<br>読んでくれて、ありがとうございます<br>合いそうな友だちに、よければ教えてあげてください</p>' + "" + '</div>' +
-  '<div class="dpfr" data-dpr="n" hidden><p>正直に教えてくれて、ありがとうございます<br>どこが合わなかったか、教えてもらえると助かります</p><button type="button" class="dpbtn" data-ib="1">ご意見箱で伝える</button></div></div>';
+var DP_FB = '<div class="dpfb lk" data-room="hall"><h3>ここまで読んでくださって、<br>ありがとうございます</h3><p class="dpl">読んで、どう感じましたか？⏎お気持ちは、ここで表せます⏎払わなくても、大丈夫です⏎</p>' +
+  '<div class="dpfbs"><button type="button" data-dpf="pay">💌 お気持ちを支払う（PayPay）</button><button type="button" data-dpf="msg">✉️ メッセージだけでお気持ちを伝える</button><button type="button" data-dpf="none">🌿 何もしない</button></div>' +
+  '<div class="dpfr" data-dpr="pay" hidden><p>価値は、読んだあなたが決めるものです⏎気持ちが動いたぶんだけ、受け取ります⏎</p><img class="dpqr" src="deep/paypay-qr.svg" alt="PayPayのQRコード" width="168" height="168"><p class="dpnote">パソコンの方は、スマホでQRを読み取ってください⏎スマホの方は、下のボタンでPayPayが開きます⏎</p>' +
+  '<label>お名前（ニックネームでも、空でもOK）<input type="text" class="dpnm" maxlength="20" autocomplete="off"></label>' +
+  '<label>メッセージ（空でもOK）<textarea class="dpms" maxlength="300" placeholder="いちばん刺さったところや、ひとことなど"></textarea></label>' +
+  '<button type="button" class="dpbtn big gold" data-dpsend="pay">PayPayを開いて、お気持ちを払う 💌</button><p class="dpnote" data-dpsm></p></div>' +
+  '<div class="dpfr" data-dpr="msg" hidden><p>お金はかかりません⏎読んで感じたことを、ひとこと教えてください⏎</p>' +
+  '<label>お名前（ニックネームでも、空でもOK）<input type="text" class="dpnm" maxlength="20" autocomplete="off"></label>' +
+  '<label>メッセージ<textarea class="dpms" maxlength="300" placeholder="いちばん刺さったところや、ひとことなど"></textarea></label>' +
+  '<button type="button" class="dpbtn big" data-dpsend="msg">メッセージを送る ✉️</button><p class="dpnote" data-dpsm></p></div>' +
+  '<div class="dpfr" data-dpr="none" hidden><p>読んでくれて、ありがとうございます⏎合う・合わないは、あって当然です⏎またいつでも、読みにきてください⏎</p></div>' +
+  '<button type="button" class="dpreset" data-dpreset="1">（確認用）ぼかしの状態にもどす</button></div>';
 function dpPage(a) {
   var rv = !!ME.dpv, who = a.nm ? a.nm : "あなた"; window.__dpnm = who;
   var chs = [["全診断をつなげた読みもの", "あなたの結果を重ねて見えた、芯・裏側・ズレ・処方（甘口／辛口）"], ["しんどいときの取扱説明書", "限界のサイン／やってはいけない回復法／ほんとうに効くこと"], ["人間関係の翻訳表", "あなたの言葉は、こう届いている"], ["仕事・お金・恋愛の深掘り", "得意と落とし穴を、ひとつずつ"], ["この先1年の地図", "今年と来年のテーマ、避けたいこと"], ["ふたりの深層（相性編）", "安心できる型／刺激をくれる型／すれ違う型"]];
   var h = '<div class="dp' + (rv ? '' : ' lock') + '" data-mode="' + (ME.dpm === "k" ? "k" : "g") + '">';
-  h += '<div class="dpop" data-room="carpet"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>『深層編』</h2><p>ここまでの診断より、もう一歩ふかく⏎「しんどい日」「人間関係」「この先1年」まで⏎' + esc(who) + 'の型に合わせて、書きました⏎</p>' +
-    '<p class="dpphil">価値を決めるのは、読んだあなたです⏎のぞいてみて、つまらなければ、払わなくて大丈夫⏎ぜんぶ、ほんとうに読めます⏎</p></div>';
+  h += '<div class="dpop" data-room="carpet"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>「有料」です</h2><p>ただし、ボタンを押せば⏎実は全て見られます⏎</p><p>なぜなら、先に与えるのが⏎作者の伝えたいことだから⏎どうぞ先に、有料の診断を⏎ご覧ください⏎</p>' +
+    '<p class="dpphil">診断内容の価値は⏎あなた自身が決めることです⏎</p><p>診断を読み終わった最後に「お気持ち」を⏎表してくだされば、りばは喜びます⏎</p></div>';
   h += '<div class="dpgift" data-room="carpet"><h3>この章のごほうび</h3><div class="dpg3"><div><b>🧾</b><span>取扱説明書カード</span><small>しんどい日の自分を、一枚に</small></div><div><b>🍯</b><span>甘口と辛口</span><small>同じ結果を、二つの角度で</small></div><div><b>🎁</b><span>深層限定キャラ</span><small>5回ガチャ→好きな1体を選べる</small></div></div>' +
     '<div class="dpsil" aria-hidden="true">' + DK.map(function (x, i) { return dpImg(i); }).join("") + '</div><small class="dpnote">全15体　誰が出るかは、お楽しみ</small></div>';
   h += '<div class="dptoc" data-room="carpet"><h3>もくじ</h3><ol>' + chs.map(function (c, i) { return '<li><a href="#dpc' + (i + 1) + '" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章　<span class="nb">' + c[0] + '</span></b><span' + (i >= 2 ? ' class="lk"' : '') + '>' + c[1] + '</span></a></li>'; }).join("") + '</ol></div>';
@@ -6399,9 +6405,11 @@ function dpxBuild(a, L, m) {
     var D = DPX_S[c.t]; if (!D) return; if (i === 1 && c.n < 2) return;
     var head = (i === 0 ? "いちばん太い芯：" : "もうひとつの芯：") + D.n;
     var cl = c.n >= 4 ? c.n + "つの診断（全" + T + "つ中）が、同じ方向を指しています" : c.n >= 3 ? c.n + "つの診断（全" + T + "つ中）に、この性質が出ています" : "ふたつの診断に、この性質が出ています";
-    h1 += '<div class="dpsub"><h4>' + esc(head) + '</h4>' + dpxP(D[m === "g" ? "g" : "k"]) + '<p class="dpcl">' + esc(cl) + '</p>' + dpxEv(c.ev, "light") + dpxScenes(D, mi) + '</div>';
+    h1 += '<div class="dpsub' + (i === 0 ? '' : ' lk') + '"><h4>' + esc(head) + '</h4>' + dpxP(D[m === "g" ? "g" : "k"]) + '<p class="dpcl">' + esc(cl) + '</p>' + dpxEv(c.ev, "light") + dpxScenes(D, mi) + '</div>';
   });
-  pre += h1 + '<p class="dpnt">診断の文章は、似た言葉で書かれているものも多いので、「断定できる根拠」ではなく、「読みとれる傾向」としてお読みください⏎</p>'.replace("⏎", "");
+  var h1a = h1.split('<div class="dpsub lk"><h4>' + esc("もうひとつの芯"));
+  pre += h1a[0]; if (h1a.length > 1) post += '<div class="dpsub lk"><h4>' + esc("もうひとつの芯") + h1a[1];
+  post += '<p class="dpnt">診断の文章は、似た言葉で書かれているものも多いので、「断定できる根拠」ではなく、「読みとれる傾向」としてお読みください</p>';
   /* ② 裏側 */
   var h2 = "";
   weak.forEach(function (c, i) {
@@ -6439,7 +6447,7 @@ function dpC0(a) {
   var L = dpxSystems(a), G = dpxBuild(a, L, "g"), K = dpxBuild(a, L, "k");
   var mode = ME.dpm === "k" ? "k" : "g";
   var sw = '<div class="dpmodes" role="group" aria-label="読み方"><button type="button" data-dpm="g" aria-pressed="' + (mode === "g") + '">🍯 甘口</button><button type="button" data-dpm="k" aria-pressed="' + (mode === "k") + '">🌶 辛口</button></div><p class="dpnt">同じ診断結果を、見る角度だけ変えています　どちらでも読めます</p>';
-  var veil = '<div class="dpveil"><p>この先は、ぼかしの向こうです<br>のぞいてみると、ぜんぶ読めます</p><button type="button" class="dpbtn big gold" data-dpv="1">👀 のぞいてみる</button></div>';
+  var veil = '<div class="dpveil"><p>この先は、ぼかしの向こうです<br>ボタンを押すと、全部読めます</p><button type="button" class="dpbtn big gold" data-dpv="1">この先を見る（有料）</button></div>';
   var body = sw + dpxMaterials(L) + '<div class="mg">' + G.pre + '</div><div class="mk">' + K.pre + '</div>' + veil + '<div class="mg">' + G.post + '</div><div class="mk">' + K.post + '</div>';
   return dpCh(1, "全診断をつなげた<wbr>読みもの", "ばらばらに出た結果を、ひとつの物語として読みます", body);
 }
@@ -6464,7 +6472,7 @@ renderSelf = function () {
 document.addEventListener("click", function (e) {
   var MT = e.target && e.target.closest ? e.target.closest("[data-dpm]") : null;
   if (MT) { var rt = MT.closest(".dp"); if (rt) { var mv = MT.dataset.dpm === "k" ? "k" : "g"; rt.dataset.mode = mv; ME.dpm = mv; try { meSave(); } catch (er) {} rt.querySelectorAll("[data-dpm]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === MT)); }); try { later(); } catch (er) {} } return; }
-  var T = e.target && e.target.closest ? e.target.closest("[data-dpv],[data-dpgo],[data-dpgx],[data-dppick],[data-dpf],[data-dpsend],[data-dpcopy],[data-dpday],[data-dptoc]") : null; if (!T) return;
+  var T = e.target && e.target.closest ? e.target.closest("[data-dpreset],[data-dpv],[data-dpgo],[data-dpgx],[data-dppick],[data-dpf],[data-dpsend],[data-dpcopy],[data-dpday],[data-dptoc]") : null; if (!T) return;
   var d = T.dataset;
   if (d.dpv) {
     var root = T.closest(".dp"); if (!root) return; ME.dpv = 1; try { meSave(); } catch (er) {}
@@ -6475,16 +6483,16 @@ document.addEventListener("click", function (e) {
   if (d.dpgo) { dpPull(); return; }
   if (d.dpgx) { var ov = T.closest(".dpgov"); if (ov) ov.remove(); renderSelf(); return; }
   if (d.dppick != null) { var K = ME.dk || { p: [], s: null }; K.s = +d.dppick; ME.dk = K; try { meSave(); } catch (er) {} try { lbSnd("stamp"); var r2 = T.getBoundingClientRect(); xBurst(r2.left + r2.width / 2, r2.top + 40, 24); } catch (er) {} var y0 = window.scrollY; renderSelf(); try { window.scrollTo(0, y0); } catch (er) {} return; }
+  if (d.dpreset) { ME.dpv = 0; try { meSave(); } catch (er) {} renderSelf(); try { window.scrollTo(0, 0); } catch (er) {} return; }
   if (d.dpf) {
     var fb = T.closest(".dpfb"); fb.querySelectorAll("[data-dpf]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === T)); });
     fb.querySelectorAll(".dpfr").forEach(function (p) { p.hidden = p.dataset.dpr !== d.dpf; });
-    var sh = fb.querySelector('[data-dpr="m"]'); if (d.dpf === "m" && sh && !sh.querySelector(".share")) sh.insertAdjacentHTML("beforeend", shareHTML());
     return;
   }
   if (d.dpcopy) { var a2 = null; try { a2 = analyze(S.A); } catch (er) {} if (!a2) return; var tx = dpCard1(a2); var ok = function () { T.textContent = "コピーしました ✓"; window.setTimeout(function () { T.textContent = "この説明書をコピーする"; }, 2200); }; try { navigator.clipboard.writeText(tx).then(ok, function () { window.prompt("コピーしてください", tx); }); } catch (er) { window.prompt("コピーしてください", tx); } return; }
   if (d.dpday) { var n = +d.dpday, L = ME.dpa || [], i = L.indexOf(n); if (i >= 0) L.splice(i, 1); else L.push(n); ME.dpa = L; try { meSave(); } catch (er) {} var on = L.indexOf(n) >= 0; T.classList.toggle("on", on); T.setAttribute("aria-pressed", String(on)); try { if (on) lbSnd("pi", n % 6); } catch (er) {} return; }
   if (d.dpsend) {
-    var box = T.closest(".dpfr"), nm = box.querySelector("#dpnm").value.trim(), ms = box.querySelector("#dpms").value.trim(), sm = box.querySelector("[data-dpsm]"), pay = d.dpsend === "pay";
+    var box = T.closest(".dpfr"), nm = box.querySelector(".dpnm").value.trim(), ms = box.querySelector(".dpms").value.trim(), sm = box.querySelector("[data-dpsm]"), pay = d.dpsend === "pay";
     var go = function () { if (pay) { try { window.open(DPAY, "_blank", "noopener"); } catch (er) { window.location.href = DPAY; } } };
     if (!nm && !ms) { sm.textContent = pay ? "ありがとうございます　PayPayを開きます" : "名前かひとことを、どちらか書いてください"; if (pay) go(); return; }
     var tk = todayKey(), L2 = []; try { L2 = JSON.parse(window.localStorage.getItem("hkk-dp") || "[]").filter(function (x) { return x === tk; }); } catch (er) {}
