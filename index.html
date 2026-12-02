@@ -1341,7 +1341,7 @@ body.dpon .dpsub.bpre p,body.dpon .dpsub.bpre li,body.dpon .dpsub.bpre .dpscn,bo
 .dpmas{position:absolute;pointer-events:none;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
 .dpch,.dpfb,.dpgacha{position:relative}
 .dpmas.ch{right:4px;top:-34px;width:68px}
-.dpmas.fb{left:50%;top:-58px;width:86px;transform:translateX(-50%)}
+.dpmas.dpfbm{position:static;display:block;margin:2px auto 10px;width:96px;transform:none}
 .dpmas.ga{right:4px;top:-40px;width:72px}
 .dpdoor .dpmas.dr{position:relative;width:132px;margin-bottom:2px;animation:dpdin 1.4s ease both}
 
@@ -6385,7 +6385,7 @@ function dpPull() {
   }, 1500);
 }
 /* 本体 */
-var DP_FB = '<div class="dpfb lk" data-pg="8" data-room="hall">' + dpMas("bow", "fb") + '<h3>ここまで読んでくださって、<br>ありがとうございます</h3><p class="dpl">読んで、どう感じましたか？⏎お気持ちは、ここで表せます⏎払わなくても、大丈夫です⏎</p>' +
+var DP_FB = '<div class="dpfb lk" data-pg="8" data-room="hall">' + dpMas("bow", "dpfbm") + '<h3>ここまで読んでくださって、<br>ありがとうございます</h3><p class="dpl">読んで、どう感じましたか？⏎お気持ちは、ここで表せます⏎払わなくても、大丈夫です⏎</p>' +
   '<div class="dpfbs"><button type="button" data-dpf="pay">💌 お気持ちを支払う（PayPay）</button><button type="button" data-dpf="msg">✉️ メッセージだけでお気持ちを伝える</button><button type="button" data-dpf="none">🌿 何もしない</button></div>' +
   '<div class="dpfr" data-dpr="pay" hidden><p>価値は、読んだあなたが決めるものです⏎気持ちが動いたぶんだけ、受け取ります⏎</p><img class="dpqr" src="deep/paypay-qr.svg" alt="PayPayのQRコード" width="168" height="168"><p class="dpnote">パソコンの方は、スマホでQRを読み取ってください⏎スマホの方は、下のボタンでPayPayが開きます⏎</p>' +
   '<label>お名前（ニックネームでも、空でもOK）<input type="text" class="dpnm" maxlength="20" autocomplete="off"></label>' +
@@ -6934,7 +6934,7 @@ function dpGo(n) {
   if (smkCalm()) f(); else smokeCover(f);
 }
 function dpRoomTick() {
-  var box = document.getElementById("res-self"), on = !!(box && !box.hidden && box.querySelector(".dp") && S.page && S.page.self === "deep");
+  var box = document.getElementById("res-self"), on = !!(box && !box.hidden && box.getClientRects().length && box.querySelector(".dp") && S.page && S.page.self === "deep");
   if (on && !DPR.inRoom) {
     DPR.inRoom = true; document.body.classList.add("dpon");
     ["hall", "carpet", "pool", "sakura", "moon", "tree", "crystal"].forEach(function (n) { var im = new Image(); im.src = "deep/" + n + ".webp"; });
