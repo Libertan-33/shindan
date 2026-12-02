@@ -1227,6 +1227,27 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 @keyframes dpfade{0%{opacity:.4}100%{opacity:1}}
 #res-self .dp ~ .sup{display:none}
 
+/* ===== 深淵編ボタン：紫の炎 ===== */
+.pnav{padding-top:30px;margin-top:-26px}
+.dband,.pn[data-page="self:deep"],.btn.next[data-page="self:deep"]{position:relative;overflow:visible!important}
+.dband::after{display:none!important}
+.dband{margin-top:26px}
+.fl{position:absolute;left:6%;right:6%;top:-24px;bottom:auto;height:30px;pointer-events:none;z-index:0;display:flex;justify-content:space-between;align-items:flex-end}
+.fl b{display:block;width:11%;min-width:9px;height:100%;margin:0 -1.5%;border-radius:50% 50% 30% 30%/78% 78% 22% 22%;clip-path:polygon(50% 0,72% 28%,92% 64%,100% 100%,0 100%,8% 64%,28% 28%);background:radial-gradient(ellipse at 50% 85%,#fff 0,#f1d4ff 14%,#c27bff 38%,#7d2de0 66%,rgba(70,10,150,0) 100%);filter:blur(1.2px);mix-blend-mode:screen;transform-origin:50% 100%;animation:flk 1.15s ease-in-out infinite alternate}
+.fl b:nth-child(2n){animation-duration:.85s;height:78%}
+.fl b:nth-child(3n){animation-duration:1.4s;height:118%}
+.fl b:nth-child(4n){animation-duration:.7s;animation-delay:-.3s}
+.fl b:nth-child(5n){animation-delay:-.6s}
+.fl b:nth-child(7n){height:62%}
+@keyframes flk{0%{transform:scale(.9,.8) skewX(-7deg) translateY(2px);opacity:.75}30%{transform:scale(1.05,1.12) skewX(6deg);opacity:1}60%{transform:scale(.86,.95) skewX(-4deg);opacity:.85}100%{transform:scale(1.1,1.25) skewX(8deg) translateY(-2px);opacity:1}}
+.dband,.pn[data-page="self:deep"],.btn.next[data-page="self:deep"]{animation:flg 1.6s ease-in-out infinite alternate}
+@keyframes flg{0%{box-shadow:0 0 10px 1px rgba(160,70,255,.55),0 0 22px rgba(120,40,220,.35)}50%{box-shadow:0 0 18px 4px rgba(190,100,255,.8),0 0 34px rgba(140,50,240,.5)}100%{box-shadow:0 0 12px 2px rgba(170,80,255,.62),0 0 28px rgba(130,45,230,.4)}}
+.pn[data-page="self:deep"] .fl{height:24px;left:10%;right:10%;top:-21px;bottom:auto}
+.pn[data-page="self:deep"]{z-index:1}
+.pnav{padding-left:16px;padding-right:16px}
+.pn[data-page="self:deep"] .fl b:nth-child(n+6){display:none}
+@media (prefers-reduced-motion:reduce){.fl b{animation:none}.dband,.pn[data-page="self:deep"],.btn.next[data-page="self:deep"]{animation:none}}
+
 /* ===== 深淵編（改）：破れた古紙／単語ごとの浮かび上がり／光の明滅／豪華ボタン ===== */
 body.dpon .dpsub{position:relative;isolation:isolate;background:none;border:0;box-shadow:none;border-radius:0;color:#2b1708;padding:20px 16px 20px;margin:16px 0}
 body.dpon .dpsub::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:polygon(0.0% 4.1px,4.5% 8.3px,8.6% 4.6px,13.1% 1.7px,17.4% 5.7px,22.7% 0.8px,26.3% 0.8px,31.6% 6.2px,34.3% 8.8px,40.1% 5.9px,44.8% 1.4px,47.3% 4.8px,50.0% 1.7px,53.4% 0.3px,57.5% 4.0px,63.0% 4.7px,67.7% 4.5px,72.5% 4.1px,76.0% 9.0px,82.0% 7.6px,87.0% 2.8px,90.3% 2.6px,93.0% 6.9px,96.9% 7.6px,calc(100% - 7.7px) 0.0%,calc(100% - 0.0px) 12.8%,calc(100% - 7.3px) 20.5%,calc(100% - 7.8px) 30.2%,calc(100% - 0.6px) 39.4%,calc(100% - 6.2px) 50.4%,calc(100% - 0.7px) 58.6%,calc(100% - 7.7px) 67.3%,calc(100% - 0.9px) 79.3%,calc(100% - 0.8px) 87.3%,calc(100% - 6.4px) 93.8%,100.0% calc(100% - 5.0px),95.9% calc(100% - 1.7px),90.9% calc(100% - 1.2px),86.1% calc(100% - 1.0px),82.1% calc(100% - 1.9px),78.7% calc(100% - 8.7px),73.4% calc(100% - 2.7px),67.8% calc(100% - 1.9px),63.9% calc(100% - 7.7px),59.2% calc(100% - 0.9px),53.2% calc(100% - 1.9px),49.8% calc(100% - 7.0px),46.1% calc(100% - 2.7px),43.4% calc(100% - 0.8px),38.9% calc(100% - 2.2px),34.2% calc(100% - 3.3px),30.2% calc(100% - 8.6px),26.0% calc(100% - 5.2px),20.4% calc(100% - 1.6px),17.4% calc(100% - 8.2px),12.0% calc(100% - 2.2px),8.9% calc(100% - 6.7px),3.1% calc(100% - 1.8px),7.1px 100.0%,3.4px 89.2%,0.3px 82.3%,1.9px 68.6%,2.1px 57.0%,4.8px 44.4%,1.4px 36.1%,0.6px 24.3%,4.5px 16.5%,4.9px 3.7%);background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .05 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23a)'/%3E%3C/svg%3E"),url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='a' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .011' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .25 0 0 0 0 .07 0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23a)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 12% 8%,rgba(255,246,220,.7),transparent 50%),radial-gradient(circle at 78% 22%,rgba(120,66,18,.34),transparent 16%),radial-gradient(circle at 18% 74%,rgba(100,54,14,.3),transparent 20%),radial-gradient(circle at 90% 88%,rgba(80,40,10,.42),transparent 24%),linear-gradient(135deg,#ecdbb0,#dcc58f 55%,#cfb27a);box-shadow:inset 0 0 38px rgba(90,48,10,.65),inset 0 0 8px rgba(60,30,6,.7);filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
@@ -6683,6 +6704,18 @@ document.addEventListener("click", function (e) {
   if (!(e.target && e.target.closest && e.target.closest("[data-dpm]"))) return;
   window.setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll(".dpsub.burn"), function (el) { Array.prototype.forEach.call(el.querySelectorAll("h4,p"), function (c) { dpWords(c, true); }); }); }, 700);
 });
+
+function dpFlames() {
+  try {
+    Array.prototype.forEach.call(document.querySelectorAll('.dband,.pn[data-page="self:deep"],.btn.next[data-page="self:deep"]'), function (el) {
+      if (el.querySelector(":scope > .fl")) return;
+      var f = document.createElement("i"); f.className = "fl"; f.setAttribute("aria-hidden", "true");
+      var n = el.classList.contains("dband") ? 15 : 9, h = "", k; for (k = 0; k < n; k++) h += "<b></b>";
+      f.innerHTML = h; el.insertBefore(f, el.firstChild);
+    });
+  } catch (e) {}
+}
+window.setInterval(dpFlames, 700); dpFlames();
 var DPGL = 0;
 function dpGlowTick() {
   if (document.hidden || !document.body.classList.contains("dpon")) return;
