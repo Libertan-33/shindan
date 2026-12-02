@@ -1338,6 +1338,7 @@ body.dpon .bg{opacity:0}
 body.dpon .wrap{position:relative;z-index:1}
 body.dpon .dp{background:transparent}
 body.dpon .dpop,body.dpon .dpgift,body.dpon .dptoc,body.dpon .dpch,body.dpon .dpgacha,body.dpon .dpfb{background:rgba(18,11,40,.7);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-color:rgba(243,201,105,.38)}
+body.dpon .dpop p.dpbig{text-align:center;font-size:20px;line-height:1.9;font-weight:700;color:#ffe9a8;margin:14px 0;text-shadow:0 0 14px rgba(243,201,105,.5)}
 body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
 .dpdoor{position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;background:#120c26 center/cover no-repeat;color:#fff3d6;text-align:center;transition:opacity 1.2s ease}
 .dpdoor.out{opacity:0;pointer-events:none}
@@ -6257,7 +6258,7 @@ function dpPage(a) {
   var rv = !!ME.dpv, who = a.nm ? a.nm : "あなた"; window.__dpnm = who;
   var chs = [["全診断をつなげた読みもの", "あなたの結果を重ねて見えた、芯・裏側・ズレ・処方（甘口／辛口）"], ["しんどいときの取扱説明書", "限界のサイン／やってはいけない回復法／ほんとうに効くこと"], ["人間関係の翻訳表", "あなたの言葉は、こう届いている"], ["仕事・お金・恋愛の深掘り", "得意と落とし穴を、ひとつずつ"], ["この先1年の地図", "今年と来年のテーマ、避けたいこと"], ["ふたりの深層（相性編）", "安心できる型／刺激をくれる型／すれ違う型"], ["いつもの診断の完全版", "数秘マップ／流れ／掛け合わせ／数・月・あるある（無料から移動）"]];
   var h = '<div class="dp' + (rv ? '' : ' lock') + '" data-mode="' + (ME.dpm === "k" ? "k" : "g") + '">';
-  h += '<div class="dpop" data-room="carpet"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>「有料」です</h2><p>ただし、ボタンを押せば⏎実は全て見られます⏎</p><p>なぜなら、先に与えるのが⏎作者の伝えたいことだから⏎どうぞ先に、有料の診断を⏎ご覧ください⏎</p>' +
+  h += '<div class="dpop" data-room="carpet"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>“原則”有料です</h2><p class="dpbig">ただし、ボタンを押せば⏎実は全て見られます⏎</p><p>なぜなら、先に与えるのが⏎作者の伝えたいことだから⏎どうぞ先に、有料の診断を⏎ご覧ください⏎</p>' +
     '<p class="dpphil">診断内容の価値は⏎あなた自身が決めることです⏎</p><p>診断を読み終わった最後に「お気持ち」を⏎表してくだされば、りばは喜びます⏎</p></div>';
   h += '<div class="dpgift" data-room="carpet"><h3>この章のごほうび</h3><div class="dpg3"><div><b>🧾</b><span>取扱説明書カード</span><small>しんどい日の自分を、一枚に</small></div><div><b>🍯</b><span>甘口と辛口</span><small>同じ結果を、二つの角度で</small></div><div><b>🎁</b><span>深淵限定キャラ</span><small>5回ガチャ→好きな1体を選べる</small></div></div>' +
     '<div class="dpsil" aria-hidden="true">' + DK.map(function (x, i) { return dpImg(i); }).join("") + '</div><small class="dpnote">全15体　誰が出るかは、お楽しみ</small></div>';
