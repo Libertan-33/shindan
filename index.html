@@ -6565,7 +6565,7 @@ renderSelf = function () {
   renderSelf9();
   try {
     var box = $("res-self"), old = box.querySelector(".dfabw"); if (old) old.remove();
-    if (!box.hidden && S.page.self !== "deep" && S.page.self !== "in") box.insertAdjacentHTML("beforeend", '<div class="dfabw"><button type="button" class="dfab" data-page="self:deep">⚜️ 深淵編<small>入室</small></button></div>');
+    if (false && !box.hidden && S.page.self !== "deep" && S.page.self !== "in") box.insertAdjacentHTML("beforeend", '<div class="dfabw"><button type="button" class="dfab" data-page="self:deep">⚜️ 深淵編<small>入室</small></button></div>');
     if (S.page.self === "deep") try { document.body.classList.add("dpon"); } catch (e) {}
     else document.body.classList.remove("dpon");
   } catch (e) {}
