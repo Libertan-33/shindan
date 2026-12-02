@@ -5033,11 +5033,12 @@ function smokeCover(cb) {
 arrive = function () {};
 var fxIn0 = fxIn;
 var SMK_NAVT = 0;
-document.addEventListener("click", function (e) { try { if (e.target && e.target.closest && e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go]")) SMK_NAVT = Date.now(); } catch (x) {} }, true);
+document.addEventListener("click", function (e) { try { if (e.target && e.target.closest && e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go]") && !e.target.closest('[data-page="self:deep"]')) SMK_NAVT = Date.now(); } catch (x) {} }, true);
 fxIn = function (el) { fxIn0(el); try { if (SMK_OK && !smkCalm() && Date.now() - SMK_NAVT < 1800 && Date.now() - SMK_AT > 900) { SMK_AT = Date.now(); smkClear(smkBuild("hold")); } } catch (e) {} };
 document.addEventListener("click", function (e) {
   if (SMK_PASS) return;
   var t = e.target && e.target.closest ? e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput]") : null; if (!t) return;
+  if (t.matches && t.matches('[data-page="self:deep"]')) return;
   e.stopImmediatePropagation(); e.preventDefault(); if (SMK_BUSY) return;
   smokeCover(function () { SMK_PASS = true; SFX_SKIP = true; try { t.click(); } catch (x) {} SFX_SKIP = false; SMK_PASS = false; });
 }, true);
@@ -6100,11 +6101,12 @@ function dpFlip(t, idx) { return t.split("").map(function (c, i) { return idx.in
 function dpGroup(t) { return t.charAt(1) === "N" ? (t.charAt(2) === "T" ? "NT" : "NF") : (t.charAt(3) === "J" ? "SJ" : "SP"); }
 function dpSub(t, body) { return '<div class="dpsub lk"><h4>' + t + '</h4><p>' + esc(body) + '</p></div>'; }
 function dpNx(n) {
-  var c = window.__dpchs || [], nt = c[n];
-  return '<div class="dpnx"><button type="button" class="btn dpnxb" data-dptoc="' + (nt ? n + 1 : "g") + '">' + (nt ? '次の章へ　<span class="nb">第' + (n + 1) + '章　' + nt[0] + '</span> ↓' : '最後に、ガチャへ ↓') + '</button><small>' + (nt ? 'いま　第' + n + '章 ／ 全' + c.length + '章' : 'いま　第' + n + '章 ／ 全' + c.length + '章（最終）') + '</small></div>';
+  var c = window.__dpchs || [], nt = c[n], pv = n > 1 ? c[n - 2] : null;
+  return '<div class="dpnx"><button type="button" class="dpnxb" data-dptoc="' + (nt ? n + 1 : 8) + '"><span class="nxa">' + (nt ? '次の章へ　→' : '最後のページへ　→') + '</span><span class="nxt">' + (nt ? '第' + (n + 1) + '章　' + nt[0] : 'ガチャと、お気持ち') + '</span></button>' +
+    '<button type="button" class="dpprev" data-dptoc="' + (n - 1) + '">← ' + (pv ? '前の章へ（第' + (n - 1) + '章）' : '表紙・もくじへ') + '</button><small>いま　第' + n + '章 ／ 全' + c.length + '章</small></div>';
 }
 function dpCh(n, title, lead, subs, extra) {
-  return '<section class="dpch" id="dpc' + n + '" data-room="' + DP_RM[n] + '">' + dpMas(["dance", "cry", "laugh", "dizzy", "peek", "jump", "sleep"][n - 1], "ch") + '<div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + dpNx(n) + '</section>';
+  return '<section class="dpch" id="dpc' + n + '" data-pg="' + n + '" data-room="' + DP_RM[n] + '">' + dpMas(["dance", "cry", "laugh", "dizzy", "peek", "jump", "sleep"][n - 1], "ch") + '<div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + dpNx(n) + '</section>';
 }
 /* 第1章 */
 var DP1 = {
@@ -6356,7 +6358,7 @@ charRV = function (a, own) {
   return charRV0(a, own);
 };
 function dpGachaHTML() {
-  var K = ME.dk || { p: [], s: null }, n = K.p.length, h = '<div class="dpgacha lk" data-room="hall">' + dpMas("jump", "ga") + '<span class="dpn">特典</span><h3>深淵限定キャラ ガチャ</h3>';
+  var K = ME.dk || { p: [], s: null }, n = K.p.length, h = '<div class="dpnx" data-pg="8"><button type="button" class="dpprev" data-dptoc="7">← 前の章へ（第7章）</button></div><div class="dpgacha lk" data-pg="8" data-room="hall">' + dpMas("jump", "ga") + '<span class="dpn">特典</span><h3>深淵限定キャラ ガチャ</h3>';
   if (K.s != null) {
     h += '<p class="dpl">あなたの深淵キャラが決まりました</p><div class="dpown">' + dpImg(K.s, "dpbig") + '<b>' + esc(DK[K.s][1]) + '</b><small>' + esc(DK[K.s][2]) + '</small></div>';
     h += '<div class="dprow">' + K.p.map(function (i) { return '<span class="dpthumb' + (i === K.s ? ' me' : '') + '">' + dpImg(i) + '</span>'; }).join("") + '</div><p class="dpnote">ひいた5体のうち、1体を選びました</p><p class="dpnote">この子は、診断結果の「分身キャラ」としても表示されています</p><button type="button" class="dpbtn dpdkt" data-dpdk="1">' + (ME.dkoff ? 'この子を、分身キャラに表示する' : 'もとの分身キャラにもどす') + '</button>';
@@ -6383,7 +6385,7 @@ function dpPull() {
   }, 1500);
 }
 /* 本体 */
-var DP_FB = '<div class="dpfb lk" data-room="hall">' + dpMas("bow", "fb") + '<h3>ここまで読んでくださって、<br>ありがとうございます</h3><p class="dpl">読んで、どう感じましたか？⏎お気持ちは、ここで表せます⏎払わなくても、大丈夫です⏎</p>' +
+var DP_FB = '<div class="dpfb lk" data-pg="8" data-room="hall">' + dpMas("bow", "fb") + '<h3>ここまで読んでくださって、<br>ありがとうございます</h3><p class="dpl">読んで、どう感じましたか？⏎お気持ちは、ここで表せます⏎払わなくても、大丈夫です⏎</p>' +
   '<div class="dpfbs"><button type="button" data-dpf="pay">💌 お気持ちを支払う（PayPay）</button><button type="button" data-dpf="msg">✉️ メッセージだけでお気持ちを伝える</button><button type="button" data-dpf="none">🌿 何もしない</button></div>' +
   '<div class="dpfr" data-dpr="pay" hidden><p>価値は、読んだあなたが決めるものです⏎気持ちが動いたぶんだけ、受け取ります⏎</p><img class="dpqr" src="deep/paypay-qr.svg" alt="PayPayのQRコード" width="168" height="168"><p class="dpnote">パソコンの方は、スマホでQRを読み取ってください⏎スマホの方は、下のボタンでPayPayが開きます⏎</p>' +
   '<label>お名前（ニックネームでも、空でもOK）<input type="text" class="dpnm" maxlength="20" autocomplete="off"></label>' +
@@ -6399,13 +6401,14 @@ function dpMas(name, cls) { return '<img class="dpmas ' + cls + '" src="deep/mas
 function dpPage(a) {
   var rv = !!ME.dpv, who = a.nm ? a.nm : "あなた"; window.__dpnm = who;
   var chs = [["全診断をつなげた読みもの", "あなたの結果を重ねて見えた、芯・裏側・ズレ・処方（甘口／辛口）"], ["しんどいときの取扱説明書", "限界のサイン／やってはいけない回復法／ほんとうに効くこと"], ["人間関係の読みもの（甘口／辛口）", "相手から見えるあなた／距離のクセ／すれ違いの翻訳／一言ルール"], ["仕事・お金・恋愛の深掘り", "得意と落とし穴を、ひとつずつ"], ["この先1年の地図", "今年と来年のテーマ、避けたいこと"], ["ふたりの深層（相性編）", "安心できる型／刺激をくれる型／すれ違う型"], ["いつもの診断の完全版", "数秘マップ／数・月・あるあるの続き（無料から移動）"]];
-  var h = '<div class="dp' + (rv ? '' : ' lock') + '" data-mode="' + (ME.dpm === "k" ? "k" : "g") + '">';
-  h += '<div class="dpop" data-room="carpet"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>“原則”有料です</h2><p class="dplead"><span>ただし、ボタンを押せば</span><span>実は全て見られます</span></p><p>なぜなら、先に与えるのが⏎作者の伝えたいことだから⏎どうぞ先に、有料の診断を⏎ご覧ください⏎</p>' +
+  var h = '<div class="dp' + (rv ? '' : ' lock') + '" data-cp="' + (window.__dpcp || 0) + '" data-mode="' + (ME.dpm === "k" ? "k" : "g") + '">';
+  h += '<div class="dpop" data-pg="0" data-room="carpet"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>“原則”有料です</h2><p class="dplead"><span>ただし、ボタンを押せば</span><span>実は全て見られます</span></p><p>なぜなら、先に与えるのが⏎作者の伝えたいことだから⏎どうぞ先に、有料の診断を⏎ご覧ください⏎</p>' +
     '<p class="dpphil">診断内容の価値は⏎あなた自身が決めることです⏎</p><p>診断を読み終わった最後に「お気持ち」を⏎表してくだされば、りばは喜びます⏎</p></div>';
-  h += '<div class="dpgift" data-room="carpet"><h3>この章のごほうび</h3><div class="dpg3"><div><b>🧾</b><span>取扱説明書カード</span><small>しんどい日の自分を、一枚に</small></div><div><b>🍯</b><span>甘口と辛口</span><small>同じ結果を、二つの角度で</small></div><div><b>🎁</b><span>深淵限定キャラ</span><small>5回ガチャ→好きな1体を選べる</small></div></div>' +
+  h += '<div class="dpgift" data-pg="0" data-room="carpet"><h3>この章のごほうび</h3><div class="dpg3"><div><b>🧾</b><span>取扱説明書カード</span><small>しんどい日の自分を、一枚に</small></div><div><b>🍯</b><span>甘口と辛口</span><small>同じ結果を、二つの角度で</small></div><div><b>🎁</b><span>深淵限定キャラ</span><small>5回ガチャ→好きな1体を選べる</small></div></div>' +
     '<div class="dpsil" aria-hidden="true">' + DK.map(function (x, i) { return dpImg(i); }).join("") + '</div><small class="dpnote">全15体　誰が出るかは、お楽しみ</small></div>';
-  h += '<div class="dptoc" data-room="carpet"><h3>もくじ</h3><ol>' + chs.map(function (c, i) { return '<li><a href="#dpc' + (i + 1) + '" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章　<span class="nb">' + c[0] + '</span></b><span' + (i >= 2 ? ' class="lk"' : '') + '>' + c[1] + '</span></a></li>'; }).join("") + '</ol></div>';
+  h += '<div class="dptoc" data-pg="0" data-room="carpet"><h3>もくじ</h3><ol>' + chs.map(function (c, i) { return '<li><a href="#dpc' + (i + 1) + '" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章　<span class="nb">' + c[0] + '</span></b><span' + (i >= 2 ? ' class="lk"' : '') + '>' + c[1] + '</span></a></li>'; }).join("") + '</ol></div>';
   window.__dpchs = chs;
+  h += '<div class="dpnx" data-pg="0"><button type="button" class="dpnxb" data-dptoc="1"><span class="nxa">読みはじめる　→</span><span class="nxt">第1章　' + chs[0][0] + '</span></button></div>';
   h += '<div class="dpbody">' + dpC0(a) + dpC1(a) + dpC3(a) + dpC4(a) + dpC6(a) + dpC5(a) + dpC8(a) + '</div>';
   h += dpGachaHTML() + DP_FB + '</div>';
   if (a.nm) { var nn = esc(/(さん|ちゃん|くん)$/.test(a.nm) ? a.nm : a.nm + "さん"); h = h.replace(/(^|>)([^<]*)/g, function (m, g, t) { return g + t.replace(/あなた(?!たち)/g, nn); }); }
@@ -6723,7 +6726,7 @@ document.addEventListener("click", function (e) {
     root.classList.remove("lock"); root.classList.add("reveal"); try { lbSnd("open"); } catch (er) {} try { var r = T.getBoundingClientRect(); xBurst(r.left + r.width / 2, r.top, 26); } catch (er) {}
     window.setTimeout(function () { root.classList.remove("reveal"); }, 1600); return;
   }
-  if (d.dptoc) { e.preventDefault(); var t = d.dptoc === "g" ? document.querySelector(".dp .dpgacha") : document.getElementById("dpc" + d.dptoc); if (t) { try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (er) { t.scrollIntoView(); } } return; }
+  if (d.dptoc) { e.preventDefault(); dpGo(+d.dptoc); return; }
   if (d.dpgo) { dpPull(); return; }
   if (d.dpgx) { var ov = T.closest(".dpgov"); if (ov) ov.remove(); renderSelf(); return; }
   if (d.dpdk) { ME.dkoff = ME.dkoff ? 0 : 1; try { meSave(); } catch (er) {} var y1 = window.scrollY; renderSelf(); try { window.scrollTo(0, y1); } catch (er) {} return; }
@@ -6776,11 +6779,14 @@ function dpSetRoom(name) {
 function dpDoor() {
   var nm = window.__dpnm || "あなた", d = document.createElement("div"); d.className = "dpdoor"; d.style.backgroundImage = "url(deep/carpet.webp)";
   var rep2 = (ME.dpn || 0) >= 1; ME.dpn = (ME.dpn || 0) + 1; try { meSave(); } catch (e) {}
-  d.innerHTML = '<div>' + dpMas("laugh", "dr") + '<small>DEEP ROOM</small><b>深淵の間</b><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div>';
+  var r = function (x, y) { return x + Math.random() * (y - x); }, i, sm = '<div class="smkov dps" aria-hidden="true">';
+  if (!smkCalm()) for (i = 0; i < 10; i++) sm += '<i class="sm' + (i % 3) + '" style="--l:' + (((i % 4) * 30 - 24) + r(-8, 8)).toFixed(0) + '%;--t:' + ((Math.floor(i / 4) * 34 - 14) + r(-10, 10)).toFixed(0) + '%;--s:' + r(78, 125).toFixed(0) + 'vmin;--rt:' + ((i % 2 ? -1 : 1) * r(30, 80)).toFixed(0) + 'deg;--dx:' + r(-60, 60).toFixed(0) + 'px;--dl:' + (i * 0.14 + r(0, 0.4)).toFixed(2) + 's"></i>';
+  sm += '</div>';
+  d.innerHTML = sm + '<div>' + dpMas("laugh", "dr") + '<small>DEEP ROOM</small><b>深淵の間</b><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div><em class="dpskip">タップでスキップ</em>';
   document.body.appendChild(d); try { lbSnd("open"); } catch (e) {}
-  var bl = document.querySelector(".dpbloom"); if (bl) window.setTimeout(function () { bl.classList.add("out"); window.setTimeout(function () { bl.remove(); }, 1300); }, 500);
-  var go = function () { d.classList.add("out"); window.setTimeout(function () { d.remove(); }, 1300); };
-  d.addEventListener("click", go); window.setTimeout(go, rep2 ? 1500 : 2800);
+  var bl = document.querySelector(".dpbloom"); if (bl) window.setTimeout(function () { bl.classList.add("out"); window.setTimeout(function () { bl.remove(); }, 1300); }, 300);
+  var done = 0, go = function () { if (done) return; done = 1; d.classList.add("out"); window.setTimeout(function () { d.remove(); }, 1300); };
+  d.addEventListener("click", go); window.setTimeout(go, smkCalm() ? 2500 : 6800);
 }
 function dpFonts() {
   if (document.getElementById("dpfont")) return;
@@ -6915,6 +6921,18 @@ document.addEventListener("click", function (e) {
   var r = b.getBoundingClientRect(), o = document.createElement("div"); o.className = "dpbloom"; o.style.setProperty("--bx", Math.round(r.left + r.width / 2) + "px"); o.style.setProperty("--by", Math.round(r.top + r.height / 2) + "px");
   document.body.appendChild(o); try { lbSnd("stamp"); } catch (er) {} window.setTimeout(function () { if (o.parentNode && !DPR.inRoom) { o.classList.add("out"); window.setTimeout(function () { o.remove(); }, 1300); } }, 4000);
 }, true);
+function dpGo(n) {
+  var dp = document.querySelector(".dp"); if (!dp || SMK_BUSY) return;
+  var f = function () {
+    var cur = dp.querySelector('[data-pg="' + n + '"]'); if (!cur) return;
+    if (!dp.classList.contains("lock")) { Array.prototype.forEach.call(dp.querySelectorAll('[data-pg="' + n + '"] .dpsub:not(.burn):not(.bpre)'), function (x) { x.classList.add("bpre"); }); }
+    else { Array.prototype.forEach.call(dp.querySelectorAll('[data-pg="' + n + '"] .dpsub:not(.lk):not(.burn):not(.bpre)'), function (x) { x.classList.add("bpre"); }); }
+    dp.dataset.cp = String(n); window.__dpcp = n;
+    try { window.scrollTo(0, Math.max(0, dp.getBoundingClientRect().top + window.pageYOffset - 70)); } catch (er) {}
+    window.setTimeout(function () { try { document.dispatchEvent(new Event("change")); window.brkRedo && window.brkRedo(); dpBurn(); } catch (er) {} }, 60);
+  };
+  if (smkCalm()) f(); else smokeCover(f);
+}
 function dpRoomTick() {
   var box = document.getElementById("res-self"), on = !!(box && !box.hidden && box.querySelector(".dp") && S.page && S.page.self === "deep");
   if (on && !DPR.inRoom) {
@@ -6923,7 +6941,7 @@ function dpRoomTick() {
     var L = document.createElement("div"); L.id = "dproom"; L.setAttribute("aria-hidden", "true"); L.innerHTML = "<i></i><i></i>"; document.body.insertBefore(L, document.body.firstChild);
     DPR.room = ""; DPR.idx = 0; DPR.trk = ""; dpSetRoom("carpet"); dpFonts(); dpDoor();
   } else if (!on && DPR.inRoom) {
-    DPR.inRoom = false; document.body.classList.remove("dpon"); var o = document.getElementById("dproom"); if (o) o.remove();
+    DPR.inRoom = false; window.__dpcp = 0; document.body.classList.remove("dpon"); var o = document.getElementById("dproom"); if (o) o.remove();
     DPR.trk = ""; roomBgm("bgm.mp3");
   }
   if (on) {
@@ -6937,4 +6955,33 @@ window.setInterval(dpRoomTick, 300);
 </script>
 
 
+<style id="patch-dp-pages">
+/* 章ごとに別ページ */
+.dp [data-pg]{display:none}
+.dp[data-cp="0"] [data-pg="0"],.dp[data-cp="1"] [data-pg="1"],.dp[data-cp="2"] [data-pg="2"],.dp[data-cp="3"] [data-pg="3"],.dp[data-cp="4"] [data-pg="4"],.dp[data-cp="5"] [data-pg="5"],.dp[data-cp="6"] [data-pg="6"],.dp[data-cp="7"] [data-pg="7"],.dp[data-cp="8"] [data-pg="8"]{display:block}
+.dpnx{margin:20px 0 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.dpnx[data-pg]{display:none}
+.dp[data-cp="0"] .dpnx[data-pg="0"],.dp[data-cp="8"] .dpnx[data-pg="8"]{display:flex}
+.dpnxb{display:block;width:100%;max-width:340px;box-sizing:border-box;border:2px solid #f6d27a;border-radius:16px;background:linear-gradient(135deg,#1a1034,#4a3282);color:#ffe29a;font-family:'Yuji Syuku','Shippori Mincho',serif;padding:12px 14px;text-align:center;cursor:pointer;position:relative}
+.dpnxb .nxa{display:block;font-size:16px;letter-spacing:.14em}
+.dpnxb .nxt{display:block;margin-top:5px;font-size:13px;letter-spacing:.04em;line-height:1.6;color:#f3e6c4;white-space:normal;overflow-wrap:anywhere}
+.dpprev{background:none;border:1px solid rgba(246,210,122,.5);color:#e9dcff;border-radius:999px;padding:8px 16px;font-size:12.5px;font-family:inherit;cursor:pointer;max-width:100%;box-sizing:border-box}
+.dpnx small{display:block;font-size:11px;color:#cbbbe9}
+.dpnx .nb{white-space:normal}
+/* ボタンの外周をなぞるキラリ */
+@property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
+.pn[data-page="self:deep"]::after,.btn.next[data-page="self:deep"]::after,.dpnxb::after{content:"";position:absolute;top:-4px;left:-4px;right:-4px;bottom:-4px;width:auto;height:auto;border-radius:inherit;padding:2.5px;box-sizing:border-box;background:conic-gradient(from var(--ra),transparent 0 74%,rgba(255,226,154,.25) 82%,#ffe29a 94%,#fff 99%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transform:none;animation:dpra 3.6s linear infinite;pointer-events:none;opacity:1;text-shadow:none;font-size:0}
+.btn.next[data-page="self:deep"]::before{content:none}
+@keyframes dpra{to{--ra:360deg}}
+@media (prefers-reduced-motion:reduce){.pn[data-page="self:deep"]::after,.btn.next[data-page="self:deep"]::after,.dpnxb::after{animation:none}}
+/* 入場演出 */
+.dpdoor>div{animation:none!important}
+.dpdoor .dpmas.dr{width:150px!important;animation:dpdin 1.8s ease 1.1s both!important}
+.dpdoor small{animation:dpdin 1.6s ease 1.8s both}.dpdoor b{animation:dpdin 1.6s ease 2.1s both}.dpdoor p{animation:dpdin 1.6s ease 2.6s both}
+.dpdoor .dpskip{position:absolute;bottom:26px;left:0;right:0;font-style:normal;font-size:11px;letter-spacing:.2em;color:rgba(255,243,214,.55);animation:dpdin 1.2s ease 3s both}
+.smkov.dps{position:absolute;inset:0;z-index:0;contain:none;overflow:hidden;pointer-events:none}
+.smkov.dps i{opacity:0;animation:dpsm 5.4s ease-in-out var(--dl) both;mix-blend-mode:normal}
+@keyframes dpsm{0%{opacity:0;transform:translate(0,60px) scale(.5) rotate(0deg)}16%{opacity:.78}80%{opacity:.62}100%{opacity:0;transform:translate(var(--dx),-100px) scale(1.5) rotate(var(--rt))}}
+.dpdoor{transition:opacity 1.2s ease}
+</style>
 </body></html>
