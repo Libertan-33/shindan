@@ -6210,21 +6210,21 @@ function dpC1(a) {
   var wk = function (tbl, key) { var h = ""; X.weak.forEach(function (c, i) { var D = DPX_W[c.t]; if (!D || !tbl[c.t]) return; if (i === 1 && c.n < 2) return;
     h += '<div class="dpsub lk"><h4>' + esc(D.n) + '</h4>' + mm(function (m) { return dpxP(tbl[c.t][m]); }) + cl(c, 1) + (key ? dpxEv(c.ev, key) : "") + '</div>'; }); return h; };
   var hw = X.weak[0], hc = X.core[0], hs = hw && DPX_W[hw.t] && DPX_W[hw.t].step ? DPX_W[hw.t].step : ["", ""];
-  var hero = (hw && hc && DPS_SIGNS[hw.t] && DPS_OKS[hc.t]) ? dpHero(["「" + DPS_SIGNS[hw.t] + "」が出たら⏎それは、休む合図です", "効くのは、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[0]], ["「" + DPS_SIGNS[hw.t] + "」が出たら⏎もう、頑張る段階ではありません", "まず、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[1]]) : "";
+  var hero = (hw && hc && DPS_SIGNS[hw.t] && DPS_OKS[hc.t]) ? dpHero(["「" + DPS_SIGNS[hw.t] + "」が⏎出たら、それは⏎休む合図です", "効くのは、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[0]], ["「" + DPS_SIGNS[hw.t] + "」が⏎出たら、もう⏎頑張る段階ではありません", "まず、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[1]]) : "";
   var s = hero + '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「弱み」と「強み」から、⏎しんどいときの出方と、立て直し方を読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + dpxP("医療や診断ではなく、娯楽と自己理解の材料です⏎") + '</div>';
   s += '<div class="dpsub lk dpsec"><h4>① 限界の「サイン」</h4>' + dpxP("しんどいときに出やすい、あなたのクセです⏎") + '</div>' + wk(DPS_SIGN, "shadow");
-  s += '<div class="dpsub lk dpsec"><h4>② やってはいけない回復法</h4>' + dpxP("よかれと思ってやりがちで、実は回復を遅らせることです⏎") + '</div>' + wk(DPS_NG, "");
+  s += '<div class="dpsub lk dpsec"><h4>② やってはいけない⏎回復法</h4>' + dpxP("よかれと思ってやりがちで、実は回復を遅らせることです⏎") + '</div>' + wk(DPS_NG, "");
   var ok = "";
   X.core.forEach(function (c, i) { var D = DPX_S[c.t]; if (!D || !DPS_OK[c.t]) return; if (i === 1 && c.n < 2) return;
     ok += '<div class="dpsub lk"><h4>' + esc(D.n) + '</h4>' + mm(function (m) { return dpxP(DPS_OK[c.t][m]); }) + cl(c, 0) + dpxEv(c.ev, "light") + '</div>'; });
-  s += '<div class="dpsub lk dpsec"><h4>③ ほんとうに効くこと</h4>' + dpxP("あなたの強みの側から見た、いちばん効きやすい回復です⏎") + '</div>' + ok;
-  s += '<div class="dpsub lk dpsec"><h4>④ まわりにお願いしておくこと</h4>' + dpxP("しんどくなる前に、先に伝えておくと、助かります⏎") + '</div>' + wk(DPS_ASK, "");
-  s += '<div class="dpsub lk dpsec"><h4>⑤ 性格タイプ（' + esc(T) + '）だけで見た、基本形</h4>' + dpxP("MBTIのタイプだけから見た、しんどいときの出方です⏎上の読みものと重なる部分は、重なるほど当てはまりやすい部分です⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>③ ほんとうに⏎効くこと</h4>' + dpxP("あなたの強みの側から見た、いちばん効きやすい回復です⏎") + '</div>' + ok;
+  s += '<div class="dpsub lk dpsec"><h4>④ まわりにお願い⏎しておくこと</h4>' + dpxP("しんどくなる前に、先に伝えておくと、助かります⏎") + '</div>' + wk(DPS_ASK, "");
+  s += '<div class="dpsub lk dpsec"><h4>⑤ 性格タイプ（' + esc(T) + '）⏎だけで見た、基本形</h4>' + dpxP("MBTIのタイプだけから見た、しんどいときの出方です⏎上の読みものと重なる部分は、重なるほど当てはまりやすい部分です⏎") + '</div>';
   s += dpSub("限界の「サイン」（タイプ別）", DP1.ei[T.charAt(0)] + DP1.sn[T.charAt(1)]);
   s += dpSub("やってはいけない回復法（タイプ別）", DP1.tf[T.charAt(2)] + DP1.jp[T.charAt(3)]);
   s += dpSub("ほんとうに効くこと（タイプ別）", DP1.gr[dpGroup(T)]);
   s += dpSub("まわりにお願いしておくこと（タイプ別）", DP1[T.charAt(0) === "E" ? "askE" : "askI"] + DP1[T.charAt(2) === "T" ? "askT" : "askF"]);
-  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎あなたの状態を断定するものではありません⏎眠れない、食べられない、気分の落ち込みが何週間も続くときは、⏎一人で抱えず、身近な人や、医療機関・相談窓口にも相談してください⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎あなたの状態を断定するものではありません⏎眠れない、食べられない、気分の落ち込みが何週間も続くときは、⏎一人で抱えず、身近な人や、医療機関・相談窓口にも相談してください⏎") + '</div>';
   var card = '<div class="dpcard lk"><b>🧾 ' + esc(who) + 'の取扱説明書</b><p>' + esc(dpCard1(a).split("\n").slice(1, 4).join("\n")).replace(/\n/g, "<br>") + '</p><button type="button" class="dpbtn" data-dpcopy="1">この説明書をコピーする</button></div>';
   return dpCh(2, "しんどいときの<wbr>取扱説明書", "診断が重なった「弱み」と「強み」から、しんどい日の説明書にしました", s, card);
 }
@@ -6327,10 +6327,10 @@ function dpC3(a) {
   weak.forEach(function (c, i) { var D = DPX_W[c.t]; if (!D || !DPR_WV[c.t]) return; if (i === 1 && c.n < 2) return;
     wv += '<div class="dpsub lk"><h4>' + esc(D.n) + '</h4>' + mm(function (m) { return dpxP(DPR_WV[c.t][m]); }) + cl(c, 1) + dpxEv(c.ev, "shadow") + '</div>'; });
   var h3w = weak[0], h3c = core[0];
-  if (h3w && h3c && DPS_SL[h3c.t] && DPS_WL[h3w.t]) s += dpHero(["あなたは、「" + DPS_SL[h3c.t] + "」の人と⏎まわりに映っています", "ただ、「" + DPS_WL[h3w.t] + "」が出ると⏎人との距離が、ずれやすくなります"], ["「" + DPS_SL[h3c.t] + "」が武器なのに⏎「" + DPS_WL[h3w.t] + "」が、人との距離を壊しがちです", "自覚があるかどうかで、⏎ここからの関わり方が、変わります"]);
+  if (h3w && h3c && DPS_SL[h3c.t] && DPS_WL[h3w.t]) s += dpHero(["まわりには⏎「" + DPS_SL[h3c.t] + "」の人に映ります", "ただ「" + DPS_WL[h3w.t] + "」が出ると、⏎距離がずれやすくなります"], ["「" + DPS_SL[h3c.t] + "」は武器なのに⏎「" + DPS_WL[h3w.t] + "」が⏎距離を壊しがちです", "自覚があるかどうかで、⏎ここからの関わり方が、変わります"]);
   s += '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「強み」と「弱み」が、⏎人との間で、どう映り、どう出やすいかを読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + '</div>';
-  s += '<div class="dpsub lk dpsec"><h4>① 相手から見える、あなた（強みの側）</h4></div>' + h1;
-  s += '<div class="dpsub lk dpsec"><h4>② 相手から見える、あなた（弱みの側）</h4></div>' + wv;
+  s += '<div class="dpsub lk dpsec"><h4>① 相手から見える、⏎あなた（強みの側）</h4></div>' + h1;
+  s += '<div class="dpsub lk dpsec"><h4>② 相手から見える、⏎あなた（弱みの側）</h4></div>' + wv;
   /* ③ 距離の取り方のクセ */
   var h3 = "";
   weak.forEach(function (c, i) { var D = DPX_W[c.t], R = DPR_W[c.t]; if (!D || !R) return; if (i === 1 && c.n < 2) return;
@@ -6340,15 +6340,15 @@ function dpC3(a) {
   var DP3x = T.split(""), h4a = "", h4b = "";
   DP3x.forEach(function (c) { var r = DP3[c]; h4a += '<p class="dptr">' + esc(r[0] + "⏎→ " + r[1] + "⏎→ " + r[2]) + '</p>'; });
   DP3x.forEach(function (c) { var r = DP3[DP_FLIP[c]]; h4b += '<p class="dptr">' + esc(r[0] + "と言われたら⏎→ " + r[2]) + '</p>'; });
-  s += '<div class="dpsub lk dpsec"><h4>④ すれ違いを、翻訳する</h4>' + dpxP("MBTIのタイプ（" + T + "）から見た、言葉の届き方です⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>④ すれ違いを、⏎翻訳する</h4>' + dpxP("MBTIのタイプ（" + T + "）から見た、言葉の届き方です⏎") + '</div>';
   s += '<div class="dpsub lk"><h4>あなたの言葉 → 相手への届き方</h4>' + h4a + '</div><div class="dpsub lk"><h4>反対タイプの言葉を、あなた向けに翻訳</h4>' + h4b + '</div>';
   /* ⑤ 処方：一言ルール */
   var rl = "";
   var addR = function (c, R, lab) { if (!c || !R) return; rl += '<li><b>' + esc(lab) + '</b><span><span class="mg">' + esc(R.r[0].replace(/⏎/g, "")) + '</span><span class="mk">' + esc(R.r[1].replace(/⏎/g, "")) + '</span></span></li>'; };
   if (core[0]) addR(core[0], DPR_S[core[0].t], "強み：" + (DPX_S[core[0].t] ? DPX_S[core[0].t].n.replace(/、.*$/, "") : ""));
   weak.forEach(function (c, i) { if (i === 1 && c.n < 2) return; addR(c, DPR_W[c.t], "弱み：" + (DPX_W[c.t] ? DPX_W[c.t].n.replace(/が、.*$|を求めて.*$/, "") : "")); });
-  s += '<div class="dpsub lk dpsec"><h4>⑤ 処方：人との間の、小さな一言ルール</h4>' + dpxP("どれも、今日からできる、一言か一拍のルールです⏎全部やる必要はなく、ひとつだけ選んでください⏎") + '<ul class="dpev">' + rl + '</ul></div>';
-  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎相手の気持ちや、あなたの人間関係を断定するものではありません⏎人付き合いのつらさが続くときは、身近な人や、専門の窓口にも相談してください⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>⑤ 処方：人との間の、⏎小さな一言ルール</h4>' + dpxP("どれも、今日からできる、一言か一拍のルールです⏎全部やる必要はなく、ひとつだけ選んでください⏎") + '<ul class="dpev">' + rl + '</ul></div>';
+  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎相手の気持ちや、あなたの人間関係を断定するものではありません⏎人付き合いのつらさが続くときは、身近な人や、専門の窓口にも相談してください⏎") + '</div>';
   return dpCh(3, "人間関係の<wbr>読みもの", "強みと弱みが、人との間で、どう映りどう出るか", s);
 }
 /* 第4章 */
@@ -6770,7 +6770,7 @@ function dpxBuild(a, L, m) {
   var stepT = weak[0] && DPX_W[weak[0].t] ? DPX_W[weak[0].t].step[mi] : "";
   post += '<div class="dpsub lk dpsec"><h4>処方：診断ごとの「やり方」を並べると</h4>' + dpxP(m === "g" ? "それぞれの診断が、あなたに勧めている小さなやり方です⏎並べてみると、同じ方向のものが多いことに気づきます⏎" : "それぞれの診断が、あなたに勧めている具体的な宿題です⏎全部やる必要はありません　一つ選んで、今週中に試してください⏎") + '<ul class="dpev dphw">' + hw + '</ul>' + (stepT ? '<div class="dpcard dpstep"><b>今日の一歩</b><p>' + esc(stepT) + '</p></div>' : "") + '</div>';
   /* ⑤ 結び */
-  post += '<div class="dpsub lk dpsec"><h4>ここまで読んだ' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP(m === "g" ?
+  post += '<div class="dpsub lk dpsec"><h4>ここまで読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP(m === "g" ?
     "ここまで読んでくださって、ありがとうございます⏎ここに書いたことは、断定ではなく、あなたの診断結果を重ねて見えた「傾向」です⏎当てはまるところだけ持ち帰って、合わないところは、そっと置いていってください⏎" :
     "ここまで読んで、痛い所もあったと思います⏎でも、全部あなたを責めるために書いたのではありません　扱い方を知れば、同じ性質は、強みとして使えます⏎当てはまらないところは、読み流して大丈夫です　診断は、あなたの味方であって、裁判官ではありません⏎") +
     '<p class="dpnt">この章は、診断結果にもとづく読みものです　占いと自己理解の材料であって、医療や専門的な助言ではありません⏎つらさが続くときは、身近な人や専門の窓口にも相談してください</p></div>';
@@ -7015,7 +7015,17 @@ function dpMerge(dp) {
     var grp = null, cnt = 0;
     Array.prototype.slice.call(cont.children).forEach(function (k) {
       if (!k.classList.contains("dpsub")) { grp = null; return; }
-      if (k.classList.contains("dpsec")) { k.classList.add("dpbn"); grp = null; return; }
+      if (k.classList.contains("dpsec")) {
+        var ch = Array.prototype.slice.call(k.children), ix = -1, i2, len = 0, hasUl = false;
+        for (i2 = 1; i2 < ch.length; i2++) { if (ch[i2].tagName === "UL" || ch[i2].classList.contains("dpev")) { hasUl = true; ix = i2; break; } len += (ch[i2].textContent || "").length; }
+        var keep = hasUl ? ix : (len > 70 ? 1 : ch.length);
+        if (keep < ch.length) {
+          var np = document.createElement("div"); np.className = "dpsub lk";
+          for (i2 = keep; i2 < ch.length; i2++) np.appendChild(ch[i2]);
+          k.parentNode.insertBefore(np, k.nextSibling); k.classList.add("dpbn"); grp = np; cnt = 1; return;
+        }
+        k.classList.add("dpbn"); grp = null; return;
+      }
       var lk = k.classList.contains("lk");
       if (grp && cnt < 4 && grp.classList.contains("lk") === lk) {
         if (!grp.querySelector(":scope > .dpbk")) { var w = document.createElement("div"); w.className = "dpbk"; while (grp.firstChild) w.appendChild(grp.firstChild); grp.appendChild(w); grp.classList.add("dpone"); }
@@ -7102,7 +7112,8 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 /* 結論カード */
 .dphero{margin:6px 0 20px;padding:20px 14px 18px;border:3px double #f6d27a;border-radius:20px;background:radial-gradient(120% 90% at 50% 0,rgba(120,70,200,.5),rgba(18,10,44,.92));text-align:center;box-shadow:0 0 22px rgba(160,100,255,.4)}
 .dphero small{display:block;font-size:12px;letter-spacing:.3em;color:#f6d27a;margin-bottom:10px}
-.dphero .dphb{font-family:'Yuji Syuku','Shippori Mincho',serif;font-size:clamp(21px,6.4vw,27px);line-height:1.6;color:#fff3d6;text-shadow:0 0 14px rgba(246,210,122,.6);margin:0 0 12px;font-weight:700}
+.dphero .kw{white-space:nowrap}
+.dphero .dphb{font-family:'Yuji Syuku','Shippori Mincho',serif;font-size:clamp(18px,5.3vw,24px);line-height:1.6;color:#fff3d6;text-shadow:0 0 14px rgba(246,210,122,.6);margin:0 0 12px;font-weight:700}
 .dphero .dphs{font-size:14.5px;line-height:1.9;color:#e9dcff;margin:0}
 </style>
 <style id="patch-main-btn">
