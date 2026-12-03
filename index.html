@@ -3926,7 +3926,7 @@ function laughBind() {
   tilt3d();
   document.addEventListener("pointerdown", function (e) {
     var t = e.target, bt = t && t.closest ? t.closest("button, .enter-btn, [role=tab], .seg, .opt, .chk, .dt, .sbtn, .slk") : null;
-    if (bt) { if (!bt.classList.contains("dt")) sparkle(e.clientX, e.clientY); try { if (Date.now() - SFX_AT > 60) { SFX_AT = Date.now(); var dk = t.closest('.pn[data-page="self:deep"]') ? "pill" : (t.closest('.btn.next[data-page="self:deep"], .dband') ? "next" : ""); if (!(dk && dsndPlay(dk))) sfx("next"); } } catch (e2) {} }
+    if (bt) { if (!bt.classList.contains("dt")) sparkle(e.clientX, e.clientY); try { if (Date.now() - SFX_AT > 60 && !t.closest("[data-gate]")) { SFX_AT = Date.now(); var dk = t.closest('.pn[data-page="self:deep"]') ? "pill" : (t.closest('.btn.next[data-page="self:deep"], .dband') ? "next" : ""); if (!(dk && dsndPlay(dk))) sfx("next"); } } catch (e2) {} }
   }, true);
   var unlocked = false;
   function unlock() {
@@ -6876,6 +6876,7 @@ function dpDoor() {
   var bl = document.querySelector(".dpbloom"); if (bl) window.setTimeout(function () { bl.classList.add("out"); window.setTimeout(function () { bl.remove(); }, 1300); }, 300);
   var done = 0, go = function () { if (done) return; done = 1; d.classList.add("out"); window.setTimeout(function () { d.remove(); }, 1300); };
   d.addEventListener("click", go); window.setTimeout(go, smkCalm() ? 2500 : 6800);
+  if (!smkCalm()) window.setTimeout(function () { try { if (!done && d.parentNode) dsndPlay("next"); } catch (e) {} }, 3000);
 }
 function dpFonts() {
   if (document.getElementById("dpfont")) return;
@@ -7090,8 +7091,8 @@ window.setInterval(dpRoomTick, 300);
 /* 入場演出 */
 .dpdoor>div{animation:none!important}
 .dpdoor .dpmas.dr{width:150px!important;animation:dpdin 1.8s ease 1.1s both!important}
-.dpdoor small{animation:dpdin 1.6s ease 1.8s both}.dpdoor b{animation:dpdin 1.6s ease 2.1s both}.dpdoor p{animation:dpdin 1.6s ease 2.6s both}
-.dpdoor .dpskip{position:absolute;bottom:26px;left:0;right:0;font-style:normal;font-size:11px;letter-spacing:.2em;color:rgba(255,243,214,.55);animation:dpdin 1.2s ease 3s both}
+.dpdoor small{animation:dpdin 1.6s ease 2.4s both}.dpdoor b{animation:dpdin 1.6s ease 3s both}.dpdoor p{animation:dpdin 1.6s ease 3.6s both}
+.dpdoor .dpskip{position:absolute;bottom:26px;left:0;right:0;font-style:normal;font-size:11px;letter-spacing:.2em;color:rgba(255,243,214,.55);animation:dpdin 1.2s ease 3.8s both}
 .smkov.dps{position:absolute;inset:0;z-index:0;contain:none;overflow:hidden;pointer-events:none}
 .smkov.dps i{opacity:0;animation:dpsm 5.4s ease-in-out var(--dl) both;mix-blend-mode:normal}
 @keyframes dpsm{0%{opacity:0;transform:translate(0,60px) scale(.5) rotate(0deg)}16%{opacity:.78}80%{opacity:.62}100%{opacity:0;transform:translate(var(--dx),-100px) scale(1.5) rotate(var(--rt))}}
