@@ -6417,9 +6417,10 @@ var DPR4_W = {
 };
 function dpC4(a) {
   var T = a.type, L = dpxSystems(a), seed = a.seed || 0, n = L.length;
-  var core = dpxRank(L, "S", DPX_TH, seed).slice(0, 2), weak = dpxRank(L, "W", DPX_WK, seed).slice(0, 2);
+  var rs = dpxRank(L, "S", DPX_TH, seed), rw = dpxRank(L, "W", DPX_WK, seed);
+  var core = (rs.length > 2 ? rs.slice(2, 4) : rs.slice(0, 2)), weak = (rw.length > 2 ? rw.slice(2, 4) : rw.slice(0, 2));
   var mm = function (f) { return '<div class="mg">' + f(0) + '</div><div class="mk">' + f(1) + '</div>'; };
-  var cl = function (c, w) { return '<p class="dpcl">' + esc(c.n >= 3 ? c.n + "つの診断（全" + n + "つ中）に、この" + (w ? "弱み" : "性質") + "が出ています" : c.n === 2 ? "ふたつの診断に、同じ" + (w ? "弱み" : "性質") + "が出ています" : "ひとつの診断だけですが、目立つ" + (w ? "弱み" : "性質") + "です") + '</p>'; };
+  var cl = function (c, w) { return '<p class="dpcl">' + esc(c.n >= 3 ? c.n + "つの診断（全" + n + "つ中）に、この" + (w ? "弱み" : "性質") + "が出ています" : c.n === 2 ? "ふたつの診断に、同じ" + (w ? "弱み" : "性質") + "が出ています" : "ひとつの診断ですが、この" + (w ? "弱み" : "性質") + "も隠れています") + '</p>'; };
   var s = "", h3c = core[0], h3w = weak[0];
   if (h3w && h3c && DPS_SL[h3c.t] && DPS_WL[h3w.t]) s += dpHero(["「" + DPS_SL[h3c.t] + "」は、⏎仕事・お金・恋愛に出ます", "「" + DPS_WL[h3w.t] + "」も、⏎同じ場面に出やすい癖です"], ["「" + DPS_SL[h3c.t] + "」は武器なのに⏎「" + DPS_WL[h3w.t] + "」が⏎三つの場面で、足を引きます", "同じ癖が、場面を変えて⏎繰り返されていないか、見てください"]);
   s += '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「強み」と「弱み」が、⏎仕事・お金・恋愛で、どう出やすいかを読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + '</div>';
@@ -6478,27 +6479,47 @@ var DP6K = {
   8: "結果が、数字と立場で、はっきり出る年です⏎成果だけで走り切ると、人と体力を、置き去りにします⏎伸びる年ほど、守るものを先に決めてください⏎",
   9: "手放せるかどうかが、試される年です⏎終わりを恐れて抱え続けると、次の年が始まりません⏎物・縁・習慣を、一つずつ減らしてください⏎"
 };
+var DPM = {
+  1: ["はじまりの月", "新しいことを、小さく始めるのに向く月です⏎", "始めないまま終わりやすい月です　一つだけ、手をつけてください⏎"],
+  2: ["つなぐ月", "人に頼る・相談するのに向く月です⏎", "ひとりで抱えると消耗します　誰かに一言、頼ってください⏎"],
+  3: ["ひろがる月", "誘いや発信が、うまく回りやすい月です⏎", "予定を詰め込んで散らかります　断る日を一つ決めてください⏎"],
+  4: ["ととのえる月", "生活・お金・健康の土台を、整えるのに向く月です⏎", "後回しにしたツケが見えます　一つだけ、片づけてください⏎"],
+  5: ["うごく月", "変化や移動が、追い風になる月です⏎", "勢いで決めると、あとで戻せません　大きな決断は一晩置いてください⏎"],
+  6: ["つながる月", "家族・恋愛・仲間との時間が、実りやすい月です⏎", "頼られすぎて、空っぽになりやすい月です　休む日を先に確保してください⏎"],
+  7: ["ふりかえる月", "ひとりで考えて、学びを深めるのに向く月です⏎", "黙ってこもるのは禁物です　誰かに近況を、一言だけ伝えてください⏎"],
+  8: ["みのる月", "仕事やお金で、結果が出やすい月です⏎", "成果を急いで、人を置き去りにしがちです　感謝を一言添えてください⏎"],
+  9: ["てばなす月", "整理・手放し・区切りに向く月です⏎", "終わりを恐れて抱えると、次が始まりません　一つ、手放してください⏎"]
+};
+function dpPM(a, y, m) {
+  var r = function (n) { while (n > 9) n = String(n).split("").reduce(function (t, c) { return t + (+c); }, 0); return n; };
+  return r(dpPY(a, y) + m);
+}
 function dpC6(a) {
-  var now = new Date(), y = now.getFullYear(), s = "", L = dpxSystems(a), seed = a.seed || 0;
-  var core = dpxRank(L, "S", DPX_TH, seed).slice(0, 1)[0], weak = dpxRank(L, "W", DPX_WK, seed).slice(0, 1)[0];
+  var now = new Date(), y = now.getFullYear(), s = "";
   var mm = function (f) { return '<div class="mg">' + f(0) + '</div><div class="mk">' + f(1) + '</div>'; };
   var n0 = dpPY(a, y), n1 = dpPY(a, y + 1), r0 = DP6[n0], r1 = DP6[n1];
-  s += dpHero(["今年は「" + r0[0] + "」⏎来年は「" + r1[0] + "」です", "流れを知って、⏎使い方を決めておきましょう"], ["今年は「" + r0[0] + "」⏎来年は「" + r1[0] + "」です", "流れに任せるだけの人と、⏎使う人で、一年の差が出ます"]);
+  s += dpHero(["今年は「" + r0[0] + "」⏎来年は「" + r1[0] + "」です", "月ごとの流れまで、⏎この章で確かめられます"], ["今年は「" + r0[0] + "」⏎来年は「" + r1[0] + "」です", "流れに任せるだけの人と、⏎使う人で、一年の差が出ます"]);
   s += '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、生年月日から出る「個人年」の数と、いまの大きな周期から、⏎これからの一年の流れを読みます⏎当たる・外れるより、「どう使うか」の材料としてお読みください⏎") + '</div>';
   [[y, n0, r0, "① 今年（" + y + "年）⏎"], [y + 1, n1, r1, "② 来年（" + (y + 1) + "年）⏎"]].forEach(function (q) {
     var r = q[2];
     s += '<div class="dpsub lk dpsec"><h4>' + q[3] + '「' + r[0] + '」</h4></div>';
     s += '<div class="dpsub lk"><h4>この年の流れ</h4>' + mm(function (m) { return dpxP(m ? DP6K[q[1]] : r[1] + "⏎" + r[2] + "⏎" + r[3] + "⏎"); }) + '</div>';
-    if (core && weak && DPS_SL[core.t] && DPS_WL[weak.t]) s += '<div class="dpsub lk"><h4>あなたの強みと弱みでは</h4>' + mm(function (m) { return dpxP(m ? "「" + DPS_WL[weak.t] + "」が出ると、この年の落とし穴に、まっすぐはまります⏎第4章の処方を、この年のうちに、一つ試してください⏎" : "「" + DPS_SL[core.t] + "」は、この年に、いちばん頼れる力です⏎迷ったら、まずこの力で動いてみてください⏎"); }) + '</div>';
   });
+  /* ③ これからの12か月 */
+  var ms = [], i, yy = y, mo = now.getMonth() + 1, go = [], keep = [], rest = [];
+  for (i = 0; i < 12; i++) { var pm = dpPM(a, yy, mo); ms.push({ y: yy, m: mo, n: pm }); (({1: go, 3: go, 5: go, 8: go, 2: keep, 4: keep, 6: keep, 7: rest, 9: rest })[pm]).push(mo + "月"); mo++; if (mo > 12) { mo = 1; yy++; } }
+  s += '<div class="dpsub lk dpsec"><h4>③ これからの⏎12か月の地図</h4></div>';
+  s += '<div class="dpsub lk"><h4>この12か月の、ざっくり配分</h4>' + dpxP("攻めどき：" + (go.join("・") || "なし") + "⏎整えどき：" + (keep.join("・") || "なし") + "⏎休みどき：" + (rest.join("・") || "なし") + "⏎") + dpxP("攻めどきには、始める・伝える・動く⏎整えどきには、片づける・頼る・守る⏎休みどきには、考える・手放す・休むを、当ててください⏎") + '</div>';
+  var li = function (m) { return '<ul class="dpev">' + ms.map(function (x) { var d = DPM[x.n]; return '<li><b>' + x.y + '年' + x.m + '月　' + d[0] + '</b><span>' + esc((m ? d[2] : d[1]).replace(/⏎/g, "")) + '</span></li>'; }).join("") + '</ul>'; };
+  s += '<div class="dpsub lk"><h4>月ごとの、使い方</h4>' + mm(li) + '</div>';
   var cur = null; try { cur = curDash(a); } catch (e) {}
   if (cur && PL[cur.k]) {
     var p = PL[cur.k], yrs = Math.max(1, Math.round((cur.e - Date.now()) / YM));
-    s += '<div class="dpsub lk dpsec"><h4>③ いまの大きな周期⏎「' + esc(p[0]) + '期」</h4></div>';
+    s += '<div class="dpsub lk dpsec"><h4>④ いまの大きな周期⏎「' + esc(p[0]) + '期」</h4></div>';
     s += '<div class="dpsub lk"><h4>テーマは「' + esc(p[2]) + '」（あと約' + yrs + '年）</h4>' + mm(function (m) { return dpxP(m ? "影の出方は、「" + p[4] + "」です⏎使い方：" + p[5] : "光の出方は、「" + p[3] + "」です⏎この時期は、その流れに、素直に乗ってみてください⏎"); }) + '</div>';
   }
   s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、生年月日から出した「流れの目安」であって、⏎未来を決めるものではありません⏎大きな決断の前や、つらさが続くときは、身近な人や専門の窓口にも相談してください⏎") + '</div>';
-  return dpCh(5, "この先1年の<wbr>地図", "今年と来年のテーマ、そして避けたいこと", s);
+  return dpCh(5, "この先1年の<wbr>地図", "今年と来年のテーマ、そして月ごとの流れ", s);
 }
 function dpC8(a) {
   var parts = [["数秘マップ", "nmap"], ["数の詳しい読み", "number"], ["月の詳しい読み", "jyotish"], ["あなたの「あるある」", "aruaru"]], s = "";
@@ -6966,12 +6987,12 @@ function dpDoor() {
   var r = function (x, y) { return x + Math.random() * (y - x); }, i, sm = '<div class="smkov dps" aria-hidden="true">';
   if (!smkCalm()) for (i = 0; i < 10; i++) sm += '<i class="sm' + (i % 3) + '" style="--l:' + (((i % 4) * 30 - 24) + r(-8, 8)).toFixed(0) + '%;--t:' + ((Math.floor(i / 4) * 34 - 14) + r(-10, 10)).toFixed(0) + '%;--s:' + r(78, 125).toFixed(0) + 'vmin;--rt:' + ((i % 2 ? -1 : 1) * r(30, 80)).toFixed(0) + 'deg;--dx:' + r(-60, 60).toFixed(0) + 'px;--dl:' + (i * 0.14 + r(0, 0.4)).toFixed(2) + 's"></i>';
   sm += '</div>';
-  d.innerHTML = sm + '<div>' + dpMas("laugh", "dr") + '<small>DEEP ROOM</small><b>深淵の間</b><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div><em class="dpskip">タップでスキップ</em>';
+  d.innerHTML = sm + '<div>' + dpMas("laugh", "dr") + '<small>DEEP ROOM</small><img class="ttl" src="deep/title.webp" alt="深淵の間" width="420" height="210" draggable="false"><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div><em class="dpskip">タップでスキップ</em>';
   document.body.appendChild(d);
   var bl = document.querySelector(".dpbloom"); if (bl) window.setTimeout(function () { bl.classList.add("out"); window.setTimeout(function () { bl.remove(); }, 1300); }, 300);
   var done = 0, go = function () { if (done) return; done = 1; d.classList.add("out"); window.setTimeout(function () { d.remove(); }, 1300); };
   d.addEventListener("click", go); window.setTimeout(go, smkCalm() ? 2500 : 6800);
-  if (!smkCalm()) window.setTimeout(function () { try { if (!done && d.parentNode) dsndPlay("next"); } catch (e) {} }, 3000);
+  if (!smkCalm()) window.setTimeout(function () { try { if (!done && d.parentNode) dsndPlay("pill"); } catch (e) {} }, 3050);
 }
 function dpFonts() {
   if (document.getElementById("dpfont")) return;
@@ -7186,7 +7207,7 @@ window.setInterval(dpRoomTick, 300);
 /* 入場演出 */
 .dpdoor>div{animation:none!important}
 .dpdoor .dpmas.dr{width:150px!important;animation:dpdin 1.8s ease 1.1s both!important}
-.dpdoor small{animation:dpdin 1.6s ease 2.4s both}.dpdoor b{animation:dpdin 1.6s ease 3s both}.dpdoor p{animation:dpdin 1.6s ease 3.6s both}
+.dpdoor small{animation:dpdin 1.6s ease 2.4s both}.dpdoor .ttl{animation:dpdin 1.6s ease 3s both}.dpdoor p{animation:dpdin 1.6s ease 3.6s both}
 .dpdoor .dpskip{position:absolute;bottom:26px;left:0;right:0;font-style:normal;font-size:11px;letter-spacing:.2em;color:rgba(255,243,214,.55);animation:dpdin 1.2s ease 3.8s both}
 .smkov.dps{position:absolute;inset:0;z-index:0;contain:none;overflow:hidden;pointer-events:none}
 .smkov.dps i{opacity:0;animation:dpsm 5.4s ease-in-out var(--dl) both;mix-blend-mode:normal}
@@ -7228,5 +7249,24 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 .btn.next:not([data-page="self:deep"]) small,.btn.myres small{font-weight:600}
 .btn.next small .em,.btn.next small .pos,.btn.next small .neg,.btn.next small .kw,.btn.myres small .em{color:inherit!important;background:none!important;-webkit-text-fill-color:inherit!important}
 @media (prefers-reduced-motion:reduce){.btn.next::after,.btn.myres::after,.btn.myres2::after,.btn.main::after{animation:none;display:none}}
+</style>
+<style id="patch-img-btn">
+/* ボタン：通常＝木枠、深淵編＝紫水晶枠（画像） */
+.btn.next:not([data-page="self:deep"]),.btn.myres,.btn.myres2,.btn.main{
+  clip-path:none!important;background:url(deep/btn-wood.webp) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;
+  padding:24px 52px 24px 48px!important;min-height:78px;color:#ffe9b8!important;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.5);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.btn.next:not([data-page="self:deep"])::before,.btn.next:not([data-page="self:deep"])::after,.btn.myres::before,.btn.myres::after,.btn.myres2::before,.btn.myres2::after,.btn.main::before,.btn.main::after{display:none!important}
+.btn.next:not([data-page="self:deep"]) small,.btn.myres small,.btn.myres2 small,.btn.main small{color:#f6dca4!important}
+.btn.next[data-page="self:deep"],.dpnxb,.dband,.dpbtn.big.gold{
+  background:url(deep/btn-deep.webp) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;overflow:visible!important;
+  box-shadow:none!important;animation:none!important;color:#fff3d6!important;text-shadow:0 1px 4px rgba(30,5,60,.95),0 0 10px rgba(30,5,60,.8);filter:drop-shadow(0 4px 8px rgba(70,20,130,.55))}
+.btn.next[data-page="self:deep"]::before,.btn.next[data-page="self:deep"]::after,.dpnxb::before,.dpnxb::after,.dband::before,.dband::after,.dpbtn.big.gold::before,.dpbtn.big.gold::after{display:none!important}
+.btn.next[data-page="self:deep"],.dpnxb,.dpbtn.big.gold{padding:34px 54px!important;min-height:92px}
+.dband{padding:28px 52px 28px 50px!important;min-height:92px}
+.dband b,.dpnxb .nxa{color:#fff3d6!important}
+.dband small,.dpnxb .nxt,.btn.next[data-page="self:deep"] small{color:#f1e6ff!important}
+.dpbtn.big.gold{box-sizing:border-box}
+.tkwrap{display:none!important}
+.dpdoor .ttl{display:block;width:min(92vw,420px);height:auto;margin:-6px 0 -4px;-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 58%,transparent 100%);filter:drop-shadow(0 0 14px rgba(243,201,105,.35))}
 </style>
 </body></html>
