@@ -6211,7 +6211,7 @@ function dpC1(a) {
     h += '<div class="dpsub lk"><h4>' + esc(D.n) + '</h4>' + mm(function (m) { return dpxP(tbl[c.t][m]); }) + cl(c, 1) + (key ? dpxEv(c.ev, key) : "") + '</div>'; }); return h; };
   var hw = X.weak[0], hc = X.core[0], hs = hw && DPX_W[hw.t] && DPX_W[hw.t].step ? DPX_W[hw.t].step : ["", ""];
   var hero = (hw && hc && DPS_SIGNS[hw.t] && DPS_OKS[hc.t]) ? dpHero(["「" + DPS_SIGNS[hw.t] + "」が⏎出たら、それは⏎休む合図です", "効くのは、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[0]], ["「" + DPS_SIGNS[hw.t] + "」が⏎出たら、もう⏎頑張る段階ではありません", "まず、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[1]]) : "";
-  var s = hero + '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「弱み」と「強み」から、⏎しんどいときの出方と、立て直し方を読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + dpxP("医療や診断ではなく、娯楽と自己理解の材料です⏎") + '</div>';
+  var s = hero + dpBasisL(n) + '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「弱み」と「強み」から、⏎しんどいときの出方と、立て直し方を読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + dpxP("医療や診断ではなく、娯楽と自己理解の材料です⏎") + '</div>';
   s += '<div class="dpsub lk dpsec"><h4>① 限界の「サイン」</h4>' + dpxP("しんどいときに出やすい、あなたのクセです⏎") + '</div>' + wk(DPS_SIGN, "shadow");
   s += '<div class="dpsub lk dpsec"><h4>② やってはいけない⏎回復法</h4>' + dpxP("よかれと思ってやりがちで、実は回復を遅らせることです⏎") + '</div>' + wk(DPS_NG, "");
   var ok = "";
@@ -6328,7 +6328,7 @@ function dpC3(a) {
     wv += '<div class="dpsub lk"><h4>' + esc(D.n) + '</h4>' + mm(function (m) { return dpxP(DPR_WV[c.t][m]); }) + cl(c, 1) + dpxEv(c.ev, "shadow") + '</div>'; });
   var h3w = weak[0], h3c = core[0];
   if (h3w && h3c && DPS_SL[h3c.t] && DPS_WL[h3w.t]) s += dpHero(["まわりには⏎「" + DPS_SL[h3c.t] + "」の人に映ります", "ただ「" + DPS_WL[h3w.t] + "」が出ると、⏎距離がずれやすくなります"], ["「" + DPS_SL[h3c.t] + "」は武器なのに⏎「" + DPS_WL[h3w.t] + "」が⏎距離を壊しがちです", "自覚があるかどうかで、⏎ここからの関わり方が、変わります"]);
-  s += '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「強み」と「弱み」が、⏎人との間で、どう映り、どう出やすいかを読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + '</div>';
+  s += dpBasisL(n) + '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「強み」と「弱み」が、⏎人との間で、どう映り、どう出やすいかを読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + '</div>';
   s += '<div class="dpsub lk dpsec"><h4>① 相手から見える、⏎あなた（強みの側）</h4></div>' + h1;
   s += '<div class="dpsub lk dpsec"><h4>② 相手から見える、⏎あなた（弱みの側）</h4></div>' + wv;
   /* ③ 距離の取り方のクセ */
@@ -6338,10 +6338,10 @@ function dpC3(a) {
   s += '<div class="dpsub lk dpsec"><h4>③ 距離の取り方のクセ</h4></div>' + h3;
   /* ④ すれ違いの翻訳 */
   var DP3x = T.split(""), h4a = "", h4b = "";
-  DP3x.forEach(function (c) { var r = DP3[c]; h4a += '<p class="dptr">' + esc(r[0] + "⏎→ " + r[1] + "⏎→ " + r[2]) + '</p>'; });
-  DP3x.forEach(function (c) { var r = DP3[DP_FLIP[c]]; h4b += '<p class="dptr">' + esc(r[0] + "と言われたら⏎→ " + r[2]) + '</p>'; });
-  s += '<div class="dpsub lk dpsec"><h4>④ すれ違いを、⏎翻訳する</h4>' + dpxP("MBTIのタイプ（" + T + "）から見た、言葉の届き方です⏎") + '</div>';
-  s += '<div class="dpsub lk"><h4>あなたの言葉 → 相手への届き方</h4>' + h4a + '</div><div class="dpsub lk"><h4>反対タイプの言葉を、あなた向けに翻訳</h4>' + h4b + '</div>';
+  DP3x.forEach(function (c) { var r = DP3[c]; h4a += '<p class="dptr">' + esc("あなたが言う：" + r[0] + "⏎相手には：" + r[1] + "⏎あなたの本音：" + r[2].replace(/^ほんとうは、/, "")) + '</p>'; });
+  DP3x.forEach(function (c) { var r = DP3[DP_FLIP[c]]; h4b += '<p class="dptr">' + esc("相手が言う：" + r[0] + "⏎相手の本音：" + r[2].replace(/^ほんとうは、/, "")) + '</p>'; });
+  s += '<div class="dpsub lk dpsec"><h4>④ 言葉のすれ違い⏎あなた側と、相手側</h4>' + dpxP("MBTIのタイプ（" + T + "）から見た、言葉の届き方です⏎前半は、あなたが言う言葉が、相手にどう聞こえるか⏎後半は、反対タイプの相手が言う言葉の、ほんとうの意図です⏎") + '</div>';
+  s += '<div class="dpsub lk"><h4>あなたが言う言葉は、相手にこう届く</h4>' + h4a + '</div><div class="dpsub lk"><h4>反対タイプの相手が言う言葉の、ほんとうの意図</h4>' + h4b + '</div>';
   /* ⑤ 処方：一言ルール */
   var rl = "";
   var addR = function (c, R, lab) { if (!c || !R) return; rl += '<li><b>' + esc(lab) + '</b><span><span class="mg">' + esc(R.r[0].replace(/⏎/g, "")) + '</span><span class="mk">' + esc(R.r[1].replace(/⏎/g, "")) + '</span></span></li>'; };
@@ -6423,7 +6423,7 @@ function dpC4(a) {
   var cl = function (c, w) { return '<p class="dpcl">' + esc(c.n >= 3 ? c.n + "つの診断（全" + n + "つ中）に、この" + (w ? "弱み" : "性質") + "が出ています" : c.n === 2 ? "ふたつの診断に、同じ" + (w ? "弱み" : "性質") + "が出ています" : "ひとつの診断ですが、この" + (w ? "弱み" : "性質") + "も隠れています") + '</p>'; };
   var s = "", h3c = core[0], h3w = weak[0];
   if (h3w && h3c && DPS_SL[h3c.t] && DPS_WL[h3w.t]) s += dpHero(["「" + DPS_SL[h3c.t] + "」は、⏎仕事・お金・恋愛に出ます", "「" + DPS_WL[h3w.t] + "」も、⏎同じ場面に出やすい癖です"], ["「" + DPS_SL[h3c.t] + "」は武器なのに⏎「" + DPS_WL[h3w.t] + "」が⏎三つの場面で、足を引きます", "同じ癖が、場面を変えて⏎繰り返されていないか、見てください"]);
-  s += '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「強み」と「弱み」が、⏎仕事・お金・恋愛で、どう出やすいかを読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + '</div>';
+  s += dpBasisL(n) + '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「強み」と「弱み」が、⏎仕事・お金・恋愛で、どう出やすいかを読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + '</div>';
   [["w", "① 仕事：⏎活きる所と、つまずく所"], ["m", "② お金：⏎使い方のクセ"], ["l", "③ 恋愛：⏎愛し方のクセ"]].forEach(function (d) {
     var key = d[0], sg = "", wk = "";
     s += '<div class="dpsub lk dpsec"><h4>' + d[1] + '</h4></div>';
@@ -6494,12 +6494,19 @@ function dpPM(a, y, m) {
   var r = function (n) { while (n > 9) n = String(n).split("").reduce(function (t, c) { return t + (+c); }, 0); return n; };
   return r(dpPY(a, y) + m);
 }
+function dpBasisL(n) {
+  return '<div class="dpsub dpbasis"><h4>この章の根拠</h4>' + dpxP("あなたが入力した生年月日やMBTIなどから、このサイトの" + n + "つの診断の結果を出しています⏎各診断の文章を読み、「強み」「弱み」のテーマに分けてあります⏎複数の診断に重なって出たテーマほど、上に来ます⏎統計調査ではなく、診断どうしの重なりを数えた結果です⏎") + '</div>';
+}
+function dpBasis5() {
+  return '<div class="dpsub dpbasis"><h4>この地図の根拠</h4>' + dpxP("材料は、あなたが入力した生年月日だけです⏎「個人年数」は、誕生月と誕生日と今年の西暦を足して、一桁になるまで足したものです（数秘術の計算）⏎月の数は、その年の個人年数に月を足して、また一桁にしています⏎いまの大きな周期は、インド占星術の「ダシャー」で、出生時の月の位置から計算しています⏎") + dpxP("1〜9それぞれの意味は、数秘術の伝統的な解釈をもとに、このサイトの言葉にしたものです⏎統計調査や、科学的に確かめられた予測ではありません⏎同じ数の人が、同じ一年を過ごす証拠はありません⏎だから、当たる・外れるではなく、「今年をどう使うか」を考える材料としてお使いください⏎") + '</div>';
+}
+function dpBasisL_dummy() {}
 function dpC6(a) {
   var now = new Date(), y = now.getFullYear(), s = "";
   var mm = function (f) { return '<div class="mg">' + f(0) + '</div><div class="mk">' + f(1) + '</div>'; };
   var n0 = dpPY(a, y), n1 = dpPY(a, y + 1), r0 = DP6[n0], r1 = DP6[n1];
   s += dpHero(["今年は「" + r0[0] + "」⏎来年は「" + r1[0] + "」です", "月ごとの流れまで、⏎この章で確かめられます"], ["今年は「" + r0[0] + "」⏎来年は「" + r1[0] + "」です", "流れに任せるだけの人と、⏎使う人で、一年の差が出ます"]);
-  s += '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、生年月日から出る「個人年」の数と、いまの大きな周期から、⏎これからの一年の流れを読みます⏎当たる・外れるより、「どう使うか」の材料としてお読みください⏎") + '</div>';
+  s += dpBasis5() + '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、生年月日から出る「個人年」の数と、いまの大きな周期から、⏎これからの一年の流れを読みます⏎当たる・外れるより、「どう使うか」の材料としてお読みください⏎") + '</div>';
   [[y, n0, r0, "① 今年（" + y + "年）⏎"], [y + 1, n1, r1, "② 来年（" + (y + 1) + "年）⏎"]].forEach(function (q) {
     var r = q[2];
     s += '<div class="dpsub lk dpsec"><h4>' + q[3] + '「' + r[0] + '」</h4></div>';
@@ -6510,6 +6517,8 @@ function dpC6(a) {
   for (i = 0; i < 12; i++) { var pm = dpPM(a, yy, mo); ms.push({ y: yy, m: mo, n: pm }); (({1: go, 3: go, 5: go, 8: go, 2: keep, 4: keep, 6: keep, 7: rest, 9: rest })[pm]).push(mo + "月"); mo++; if (mo > 12) { mo = 1; yy++; } }
   s += '<div class="dpsub lk dpsec"><h4>③ これからの⏎12か月の地図</h4></div>';
   s += '<div class="dpsub lk"><h4>この12か月の、ざっくり配分</h4>' + dpxP("攻めどき：" + (go.join("・") || "なし") + "⏎整えどき：" + (keep.join("・") || "なし") + "⏎休みどき：" + (rest.join("・") || "なし") + "⏎") + dpxP("攻めどきには、始める・伝える・動く⏎整えどきには、片づける・頼る・守る⏎休みどきには、考える・手放す・休むを、当ててください⏎") + '</div>';
+  var EN = { 1: [4, "go"], 2: [2, "kp"], 3: [4, "go"], 4: [3, "kp"], 5: [5, "go"], 6: [3, "kp"], 7: [1, "rs"], 8: [5, "go"], 9: [2, "rs"] };
+  s += '<div class="dpsub lk"><h4>12か月の、勢いグラフ</h4><div class="dpbars">' + ms.map(function (x) { var e = EN[x.n]; return '<div class="dpbar"><i class="' + e[1] + '" style="height:' + (e[0] * 17 + 6) + 'px"></i><b>' + x.m + '</b><small>' + x.n + '</small></div>'; }).join("") + '</div><p class="dpleg"><span class="go">攻めどき</span><span class="kp">整えどき</span><span class="rs">休みどき</span></p>' + dpxP("棒が高いほど、動くのに向く月です⏎棒の下の小さな数字は、その月の「月の数」です⏎") + '</div>';
   var li = function (m) { return '<ul class="dpev">' + ms.map(function (x) { var d = DPM[x.n]; return '<li><b>' + x.y + '年' + x.m + '月　' + d[0] + '</b><span>' + esc((m ? d[2] : d[1]).replace(/⏎/g, "")) + '</span></li>'; }).join("") + '</ul>'; };
   s += '<div class="dpsub lk"><h4>月ごとの、使い方</h4>' + mm(li) + '</div>';
   var cur = null; try { cur = curDash(a); } catch (e) {}
@@ -7268,5 +7277,25 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 .dpbtn.big.gold{box-sizing:border-box}
 .tkwrap{display:none!important}
 .dpdoor .ttl{display:block;width:min(92vw,420px);height:auto;margin:-6px 0 -4px;-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 58%,transparent 100%);filter:drop-shadow(0 0 14px rgba(243,201,105,.35))}
+</style>
+<style id="patch-v3">
+.dpbasis{border:1px dashed rgba(110,70,20,.5)!important}
+.dpbars{display:flex;align-items:flex-end;gap:2px;height:130px;margin:10px 0 4px;padding:0 2px;border-bottom:2px solid rgba(90,55,15,.55)}
+.dpbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.dpbar i{display:block;width:78%;border-radius:4px 4px 0 0;background:#b0702a}
+.dpbar i.go{background:linear-gradient(#e0902f,#a84f14)}
+.dpbar i.kp{background:linear-gradient(#a99a3c,#6f6720)}
+.dpbar i.rs{background:linear-gradient(#7d6aa8,#4a3a78)}
+.dpbar b{font-size:12px;margin-top:4px;color:#4a2a08}
+.dpbar small{font-size:9.5px;color:#7a5a30;margin-bottom:-18px;position:relative;top:0}
+.dpbars{margin-bottom:26px}
+.dpleg{display:flex;justify-content:center;gap:12px;margin:2px 0 8px;font-size:12px}
+.dpleg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:#a84f14}
+.dpleg .kp::before{background:#6f6720}.dpleg .rs::before{background:#4a3a78}
+/* ボタン：枠内に文字を収める */
+.btn.next:not([data-page="self:deep"]),.btn.myres,.btn.myres2,.btn.main{padding:30px 13% 32px!important;min-height:92px;text-align:center;box-sizing:border-box;line-height:1.5}
+.btn.next[data-page="self:deep"],.dpnxb,.dpbtn.big.gold{padding:36px 13% 38px!important;min-height:104px;text-align:center;box-sizing:border-box;line-height:1.5}
+.dband{padding:36px 13% 38px!important;min-height:112px}
+.btn.next:not([data-page="self:deep"]) small,.dpnxb .nxt,.btn.next[data-page="self:deep"] small{font-size:11.5px;line-height:1.5}
 </style>
 </body></html>
