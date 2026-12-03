@@ -1251,6 +1251,7 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dkmat{display:flex;align-items:center;justify-content:center;padding:10px}
 .dkimg{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:4px}
 .dpdkt{margin-top:10px}
+body.dpon .dpsub .em,body.dpon .dpsub .pos,body.dpon .dpsub .neg{color:#7a1f06;-webkit-text-fill-color:#7a1f06;font-weight:900;background:linear-gradient(transparent 62%,rgba(205,130,30,.4) 62%)}
 /* 章の次へボタン */
 .dpnx{margin:18px 0 6px;text-align:center}
 .dpnxb{border:2px solid #f6d27a!important;background:linear-gradient(135deg,#1a1034,#4a3282)!important;color:#ffe29a!important;font-family:'Yuji Syuku','Shippori Mincho',serif;letter-spacing:.08em;padding:12px 16px;line-height:1.6;max-width:100%}
@@ -3083,7 +3084,7 @@ function overviewPage(a, st) {
     T.rank.map(function (k) { return '<div class="mrow">' + meter(AXN[k], xtrm(T, k), AXC[k], "％") + '<p class="reasons">主な理由：' + esc(reasonsFor(a, T, k)) + '</p></div>'; }).join("") +
     '<p class="txt">いちばん強いのは「' + AXN[st.t1] + '」、次いで「' + AXN[st.t2] + '」⏎いちばん控えめなのは「' + AXN[st.tl] + '」で、「' + esc(LO[st.tl]) + '」ところがあります⏎</p></div>';
   h += '<div class="block" style="--c:var(--fg)"><span class="lab" style="color:var(--muted)">つぎは</span><p class="txt">「なぜ、こうなるの？」を、順番に説明します⏎MBTI・数秘術・西洋占星術・インド占星術が、どう重なっているのかを見てみましょう⏎</p>' +
-    '<div class="actions"><button type="button" class="btn" data-page="self:why">なぜそうなるのか見る</button></div></div>';
+    '<div class="actions"><button type="button" class="btn main" data-page="self:why">なぜそうなるのか見る</button></div></div>';
   h += '<div class="block" style="--c:var(--fg)"><span class="lab" style="color:var(--muted)">重ねた結果を読む</span><div class="menu">' +
     mcard("self", "why", "--fg", "なぜ、そうなる？", "性格×数×星×月の理由") + mcard("self", "aruaru", "--num", "あるある", "思考・星座・数・月") + mcard("self", "combo", "--mind", "掛け合わせ", "性格×星座、表×心") + mcard("self", "nmap", "--num", "数秘マップ", "名前と誕生日の9マス") + '</div></div>';
   h += '<div class="block" style="--c:var(--fg)"><span class="lab" style="color:var(--muted)">ひとつずつ詳しく</span><div class="menu">' +
@@ -3816,16 +3817,25 @@ function laughPrep() {
   if (LPREP) return; LPREP = true;
   var ctx = laughCtx(); if (!ctx) return;
   decB64(ctx, BTNS, function (b) { BTNB = b; });
-  window.setTimeout(function () { try { gxMPrep(); } catch (e) {} }, 1500);
+  window.setTimeout(function () { try { gxMPrep(); } catch (e) {} }, 1500); window.setTimeout(dsndLoad, 600);
   decB64(ctx, LAUGH[0], function (b) { LB = b; });
   SPD.forEach(function (d, k) { window.setTimeout(function () { decB64(ctx, d, function (bf) { SPB[k] = bf; }); }, 900 + k * 700); });
+}
+var DSND = { pill: null, next: null };
+function dsndLoad() {
+  var c = laughCtx(); if (!c) return;
+  ["pill", "next"].forEach(function (k) { try { fetch("deep/snd-" + k + ".mp3").then(function (r) { return r.arrayBuffer(); }).then(function (ab) { var pr = c.decodeAudioData(ab, function (bf) { DSND[k] = bf; }, function () {}); if (pr && pr.catch) pr.catch(function () {}); }).catch(function () {}); } catch (e) {} });
+}
+function dsndPlay(k) {
+  try { var c = laughCtx(); if (!c || !DSND[k] || !Au.on) return false; if (c.state !== "running") { try { c.resume(); } catch (e) {} }
+    var bs = c.createBufferSource(), g = c.createGain(); bs.buffer = DSND[k]; g.gain.value = 0.95; bs.connect(g); g.connect(c.destination); bs.start(0); LT = Date.now(); return true; } catch (e) { return false; }
 }
 function laughUnlock() {
   var ctx = laughCtx(); if (!ctx) return;
   if (ctx.state !== "running") { try { ctx.resume(); } catch (e) {} }
 }
 var SFX_AT = 0;
-var BTNS = "data:audio/mpeg;base64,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838rGzS+ZWuYGJGB1QK5KV/hQHSPEU7EU9LCWEjx5h4qBQEhFQXDA0NZmoVDVqRrVaoaz//zWkZGs9qTfkwZyY1lIo5MFjpFhlw1olrKhrrDVGedIij1Ei1HNr/ZZZrqokPAREYBSLsfUBSIaCnWSBkidChrFVEgZWKAVRVn2BIClmaxRGBSXWKmQk0Yj8VVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxF4DzUjwtiGMz8AAAAAAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tYxHoDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV", BTNB = null, SFX_SKIP = false;
+var BTNS = "data:audio/mpeg;base64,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FNeyuBgSXzb379WhgURgBxjAtUUtoaWdWtTM9fvHnn/lmnml83knVqteM7Kxsr1rHpdD+ZTjRDArn0z/zf/99O+le+XvpXnle+zF8QrzR73ze1rNsVqj2cWwVEFmQbe5nmHgBBpjQWg5tzc1W86onAqOh8DY2pl9SNpsvWBe2GG52TMpRJv87XUMkhKaAqACEweIMpSUcRk1+LLlDSCjYL6XummwuoakI6bi+ZbvFdK5XKJraqb7araIcezS4t+LVy4iOl8J+nrq5svS///rX2/za3y42xXDWrV0cRvLZurpfcG/ba41TqyuqVc6qSw6i8csYJKRHq/9bPcNkGyWImJq1aBJu7cy3zdmJQ84UH2cdfj8RUxYL/N7xx1t9XlUqLLLVyx3QT1Ipk+dDUm4AbOCFnJqgjU2mkbOtvaRmK+PvD5iV0W1vbL17r4jaYn6hN5CxvDiTKEq2ilULLBx7W3/4T7ckasJ8nkNdWt7fLC5KVQsrc5fdsSq2LBYWXGKPgr/iUYKyPjv/1fWOEcpdRW3pXOVw3tiZsncWJ7j2/xdWt09a2z6rotxxF9OUbyWw+sfxBkEaO7WUp2AFwAGBpIa9t210czkX5Ps81f7q2ZtjPYtYqmNIuSLOpmUqpblcfx5Bwi5EKV7q/YXsX/////G8brh8+q17LtiqIvFYGwlAkgll51rHjkSRJLKaMYaRz3///66CqJmcCCVL6v///3W0FNJNSbpXkaeyiTUfHWUSqjZlEVXzyVSXhO0l2HoSIqcOI2J40qld6yKgqHhWYaUMP/7skwej/PMWDoB6RvwdmmnVSmDqgAAAaQAAAAgAAA0gAAABDQyNYhq1Ryaf/y2WfsFChHGFKGByVgaGTX+fmtQ1al/Z/mVjkKUMFBAg6DiQqZhJHxUk//8WNBUBEQWJPAcAAA4J4XgnjUmNoipZzUW32oqLT6tQ7Tc3Nzdy9PraHM/tz3TpKhsL3I1JkVS8hL6S8tOh5GoTiWaKlrV+mZtXL9YLUMs1YKDQcZlDA0Jqg4kMDBIaz/+Ujua0mWOTBa4ChURi2BRQWoXaaZ0BUk//WkY0YgfTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==", BTNB = null, SFX_SKIP = false;
 function mkAud(src) { var a = new Audio(); a.preload = "auto"; a.src = src; return a; }
 var EHYA = ["えひゃっ😍💦", "えひゃっ🤩💦", "えひゃっ🤯💦", "えひゃっ🤪💦", "えひゃっ💩💦"];
 var SPT = ["やぁめぇろぉやぁ🗿", "っさいんじゃボケェアッ👺", "( º дº)<ｷｪｪｪｪ◎△＄♪×￥●＆％＃？！"];
@@ -3916,7 +3926,7 @@ function laughBind() {
   tilt3d();
   document.addEventListener("pointerdown", function (e) {
     var t = e.target, bt = t && t.closest ? t.closest("button, .enter-btn, [role=tab], .seg, .opt, .chk, .dt, .sbtn, .slk") : null;
-    if (bt) { if (!bt.classList.contains("dt")) sparkle(e.clientX, e.clientY); try { if (Date.now() - SFX_AT > 60) { SFX_AT = Date.now(); sfx("next"); } } catch (e2) {} }
+    if (bt) { if (!bt.classList.contains("dt")) sparkle(e.clientX, e.clientY); try { if (Date.now() - SFX_AT > 60) { SFX_AT = Date.now(); var dk = t.closest('.pn[data-page="self:deep"]') ? "pill" : (t.closest('.btn.next[data-page="self:deep"], .dband') ? "next" : ""); if (!(dk && dsndPlay(dk))) sfx("next"); } } catch (e2) {} }
   }, true);
   var unlocked = false;
   function unlock() {
@@ -6130,55 +6140,61 @@ var DP1 = {
 };
 /* ===== 第2章：しんどいときの取扱説明書（診断の重なりから／甘口・辛口）===== */
 var DPS_SIGN = {
-  perf: ["しんどいときほど、「もっとちゃんとしなきゃ」が強くなります⏎小さなミスが気になり、寝る前に何度も思い返します⏎", "しんどいと、自分への採点が、いっそう厳しくなります⏎休むべき日に、できなかったことの反省会を始めていませんか⏎"],
-  appr: ["しんどいときほど、「大丈夫です」「いいですよ」が増えます⏎本音を引っこめて、まわりに合わせる時間が長くなります⏎", "しんどいほど、笑顔と「大丈夫」で固めていませんか⏎いちばんつらい日に、いちばんふつうに見せるのが、あなたのサインです⏎"],
-  hold: ["しんどいときほど、人に話すより、ひとりで片づけようとします⏎「このくらい自分でやれる」が増えたら、サインです⏎", "限界が近いほど、人に頼らず、用事を増やしていませんか⏎「大丈夫」と言った日が、いちばん大丈夫でない日かもしれません⏎"],
-  gap: ["しんどいときは、「こうだったはずなのに」が、頭を占めます⏎理想と今の自分との差ばかりが、大きく見えてきます⏎", "しんどいとき、理想と今の差を、数え続けていませんか⏎比べているのは昨日の自分でなく、頭の中の理想の自分です⏎"],
-  mood: ["しんどいときは、気分の波が、いつもより大きく出ます⏎小さなことで涙が出る、急にやる気が消える、などです⏎", "調子が崩れると、波の振れ幅が、一気に大きくなりませんか⏎人に当たったり、全部投げ出したくなったら、疲れの合図です⏎"],
-  iso: ["しんどいときは、返信が遅くなり、ひとりに閉じこもります⏎休んでいるようで、頭は休めていないことも多いです⏎", "つらいほど、黙ってこもっていませんか⏎連絡を断つのは守りですが、まわりには「消えた」と映りがちです⏎"],
-  indec: ["しんどいときは、小さな選択でも、決められなくなります⏎ごはんや服など、いつもなら迷わないことで止まります⏎", "疲れるほど、決断を先延ばしにしていませんか⏎何を食べるかも決められなくなったら、疲れの合図です⏎"],
-  scatter: ["しんどいときは、あれこれ手を出して、どれも終わらなくなります⏎気をそらすために、新しいことを始めたくなります⏎", "疲れるほど、新しいことに逃げていませんか⏎途中のものが増えて、さらに自分を責める流れになりがちです⏎"],
-  push: ["しんどいときは、言い方がきつくなり、せっかちになります⏎自分でも、いつもより強く言っていると気づきます⏎", "余裕がなくなると、人への当たりが強くなりませんか⏎まわりが静かになったら、納得ではなく「引かれている」かもしれません⏎"],
-  rigid: ["しんどいときは、いつものやり方に、さらにしがみつきます⏎予定外のことが、いつもよりずっと重く感じます⏎", "疲れるほど、「いつも通り」にこだわっていませんか⏎守る力は強みですが、余裕がない証拠にもなります⏎"],
-  rash: ["しんどいときは、勢いで決めたり、買ったり、言ったりしがちです⏎あとで「なんであんなことを」となる日が増えます⏎", "疲れが溜まるほど、衝動で動いていませんか⏎ストレス買い、勢いの返信、深夜の決断は、サインになりがちです⏎"]
+  perf: ["しんどいときほど、「もっとちゃんとしなきゃ」が強くなります⏎小さなミスが気になり、寝る前に何度も思い返します⏎", "しんどいと、あなたは自分を採点し始めます　それも、ものすごく厳しく⏎休むべき日に反省会を開いている自覚が、ありませんか⏎それは頑張りではなく、自分への追い打ちです⏎"],
+  appr: ["しんどいときほど、「大丈夫です」「いいですよ」が増えます⏎本音を引っこめて、まわりに合わせる時間が長くなります⏎", "しんどいほど、あなたは笑って「大丈夫」と言います⏎いちばんつらい日に、いちばん平気そうな顔をする人です⏎それでは誰も、あなたの限界に気づけません⏎"],
+  hold: ["しんどいときほど、人に話すより、ひとりで片づけようとします⏎「このくらい自分でやれる」が増えたら、サインです⏎", "限界が近いほど、あなたは人に頼らず、用事を増やしていませんか⏎「大丈夫」と言った日ほど、大丈夫ではありません⏎抱え込みが得意なのは、強みである前に、折れる原因にもなります⏎"],
+  gap: ["しんどいときは、「こうだったはずなのに」が、頭を占めます⏎理想と今の自分との差ばかりが、大きく見えてきます⏎", "しんどいとき、あなたは理想と今の差を、数え続けていませんか⏎比べているのは昨日の自分ではなく、頭の中の都合のいい理想です⏎勝てない相手と戦って、勝手に消耗しています⏎"],
+  mood: ["しんどいときは、気分の波が、いつもより大きく出ます⏎小さなことで涙が出る、急にやる気が消える、などです⏎", "調子が崩れると、あなたは波の振れ幅を、まわりに押しつけがちです⏎人に当たる、急に投げ出す、は、疲れの合図であり、迷惑のサインでもあります⏎機嫌を取らされている人が、近くにいるかもしれません⏎"],
+  iso: ["しんどいときは、返信が遅くなり、ひとりに閉じこもります⏎休んでいるようで、頭は休めていないことも多いです⏎", "つらいほど、あなたは黙ってこもり、連絡を断ちます⏎守っているつもりでも、まわりには「突然消えた人」に見えます⏎心配する側の気持ちを、置き去りにしがちです⏎"],
+  indec: ["しんどいときは、小さな選択でも、決められなくなります⏎ごはんや服など、いつもなら迷わないことで止まります⏎", "疲れるほど、あなたは決断を先延ばしにします⏎「何でもいい」は、決められないのではなく、決めた責任を負いたくないだけのこともあります⏎ごはんすら決められないなら、かなり限界です⏎"],
+  scatter: ["しんどいときは、あれこれ手を出して、どれも終わらなくなります⏎気をそらすために、新しいことを始めたくなります⏎", "疲れるほど、あなたは新しいことに逃げます⏎途中のものが増えて、また自分を責める　その繰り返しではありませんか⏎始める才能より、終わらせる勇気が足りない時期です⏎"],
+  push: ["しんどいときは、言い方がきつくなり、せっかちになります⏎自分でも、いつもより強く言っていると気づきます⏎", "余裕がなくなると、あなたの言い方は一段きつくなります⏎本人は正論のつもりでも、まわりは黙って引いています⏎静かになった周囲を、納得と受け取らないでください⏎"],
+  rigid: ["しんどいときは、いつものやり方に、さらにしがみつきます⏎予定外のことが、いつもよりずっと重く感じます⏎", "疲れるほど、あなたは「いつも通り」にしがみつきます⏎ルールを守っているのではなく、変えるのが怖くなっているだけかもしれません⏎余裕がない人ほど、融通がきかなくなります⏎"],
+  rash: ["しんどいときは、勢いで決めたり、買ったり、言ったりしがちです⏎あとで「なんであんなことを」となる日が増えます⏎", "疲れが溜まると、あなたは衝動で動き出します⏎ストレス買い、勢いの返信、深夜の決断⏎どれも、明日のあなたが後始末をします⏎"]
 };
 var DPS_NG = {
-  perf: ["「休む前に、全部片づけてから」と考えること⏎片づけ終わる日は、なかなか来ません　先に休んでから、で大丈夫です⏎", "休む前に、タスクを片づけようとするのは、避けましょう⏎終わる日は来ません　休みを、先に予定へ入れてください⏎"],
-  appr: ["人に合わせて、元気に振る舞って乗り切ること⏎回復する前に、エネルギーが切れてしまいます⏎", "笑顔で人に会って、気分転換にするのは、避けましょう⏎人に会うほど、気をつかって消耗します　ひとりの時間を、先に取ってください⏎"],
-  hold: ["「もう少しだけ頑張ってから」と、ひとりで抱え続けること⏎限界を過ぎてからだと、立て直しに時間がかかります⏎", "ひとりで何とかしようとするのは、避けましょう⏎抱えたまま折れるほうが、まわりへの影響は大きくなります⏎"],
-  gap: ["理想の自分と今の自分を、比べ続けること⏎今日は「いつもの七割」で十分、と決めてしまいましょう⏎", "SNSや他人と比べて、自分を点検するのは、避けましょう⏎比べるほど、回復が遅れます⏎"],
-  mood: ["気分が落ちているときに、大事な連絡や決断をすること⏎気分が戻ってからのほうが、言葉も選べます⏎", "気分が下がったときに、大事な話をするのは、避けましょう⏎感情が高いうちの決断は、あとで後悔になりやすいです　気分が戻ってからにしてください⏎"],
-  iso: ["ひとりで、頭の中だけで考え続けること⏎黙ったままだと、考えが同じ場所を回ります　一行だけでも外に出すと楽です⏎", "黙って連絡を断つのは、避けましょう⏎ひとりで考えるほど、結論は暗くなりがちです　一行だけ、誰かに送ってください⏎"],
-  indec: ["「いい選択をしなきゃ」と、考え続けること⏎小さなことは、コインで決めてしまってもよい、と決めておきましょう⏎", "決めるために、情報を集め続けるのは、避けましょう⏎集めるほど迷います　しんどい日は「二択まで」にしてください⏎"],
-  scatter: ["気をそらすために、新しいことを足し続けること⏎やることを増やすより、一つに絞るほうが休まります⏎", "新しい趣味や予定で、気をそらすのは、避けましょう⏎増やすほど、本当の疲れが見えなくなります⏎"],
-  push: ["正論や勢いで、状況を片づけようとすること⏎まず三十分だけ、人から離れて、頭を冷やしましょう⏎", "人にきつく当たって、スッキリするのは、避けましょう⏎言い過ぎた分は、あとで自分に返ってきます⏎"],
-  rigid: ["いつも通りを崩さずに、気合いで乗り切ること⏎しんどい日は、いつもの基準を一段下げてよい日です⏎", "「いつも通り」を守るために、無理を重ねるのは、避けましょう⏎基準を一段下げるのは、手抜きでなく調整です⏎"],
-  rash: ["気を紛らわせるために、買い物や食べ過ぎで発散すること⏎使った分だけ、あとの負担が増えます⏎", "ストレス買いや、夜中の勢いの返信は、避けましょう⏎「明日の自分が困らないか」を、一度だけ考えてください⏎"]
+  perf: ["「休む前に、全部片づけてから」と考えること⏎片づけ終わる日は、なかなか来ません　先に休んでから、で大丈夫です⏎", "休む前に全部片づけようとするのは、やめてください⏎その日は、永遠に来ません　先延ばしの言い訳に、完璧主義を使っていませんか⏎"],
+  appr: ["人に合わせて、元気に振る舞って乗り切ること⏎回復する前に、エネルギーが切れてしまいます⏎", "笑顔で人に会って、気分転換した気になるのは、やめてください⏎それは回復ではなく、接客です　終わったあとに、ぐったりしているはずです⏎"],
+  hold: ["「もう少しだけ頑張ってから」と、ひとりで抱え続けること⏎限界を過ぎてからだと、立て直しに時間がかかります⏎", "ひとりで何とかしようとするのは、やめてください⏎それは責任感というより、頼る勇気が足りないだけかもしれません　折れてから迷惑をかけるほうが、ずっと重いです⏎"],
+  gap: ["理想の自分と今の自分を、比べ続けること⏎今日は「いつもの七割」で十分、と決めてしまいましょう⏎", "SNSや他人と比べて、自分を点検するのは、やめてください⏎比べるほど、負けた気分になる仕組みです　そもそも勝負ではありません⏎"],
+  mood: ["気分が落ちているときに、大事な連絡や決断をすること⏎気分が戻ってからのほうが、言葉も選べます⏎", "気分が下がっているときに、大事な話や連絡をするのは、やめてください⏎そのときの言葉は、あなたの本音ではなく、ただの気分です　戻ってからにしてください⏎"],
+  iso: ["ひとりで、頭の中だけで考え続けること⏎黙ったままだと、考えが同じ場所を回ります　一行だけでも外に出すと楽です⏎", "黙って連絡を断つのは、やめてください⏎ひとりで考えるほど、結論は暗くなります　一行も送れないほど弱っているなら、なおさら送ってください⏎"],
+  indec: ["「いい選択をしなきゃ」と、考え続けること⏎小さなことは、コインで決めてしまってもよい、と決めておきましょう⏎", "決めるために情報を集め続けるのは、やめてください⏎それは慎重さではなく、先延ばしです　しんどい日は、二択までです⏎"],
+  scatter: ["気をそらすために、新しいことを足し続けること⏎やることを増やすより、一つに絞るほうが休まります⏎", "気をそらすために、新しい趣味や予定を足すのは、やめてください⏎逃げているだけで、疲れは消えません　増やした分だけ、あとで自分に返ってきます⏎"],
+  push: ["正論や勢いで、状況を片づけようとすること⏎まず三十分だけ、人から離れて、頭を冷やしましょう⏎", "きつく当たってスッキリするのは、やめてください⏎スッキリしているのは、あなただけです　言い過ぎた分は、相手との距離になって返ってきます⏎"],
+  rigid: ["いつも通りを崩さずに、気合いで乗り切ること⏎しんどい日は、いつもの基準を一段下げてよい日です⏎", "「いつも通り」を守るために、無理を重ねるのは、やめてください⏎基準を下げるのは手抜きではなく、調整です　折れてしまっては、いつも通りもできません⏎"],
+  rash: ["気を紛らわせるために、買い物や食べ過ぎで発散すること⏎使った分だけ、あとの負担が増えます⏎", "ストレス買いや、夜中の勢いの返信は、やめてください⏎買ったものも、送った言葉も、明日のあなたが後始末をします⏎"]
 };
 var DPS_ASK = {
-  perf: ["「今日は完璧じゃなくていい日」と、伝えておきましょう⏎相手が先に、ハードルを下げてくれます⏎", "「今日は七割で出す」と、先に宣言しましょう⏎黙って全力を出し続けても、誰も気づきません⏎"],
-  appr: ["「今日は合わせられないかも」と、先に伝えておきます⏎断ることも、関係を守る行動です⏎", "「いいよ」の前に、一呼吸おいて、「今日はやめておく」と言ってみてください⏎断っても、関係は壊れにくいものです⏎"],
-  hold: ["「手伝ってほしい」を、具体的に一つ頼みましょう⏎「これだけやって」と言える人が、頼り上手です⏎", "「大丈夫」の代わりに、「ここを手伝って」と言ってください⏎察してもらうのを待つより、言うほうが早いです⏎"],
-  gap: ["「今は結果より、気持ちを聞いてほしい」と、伝えます⏎理想の話でなく、今日のことを話すと楽です⏎", "理想の話の前に、「今日あったこと」を、そのまま話してください⏎比べずに、事実だけ伝えると、軽くなります⏎"],
-  mood: ["「波が来てる」と、先に一言だけ伝えておきます⏎理由を説明しなくても、それだけで通じます⏎", "黙って機嫌を出すより、「今日は調子悪い」と言葉にしてください⏎相手は、あなたの気分を当てられません⏎"],
-  iso: ["「返信が遅くても、嫌いじゃないよ」と、先に伝えておきます⏎それだけで、まわりの不安が減ります⏎", "連絡を断つ前に、「今日はひとりにして」と、一行送ってください⏎無言は、相手に最悪の想像をさせます⏎"],
-  indec: ["「二つ選択肢を出してほしい」と、頼んでみましょう⏎選ぶのは自分でも、並べてもらうと楽になります⏎", "決められない日は、「あなたが決めて」と、最初に言ってください⏎黙って待つより、誤解されません⏎"],
+  perf: ["「今日は完璧じゃなくていい日」と、伝えておきましょう⏎相手が先に、ハードルを下げてくれます⏎", "「今日は七割で出す」と、先に宣言してください⏎黙って全力を出し続けても、誰も気づきません　気づかれないのに、勝手に消耗しているだけです⏎"],
+  appr: ["「今日は合わせられないかも」と、先に伝えておきます⏎断ることも、関係を守る行動です⏎", "「いいよ」の前に一呼吸おいて、「今日はやめておく」と言ってください⏎断って壊れるほど、関係はもろくありません⏎"],
+  hold: ["「手伝ってほしい」を、具体的に一つ頼みましょう⏎「これだけやって」と言える人が、頼り上手です⏎", "「大丈夫」の代わりに、「ここを手伝って」と言ってください⏎察してもらうのを待つのは、頼らない人の言い訳になりがちです　言うほうが早いです⏎"],
+  gap: ["「今は結果より、気持ちを聞いてほしい」と、伝えます⏎理想の話でなく、今日のことを話すと楽です⏎", "理想の話の前に、「今日あったこと」を、そのまま話してください⏎比べずに事実だけ話すと、頭の中の理想から降りられます⏎"],
+  mood: ["「波が来てる」と、先に一言だけ伝えておきます⏎理由を説明しなくても、それだけで通じます⏎", "黙って機嫌を出すのは、やめてください⏎「今日は調子悪い」と、言葉にしてください　まわりは、あなたの気分を当てるエスパーではありません⏎"],
+  iso: ["「返信が遅くても、嫌いじゃないよ」と、先に伝えておきます⏎それだけで、まわりの不安が減ります⏎", "連絡を断つ前に、「今日はひとりにして」と、一行送ってください⏎無言は、相手に最悪の想像をさせます　あなたが思うより、残酷です⏎"],
+  indec: ["「二つ選択肢を出してほしい」と、頼んでみましょう⏎選ぶのは自分でも、並べてもらうと楽になります⏎", "決められない日は、「あなたが決めて」と、最初に言ってください⏎黙って待たせて、あとから不満を持つほうが、よほど迷惑です⏎"],
   scatter: ["「今はこれ一つだけ終わらせたい」と、まわりに伝えます⏎新しい頼みごとは、いったん待ってもらいましょう⏎", "追加の依頼は、「今は受けられない」と、その場で断ってください⏎受けてから放置するのが、いちばん信頼を失います⏎"],
-  push: ["「今きつく言いすぎるかも」と、先に断っておきます⏎相手も、身構えずに聞けるようになります⏎", "言い過ぎた直後に、「ごめん、疲れてた」と、一言で伝えてください⏎謝りが遅れるほど、関係は冷えます⏎"],
-  rigid: ["「予定が変わるとしんどい日」だと、先に伝えておきます⏎変更を、前もって教えてもらえるようになります⏎", "「今日は変更を増やさないで」と、はっきり頼みましょう⏎黙って耐えると、あとで爆発しがちです⏎"],
-  rash: ["「大事なことは、一晩あけて決めたい」と、伝えておきます⏎その場で返事をしなくてよい形が、守ってくれます⏎", "その場の返事を求められたら、「明日返す」と、一晩おいてください⏎衝動の返事は、あとで高くつきます⏎"]
+  push: ["「今きつく言いすぎるかも」と、先に断っておきます⏎相手も、身構えずに聞けるようになります⏎", "言い過ぎた直後に、「ごめん、疲れてた」と、一言で伝えてください⏎謝りが遅れるほど、関係は冷えます　プライドより、一言です⏎"],
+  rigid: ["「予定が変わるとしんどい日」だと、先に伝えておきます⏎変更を、前もって教えてもらえるようになります⏎", "「今日は変更を増やさないで」と、はっきり頼んでください⏎黙って耐えると、あとで爆発しがちです　爆発する前に、言葉にしてください⏎"],
+  rash: ["「大事なことは、一晩あけて決めたい」と、伝えておきます⏎その場で返事をしなくてよい形が、守ってくれます⏎", "その場の返事を求められたら、「明日返す」と、一晩おいてください⏎衝動の返事は、あとで必ず高くつきます⏎"]
 };
 var DPS_OK = {
-  sense: ["人の気持ちに触れすぎたあとは、ひとりの静かな時間が効きます⏎音や光を落として、受け取ったものを下ろしましょう⏎", "受け取りすぎた日は、人の話から離れてください⏎スマホを置く三十分が、いちばん効きます⏎"],
-  ideal: ["好きな世界や物語に浸る時間が、あなたを回復させます⏎映画、本、音楽など、心が動くものを選びましょう⏎", "理想を考える前に、まず食べて、寝てください⏎夢を描くのは、体力が戻ってからで、間に合います⏎"],
-  brain: ["ひとりで頭の中を整理する時間が、いちばん効きます⏎紙に書き出すだけで、考えが軽くなります⏎", "考えるのを、いったんやめましょう⏎頭を使う作業の代わりに、体を使う作業を入れてください⏎"],
-  drive: ["体を動かすと、気持ちが切り替わります⏎散歩や軽い運動で、考えがほどけます⏎", "「動けば治る」と、無理に動くのは、避けてください⏎動くのは散歩十分まで　それ以上は、休みましょう⏎"],
-  steady: ["いつものリズム（食事・睡眠・散歩）に戻すと、整います⏎小さなやることを一つ終えると、安心できます⏎", "崩れたリズムを、一気に戻そうとしないでください⏎まず睡眠だけ、元に戻しましょう⏎"],
-  free: ["場所を変えたり、新しい空気を吸うと、軽くなります⏎知らない道や、行ったことのない店が効きます⏎", "気分転換のつもりで、予定を詰めすぎないでください⏎自由な時間は、予定に入れず、空けておくのが回復です⏎"],
-  lead: ["誰かに任せて、役割から一度降りる時間が効きます⏎「今日は指示を出さない日」を、作りましょう⏎", "「自分がやったほうが早い」を、一日だけやめてください⏎任せて、うまくいかなくても、世界は止まりません⏎"]
+  sense: ["人の気持ちに触れすぎたあとは、ひとりの静かな時間が効きます⏎音や光を落として、受け取ったものを下ろしましょう⏎", "受け取りすぎた日は、人の話から離れてください⏎スマホを置く三十分が、いちばん効きます　それすらせず、また誰かの気持ちを拾いに行きがちな人です⏎"],
+  ideal: ["好きな世界や物語に浸る時間が、あなたを回復させます⏎映画、本、音楽など、心が動くものを選びましょう⏎", "理想を考える前に、まず食べて、寝てください⏎夢を描くのは、体力が戻ってからで間に合います　疲れた頭の理想は、たいてい暗いです⏎"],
+  brain: ["ひとりで頭の中を整理する時間が、いちばん効きます⏎紙に書き出すだけで、考えが軽くなります⏎", "考えるのを、いったんやめてください⏎考えて解決する段階は、もう過ぎています　頭を使う代わりに、体を使う作業を入れてください⏎"],
+  drive: ["体を動かすと、気持ちが切り替わります⏎散歩や軽い運動で、考えがほどけます⏎", "「動けば治る」と、無理に動くのは、やめてください⏎動くのは散歩十分まで　それ以上は、ただの無理です　休むのも、行動のうちです⏎"],
+  steady: ["いつものリズム（食事・睡眠・散歩）に戻すと、整います⏎小さなやることを一つ終えると、安心できます⏎", "崩れたリズムを、一気に戻そうとしないでください⏎まず睡眠だけ、戻しましょう　全部を完璧に戻そうとするのが、いつもの落とし穴です⏎"],
+  free: ["場所を変えたり、新しい空気を吸うと、軽くなります⏎知らない道や、行ったことのない店が効きます⏎", "気分転換のつもりで、予定を詰めこむのは、やめてください⏎自由な時間は、予定に入れず、空けておくことが回復です　空白を怖がらないでください⏎"],
+  lead: ["誰かに任せて、役割から一度降りる時間が効きます⏎「今日は指示を出さない日」を、作りましょう⏎", "「自分がやったほうが早い」を、一日だけやめてください⏎任せて、うまくいかなくても、世界は止まりません　全部あなたが握っている必要は、ありません⏎"]
 };
 var DPS_SIGNS = { perf: "反省会が止まらない", appr: "「大丈夫」が増える", hold: "ひとりで抱え込む", gap: "理想と比べ続ける", mood: "気分の波が大きくなる", iso: "連絡を断ってこもる", indec: "小さなことが決められない", scatter: "手を広げて終わらない", push: "言い方がきつくなる", rigid: "いつも通りにしがみつく", rash: "勢いで買う・返信する" };
 var DPS_OKS = { sense: "ひとりの静かな時間", ideal: "好きな世界に浸る", brain: "紙に書き出して整理する", drive: "体を動かす", steady: "いつものリズムに戻す", free: "場所を変える", lead: "任せて、役割から降りる" };
+var DPS_SL = { sense: "気づく力", ideal: "理想を描く力", brain: "考える力", drive: "動く力", steady: "積み重ねる力", free: "自由でいたい気持ち", lead: "引っ張る力" };
+var DPS_WL = { perf: "完璧にしたい気持ち", appr: "嫌われたくない気持ち", hold: "ひとりで抱える癖", gap: "理想とのギャップ", mood: "気分の波", iso: "こもる癖", indec: "決められなさ", scatter: "手を広げすぎる癖", push: "押しの強さ", rigid: "譲れなさ", rash: "勢い" };
+function dpHero(g, k) {
+  var f = function (t) { return '<p class="dphb">' + esc(t[0]) + '</p><p class="dphs">' + esc(t[1]) + '</p>'; };
+  return '<div class="dphero lk"><small>この章の、ひとこと</small><div class="mg">' + f(g) + '</div><div class="mk">' + f(k) + '</div></div>';
+}
 function dpS2(a) {
   var L = dpxSystems(a), seed = a.seed || 0;
   return { n: L.length, L: L, core: dpxRank(L, "S", DPX_TH, seed).slice(0, 2), weak: dpxRank(L, "W", DPX_WK, seed).slice(0, 2) };
@@ -6193,7 +6209,9 @@ function dpC1(a) {
   var cl = function (c, w) { return '<p class="dpcl">' + esc(c.n >= 3 ? c.n + "つの診断（全" + n + "つ中）に、この" + (w ? "弱み" : "性質") + "が出ています" : c.n === 2 ? "ふたつの診断に、同じ" + (w ? "弱み" : "性質") + "が出ています" : "ひとつの診断だけですが、目立つ" + (w ? "弱み" : "性質") + "です") + '</p>'; };
   var wk = function (tbl, key) { var h = ""; X.weak.forEach(function (c, i) { var D = DPX_W[c.t]; if (!D || !tbl[c.t]) return; if (i === 1 && c.n < 2) return;
     h += '<div class="dpsub lk"><h4>' + esc(D.n) + '</h4>' + mm(function (m) { return dpxP(tbl[c.t][m]); }) + cl(c, 1) + (key ? dpxEv(c.ev, key) : "") + '</div>'; }); return h; };
-  var s = '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「弱み」と「強み」から、⏎しんどいときの出方と、立て直し方を読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + dpxP("医療や診断ではなく、娯楽と自己理解の材料です⏎") + '</div>';
+  var hw = X.weak[0], hc = X.core[0], hs = hw && DPX_W[hw.t] && DPX_W[hw.t].step ? DPX_W[hw.t].step : ["", ""];
+  var hero = (hw && hc && DPS_SIGNS[hw.t] && DPS_OKS[hc.t]) ? dpHero(["「" + DPS_SIGNS[hw.t] + "」が出たら⏎それは、休む合図です", "効くのは、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[0]], ["「" + DPS_SIGNS[hw.t] + "」が出たら⏎もう、頑張る段階ではありません", "まず、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[1]]) : "";
+  var s = hero + '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「弱み」と「強み」から、⏎しんどいときの出方と、立て直し方を読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + dpxP("医療や診断ではなく、娯楽と自己理解の材料です⏎") + '</div>';
   s += '<div class="dpsub lk dpsec"><h4>① 限界の「サイン」</h4>' + dpxP("しんどいときに出やすい、あなたのクセです⏎") + '</div>' + wk(DPS_SIGN, "shadow");
   s += '<div class="dpsub lk dpsec"><h4>② やってはいけない回復法</h4>' + dpxP("よかれと思ってやりがちで、実は回復を遅らせることです⏎") + '</div>' + wk(DPS_NG, "");
   var ok = "";
@@ -6308,6 +6326,8 @@ function dpC3(a) {
   var wv = "";
   weak.forEach(function (c, i) { var D = DPX_W[c.t]; if (!D || !DPR_WV[c.t]) return; if (i === 1 && c.n < 2) return;
     wv += '<div class="dpsub lk"><h4>' + esc(D.n) + '</h4>' + mm(function (m) { return dpxP(DPR_WV[c.t][m]); }) + cl(c, 1) + dpxEv(c.ev, "shadow") + '</div>'; });
+  var h3w = weak[0], h3c = core[0];
+  if (h3w && h3c && DPS_SL[h3c.t] && DPS_WL[h3w.t]) s += dpHero(["あなたは、「" + DPS_SL[h3c.t] + "」の人と⏎まわりに映っています", "ただ、「" + DPS_WL[h3w.t] + "」が出ると⏎人との距離が、ずれやすくなります"], ["「" + DPS_SL[h3c.t] + "」が武器なのに⏎「" + DPS_WL[h3w.t] + "」が、人との距離を壊しがちです", "自覚があるかどうかで、⏎ここからの関わり方が、変わります"]);
   s += '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「強み」と「弱み」が、⏎人との間で、どう映り、どう出やすいかを読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + '</div>';
   s += '<div class="dpsub lk dpsec"><h4>① 相手から見える、あなた（強みの側）</h4></div>' + h1;
   s += '<div class="dpsub lk dpsec"><h4>② 相手から見える、あなた（弱みの側）</h4></div>' + wv;
@@ -6781,7 +6801,7 @@ renderSelf = function () {
   try {
     var box = $("res-self"), old = box.querySelector(".dfabw"); if (old) old.remove();
     if (false && !box.hidden && S.page.self !== "deep" && S.page.self !== "in") box.insertAdjacentHTML("beforeend", '<div class="dfabw"><button type="button" class="dfab" data-page="self:deep">⚜️ 深淵編<small>入室</small></button></div>');
-    if (S.page.self === "deep") try { document.body.classList.add("dpon"); } catch (e) {}
+    if (S.page.self === "deep") try { document.body.classList.add("dpon"); var dpx = box.querySelector(".dp"); if (dpx && !dpx.dataset.mg) { dpx.dataset.mg = "1"; dpMerge(dpx); } } catch (e) {}
     else document.body.classList.remove("dpon");
   } catch (e) {}
 };
@@ -6823,7 +6843,7 @@ document.addEventListener("click", function (e) {
 
 /* ===== 深淵の間：背景・BGM・入室演出 ===== */
 var DP_RM = { 1: "hall", 2: "moon", 3: "sakura", 4: "tree", 5: "crystal", 6: "pool", 7: "moon" };
-var DP_TRK = { carpet: "deep/room-a.mp3", hall: "deep/room-a.mp3", pool: "deep/room-a.mp3", moon: "deep/room-a.mp3", sakura: "deep/room-b.mp3", tree: "deep/room-b.mp3", crystal: "deep/room-b.mp3" };
+var DP_TRK = { carpet: "deep/room-a.mp3", hall: "deep/room-a.mp3", pool: "deep/room-a.mp3", moon: "deep/room-a.mp3", sakura: "deep/room-c.mp3", tree: "deep/room-b.mp3", crystal: "deep/room-c.mp3" };
 var DPR = { inRoom: false, room: "", idx: 0, trk: "" };
 function roomBgm(src) {
   try {
@@ -6852,7 +6872,7 @@ function dpDoor() {
   if (!smkCalm()) for (i = 0; i < 10; i++) sm += '<i class="sm' + (i % 3) + '" style="--l:' + (((i % 4) * 30 - 24) + r(-8, 8)).toFixed(0) + '%;--t:' + ((Math.floor(i / 4) * 34 - 14) + r(-10, 10)).toFixed(0) + '%;--s:' + r(78, 125).toFixed(0) + 'vmin;--rt:' + ((i % 2 ? -1 : 1) * r(30, 80)).toFixed(0) + 'deg;--dx:' + r(-60, 60).toFixed(0) + 'px;--dl:' + (i * 0.14 + r(0, 0.4)).toFixed(2) + 's"></i>';
   sm += '</div>';
   d.innerHTML = sm + '<div>' + dpMas("laugh", "dr") + '<small>DEEP ROOM</small><b>深淵の間</b><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div><em class="dpskip">タップでスキップ</em>';
-  document.body.appendChild(d); try { lbSnd("open"); } catch (e) {}
+  document.body.appendChild(d);
   var bl = document.querySelector(".dpbloom"); if (bl) window.setTimeout(function () { bl.classList.add("out"); window.setTimeout(function () { bl.remove(); }, 1300); }, 300);
   var done = 0, go = function () { if (done) return; done = 1; d.classList.add("out"); window.setTimeout(function () { d.remove(); }, 1300); };
   d.addEventListener("click", go); window.setTimeout(go, smkCalm() ? 2500 : 6800);
@@ -6883,7 +6903,7 @@ function dpBurn() {
   if (!DPO && "IntersectionObserver" in window) DPO = new IntersectionObserver(function (es) {
     es.forEach(function (en) {
       var el = en.target; if (!en.isIntersecting) return;
-      if (el.classList.contains("lk") && el.closest(".dp.lock")) return;
+      if (el.closest(".lk") && el.closest(".dp.lock")) return;
       DPO.unobserve(el);
       if (!el.dataset.sp) { el.dataset.sp = "1"; Array.prototype.forEach.call(el.querySelectorAll("h4,p"), function (c) { dpWords(c, true); }); try { document.dispatchEvent(new Event("change")); } catch (er) {} }
       el.dataset.bt = String(Date.now());
@@ -6891,16 +6911,16 @@ function dpBurn() {
     });
   }, { threshold: 0.12 });
   if (!DPO) return;
-  Array.prototype.forEach.call(dp.querySelectorAll(".dpsub"), function (el) {
+  Array.prototype.forEach.call(dp.querySelectorAll(".dpsub:not(.dpone), .dpone > .dpbk"), function (el) {
     if (el.dataset.bo) return; el.dataset.bo = "1";
-    if (el.classList.contains("lk") && el.closest(".dp.lock")) { delete el.dataset.bo; return; }
+    if (el.closest(".lk") && el.closest(".dp.lock")) { delete el.dataset.bo; return; }
     var r = el.getBoundingClientRect(); if (r.top > window.innerHeight * 0.9) el.classList.add("bpre");
     DPO.observe(el);
   });
 }
 document.addEventListener("click", function (e) {
   if (!(e.target && e.target.closest && e.target.closest("[data-dpm]"))) return;
-  window.setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll(".dpsub.burn"), function (el) { Array.prototype.forEach.call(el.querySelectorAll("h4,p"), function (c) { dpWords(c, true); }); }); }, 700);
+  window.setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll(".dpsub.burn, .dpbk.burn"), function (el) { Array.prototype.forEach.call(el.querySelectorAll("h4,p"), function (c) { dpWords(c, true); }); }); }, 700);
 });
 
 var FIRE = [], FIRE_SP = null, FIRE_T = 0, FIRE_ON = false;
@@ -6990,12 +7010,26 @@ document.addEventListener("click", function (e) {
   var r = b.getBoundingClientRect(), o = document.createElement("div"); o.className = "dpbloom"; o.style.setProperty("--bx", Math.round(r.left + r.width / 2) + "px"); o.style.setProperty("--by", Math.round(r.top + r.height / 2) + "px");
   document.body.appendChild(o); try { lbSnd("stamp"); } catch (er) {} window.setTimeout(function () { if (o.parentNode && !DPR.inRoom) { o.classList.add("out"); window.setTimeout(function () { o.remove(); }, 1300); } }, 4000);
 }, true);
+function dpMerge(dp) {
+  Array.prototype.forEach.call(dp.querySelectorAll(".dpch, .dpch .mg, .dpch .mk"), function (cont) {
+    var grp = null, cnt = 0;
+    Array.prototype.slice.call(cont.children).forEach(function (k) {
+      if (!k.classList.contains("dpsub")) { grp = null; return; }
+      if (k.classList.contains("dpsec")) { k.classList.add("dpbn"); grp = null; return; }
+      var lk = k.classList.contains("lk");
+      if (grp && cnt < 4 && grp.classList.contains("lk") === lk) {
+        if (!grp.querySelector(":scope > .dpbk")) { var w = document.createElement("div"); w.className = "dpbk"; while (grp.firstChild) w.appendChild(grp.firstChild); grp.appendChild(w); grp.classList.add("dpone"); }
+        var b = document.createElement("div"); b.className = "dpbk"; while (k.firstChild) b.appendChild(k.firstChild); grp.appendChild(b); k.remove(); cnt++;
+      } else { grp = k; cnt = 1; }
+    });
+  });
+}
 function dpGo(n) {
   var dp = document.querySelector(".dp"); if (!dp || SMK_BUSY) return;
   var f = function () {
     var cur = dp.querySelector('[data-pg="' + n + '"]'); if (!cur) return;
-    if (!dp.classList.contains("lock")) { Array.prototype.forEach.call(dp.querySelectorAll('[data-pg="' + n + '"] .dpsub:not(.burn):not(.bpre)'), function (x) { x.classList.add("bpre"); }); }
-    else { Array.prototype.forEach.call(dp.querySelectorAll('[data-pg="' + n + '"] .dpsub:not(.lk):not(.burn):not(.bpre)'), function (x) { x.classList.add("bpre"); }); }
+    var lkq = dp.classList.contains("lock") ? ":not(.lk)" : "";
+    Array.prototype.forEach.call(dp.querySelectorAll('[data-pg="' + n + '"] .dpsub:not(.dpone)' + lkq + ':not(.burn):not(.bpre), [data-pg="' + n + '"] .dpone' + lkq + ' > .dpbk:not(.burn):not(.bpre)'), function (x) { x.classList.add("bpre"); });
     dp.dataset.cp = String(n); window.__dpcp = n;
     try { window.scrollTo(0, Math.max(0, dp.getBoundingClientRect().top + window.pageYOffset - 70)); } catch (er) {}
     window.setTimeout(function () { try { document.dispatchEvent(new Event("change")); window.brkRedo && window.brkRedo(); dpBurn(); } catch (er) {} }, 60);
@@ -7052,5 +7086,40 @@ window.setInterval(dpRoomTick, 300);
 .smkov.dps i{opacity:0;animation:dpsm 5.4s ease-in-out var(--dl) both;mix-blend-mode:normal}
 @keyframes dpsm{0%{opacity:0;transform:translate(0,60px) scale(.5) rotate(0deg)}16%{opacity:.78}80%{opacity:.62}100%{opacity:0;transform:translate(var(--dx),-100px) scale(1.5) rotate(var(--rt))}}
 .dpdoor{transition:opacity 1.2s ease}
+</style>
+<style id="patch-dp-struct">
+body.dpon .dpbk.bpre p,body.dpon .dpbk.bpre li,body.dpon .dpbk.bpre .dpscn,body.dpon .dpbk.bpre h4{opacity:0}
+body.dpon .dpbk.burn p,body.dpon .dpbk.burn li,body.dpon .dpbk.burn .dpscn,body.dpon .dpbk.burn h4{animation:none;opacity:1}
+body.dpon .dpbk.burn .wd{animation:dpword 1.3s ease-out backwards;animation-delay:var(--d,0s)}
+.dpone>.dpbk+.dpbk{margin-top:22px;padding-top:20px;border-top:2px dashed rgba(122,31,6,.35)}
+/* セクション見出し（帯） */
+.dpsub.dpbn{background:none!important;box-shadow:none!important;filter:none!important;padding:8px 6px 4px;margin:34px 0 8px;text-align:center}
+.dpsub.dpbn::before{display:none!important}
+.dpsub.dpbn h4{display:block;font-family:'Yuji Syuku','Shippori Mincho',serif;font-size:clamp(20px,6vw,26px)!important;color:#ffe29a!important;-webkit-text-fill-color:#ffe29a;letter-spacing:.1em;line-height:1.5;margin:0 0 8px;padding:10px 0;border-top:2px solid #f6d27a;border-bottom:2px solid #f6d27a;text-shadow:0 0 14px rgba(246,210,122,.55)}
+.dpsub.dpbn p{color:#eadcff!important;-webkit-text-fill-color:#eadcff;font-size:14.5px}
+.dpsub.dpbn .wd{color:inherit}
+body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,body.dpon .dpsub.dpbn .neg{color:#ffd27a!important;-webkit-text-fill-color:#ffd27a!important;background:none;font-weight:900}
+/* 結論カード */
+.dphero{margin:6px 0 20px;padding:20px 14px 18px;border:3px double #f6d27a;border-radius:20px;background:radial-gradient(120% 90% at 50% 0,rgba(120,70,200,.5),rgba(18,10,44,.92));text-align:center;box-shadow:0 0 22px rgba(160,100,255,.4)}
+.dphero small{display:block;font-size:12px;letter-spacing:.3em;color:#f6d27a;margin-bottom:10px}
+.dphero .dphb{font-family:'Yuji Syuku','Shippori Mincho',serif;font-size:clamp(21px,6.4vw,27px);line-height:1.6;color:#fff3d6;text-shadow:0 0 14px rgba(246,210,122,.6);margin:0 0 12px;font-weight:700}
+.dphero .dphs{font-size:14.5px;line-height:1.9;color:#e9dcff;margin:0}
+</style>
+<style id="patch-main-btn">
+/* 主要ボタン（よく押す）＝矢印形＋光沢。それ以外は従来のまるい形のまま */
+.btn.next:not([data-page="self:deep"]),.btn.myres,.btn.myres2,.btn.main{
+  border-radius:0!important;border:0!important;position:relative;isolation:isolate;box-sizing:border-box;max-width:100%;
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%);
+  padding:14px 40px 14px 26px!important;min-height:54px;font-weight:900;letter-spacing:.04em}
+.btn.next:not([data-page="self:deep"])::before,.btn.myres::before,.btn.myres2::before,.btn.main::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(255,255,255,.34),rgba(255,255,255,0) 46%,rgba(0,0,0,.2) 100%)}
+.btn.next:not([data-page="self:deep"])::after,.btn.myres::after,.btn.myres2::after,.btn.main::after{
+  content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:mbsh 4.2s ease-in-out infinite}
+@keyframes mbsh{0%,55%{left:-40%}85%,100%{left:120%}}
+.btn.next:not([data-page="self:deep"]) small,.btn.myres small{font-weight:600}
+.btn.next small .em,.btn.next small .pos,.btn.next small .neg,.btn.next small .kw,.btn.myres small .em{color:inherit!important;background:none!important;-webkit-text-fill-color:inherit!important}
+@media (prefers-reduced-motion:reduce){.btn.next::after,.btn.myres::after,.btn.myres2::after,.btn.main::after{animation:none;display:none}}
 </style>
 </body></html>
