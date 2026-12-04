@@ -7205,6 +7205,18 @@ document.addEventListener("click", function (e) {
   var T = e.target && e.target.closest ? e.target.closest("[data-topenter]") : null; if (!T) return;
   window.__topIn = true; topMode(); try { window.scrollTo(0, 0); } catch (er) {}
 });
+var TOP_ORD = [".myres", ".molink", ".duocard", ".zkcard", ".invcard", ".mesave", ".rmbtn", ".redo", ".ibcard"], TOP_BUSY = false;
+function topOrder() {
+  if (TOP_BUSY) return; var h = $("hello"); if (!h) return;
+  try {
+    TOP_BUSY = true;
+    var ns = TOP_ORD.map(function (q) { return h.querySelector(q); }).filter(Boolean), anc = h.querySelector(".vdeco"), i, bad = false, all = Array.prototype.slice.call(h.children), last = -1;
+    for (i = 0; i < ns.length; i++) { var ix = all.indexOf(ns[i]); if (ix < last) { bad = true; break; } last = ix; }
+    if (bad || !ns.length) { if (bad) ns.forEach(function (n) { if (anc) h.insertBefore(n, anc); else h.appendChild(n); }); }
+  } catch (e) {} finally { TOP_BUSY = false; }
+}
+try { var hl = $("hello"); if (hl) new MutationObserver(function () { topOrder(); }).observe(hl, { childList: true }); } catch (e) {}
+var topMode0 = topMode; topMode = function () { topMode0(); topOrder(); };
 topMode(); window.setTimeout(topMode, 0);
 </script>
 
