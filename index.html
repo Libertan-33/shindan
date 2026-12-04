@@ -1419,6 +1419,7 @@ body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
     <p class="credit">くりえいてぃっど ばぁい りばたん</p>
     <p class="catch"><span class="kw">「なんで私こうなの？」</span>の答えが、<br>全ての診断を通して、<span class="em">自分の輪郭</span>が<br>はっきりしていく</p>
     <div id="fortune"></div>
+    <div class="topenterw"><button type="button" class="btn main topenter" data-topenter="1">ENTER<small>タップして、入る</small></button></div>
     <div id="invite"></div>
     <div class="hello" id="hello" hidden></div>
     <div class="enter"><span class="entbtn"><span class="climb" id="climb" aria-hidden="true"></span><button type="button" class="enter-btn" data-stage="intro"><span class="entsm">解体されちゃいたい方はこちら</span><span class="entbig">入口</span></button></span></div>
@@ -7191,6 +7192,20 @@ function dpRoomTick() {
   }
 }
 window.setInterval(dpRoomTick, 300);
+
+/* トップページ：初回／2回目以降（今日の運勢→ENTER→ごあいさつ） */
+function topMode() {
+  try { var t = $("title"); if (!t) return; var has = !!(ME.A && ME.A.date); t.dataset.tv = !has ? "n" : (window.__topIn ? "b" : "a"); } catch (e) {}
+}
+var setStage0 = setStage;
+setStage = function (st) { if (st !== "title") window.__topIn = true; var r = setStage0.apply(this, arguments); topMode(); return r; };
+var hello3 = hello;
+hello = function () { var r = hello3.apply(this, arguments); topMode(); return r; };
+document.addEventListener("click", function (e) {
+  var T = e.target && e.target.closest ? e.target.closest("[data-topenter]") : null; if (!T) return;
+  window.__topIn = true; topMode(); try { window.scrollTo(0, 0); } catch (er) {}
+});
+topMode(); window.setTimeout(topMode, 0);
 </script>
 
 
@@ -7313,5 +7328,22 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 .dpleg{font-size:12px!important;line-height:1}
 .dpleg span::after{content:attr(data-t);font-size:12.5px;line-height:1.2}
 .dpleg span{padding:6px 14px!important}
+</style>
+<style id="patch-top">
+#title[data-tv="a"] #hello,#title[data-tv="a"] #invite,#title[data-tv="a"] .enter,#title[data-tv="a"] .tqs{display:none!important}
+#title[data-tv="b"] .madame,#title[data-tv="b"] .ttlwrap,#title[data-tv="b"] .credit,#title[data-tv="b"] .catch,#title[data-tv="b"] #fortune,#title[data-tv="b"] .enter,#title[data-tv="b"] .eyebrow,#title[data-tv="b"] .matome{display:none!important}
+#title[data-tv="n"] #fortune,#title[data-tv="n"] .tqs{display:none!important}
+#title:not([data-tv="a"]) .topenterw{display:none!important}
+.topenterw{display:flex;justify-content:center;margin:18px 0 6px}
+.topenter{font-size:1.5rem!important;letter-spacing:.28em;font-weight:900;min-width:min(74vw,300px)}
+.topenter small{display:block;font-size:11.5px;letter-spacing:.08em;font-weight:700;margin-top:2px}
+#title[data-tv="a"] #toppromo,#title[data-tv="n"] #toppromo{display:none!important}
+.enter-btn,.enter-btn.go{background:url(deep/btn-wood.webp) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;color:#ffe9b8!important;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.5);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));min-width:min(78vw,320px);text-indent:0!important}
+.enter-btn:not(.go){padding:30px 13% 32px!important;min-height:100px}
+.enter-btn.go{padding:26px 13% 28px!important;min-height:84px;font-size:1.25rem}
+.enter-btn::after{display:none!important}
+.enter-btn .entsm{color:#f6dca4!important}
+.enter-btn .entbig{color:#ffe9b8!important}
+.climb{right:6%!important;top:-50px!important}
 </style>
 </body></html>
