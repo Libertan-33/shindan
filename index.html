@@ -3731,7 +3731,7 @@ function orbs() {
 var Au = { ctx: null, master: null, on: true, timer: 0 };
 /* ---------- ふれあい：保存・おかえり・反応 ---------- */
 var ME = {};
-function meLoad() { try { ME = JSON.parse(window.localStorage.getItem("hkk-me") || "{}") || {}; } catch (e) { ME = {}; } if (ME.cv !== 6) { ME.col = []; ME.gx = {}; ME.gu = {}; ME.gp = {}; ME.rl = {}; ME.bc = {}; ME.cv = 6; } }
+function meLoad() { try { ME = JSON.parse(window.localStorage.getItem("hkk-me") || "{}") || {}; } catch (e) { ME = {}; } if (ME.cv !== 6) { ME.col = []; ME.gx = {}; ME.gu = {}; ME.gp = {}; ME.rl = {}; ME.bc = {}; ME.cv = 6; } try { ME.col = ME.col || []; var _a = []; Object.keys(ME.gp || {}).forEach(function (k) { _a = _a.concat(ME.gp[k] || []); }); _a = _a.concat(ME.sn || []); _a.forEach(function (q) { if (CHR[q] && ME.col.indexOf(q) < 0) ME.col.push(q); }); } catch (e) {} }
 function meSave() { try { window.localStorage.setItem("hkk-me", JSON.stringify(ME)); } catch (e) {} }
 function myName(a) { return ME.cn ? ME.cn : charName(a); }
 var TAPL = ["えへへ、くすぐったいです", "なあに？　呼びましたか", "今日も来てくれて、ありがとう", "ここにいますよ", "ちょっと照れます", "いいこいいこ、してください", "あなたのこと、見てますよ", "深呼吸、ひとつどうぞ", "今日は、いい顔をしてますね", "もう少し、このままでいたいです", "はい、ここにいますよ", "つんつん、くすぐったいです", "今日もおつかれさまです", "がんばってるところ、ちゃんと見てますよ", "ひと休みしても、だいじょうぶです", "今日のあなた、けっこういい感じです", "お水、飲みましたか？", "肩の力、ぬいてくださいね", "ふふ、また来てくれたんですね", "深呼吸しましょう　すー、はー", "あなたのペースで、だいじょうぶです", "小さな一歩も、ちゃんと一歩です", "いまの気持ち、そのままで大丈夫", "わたしはいつでも、あなたの味方です", "おやつの時間にしませんか", "笑ってる顔、すきです", "今日は、いいことありましたか？", "うまくいかない日も、味方です", "がんばりすぎないでくださいね", "あなたがいてくれて、うれしいです", "ちょっとだけ、空を見てみませんか", "ぜんぶ、ひとりで抱えなくていいんですよ", "きょうも生きてて、えらいです", "わたしのこと、ほめてもいいですよ", "今日の運、ちょっと上向きな予感です", "ねむいときは、ねむっていいんです", "あなたの「好き」は、宝ものです", "遠回りも、ちゃんと道のうちです", "できたことを、ひとつ数えてみましょう", "ここまで来たのが、もうすごいんです", "よしよし、ぽんぽん", "あったかい飲み物でも、どうですか", "気づいたら、ちゃんと進んでますよ", "あなたの今日に、そっと拍手です", "なにも言わなくても、そばにいますよ", "いまの顔、やさしいですね", "今日はゆっくりでいいですよ", "靴ひも、むすびなおしましょうか", "いい香りのするものを、ひとつ探してみて", "あなたが笑うと、わたしもうれしいです", "ちょっと伸びをしてみましょう", "急がなくても、間に合いますよ", "今日のごほうび、なににしますか", "だれかに「ありがとう」を、ひとつどうぞ", "わたし、額縁のなかから応援してます", "きれいな額縁でしょう？　えへん", "ちょっと照れちゃいます", "もっと、つついてもいいですよ", "まぶしいですか？　額縁がピカピカなので", "いつでも、ここに戻ってきていいですよ"];
@@ -4563,7 +4563,7 @@ function tenGo(a) {
 }
 document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-gxten]") : null; if (!b) return; var a = GX_CUR; if (!a) { try { a = GX_CUR = analyze(ME.A); } catch (er) {} } if (a) tenGo(a); });
 /* ===== ダブり融合：同じキャラが出たら2枚を融合して、ガチャ券+1（元の1枚は残る）===== */
-function fuseCheck(n) { ME.sn = ME.sn || []; var dup = ME.sn.indexOf(n) >= 0 || (ME.col || []).indexOf(n) >= 0; if (ME.sn.indexOf(n) < 0) ME.sn.push(n); if (dup) ME.fz = (ME.fz || 0) + 1; return dup; }
+function fuseCheck(n) { ME.sn = ME.sn || []; var dup = ME.sn.indexOf(n) >= 0 || (ME.col || []).indexOf(n) >= 0; if (ME.sn.indexOf(n) < 0) ME.sn.push(n); ME.col = ME.col || []; if (ME.col.indexOf(n) < 0) ME.col.push(n); if (dup) ME.fz = (ME.fz || 0) + 1; return dup; }
 function fuseShow(n, done) {
   var c = CHR[n], r = c.r || 0, ov = xEl("div", "gxov fuov", '<div class="fubox"><p class="fut">ダブりが出た！</p><div class="fust"><img class="fa" alt="" src="' + c.s + '"><img class="fb" alt="" src="' + c.s + '"><div class="ffl"></div></div><p class="fum">2枚を<b>融合</b>します…</p><p class="fuf"></p><button type="button" class="btn gold fuok" data-fuok="1" style="visibility:hidden">つづける</button></div>');
   document.body.appendChild(ov); var closed = false; function fin() { if (closed) return; closed = true; ov.remove(); if (done) done(); }
