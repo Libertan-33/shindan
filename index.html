@@ -5509,7 +5509,7 @@ function addMyRes() {
     var b2 = xEl("button", "btn ghost redo", "🔄 もう一度、診断する"); b2.type = "button"; b2.dataset.redo = "1";
     var first = host.querySelector(".todayact") || host.querySelector("em"); host.insertBefore(b1, host.querySelector(".molink") || first); host.insertBefore(xEl("div", "tkwrap", tkCard()), b1); host.insertBefore(xEl("div", "duocard", duoCard()), host.querySelector(".tkwrap")); try { host.querySelectorAll(".zkcard").forEach(function (x) { x.remove(); }); var zb = xEl("button", "zkcard", zkCardHTML()); zb.type = "button"; zb.setAttribute("data-zk", "1"); host.insertBefore(zb, host.querySelector(".tkwrap")); } catch (er) {} try { host.querySelectorAll(".invcard").forEach(function (x) { x.remove(); }); host.insertBefore(xEl("div", "invcard", invCardHTML()), host.querySelector(".tkwrap")); } catch (er) {} try { host.querySelectorAll(".ibcard").forEach(function (x) { x.remove(); }); if (ibOn()) { var zl = host.querySelector(".link[data-zk]"); host.insertBefore(xEl("div", "ibcard", ibCard()), zl ? zl.nextSibling : null); } } catch (er) {}
     var z = host.querySelector(".link[data-zk]"); host.insertBefore(b2, z);
-    var b3 = xEl("button", "btn ghost mesave", "🔗 キャラを保存するリンクをコピー<small>キャラも図鑑も、いっしょに保存されます　別のスマホでも復元できます</small>"); b3.type = "button"; b3.dataset.mesave = "1"; host.insertBefore(b3, z);
+    var b3 = xEl("button", "btn ghost mesave", "🔗 キャラを保存するリンクをコピー<small>スマホの設定や機種変更で、キャラが消えることがあります　このリンクがあれば、キャラも図鑑も復元できます</small>"); b3.type = "button"; b3.dataset.mesave = "1"; host.insertBefore(b3, z);
   } catch (e) {}
 }
 function meUrl() {
@@ -6059,7 +6059,7 @@ function fzRender() {
       '<div class="fzb"><div class="fzc"><img src="' + c.s + '" alt="" draggable="false"><small><span class="ur">UR</span>' + esc(c.n) + '</small></div>' +
       '<div class="fzm" data-fzn="1" role="button" tabindex="0" aria-label="タップで次の吹き出し"><div class="fzp" id="fzp">' + fzPage(D, p) + '</div><span class="fzn">タップで次 ▶</span></div></div>' +
       '<div class="fzd" id="fzd"><i class="' + (p === 0 ? "on" : "") + '"></i><i class="' + (p === 1 ? "on" : "") + '"></i><i class="' + (p === 2 ? "on" : "") + '"></i></div>' +
-      '<p class="fzf">' + (D.mine ? (n > 1 ? "🔥 いま <b>" + n + "日目</b>　" : "") + "<span class=\"nw\">運勢は毎朝かわります</span><br><span class=\"nw\">今月の運勢グラフは</span><br><span class=\"nw\">ENTERを押したら見られるよ</span>" : "<span class=\"nw\">これは見本（サンプル）です</span><br><span class=\"nw\">診断が終わると、次の日からは</span><br><span class=\"nw\">あなた専用の運勢が、ここに</span><br><span class=\"nw\">毎朝URキャラから届きます</span>") + "</p>" +
+      '<p class="fzf">' + (D.mine ? (n > 1 ? "🔥 いま <b>" + n + "日目</b>　" : "") + "<span class=\"nw\">運勢は毎朝かわります</span><br><span class=\"nw fzem\">今月の運勢グラフは</span><br><span class=\"nw\">ENTERを押したら見られるよ</span>" : "<span class=\"nw\">これは見本（サンプル）です</span><br><span class=\"nw\">診断が終わると、次の日からは</span><br><span class=\"nw\">あなた専用の運勢が、ここに</span><br><span class=\"nw\">毎朝URキャラから届きます</span>") + "</p>" +
       (D.mine ? "" : '<button type="button" class="fzbtn" data-stage="intro">✨ あなた専用の運勢を診る（無料）</button>') + "</div>";
     window.FZ_D = D;
   } catch (e) {}
@@ -6089,7 +6089,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     function upd() {
       var h = "";
       if (inLine) h = '<b>⚠ LINEの中で開いています</b><span>この画面だと、キャラや診断結果が消えやすいです<br>下のボタンから、ふだんのブラウザで開いてください</span><a class="btn gold" href="' + SHARE_URL + '?openExternalBrowser=1">ブラウザで開く</a>';
-      else if (ME && ME.A && ME.A.date && (!ME.bk || Date.now() - ME.bk > 14 * 864e5) && (ME.days || []).length >= 2) h = '<b>💾 キャラのバックアップをしておこう</b><span>スマホの設定や機種変更で、キャラが消えることがあります<br>「保存するリンク」をコピーしておくと、いつでも復元できます</span><button type="button" class="btn gold" data-mesave="1">🔗 保存リンクをコピー</button>';
+      else if (false && ME && ME.A && ME.A.date && (!ME.bk || Date.now() - ME.bk > 14 * 864e5) && (ME.days || []).length >= 2) h = '<b>💾 キャラのバックアップをしておこう</b><span>スマホの設定や機種変更で、キャラが消えることがあります<br>「保存するリンク」をコピーしておくと、いつでも復元できます</span><button type="button" class="btn gold" data-mesave="1">🔗 保存リンクをコピー</button>';
       if (!h && /iPhone|iPad|iPod/.test(ua) && !navigator.standalone && ME && ME.A && ME.A.date && (ME.days || []).length >= 3 && !ME.a2) h = '<b>📲 ホーム画面に追加すると、消えにくくなります</b><span>Safariの下の「共有」ボタン → 「ホーム画面に追加」<br>アプリのように、すぐ開けるようになります</span><button type="button" class="btn gold" data-a2="1">わかった</button>';
       bar.innerHTML = h ? h + '<button type="button" class="sbx" aria-label="とじる" style="position:absolute;top:4px;right:8px;border:0;background:none;font-size:20px;color:#5c4510">×</button>' : ""; bar.hidden = !h || bar._x;
     }
@@ -7221,6 +7221,7 @@ function topOrder() {
 try { var hl = $("hello"); if (hl) new MutationObserver(function () { topOrder(); }).observe(hl, { childList: true }); } catch (e) {}
 var topMode0 = topMode; topMode = function () { topMode0(); topOrder(); };
 topMode(); window.setTimeout(topMode, 0);
+try { document.addEventListener("touchstart", function () {}, { passive: true }); } catch (e) {}
 </script>
 
 
@@ -7363,5 +7364,14 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 </style>
 <style id="patch-fzttl">
 .fzttl{margin:6px 0 14px;text-align:center;font-family:"Zen Maru Gothic","Mochiy Pop One",sans-serif;font-weight:900;font-size:clamp(26px,8vw,34px);line-height:1.35;color:#fff3c9;letter-spacing:.04em;-webkit-text-stroke:6px #4a2f12;paint-order:stroke fill;text-shadow:0 3px 8px rgba(40,20,0,.45)}
+</style>
+<style id="patch-press">
+.fzem{font-size:1.18em;font-weight:900;color:#ffe08a;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.fzf .fzem+br+.nw{font-size:1.05em;font-weight:800}
+/* 押したら、しっかり凹む */
+.btn,.enter-btn,.gb,.dband,.dpnxb,.dcb,.fzbtn,.sbtn,.molink,.zkcard,.rmbtn,.myres,.myres2,.pn,.dpbtn,.topenter,.nextbar button,button.link,.fzm{transition:transform .07s ease,filter .07s ease,box-shadow .07s ease}
+.btn:active,.enter-btn:active,.gb:active,.dband:active,.dpnxb:active,.dcb:active,.fzbtn:active,.sbtn:active,.molink:active,.zkcard:active,.rmbtn:active,.myres:active,.myres2:active,.pn:active,.dpbtn:active,.topenter:active,.nextbar button:active,button.link:active{
+  transform:translateY(5px) scale(.955)!important;filter:brightness(.78) saturate(1.1)!important;box-shadow:inset 0 4px 10px rgba(0,0,0,.45)!important}
+.btn.next:not([data-page="self:deep"]):active,.btn.myres:active,.btn.myres2:active,.btn.main:active,.enter-btn:active,.topenter:active,.dpnxb:active,.dband:active,.btn.next[data-page="self:deep"]:active{box-shadow:none!important;filter:brightness(.72) drop-shadow(0 1px 2px rgba(0,0,0,.5))!important}
 </style>
 </body></html>
