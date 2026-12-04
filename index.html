@@ -6495,10 +6495,10 @@ function dpPM(a, y, m) {
   return r(dpPY(a, y) + m);
 }
 function dpBasisL(n) {
-  return '<div class="dpsub dpbasis"><h4>この章の根拠</h4>' + dpxP("あなたが入力した生年月日やMBTIなどから、このサイトの" + n + "つの診断の結果を出しています⏎各診断の文章を読み、「強み」「弱み」のテーマに分けてあります⏎複数の診断に重なって出たテーマほど、上に来ます⏎統計調査ではなく、診断どうしの重なりを数えた結果です⏎") + '</div>';
+  return '<div class="dpsub dpbasis"><h4>この章の根拠</h4>' + dpxP("あなたが入力した生年月日やMBTIなどから、このサイトの" + n + "つの診断の結果を出しています⏎各診断の文章を「強み」「弱み」のテーマに分け、複数の診断に重なって出たものほど、上に載せています⏎") + '</div>';
 }
 function dpBasis5() {
-  return '<div class="dpsub dpbasis"><h4>この地図の根拠</h4>' + dpxP("材料は、あなたが入力した生年月日だけです⏎「個人年数」は、誕生月と誕生日と今年の西暦を足して、一桁になるまで足したものです（数秘術の計算）⏎月の数は、その年の個人年数に月を足して、また一桁にしています⏎いまの大きな周期は、インド占星術の「ダシャー」で、出生時の月の位置から計算しています⏎") + dpxP("1〜9それぞれの意味は、数秘術の伝統的な解釈をもとに、このサイトの言葉にしたものです⏎統計調査や、科学的に確かめられた予測ではありません⏎同じ数の人が、同じ一年を過ごす証拠はありません⏎だから、当たる・外れるではなく、「今年をどう使うか」を考える材料としてお使いください⏎") + '</div>';
+  return '<div class="dpsub dpbasis"><h4>この地図の根拠</h4>' + dpxP("数秘術の視点では、生年月日から「個人年数」が出ます⏎誕生月と誕生日と今年の西暦を足して、一桁になるまで足した数です⏎1〜9それぞれに、その年のテーマがあるとされています⏎") + dpxP("月ごとの流れは、個人年数にその月を足して、また一桁にした「月の数」で読みます⏎") + dpxP("いまの大きな周期は、インド占星術の視点です⏎出生時の月の位置から「ダシャー」という周期を計算して、いま、どの星の時期かを見ています⏎") + '</div>';
 }
 function dpBasisL_dummy() {}
 function dpC6(a) {
@@ -6518,7 +6518,7 @@ function dpC6(a) {
   s += '<div class="dpsub lk dpsec"><h4>③ これからの⏎12か月の地図</h4></div>';
   s += '<div class="dpsub lk"><h4>この12か月の、ざっくり配分</h4>' + dpxP("攻めどき：" + (go.join("・") || "なし") + "⏎整えどき：" + (keep.join("・") || "なし") + "⏎休みどき：" + (rest.join("・") || "なし") + "⏎") + dpxP("攻めどきには、始める・伝える・動く⏎整えどきには、片づける・頼る・守る⏎休みどきには、考える・手放す・休むを、当ててください⏎") + '</div>';
   var EN = { 1: [4, "go"], 2: [2, "kp"], 3: [4, "go"], 4: [3, "kp"], 5: [5, "go"], 6: [3, "kp"], 7: [1, "rs"], 8: [5, "go"], 9: [2, "rs"] };
-  s += '<div class="dpsub lk"><h4>12か月の、勢いグラフ</h4><div class="dpbars">' + ms.map(function (x) { var e = EN[x.n]; return '<div class="dpbar"><i class="' + e[1] + '" style="height:' + (e[0] * 17 + 6) + 'px"></i><b>' + x.m + '</b><small>' + x.n + '</small></div>'; }).join("") + '</div><p class="dpleg"><span class="go">攻めどき</span><span class="kp">整えどき</span><span class="rs">休みどき</span></p>' + dpxP("棒が高いほど、動くのに向く月です⏎棒の下の小さな数字は、その月の「月の数」です⏎") + '</div>';
+  s += '<div class="dpsub lk"><h4>12か月の、勢いグラフ</h4><div class="dpbars">' + ms.map(function (x) { var e = EN[x.n]; return '<div class="dpbar"><i class="' + e[1] + '" style="height:' + (e[0] * 17 + 6) + 'px"><u>' + ({ go: "攻", kp: "整", rs: "休" })[e[1]] + '</u></i><b>' + x.m + '</b><small>' + x.n + '</small></div>'; }).join("") + '</div><p class="dpleg" aria-label="攻めどき・整えどき・休みどき"><span class="go" data-t="攻めどき"></span><span class="kp" data-t="整えどき"></span><span class="rs" data-t="休みどき"></span></p>' + dpxP("棒が高いほど、動くのに向く月です⏎棒の下の小さな数字は、その月の「月の数」です⏎") + '</div>';
   var li = function (m) { return '<ul class="dpev">' + ms.map(function (x) { var d = DPM[x.n]; return '<li><b>' + x.y + '年' + x.m + '月　' + d[0] + '</b><span>' + esc((m ? d[2] : d[1]).replace(/⏎/g, "")) + '</span></li>'; }).join("") + '</ul>'; };
   s += '<div class="dpsub lk"><h4>月ごとの、使い方</h4>' + mm(li) + '</div>';
   var cur = null; try { cur = curDash(a); } catch (e) {}
@@ -7297,5 +7297,21 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 .btn.next[data-page="self:deep"],.dpnxb,.dpbtn.big.gold{padding:36px 13% 38px!important;min-height:104px;text-align:center;box-sizing:border-box;line-height:1.5}
 .dband{padding:36px 13% 38px!important;min-height:112px}
 .btn.next:not([data-page="self:deep"]) small,.dpnxb .nxt,.btn.next[data-page="self:deep"] small{font-size:11.5px;line-height:1.5}
+</style>
+<style id="patch-v4">
+.dpbar i{position:relative}
+.dpbar i u{position:absolute;top:3px;left:0;right:0;text-align:center;text-decoration:none;font-size:11px;font-weight:800;color:#fff8e6;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.dpleg{gap:8px;flex-wrap:wrap}
+.dpleg span{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff8e6;text-shadow:0 1px 2px rgba(0,0,0,.5);background:linear-gradient(#e0902f,#a84f14)}
+.dpleg .kp{background:linear-gradient(#a99a3c,#6f6720)}
+.dpleg .rs{background:linear-gradient(#7d6aa8,#4a3a78)}
+.dpleg span::before{display:none}
+.nextbar > .btn.next{min-height:72px!important;padding:20px 12% 22px!important}
+.topfab{bottom:calc(env(safe-area-inset-bottom,0px) + 126px)!important}
+</style>
+<style id="patch-v5">
+.dpleg{font-size:12px!important;line-height:1}
+.dpleg span::after{content:attr(data-t);font-size:12.5px;line-height:1.2}
+.dpleg span{padding:6px 14px!important}
 </style>
 </body></html>
