@@ -7205,7 +7205,7 @@ document.addEventListener("click", function (e) {
   var T = e.target && e.target.closest ? e.target.closest("[data-topenter]") : null; if (!T) return;
   window.__topIn = true; topMode(); try { window.scrollTo(0, 0); } catch (er) {}
 });
-var TOP_ORD = [".myres", ".molink", ".duocard", ".zkcard", ".invcard", ".mesave", ".rmbtn", ".redo", ".ibcard"], TOP_BUSY = false;
+var TOP_ORD = [".myres", ".molink", ".duocard", ".invcard", ".zkcard", ".mesave", ".rmbtn", ".redo", ".ibcard"], TOP_BUSY = false;
 function topOrder() {
   if (TOP_BUSY) return; var h = $("hello"); if (!h) return;
   try {
