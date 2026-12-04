@@ -6443,16 +6443,52 @@ function dpC4(a) {
   return dpCh(4, "仕事・お金・恋愛の<wbr>深掘り", "強みと落とし穴が、三つの場面で、どう出るか", s);
 }
 /* 第5章 */
+var DP6A_K = ["似た者どうしで、悪いクセまで映し合います⏎直す人がいないまま、ふたりで同じ所につまずきがちです⏎", "近いぶん、「分かり合えている」と思い込みがちです⏎実は、前提がずれたまま進んでいることがあります⏎", "刺激し合えますが、助けを求めないと、競争になります⏎協力するつもりで、張り合っていませんか⏎", "いちばん衝突しやすい角度です⏎引かない者どうしになると、長引きます⏎", "楽すぎて、成長が止まりやすい角度です⏎居心地のよさに甘えて、感謝を省かないでください⏎", "ズレに気づかないまま、不満が溜まりやすい角度です⏎小さな違和感のうちに、口に出してください⏎", "惹かれ合うぶん、相手に責任を押しつけやすい関係です⏎自分の足りない所を、相手のせいにしていませんか⏎"];
+var DP6N_G = { good: "お互いの流れが合い、無理なく並んで進める数です⏎", same: "同じ数どうしで、考え方や弱点まで似ています⏎", mid: "近づきすぎず、離れすぎない、ふつうの距離の数です⏎", tough: "ペースや大切にしたいことが、ずれやすい数です⏎" };
+var DP6N_K = { good: "相性がいいぶん、甘えて、手を抜きやすくなります⏎「分かってくれる」に頼りすぎないでください⏎", same: "同じ弱点を、ふたりして放置しがちです⏎見えていない所は、第三者の目を借りてください⏎", mid: "どちらかが動かないと、関係は静かに薄くなります⏎ふつうほど、こまめな連絡が効きます⏎", tough: "合わないのは、悪い相手だからではなく、ペースが違うからです⏎でも、ここを放置すると、本当にこじれます⏎" };
+function dpBars(arr, legend) {
+  return '<div class="dpbars">' + arr.map(function (x) { return '<div class="dpbar"><i class="' + x.c + (x.me ? " me" : "") + '" style="height:' + (Math.round((x.sc - 30) * 1.5) + 8) + 'px"><u>' + x.u + '</u></i><b>' + x.l + '</b></div>'; }).join("") + '</div><p class="dpleg"><span class="go" data-t="' + legend[0] + '"></span><span class="kp" data-t="' + legend[1] + '"></span><span class="rs" data-t="' + legend[2] + '"></span></p>';
+}
 function dpC5(a) {
-  var T = a.type, rows = [
-    ["安心できる相手", dpFlip(T, [0]), "考え方がそっくりで、言葉が少なくても通じます⏎ただ、似すぎて刺激が少なくなることもあります⏎"],
-    ["刺激をくれる相手", dpFlip(T, [1]), "見ている世界が違うので、会話に発見があります⏎ときどき話がかみ合わないのも、この組み合わせの味です⏎"],
-    ["補い合う相手", dpFlip(T, [2, 3]), "あなたの苦手な部分を、自然に担ってくれます⏎進め方は違いますが、組むと一人では出せない力になります⏎"],
-    ["すれ違いやすい相手", dpFlip(T, [1, 2]), "大事にするものが、ちょうど反対です⏎「なんで？」と思ったら、「この人はこう見えているんだ」と訳しましょう⏎"]
-  ], s = "";
-  rows.forEach(function (r) { s += dpSub(r[0] + "：" + r[1] + "（" + (MB[r[1]] ? MB[r[1]][0] : "") + "）", r[2]); });
-  var cta = '<div class="dpcta lk"><p>身近な人の生年月日とMBTIを入れると、<br>このタイプ別の話が、二人だけの話になります</p><button type="button" class="dpbtn" data-goto="duo">ふたりの相性を診る →</button></div>';
-  return dpCh(6, "ふたりの深層<br>（相性編）", "どんな相手と、どう付き合うと楽になるか", s, cta);
+  var T = a.type, s = "", n = (a.nm ? a.nm : ""), lb = a.lb, si = a.si;
+  var mm = function (f) { return '<div class="mg">' + f(0) + '</div><div class="mk">' + f(1) + '</div>'; };
+  var gold = GOLD[T] || dpFlip(T, [0, 1, 2, 3]);
+  var hasN = !!(lb && GOOD[lb] && NU[lb]), hasS = (typeof si === "number" && SG[si]);
+  s += dpHero(["黄金ペアは「" + gold + "」⏎数と星座の相性も、見てみましょう", "相性がいい相手は、⏎ラクな相手とは限りません"], ["相性がいい＝ラク、⏎と思い込まないでください", "ぶつかる相手ほど、⏎あなたのクセを映します"]);
+  s += '<div class="dpsub dpbasis"><h4>この章の根拠</h4>' + dpxP("あなたの運命の数（数秘術）、太陽星座（西洋占星術）、MBTIのタイプから読んでいます⏎数の相性は、数秘術の相性表をもとにしています⏎星座の相性は、星座どうしの角度（同じ・60度・90度・120度・180度など）を見る、西洋占星術の見方です⏎MBTIは、4つの軸が同じか違うかで見ています⏎") + '</div>';
+  if (hasN) {
+    var rn = [], k, r;
+    for (k = 1; k <= 9; k++) { r = rel(lb, k); rn.push({ k: k, r: r, sc: RSC[r], c: r === "good" ? "go" : r === "tough" ? "rs" : "kp", u: r === "good" ? "◎" : r === "tough" ? "△" : r === "same" ? "同" : "○", l: k, me: k === lb }); }
+    var gl = rn.filter(function (x) { return x.r === "good"; }).map(function (x) { return x.k; }), tl = rn.filter(function (x) { return x.r === "tough"; }).map(function (x) { return x.k; });
+    s += '<div class="dpsub lk dpsec"><h4>① 運命の数「' + lb + '」⏎（' + esc(NU[lb][0]) + '）から見た相性</h4></div>';
+    s += '<div class="dpsub lk"><h4>数ごとの、相性グラフ</h4>' + dpBars(rn, ["好相性", "ふつう", "ぶつかりやすい"]) + dpxP("枠で囲んだ棒が、あなた自身の数です⏎") + '</div>';
+    s += '<div class="dpsub lk"><h4>数でみる、あなたの相手</h4>' + mm(function (m) {
+      return dpxP((m ? "ぶつかりやすい数：" + (tl.length ? tl.join("・") : "なし") + "⏎" + DP6N_K.tough : "好相性の数：" + gl.join("・") + "⏎" + DP6N_G.good) + (m ? "好相性の数（" + gl.join("・") + "）でも：" + DP6N_K.good : "ぶつかりやすい数は、" + (tl.length ? tl.join("・") : "ありません") + "⏎" + DP6N_G.tough));
+    }) + '</div>';
+  }
+  if (hasS) {
+    var rs = [], aspList = {}, j, d;
+    for (j = 0; j < 12; j++) { d = aspOf(si, j); rs.push({ sc: ASC[d], c: ASC[d] >= 80 ? "go" : ASC[d] >= 60 ? "kp" : "rs", u: ASC[d] >= 80 ? "◎" : ASC[d] >= 60 ? "○" : "△", l: SG[j][0], me: j === si }); (aspList[d] = aspList[d] || []).push(SG[j][1]); }
+    s += '<div class="dpsub lk dpsec"><h4>② 太陽星座「' + esc(SG[si][1]) + '」⏎から見た相性</h4></div>';
+    s += '<div class="dpsub lk"><h4>星座ごとの、相性グラフ</h4>' + dpBars(rs, ["好相性", "ふつう", "ぶつかりやすい"]) + dpxP("枠で囲んだ棒が、あなた自身の星座です⏎") + '</div>';
+    var order = [4, 6, 2, 0, 1, 5, 3];
+    var li = function (m) { return '<ul class="dpev">' + order.filter(function (dd) { return aspList[dd]; }).map(function (dd) { return '<li><b>' + esc(ASP[dd][0]) + '　' + esc(aspList[dd].join("・")) + '</b><span>' + esc((m ? DP6A_K[dd] : ASP[dd][1]).replace(/⏎/g, "")) + '</span></li>'; }).join("") + '</ul>'; };
+    s += '<div class="dpsub lk"><h4>星座の角度ごとの、付き合い方</h4>' + mm(li) + '</div>';
+  }
+  s += '<div class="dpsub lk dpsec"><h4>③ 思考の型「' + esc(T) + '」⏎から見た、相手のタイプ</h4></div>';
+  var rows = [
+    ["黄金ペア", gold, "足りない部分を、お互いが自然に埋め合える、定番の好相性です⏎", "埋めてもらうことに慣れすぎると、相手だけが疲れます⏎補ってもらった分は、言葉で返してください⏎"],
+    ["安心できる相手", dpFlip(T, [0]), "考え方がそっくりで、言葉が少なくても通じます⏎ただ、似すぎて刺激が少なくなることもあります⏎", "安心すぎて、成長も会話も止まりがちです⏎刺激は、自分から作らないと、居心地のいい停滞になります⏎"],
+    ["刺激をくれる相手", dpFlip(T, [1]), "見ている世界が違うので、会話に発見があります⏎ときどき話がかみ合わないのも、この組み合わせの味です⏎", "刺激に惹かれて、疲れる関係にもなりがちです⏎「面白い」と「ラク」は、別物です⏎"],
+    ["補い合う相手", dpFlip(T, [2, 3]), "あなたの苦手な部分を、自然に担ってくれます⏎進め方は違いますが、組むと一人では出せない力になります⏎", "任せっきりになると、相手が消耗します⏎補ってくれる人に、感謝を省かないでください⏎"],
+    ["すれ違いやすい相手", dpFlip(T, [1, 2]), "大事にするものが、ちょうど反対です⏎「なんで？」と思ったら、「この人はこう見えているんだ」と訳しましょう⏎", "相手を変えようとして、こじれるのが典型です⏎直すより、訳して受け取るほうが、早いです⏎"]
+  ];
+  rows.forEach(function (r) {
+    s += '<div class="dpsub lk"><h4>' + esc(r[0]) + '：' + esc(r[1]) + '（' + esc(MB[r[1]] ? MB[r[1]][0] : "") + '）</h4>' + mm(function (m) { return dpxP(m ? r[3] : r[2]); }) + '</div>';
+  });
+  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (n ? esc(n) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、相手の名前も生年月日もない、あなた側だけから見た目安です⏎ふたりの本当の相性は、相手の生年月日とMBTIを入れると、二人だけの話になります⏎相性が悪くても、うまくいく関係はたくさんあります⏎") + '</div>';
+  var cta = '<div class="dpcta lk"><p>身近な人の生年月日とMBTIを入れると、<br>この章の話が、二人だけの話になります</p><button type="button" class="dpbtn" data-goto="duo">ふたりの相性を診る →</button></div>';
+  return dpCh(6, "ふたりの深層<br>（相性編）", "数・星座・性格タイプから見た、あなたの相手", s, cta);
 }
 /* 第6章 */
 function dpPY(a, y) {
@@ -7373,5 +7409,9 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 .btn:active,.enter-btn:active,.gb:active,.dband:active,.dpnxb:active,.dcb:active,.fzbtn:active,.sbtn:active,.molink:active,.zkcard:active,.rmbtn:active,.myres:active,.myres2:active,.pn:active,.dpbtn:active,.topenter:active,.nextbar button:active,button.link:active{
   transform:translateY(5px) scale(.955)!important;filter:brightness(.78) saturate(1.1)!important;box-shadow:inset 0 4px 10px rgba(0,0,0,.45)!important}
 .btn.next:not([data-page="self:deep"]):active,.btn.myres:active,.btn.myres2:active,.btn.main:active,.enter-btn:active,.topenter:active,.dpnxb:active,.dband:active,.btn.next[data-page="self:deep"]:active{box-shadow:none!important;filter:brightness(.72) drop-shadow(0 1px 2px rgba(0,0,0,.5))!important}
+</style>
+<style id="patch-v6">
+.dpbar i.me{outline:2px solid #3a1f06;outline-offset:1px}
+.dpbars{margin-bottom:30px}
 </style>
 </body></html>
