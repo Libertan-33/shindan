@@ -6988,12 +6988,22 @@ function dpxBuild(a, L, m) {
 function dpxMaterials(L) {
   return '<div class="dpsub"><h4>この章で使った、あなたの材料</h4><ul class="dpev dpmat">' + L.map(function (s) { return '<li><b>' + esc(s.label) + '</b><span>' + esc(s.light) + '</span></li>'; }).join("") + '</ul><p class="dpnt">この材料だけから読みます　入力していない情報は、使っていません</p></div>';
 }
+function dpxMat2(L, a) {
+  var n = L.length, seed = a.seed || 0, h = "";
+  var dots = function (k) { var t = "", i; for (i = 0; i < n; i++) t += i < k ? "●" : "○"; return t; };
+  var sr = dpxRank(L, "S", DPX_TH, seed).filter(function (x) { return DPS_SL[x.t]; }).slice(0, 5);
+  var wr = dpxRank(L, "W", DPX_WK, seed).filter(function (x) { return DPS_WL[x.t]; }).slice(0, 5);
+  h += '<div class="dpsub"><h4>診断ごとの、光と影</h4><ul class="dpev dpmat">' + L.filter(function (s) { return s.shadow; }).map(function (s) { return '<li><b>' + esc(s.label) + '</b><span>光：' + esc(s.light) + '<br>影：' + esc(s.shadow) + '</span></li>'; }).join("") + '</ul><p class="dpnt">同じ人でも、診断によって「光」の見え方も「影」の見え方も違います</p></div>';
+  h += '<div class="dpsub"><h4>強みの、重なり具合</h4><ul class="dpev dpmat">' + sr.map(function (x) { return '<li><b>' + esc(DPS_SL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt">●が多いほど、複数の診断に同じ強みが出ています</p></div>';
+  h += '<div class="dpsub"><h4>弱みの、重なり具合</h4><ul class="dpev dpmat">' + wr.map(function (x) { return '<li><b>' + esc(DPS_WL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt">●が多いほど、複数の診断に同じ癖が出ています⏎ひとつだけの診断に出た癖は、あくまで参考です⏎</p></div>';
+  return h;
+}
 function dpC0(a) {
   var L = dpxSystems(a), G = dpxBuild(a, L, "g"), K = dpxBuild(a, L, "k");
   var mode = ME.dpm === "k" ? "k" : "g";
   var sw = '<div class="dpmodes" role="group" aria-label="読み方"><button type="button" data-dpm="g" aria-pressed="' + (mode === "g") + '">🍯 甘口</button><button type="button" data-dpm="k" aria-pressed="' + (mode === "k") + '">🌶 辛口</button></div><p class="dpnt">同じ診断結果を、見る角度だけ変えています　どちらでも読めます</p>';
   var veil = '<div class="dpveil"><p>この先は、ぼかしの向こうです<br>ボタンを押すと、全部読めます</p><button type="button" class="dpbtn big gold" data-dpv="1">この先を見る（有料）</button></div>';
-  var body = sw + dpxMaterials(L) + '<div class="mg">' + G.pre + '</div><div class="mk">' + K.pre + '</div>' + veil + '<div class="mg">' + G.post + '</div><div class="mk">' + K.post + '</div>';
+  var body = sw + dpxMaterials(L) + dpxMat2(L, a) + '<div class="mg">' + G.pre + '</div><div class="mk">' + K.pre + '</div>' + veil + '<div class="mg">' + G.post + '</div><div class="mk">' + K.post + '</div>';
   return dpCh(1, "全診断をつなげた<wbr>読みもの", "ばらばらに出た結果を、ひとつの物語として読みます", body);
 }
 
