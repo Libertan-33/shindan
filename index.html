@@ -6563,7 +6563,7 @@ function dpBasisL(n) {
   return '<div class="dpsub dpbasis"><h4>この章の根拠</h4>' + dpxP("あなたが入力した生年月日やMBTIなどから、このサイトの" + n + "つの診断の結果を出しています⏎各診断の文章を「強み」「弱み」のテーマに分け、複数の診断に重なって出たものほど、上に載せています⏎") + '</div>';
 }
 function dpBasis5() {
-  return '<div class="dpsub dpbasis"><h4>この地図の根拠</h4>' + dpxP("数秘術の視点では、生年月日から「個人年数」が出ます⏎誕生月と誕生日と今年の西暦を足して、一桁になるまで足した数です⏎1〜9それぞれに、その年のテーマがあるとされています⏎") + dpxP("月ごとの流れは、個人年数にその月を足して、また一桁にした「月の数」で読みます⏎") + dpxP("いまの大きな周期は、インド占星術の視点です⏎出生時の月の位置から「ダシャー」という周期を計算して、いま、どの星の時期かを見ています⏎") + '</div>';
+  return '<div class="dpsub dpbasis"><h4>この地図の根拠</h4>' + dpxP("数秘術の視点では、生年月日から「個人年数」が出ます⏎誕生月と誕生日と、その年の西暦を足して、一桁になるまで足した数です⏎1〜9それぞれに、その年のテーマがあるとされています⏎") + dpxP("月ごとの流れは、個人年数にその月を足して、また一桁にした「月の数」で読みます⏎") + dpxP("いまの大きな周期は、インド占星術の視点です⏎出生時の月の位置から「ダシャー」という周期を計算して、いま、どの星の時期かを見ています⏎") + '</div>';
 }
 function dpBasisL_dummy() {}
 var DP6W = {
@@ -6581,21 +6581,23 @@ function dpC6(a) {
   var now = new Date(), y = now.getFullYear(), s = "";
   var mm = function (f) { return '<div class="mg">' + f(0) + '</div><div class="mk">' + f(1) + '</div>'; };
   var n0 = dpPY(a, y), n1 = dpPY(a, y + 1), r0 = DP6[n0], r1 = DP6[n1];
-  s += dpHero(["今年は「" + r0[0] + "」⏎来年は「" + r1[0] + "」です", "月ごとの流れまで、⏎この章で確かめられます"], ["今年は「" + r0[0] + "」⏎来年は「" + r1[0] + "」です", "流れに任せるだけの人と、⏎使う人で、一年の差が出ます"]);
+  var FROM = 2027, yh = y < FROM ? "来年は「" + r1[0] + "」です⏎" : "今年は「" + r0[0] + "」⏎来年は「" + r1[0] + "」です";
+  s += dpHero([yh, "月ごとの流れまで、⏎この章で確かめられます"], [yh, "流れに任せるだけの人と、⏎使う人で、一年の差が出ます"]);
   s += dpBasis5() + '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、生年月日から出る「個人年」の数と、いまの大きな周期から、⏎これからの一年の流れを読みます⏎当たる・外れるより、「どう使うか」の材料としてお読みください⏎") + '</div>';
-  [[y, n0, r0, "① 今年（" + y + "年）⏎"], [y + 1, n1, r1, "② 来年（" + (y + 1) + "年）⏎"]].forEach(function (q) {
-    var r = q[2];
+  [[y, n0, r0, "今年（" + y + "年）⏎"], [y + 1, n1, r1, "来年（" + (y + 1) + "年）⏎"]].filter(function (q) { return q[0] >= FROM; }).forEach(function (q, qi) {
+    var r = q[2]; q[3] = ["①", "②"][qi] + " " + q[3];
     s += '<div class="dpsub lk dpsec"><h4>' + q[3] + '「' + r[0] + '」</h4></div>';
     s += '<div class="dpsub lk"><h4>この年の流れ</h4>' + mm(function (m) { return dpxP(m ? DP6K[q[1]] : r[1] + "⏎" + r[2] + "⏎" + r[3] + "⏎"); }) + '</div>';
   });
   s += '<div class="dpsub lk dpsec"><h4>場面別：⏎仕事・お金・人づきあい</h4></div>';
-  [[y, n0], [y + 1, n1]].forEach(function (q) {
+  [[y, n0], [y + 1, n1]].filter(function (q) { return q[0] >= FROM; }).forEach(function (q) {
     var W = DP6W[q[1]]; if (!W) return;
     s += '<div class="dpsub lk"><h4>数秘術の視点では：⏎' + q[0] + '年（個人年' + q[1] + '）</h4></div>';
     s += dpSub("仕事", W[0]) + dpSub("お金", W[1]) + dpSub("人づきあい・恋愛", W[2]);
   });
   /* ③ これからの12か月 */
   var ms = [], i, yy = y, mo = now.getMonth() + 1, go = [], keep = [], rest = [];
+  if (yy < FROM) { yy = FROM; mo = 1; }
   for (i = 0; i < 12; i++) { var pm = dpPM(a, yy, mo); ms.push({ y: yy, m: mo, n: pm }); (({1: go, 3: go, 5: go, 8: go, 2: keep, 4: keep, 6: keep, 7: rest, 9: rest })[pm]).push(mo + "月"); mo++; if (mo > 12) { mo = 1; yy++; } }
   s += '<div class="dpsub lk dpsec"><h4>③ これからの⏎12か月の地図</h4></div>';
   s += '<div class="dpsub lk"><h4>この12か月の、ざっくり配分</h4>' + dpxP("攻めどき：" + (go.join("・") || "なし") + "⏎整えどき：" + (keep.join("・") || "なし") + "⏎休みどき：" + (rest.join("・") || "なし") + "⏎") + dpxP("攻めどきには、始める・伝える・動く⏎整えどきには、片づける・頼る・守る⏎休みどきには、考える・手放す・休むを、当ててください⏎") + '</div>';
@@ -6610,7 +6612,7 @@ function dpC6(a) {
     s += '<div class="dpsub lk"><h4>テーマは「' + esc(p[2]) + '」（あと約' + yrs + '年）</h4>' + mm(function (m) { return dpxP(m ? "影の出方は、「" + p[4] + "」です⏎使い方：" + p[5] : "光の出方は、「" + p[3] + "」です⏎この時期は、その流れに、素直に乗ってみてください⏎"); }) + '</div>';
   }
   s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、生年月日から出した「流れの目安」であって、⏎未来を決めるものではありません⏎大きな決断の前や、つらさが続くときは、身近な人や専門の窓口にも相談してください⏎") + '</div>';
-  return dpCh(5, "この先1年の<wbr>地図", "今年と来年のテーマ、そして月ごとの流れ", s);
+  return dpCh(5, "この先1年の<wbr>地図", "年ごとのテーマと、月ごとの流れ", s);
 }
 function dpC8(a) {
   var parts = [["数秘マップ", "nmap"], ["数の詳しい読み", "number"], ["月の詳しい読み", "jyotish"], ["あなたの「あるある」", "aruaru"]], s = "";
