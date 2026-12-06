@@ -1419,7 +1419,7 @@ body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
     <p class="credit">くりえいてぃっど ばぁい りばたん</p>
     <p class="catch"><span class="kw">「なんで私こうなの？」</span>の答えが、<br>全ての診断を通して、<span class="em">自分の輪郭</span>が<br>はっきりしていく</p>
     <div id="fortune"></div>
-    <div class="topenterw"><span class="entbtn"><span class="climb" aria-hidden="true"></span><button type="button" class="btn main topenter" data-topenter="1">ENTER<small>タップして、入る</small></button></span></div>
+    <div class="topenterw"><span class="entbtn"><img class="entmas" src="deep/mas/laugh.webp" alt="" aria-hidden="true" draggable="false"><button type="button" class="btn main topenter" data-topenter="1">ENTER<small>タップして、入る</small></button></span></div>
     <div id="invite"></div>
     <div class="hello" id="hello" hidden></div>
     <div class="enter"><span class="entbtn"><span class="climb" id="climb" aria-hidden="true"></span><button type="button" class="enter-btn" data-stage="intro"><span class="entsm">解体されちゃいたい方はこちら</span><span class="entbig">入口</span></button></span></div>
@@ -7444,6 +7444,9 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 @keyframes wtwk{0%,100%{opacity:.15}35%{opacity:1}60%{opacity:.35}80%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.btn.next:not([data-page="self:deep"])::before,.btn.myres::before,.btn.myres2::before,.btn.main::before,.enter-btn::before,.btn.next:not([data-page="self:deep"])::after,.btn.myres::after,.btn.myres2::after,.btn.main::after,.enter-btn::after{animation:none!important}}
 .topenterw .entbtn{position:relative;display:inline-block}
-.topenterw .climb{right:4%!important;top:-50px!important}
+.topenterw .entmas{position:absolute;right:7%;bottom:calc(100% - 26px);width:104px;height:auto;z-index:3;pointer-events:none;transform-origin:50% 100%;animation:entbob 2.6s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+@keyframes entbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.topenterw .entmas{animation:none}}
+.topenterw{padding-top:64px}
 </style>
 </body></html>
