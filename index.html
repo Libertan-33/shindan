@@ -7026,8 +7026,8 @@ function dpxMat2(L, a) {
   var sr = dpxRank(L, "S", DPX_TH, seed).filter(function (x) { return DPS_SL[x.t]; }).slice(0, 5);
   var wr = dpxRank(L, "W", DPX_WK, seed).filter(function (x) { return DPS_WL[x.t]; }).slice(0, 5);
   h += '<div class="dpsub"><h4>診断ごとの、光と影</h4><ul class="dpev dpmat">' + L.filter(function (s) { return s.shadow; }).map(function (s) { return '<li><b>' + esc(s.label) + '</b><span>光：' + esc(s.light) + '<br>影：' + esc(s.shadow) + '</span></li>'; }).join("") + '</ul><p class="dpnt">同じ人でも、診断によって「光」の見え方も「影」の見え方も違います</p></div>';
-  h += '<div class="dpsub"><h4>強みの、重なり具合</h4><ul class="dpev dpmat">' + sr.map(function (x) { return '<li><b>' + esc(DPS_SL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt">●が多いほど、複数の診断に同じ強みが出ています</p></div>';
-  h += '<div class="dpsub"><h4>弱みの、重なり具合</h4><ul class="dpev dpmat">' + wr.map(function (x) { return '<li><b>' + esc(DPS_WL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt">●が多いほど、複数の診断に同じ癖が出ています⏎ひとつだけの診断に出た癖は、あくまで参考です⏎</p></div>';
+  h += '<div class="dpsub"><h4>強みの、重なり具合</h4><ul class="dpev dpmat">' + sr.map(function (x) { return '<li><b>' + esc(DPS_SL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt">●が多いほど、複数の診断に同じ強みが出ています⏎●が少なくても、診断ごとに見え方が違うだけです⏎強みが小さい、という意味ではありません⏎</p></div>';
+  h += '<div class="dpsub"><h4>弱みの、重なり具合</h4><ul class="dpev dpmat">' + wr.map(function (x) { return '<li><b>' + esc(DPS_WL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt">●が多いほど、複数の診断に同じ癖が出ています⏎ひとつだけの診断に出た癖は、あくまで参考です⏎●が少ないのは、癖が分散していて、決まった型にはまりにくい、ということでもあります⏎</p></div>';
   return h;
 }
 function dpC0(a) {
@@ -7535,6 +7535,16 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 @keyframes entbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.topenterw .entmas{animation:none}}
 .topenterw{padding-top:64px}
+/* 辛口モード：「辛口にした」と分かる演出 */
+body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 90px 6px rgba(255,48,20,.42),inset 0 0 8px 2px rgba(255,90,40,.5);animation:kbeat 3.2s ease-in-out infinite}
+@keyframes kbeat{0%,100%{opacity:.75}50%{opacity:1}}
+.dp[data-mode="k"] .dpchh h3,.dp[data-mode="k"] .dpsec h4{color:#ff6a4a!important;text-shadow:0 0 12px rgba(255,60,30,.65)!important}
+.dp[data-mode="k"] .dpsub:not(.dpsec){filter:sepia(.28) hue-rotate(-14deg) saturate(1.18) brightness(.97);border-color:rgba(200,60,30,.45)}
+.dpmodes button[data-dpm="k"][aria-pressed="true"]{background:linear-gradient(135deg,#ff5a36,#b3130a)!important;color:#fff!important;border-color:#ff9a7a!important;box-shadow:0 0 14px rgba(255,70,30,.8);animation:kshake 2.6s ease-in-out infinite}
+.dpmodes button[data-dpm="k"][aria-pressed="true"]::after{content:"モード中"}
+.dpmodes button[data-dpm="g"][aria-pressed="true"]::after{content:"モード中"}
+@keyframes kshake{0%,90%,100%{transform:none}93%{transform:translateX(-2px) rotate(-1deg)}96%{transform:translateX(2px) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){body.dpon:has(.dp[data-mode="k"])::after,.dpmodes button[data-dpm="k"][aria-pressed="true"]{animation:none}}
 /* トップ：相性タブを目立たせる／自分の診断結果ボタンを目立たせる */
 .tabs button[data-tab="duo"]{position:relative;color:#ff7ab8!important;font-weight:900;background:transparent!important;border:2px solid #ff7ab8;border-bottom-color:transparent;border-radius:14px 14px 0 0;animation:duotab 2.2s ease-in-out infinite}
 .tabs button[data-tab="duo"]::before{content:"💞 "}
