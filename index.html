@@ -6205,6 +6205,11 @@ function dpCard1(a) {
   var T = a.type, who = a.nm ? a.nm : "あなた", X = dpS2(a), sg = X.weak.map(function (c) { return DPS_SIGNS[c.t]; }).filter(Boolean), ok = X.core.map(function (c) { return DPS_OKS[c.t]; }).filter(Boolean);
   return "【" + who + "の取扱説明書】\nしんどいサイン：" + (sg.length ? sg.join("／") : DP1["s" + T.charAt(0)] + "／" + DP1["s" + T.charAt(1)]) + "\n効くこと：" + (ok.length ? ok.join("／") : DP1["c" + dpGroup(T)]) + "\nお願い：" + DP1["w" + T.charAt(2)] + "\n（ワタス解体新書）";
 }
+var DP1S = {
+  work: { T: "仕事中にしんどいときは、感情より先に「作業を小さく切る」と、動けます⏎今日やる一つだけを決めて、残りは明日に回しましょう⏎", F: "仕事中にしんどいときは、「誰かに一言こぼす」と、軽くなります⏎相談する相手がいなければ、気持ちを一行だけ書き出しましょう⏎" },
+  home: { I: "帰宅後は、予定を入れず、ひとりの時間を先に確保しましょう⏎照明を落として、音のない三十分をつくると、戻りが早いです⏎", E: "帰宅後は、ひとりで抱えず、誰かと短く話すと回復します⏎電話でも、メッセージでも構いません⏎話すだけで、気持ちが整理されます⏎" },
+  plan: { J: "人と会う予定がある日は、しんどければ「早めに帰る」を先に決めておきましょう⏎出口があると、安心して参加できます⏎", P: "人と会う予定がある日は、当日の気分で「行く・行かない」を決めて構いません⏎前日に、延期できる余白を残しておくと、楽です⏎" }
+};
 function dpC1(a) {
   var T = a.type, who = a.nm ? a.nm : "あなた", X = dpS2(a), n = X.n;
   var mm = function (f) { return '<div class="mg">' + f(0) + '</div><div class="mk">' + f(1) + '</div>'; };
@@ -6226,6 +6231,10 @@ function dpC1(a) {
   s += dpSub("やってはいけない回復法（タイプ別）", DP1.tf[T.charAt(2)] + DP1.jp[T.charAt(3)]);
   s += dpSub("ほんとうに効くこと（タイプ別）", DP1.gr[dpGroup(T)]);
   s += dpSub("まわりにお願いしておくこと（タイプ別）", DP1[T.charAt(0) === "E" ? "askE" : "askI"] + DP1[T.charAt(2) === "T" ? "askT" : "askF"]);
+  s += '<div class="dpsub lk dpsec"><h4>⑤ 場面別：⏎しんどい日のしのぎ方</h4>' + dpxP("MBTI（" + T + "）の傾向から、場面ごとの立て直し方を書きます⏎") + '</div>';
+  s += dpSub("仕事中", DP1S.work[T.charAt(2)]);
+  s += dpSub("家に帰ってから", DP1S.home[T.charAt(0)]);
+  s += dpSub("人と会う予定がある日", DP1S.plan[T.charAt(3)]);
   s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎あなたの状態を断定するものではありません⏎眠れない、食べられない、気分の落ち込みが何週間も続くときは、⏎一人で抱えず、身近な人や、医療機関・相談窓口にも相談してください⏎") + '</div>';
   var card = '<div class="dpcard lk"><b>🧾 ' + esc(who) + 'の取扱説明書</b><p>' + esc(dpCard1(a).split("\n").slice(1, 4).join("\n")).replace(/\n/g, "<br>") + '</p><button type="button" class="dpbtn" data-dpcopy="1">この説明書をコピーする</button></div>';
   return dpCh(2, "しんどいときの<wbr>取扱説明書", "診断が重なった「弱み」と「強み」から、しんどい日の説明書にしました", s, card);
@@ -6315,6 +6324,11 @@ var DPR_WV = {
   rigid: ["まわりには、「安定している、ぶれない人」と映ります⏎", "まわりには、融通がきかない人と映ることがあります⏎"],
   rash: ["まわりには、「行動が早くて頼もしい人」と映ります⏎", "まわりには、勢いだけで動く人、巻き込まれる人が出る人と映ることがあります⏎"]
 };
+var DP3S = {
+  work: { J: "職場では、決めごとを先に共有してくれる人です⏎相手が予定外に動くと、内心で疲れやすいので、「変更は早めに一言ください」と頼んでおくと安心です⏎", P: "職場では、状況に合わせて動ける柔軟な人です⏎相手には、「あとで決める」が頼りなく見えることもあるので、期限だけは先に伝えておきましょう⏎" },
+  friend: { E: "友人には、自分から声をかけて、場を温める人に映ります⏎ただ、返事が遅い相手を、気にしすぎないように⏎距離の感じ方は、人によって違います⏎", I: "友人には、聞き上手で、落ち着いた人に映ります⏎ただ、連絡が少ないと、「興味がない」と誤解されることも⏎一言のスタンプだけでも、十分に伝わります⏎" },
+  love: { T: "恋人・家族には、頼りになる、筋の通った人に映ります⏎ただ、正論が先に出ると、冷たく届くことがあります⏎まず「そうだったんだね」と受け止めてから、意見を足しましょう⏎", F: "恋人・家族には、気持ちを大事にしてくれる人に映ります⏎ただ、言わずに我慢すると、あとでまとめて溢れやすいです⏎小さな不満は、小さいうちに、短く伝えましょう⏎" }
+};
 function dpC3(a) {
   var T = a.type, L = dpxSystems(a), seed = a.seed || 0, n = L.length;
   var core = dpxRank(L, "S", DPX_TH, seed).slice(0, 2), weak = dpxRank(L, "W", DPX_WK, seed).slice(0, 2);
@@ -6350,6 +6364,10 @@ function dpC3(a) {
   if (core[0]) addR(core[0], DPR_S[core[0].t], "強み：" + (DPX_S[core[0].t] ? DPX_S[core[0].t].n.replace(/、.*$/, "") : ""));
   weak.forEach(function (c, i) { if (i === 1 && c.n < 2) return; addR(c, DPR_W[c.t], "弱み：" + (DPX_W[c.t] ? DPX_W[c.t].n.replace(/が、.*$|を求めて.*$/, "") : "")); });
   s += '<div class="dpsub lk dpsec"><h4>⑤ 処方：人との間の、⏎小さな一言ルール</h4>' + dpxP("どれも、今日からできる、一言か一拍のルールです⏎全部やる必要はなく、ひとつだけ選んでください⏎") + '<ul class="dpev">' + rl + '</ul></div>';
+  s += '<div class="dpsub lk dpsec"><h4>⑥ 場面別：⏎人との距離のとり方</h4>' + dpxP("MBTI（" + T + "）の傾向から、場面ごとの映り方と、距離のとり方を書きます⏎") + '</div>';
+  s += dpSub("職場で", DP3S.work[T.charAt(3)]);
+  s += dpSub("友人との間で", DP3S.friend[T.charAt(0)]);
+  s += dpSub("恋人・家族との間で", DP3S.love[T.charAt(2)]);
   s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎相手の気持ちや、あなたの人間関係を断定するものではありません⏎人付き合いのつらさが続くときは、身近な人や、専門の窓口にも相談してください⏎") + '</div>';
   return dpCh(3, "人間関係の<wbr>読みもの", "強みと弱みが、人との間で、どう映りどう出るか", s);
 }
