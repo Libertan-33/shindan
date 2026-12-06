@@ -1172,6 +1172,7 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dpbtn.gold{background:linear-gradient(135deg,#f6d27a,#e5a93a);color:#2a1f4a;border-color:#f6d27a;box-shadow:0 6px 16px rgba(229,169,58,.35)}
 .dpbtn:disabled{opacity:.5}
 .dpcard{margin:12px 0 4px;padding:12px;border-radius:14px;background:#fff3d6;color:#4a3320;text-align:center}
+.dpcard .kw{color:#8a4b00;font-weight:700}
 .dpcard b{display:block;margin-bottom:4px;font-size:14px;color:#6b4513}
 .dpcard p{margin:0 0 4px;font-size:12.5px;line-height:1.85;color:#4a3320}
 .dpcard .dpbtn{color:#6b4513;border-color:#b98a2c}
@@ -1349,6 +1350,7 @@ body.dpon .dpsub.bpre p,body.dpon .dpsub.bpre li,body.dpon .dpsub.bpre .dpscn,bo
 
 .dp[data-mode="k"] .mg{display:none}
 .dp:not([data-mode="k"]) .mk{display:none}
+.dpmodes2{margin:6px 0 10px}
 .dpmodes{display:flex;justify-content:center;gap:8px;margin:2px 0 6px}
 .dpmodes button{padding:9px 20px;border-radius:999px;border:1.5px solid rgba(243,201,105,.55);background:rgba(255,255,255,.07);color:var(--dt);font:800 14px/1.2 inherit;cursor:pointer}
 .dpmodes button[aria-pressed="true"]{background:linear-gradient(135deg,#f6d27a,#e5a93a);color:#2a1f4a;border-color:#f6d27a}
@@ -3926,9 +3928,15 @@ function tilt3d() {
 }
 function laughBind() {
   tilt3d();
+  var BTSEL = "button, .enter-btn, [role=tab], .seg, .opt, .chk, .dt, .sbtn, .slk";
   document.addEventListener("pointerdown", function (e) {
-    var t = e.target, bt = t && t.closest ? t.closest("button, .enter-btn, [role=tab], .seg, .opt, .chk, .dt, .sbtn, .slk") : null;
-    if (bt) { if (!bt.classList.contains("dt")) sparkle(e.clientX, e.clientY); try { if (Date.now() - SFX_AT > 60 && !t.closest("[data-gate]")) { SFX_AT = Date.now(); var dk = t.closest('.pn[data-page="self:deep"]') ? "pill" : (t.closest('.btn.next[data-page="self:deep"], .dband') ? "next" : ""); if (!(dk && dsndPlay(dk))) sfx("next"); } } catch (e2) {} }
+    var t = e.target, bt = t && t.closest ? t.closest(BTSEL) : null;
+    if (bt && !bt.classList.contains("dt")) sparkle(e.clientX, e.clientY);
+  }, true);
+  /* 音は「タップが成立したとき」（click）に鳴らす：触れただけ・スクロール開始では鳴らさない */
+  document.addEventListener("click", function (e) {
+    var t = e.target, bt = t && t.closest ? t.closest(BTSEL) : null;
+    if (bt) { try { if (Date.now() - SFX_AT > 60 && !t.closest("[data-gate]")) { SFX_AT = Date.now(); var dk = t.closest('.pn[data-page="self:deep"]') ? "pill" : (t.closest('.btn.next[data-page="self:deep"], .dband') ? "next" : ""); if (!(dk && dsndPlay(dk))) sfx("next"); } } catch (e2) {} }
   }, true);
   var unlocked = false;
   function unlock() {
@@ -6118,7 +6126,12 @@ function dpNx(n) {
   return '<div class="dpnx"><button type="button" class="dpnxb" data-dptoc="' + (nt ? n + 1 : 8) + '"><span class="nxa">' + (nt ? '次の章へ　→' : '最後のページへ　→') + '</span><span class="nxt">' + (nt ? '第' + (n + 1) + '章　' + nt[0] : 'ガチャと、お気持ち') + '</span></button>' +
     '<button type="button" class="dpprev" data-dptoc="' + (n - 1) + '">← ' + (pv ? '前の章へ（第' + (n - 1) + '章）' : '表紙・もくじへ') + '</button><small>いま　第' + n + '章 ／ 全' + c.length + '章</small></div>';
 }
+function dpModeSw() {
+  var mode = ME.dpm === "k" ? "k" : "g";
+  return '<div class="dpmodes dpmodes2" role="group" aria-label="読み方"><button type="button" data-dpm="g" aria-pressed="' + (mode === "g") + '">🍯 甘口</button><button type="button" data-dpm="k" aria-pressed="' + (mode === "k") + '">🌶 辛口</button></div>';
+}
 function dpCh(n, title, lead, subs, extra) {
+  if (n > 1 && /class="m[gk]"/.test(subs)) subs = dpModeSw() + subs;
   return '<section class="dpch" id="dpc' + n + '" data-pg="' + n + '" data-room="' + DP_RM[n] + '">' + dpMas(["dance", "cry", "laugh", "dizzy", "peek", "jump", "sleep"][n - 1], "ch") + '<div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + dpNx(n) + '</section>';
 }
 /* 第1章 */
@@ -6357,7 +6370,7 @@ function dpC3(a) {
   var DP3x = T.split(""), h4a = "", h4b = "";
   DP3x.forEach(function (c) { var r = DP3[c]; h4a += '<p class="dptr">' + esc("あなたが言う：" + r[0] + "⏎相手には：" + r[1] + "⏎あなたの本音：" + r[2].replace(/^ほんとうは、/, "")) + '</p>'; });
   DP3x.forEach(function (c) { var r = DP3[DP_FLIP[c]]; h4b += '<p class="dptr">' + esc("相手が言う：" + r[0] + "⏎相手の本音：" + r[2].replace(/^ほんとうは、/, "")) + '</p>'; });
-  s += '<div class="dpsub lk dpsec"><h4>④ 言葉のすれ違い⏎あなた側と、相手側</h4>' + dpxP("MBTIのタイプ（" + T + "）から見た、言葉の届き方です⏎前半は、あなたが言う言葉が、相手にどう聞こえるか⏎後半は、反対タイプの相手が言う言葉の、ほんとうの意図です⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>④ 言葉のすれ違い⏎あなた側と、⏎相手側</h4>' + dpxP("MBTIのタイプ（" + T + "）から見た、言葉の届き方です⏎前半は、あなたが言う言葉が、相手にどう聞こえるか⏎後半は、反対タイプの相手が言う言葉の、ほんとうの意図です⏎") + '</div>';
   s += '<div class="dpsub lk"><h4>あなたが言う言葉は、相手にこう届く</h4>' + h4a + '</div><div class="dpsub lk"><h4>反対タイプの相手が言う言葉の、ほんとうの意図</h4>' + h4b + '</div>';
   /* ⑤ 処方：一言ルール */
   var rl = "";
@@ -7316,6 +7329,7 @@ hello = function () { var r = hello3.apply(this, arguments); topMode(); return r
 document.addEventListener("click", function (e) {
   var T = e.target && e.target.closest ? e.target.closest("[data-topenter]") : null; if (!T) return;
   if (SMK_BUSY) return;
+  try { var rb = T.getBoundingClientRect(); xBurst(rb.left + rb.width / 2, rb.top + rb.height / 2, 36); } catch (er) {}
   var go = function () { window.__topIn = true; topMode(); try { window.scrollTo(0, 0); } catch (er) {} };
   smokeCover(go);
 });
@@ -7521,5 +7535,26 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 @keyframes entbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.topenterw .entmas{animation:none}}
 .topenterw{padding-top:64px}
+/* ENTER：わくわく演出（光のにじみ・のぼる光の粒・脈打ち・文字のきらめき） */
+.topenterw .entbtn{animation:entpulse 2.4s ease-in-out infinite}
+.topenterw .entbtn>.topenter{position:relative;z-index:1;animation:enttxt 2.4s ease-in-out infinite}
+.topenterw .entbtn::before{content:"";position:absolute;left:-30px;right:-30px;top:-22px;bottom:-22px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,196,70,.9),rgba(255,140,40,.4) 55%,transparent 80%);animation:enthalo 2.4s ease-in-out infinite}
+.topenterw .entbtn::after{content:"";position:absolute;left:-6px;right:-6px;bottom:52%;height:96px;z-index:2;pointer-events:none;background:
+ radial-gradient(circle at 10% 70%,#fff 0 1.4px,rgba(255,226,130,.9) 2.6px,transparent 5px) 0 0/100% 96px,
+ radial-gradient(circle at 30% 30%,#fff 0 1.2px,rgba(255,226,130,.9) 2.4px,transparent 4.6px) 0 0/100% 96px,
+ radial-gradient(circle at 52% 85%,#fff 0 1.6px,rgba(255,226,130,.95) 3px,transparent 5.6px) 0 0/100% 96px,
+ radial-gradient(circle at 72% 45%,#fff 0 1.2px,rgba(255,226,130,.9) 2.4px,transparent 4.6px) 0 0/100% 96px,
+ radial-gradient(circle at 90% 80%,#fff 0 1.4px,rgba(255,226,130,.9) 2.6px,transparent 5px) 0 0/100% 96px;
+ -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 100%);mask-image:linear-gradient(to top,#000 10%,transparent 100%);animation:entrise 2.6s linear infinite}
+.topenterw{position:relative}
+.topenterw::before{content:"";position:absolute;left:50%;top:calc(50% + 30px);width:min(92vw,330px);height:min(92vw,330px);margin:calc(min(92vw,330px) / -2) 0 0 calc(min(92vw,330px) / -2);border-radius:50%;pointer-events:none;z-index:0;background:repeating-conic-gradient(from 0deg,rgba(255,196,60,.55) 0 7deg,transparent 7deg 22deg);-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);animation:entspin 16s linear infinite}
+.topenterw .entbtn{z-index:1}
+@keyframes entspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.topenterw::before{animation:none}}
+@keyframes entpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes enthalo{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes entrise{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:0 -96px,0 -96px,0 -96px,0 -96px,0 -96px}}
+@keyframes enttxt{0%,100%{text-shadow:0 0 3px rgba(255,236,170,.6),0 1px 2px rgba(0,0,0,.5)}50%{text-shadow:0 0 10px #fff,0 0 22px rgba(255,205,90,.95),0 1px 2px rgba(0,0,0,.5)}}
+@media (prefers-reduced-motion:reduce){.topenterw .entbtn,.topenterw .entbtn>.topenter,.topenterw .entbtn::before,.topenterw .entbtn::after{animation:none}}
 </style>
 </body></html>
