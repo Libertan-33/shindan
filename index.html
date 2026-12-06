@@ -7293,6 +7293,26 @@ try { var hl = $("hello"); if (hl) new MutationObserver(function () { topOrder()
 var topMode0 = topMode; topMode = function () { topMode0(); topOrder(); };
 topMode(); window.setTimeout(topMode, 0);
 try { document.addEventListener("touchstart", function () {}, { passive: true }); } catch (e) {}
+
+/* 相性の結果の最後：別の人とも診る */
+var renderDuoMore0 = renderDuo;
+renderDuo = function () {
+  renderDuoMore0();
+  try {
+    var bx = $("res-duo"); if (!bx || bx.hidden || S.page.duo === "in") return;
+    if (bx.querySelector(".moreduo")) return;
+    bx.insertAdjacentHTML("beforeend", '<div class="moreduo"><button type="button" class="btn main" data-moreduo="1">💞 別の人とも<br>相性を診る<small>家族・友だち・職場の人も、診てみよう</small></button></div>');
+  } catch (e) {}
+};
+document.addEventListener("click", function (e) {
+  var T = e.target && e.target.closest ? e.target.closest("[data-moreduo]") : null; if (!T) return;
+  try {
+    S.B = { sur: "", giv: "", nick: "", g: "o", date: "1993-11-02", time: "09:30", unk: true, place: 6, mbti: { EI: "E", SN: "N", TF: "F", JP: "J" }, touched: false };
+    $("form-B").innerHTML = fin(formHTML("B")); try { budoxify($("form-B")); } catch (er) {}
+    S.page.duo = "in"; setTab("duo"); renderDuo();
+  } catch (er) {}
+  try { window.scrollTo(0, 0); } catch (er) {}
+});
 </script>
 
 
@@ -7481,6 +7501,19 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 @keyframes entbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.topenterw .entmas{animation:none}}
 .topenterw{padding-top:64px}
+.moreduo{display:flex;justify-content:center;margin:22px 0 10px}
+.moreduo .btn{width:100%;max-width:340px;min-height:96px;font-size:22px;font-weight:900;line-height:1.35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:myrespulse 2.4s ease-in-out infinite}
+.moreduo .btn small{font-size:12px;font-weight:700;color:#ffe9a8;opacity:1}
+/* 辛口モード：「辛口にした」と分かる演出 */
+body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 90px 6px rgba(255,48,20,.42),inset 0 0 8px 2px rgba(255,90,40,.5);animation:kbeat 3.2s ease-in-out infinite}
+@keyframes kbeat{0%,100%{opacity:.75}50%{opacity:1}}
+.dp[data-mode="k"] .dpchh h3,.dp[data-mode="k"] .dpsec h4{color:#ff6a4a!important;text-shadow:0 0 12px rgba(255,60,30,.65)!important}
+.dp[data-mode="k"] .dpsub:not(.dpsec){filter:sepia(.28) hue-rotate(-14deg) saturate(1.18) brightness(.97);border-color:rgba(200,60,30,.45)}
+.dpmodes button[data-dpm="k"][aria-pressed="true"]{background:linear-gradient(135deg,#ff5a36,#b3130a)!important;color:#fff!important;border-color:#ff9a7a!important;box-shadow:0 0 14px rgba(255,70,30,.8);animation:kshake 2.6s ease-in-out infinite}
+.dpmodes button[data-dpm="k"][aria-pressed="true"]::after{content:"モード中"}
+.dpmodes button[data-dpm="g"][aria-pressed="true"]::after{content:"モード中"}
+@keyframes kshake{0%,90%,100%{transform:none}93%{transform:translateX(-2px) rotate(-1deg)}96%{transform:translateX(2px) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){body.dpon:has(.dp[data-mode="k"])::after,.dpmodes button[data-dpm="k"][aria-pressed="true"]{animation:none}}
 /* トップ：相性タブを目立たせる／自分の診断結果ボタンを目立たせる */
 .tabs button[data-tab="duo"]{position:relative;color:#ff7ab8!important;font-weight:900;background:transparent!important;border:2px solid #ff7ab8;border-bottom-color:transparent;border-radius:14px 14px 0 0;animation:duotab 2.2s ease-in-out infinite}
 .tabs button[data-tab="duo"]::before{content:"💞 "}
