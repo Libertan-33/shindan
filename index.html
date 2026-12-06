@@ -7347,6 +7347,26 @@ try { var hl = $("hello"); if (hl) new MutationObserver(function () { topOrder()
 var topMode0 = topMode; topMode = function () { topMode0(); topOrder(); };
 topMode(); window.setTimeout(topMode, 0);
 try { document.addEventListener("touchstart", function () {}, { passive: true }); } catch (e) {}
+
+/* 相性の結果の最後：別の人とも診る */
+var renderDuoMore0 = renderDuo;
+renderDuo = function () {
+  renderDuoMore0();
+  try {
+    var bx = $("res-duo"); if (!bx || bx.hidden || S.page.duo === "in") return;
+    if (bx.querySelector(".moreduo")) return;
+    bx.insertAdjacentHTML("beforeend", '<div class="moreduo"><button type="button" class="btn main" data-moreduo="1">💞 別の人とも<br>相性を診る<small>家族・友だち・職場の人も、診てみよう</small></button></div>');
+  } catch (e) {}
+};
+document.addEventListener("click", function (e) {
+  var T = e.target && e.target.closest ? e.target.closest("[data-moreduo]") : null; if (!T) return;
+  try {
+    S.B = { sur: "", giv: "", nick: "", g: "o", date: "1993-11-02", time: "09:30", unk: true, place: 6, mbti: { EI: "E", SN: "N", TF: "F", JP: "J" }, touched: false };
+    $("form-B").innerHTML = fin(formHTML("B")); try { budoxify($("form-B")); } catch (er) {}
+    S.page.duo = "in"; setTab("duo"); renderDuo();
+  } catch (er) {}
+  try { window.scrollTo(0, 0); } catch (er) {}
+});
 </script>
 
 
@@ -7535,6 +7555,9 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 @keyframes entbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.topenterw .entmas{animation:none}}
 .topenterw{padding-top:64px}
+.moreduo{display:flex;justify-content:center;margin:22px 0 10px}
+.moreduo .btn{width:100%;max-width:340px;min-height:96px;font-size:22px;font-weight:900;line-height:1.35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:myrespulse 2.4s ease-in-out infinite}
+.moreduo .btn small{font-size:12px;font-weight:700;color:#ffe9a8;opacity:1}
 /* 辛口モード：「辛口にした」と分かる演出 */
 body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 90px 6px rgba(255,48,20,.42),inset 0 0 8px 2px rgba(255,90,40,.5);animation:kbeat 3.2s ease-in-out infinite}
 @keyframes kbeat{0%,100%{opacity:.75}50%{opacity:1}}
