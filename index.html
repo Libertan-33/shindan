@@ -1344,6 +1344,7 @@ body.dpon .dpsub.bpre p,body.dpon .dpsub.bpre li,body.dpon .dpsub.bpre .dpscn,bo
 .dpmas.ch{right:4px;top:-34px;width:68px}
 .dpmas.dpfbm{position:static;display:block;margin:2px auto 10px;width:96px;transform:none}
 .dpmas.ga{right:4px;top:-40px;width:72px}
+.dpmas.mi{position:static;display:block;margin:0 auto 8px;width:88px}
 .dpdoor .dpmas.dr{position:relative;width:132px;margin-bottom:2px;animation:dpdin 1.4s ease both}
 
 .dp[data-mode="k"] .mg{display:none}
@@ -6222,7 +6223,7 @@ function dpC1(a) {
   var hero = (hw && hc && DPS_SIGNS[hw.t] && DPS_OKS[hc.t]) ? dpHero(["「" + DPS_SIGNS[hw.t] + "」が⏎出たら、それは⏎休む合図です", "効くのは、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[0]], ["「" + DPS_SIGNS[hw.t] + "」が⏎出たら、もう⏎頑張る段階ではありません", "まず、「" + DPS_OKS[hc.t] + "」⏎最初の一手：" + hs[1]]) : "";
   var s = hero + dpBasisL(n) + '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("この章は、あなたの診断結果に重なって出た「弱み」と「強み」から、⏎しんどいときの出方と、立て直し方を読みます⏎甘口・辛口の切り替えは、第1章と同じです⏎") + dpxP("医療や診断ではなく、娯楽と自己理解の材料です⏎") + '</div>';
   s += '<div class="dpsub lk dpsec"><h4>① 限界の「サイン」</h4>' + dpxP("しんどいときに出やすい、あなたのクセです⏎") + '</div>' + wk(DPS_SIGN, "shadow");
-  s += '<div class="dpsub lk dpsec"><h4>② やってはいけない⏎回復法</h4>' + dpxP("よかれと思ってやりがちで、実は回復を遅らせることです⏎") + '</div>' + wk(DPS_NG, "");
+  s += '<div class="dpsub lk dpsec">' + dpMas("angry", "mi") + '<h4>② やってはいけない⏎回復法</h4>' + dpxP("よかれと思ってやりがちで、実は回復を遅らせることです⏎") + '</div>' + wk(DPS_NG, "");
   var ok = "";
   X.core.forEach(function (c, i) { var D = DPX_S[c.t]; if (!D || !DPS_OK[c.t]) return; if (i === 1 && c.n < 2) return;
     ok += '<div class="dpsub lk"><h4>' + esc(D.n) + '</h4>' + mm(function (m) { return dpxP(DPS_OK[c.t][m]); }) + cl(c, 0) + dpxEv(c.ev, "light") + '</div>'; });
@@ -6235,7 +6236,7 @@ function dpC1(a) {
   s += dpSub("まわりにお願いしておくこと（タイプ別）", DP1[T.charAt(0) === "E" ? "askE" : "askI"] + DP1[T.charAt(2) === "T" ? "askT" : "askF"]);
   s += '<div class="dpsub lk dpsec"><h4>⑤ 場面別：⏎しんどい日のしのぎ方</h4>' + dpxP("MBTI（" + T + "）の傾向から、場面ごとの立て直し方を書きます⏎") + '</div>';
   s += dpSub("仕事中", DP1S.work[T.charAt(2)]);
-  s += dpSub("家に帰ってから", DP1S.home[T.charAt(0)]);
+  s += '<div class="dpsub lk">' + dpMas("sleep", "mi") + '<h4>家に帰ってから</h4><p>' + esc(DP1S.home[T.charAt(0)]) + '</p></div>';
   s += dpSub("人と会う予定がある日", DP1S.plan[T.charAt(3)]);
   s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎あなたの状態を断定するものではありません⏎眠れない、食べられない、気分の落ち込みが何週間も続くときは、⏎一人で抱えず、身近な人や、医療機関・相談窓口にも相談してください⏎") + '</div>';
   var card = '<div class="dpcard lk"><b>🧾 ' + esc(who) + 'の取扱説明書</b><p>' + esc(dpCard1(a).split("\n").slice(1, 4).join("\n")).replace(/\n/g, "<br>") + '</p><button type="button" class="dpbtn" data-dpcopy="1">この説明書をコピーする</button></div>';
