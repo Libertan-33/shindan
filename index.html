@@ -3085,7 +3085,7 @@ function overviewPage(a, st) {
     T.rank.map(function (k) { return '<div class="mrow">' + meter(AXN[k], xtrm(T, k), AXC[k], "％") + '<p class="reasons">主な理由：' + esc(reasonsFor(a, T, k)) + '</p></div>'; }).join("") +
     '<p class="txt">いちばん強いのは「' + AXN[st.t1] + '」、次いで「' + AXN[st.t2] + '」⏎いちばん控えめなのは「' + AXN[st.tl] + '」で、「' + esc(LO[st.tl]) + '」ところがあります⏎</p></div>';
   h += '<div class="block" style="--c:var(--fg)"><span class="lab" style="color:var(--muted)">つぎは</span><p class="txt">「なぜ、こうなるの？」を、順番に説明します⏎MBTI・数秘術・西洋占星術・インド占星術が、どう重なっているのかを見てみましょう⏎</p>' +
-    '<div class="actions"><button type="button" class="btn main" data-page="self:why">なぜそうなる<br>のか見る</button></div></div>';
+    '<div class="actions"><button type="button" class="btn main" data-page="self:why">なぜそうなるのか<br>見る</button></div></div>';
   h += '<div class="block" style="--c:var(--fg)"><span class="lab" style="color:var(--muted)">重ねた結果を読む</span><div class="menu">' +
     mcard("self", "why", "--fg", "なぜ、そうなる？", "性格×数×星×月の理由") + mcard("self", "aruaru", "--num", "あるある", "思考・星座・数・月") + mcard("self", "combo", "--mind", "掛け合わせ", "性格×星座、表×心") + mcard("self", "nmap", "--num", "数秘マップ", "名前と誕生日の9マス") + '</div></div>';
   h += '<div class="block" style="--c:var(--fg)"><span class="lab" style="color:var(--muted)">ひとつずつ詳しく</span><div class="menu">' +
