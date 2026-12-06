@@ -5516,7 +5516,7 @@ function addMyRes() {
   try {
     var host = $("hello"); if (!host || host.hidden || !ME.A || !ME.A.date) return;
     host.querySelectorAll(".myres, .redo, .tkcard, .duocard").forEach(function (n) { n.remove(); });
-    var b1 = xEl("button", "btn myres", "📖 自分の診断結果を見る<small>前回の入力で、すぐ結果へ</small>"); b1.type = "button"; b1.dataset.myres = "1";
+    var b1 = xEl("button", "btn myres", "📖 自分の<br>診断結果を見る<small>前回の入力で、すぐ結果へ</small>"); b1.type = "button"; b1.dataset.myres = "1";
     var b2 = xEl("button", "btn ghost redo", "🔄 もう一度、診断する"); b2.type = "button"; b2.dataset.redo = "1";
     var first = host.querySelector(".todayact") || host.querySelector("em"); host.insertBefore(b1, host.querySelector(".molink") || first); host.insertBefore(xEl("div", "tkwrap", tkCard()), b1); host.insertBefore(xEl("div", "duocard", duoCard()), host.querySelector(".tkwrap")); try { host.querySelectorAll(".zkcard").forEach(function (x) { x.remove(); }); var zb = xEl("button", "zkcard", zkCardHTML()); zb.type = "button"; zb.setAttribute("data-zk", "1"); host.insertBefore(zb, host.querySelector(".tkwrap")); } catch (er) {} try { host.querySelectorAll(".invcard").forEach(function (x) { x.remove(); }); host.insertBefore(xEl("div", "invcard", invCardHTML()), host.querySelector(".tkwrap")); } catch (er) {} try { host.querySelectorAll(".ibcard").forEach(function (x) { x.remove(); }); if (ibOn()) { var zl = host.querySelector(".link[data-zk]"); host.insertBefore(xEl("div", "ibcard", ibCard()), zl ? zl.nextSibling : null); } } catch (er) {}
     var z = host.querySelector(".link[data-zk]"); host.insertBefore(b2, z);
@@ -7481,6 +7481,17 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 @keyframes entbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.topenterw .entmas{animation:none}}
 .topenterw{padding-top:64px}
+/* トップ：相性タブを目立たせる／自分の診断結果ボタンを目立たせる */
+.tabs button[data-tab="duo"]{position:relative;color:#fff!important;font-weight:900;background:linear-gradient(135deg,#ff7ab8,#a35cf0)!important;border-radius:14px 14px 0 0;box-shadow:0 0 0 0 rgba(255,122,184,.6);animation:duotab 2.2s ease-in-out infinite}
+.tabs button[data-tab="duo"]::before{content:"💞 "}
+.tabs button[data-tab="duo"]::after{content:"人気";position:absolute;top:-7px;right:6px;padding:1px 7px;border-radius:999px;background:#ffe27a;color:#5a2d00;font-size:10.5px;font-weight:900;letter-spacing:.04em;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.tabs button[data-tab="duo"][aria-selected="true"]{border-bottom-color:#ffe27a}
+.tabs button[data-tab="self"]:not([aria-selected="true"]){opacity:.8}
+@keyframes duotab{0%,100%{box-shadow:0 0 0 0 rgba(255,122,184,.55)}50%{box-shadow:0 0 14px 3px rgba(255,122,184,.55)}}
+.hello .btn.myres{max-width:360px;min-height:104px;font-size:24px;animation:myrespulse 2.4s ease-in-out infinite}
+.hello .btn.myres small{font-size:13px;color:#ffe9a8;font-weight:800;opacity:1}
+@keyframes myrespulse{0%,100%{filter:drop-shadow(0 0 3px rgba(255,200,80,.35)) drop-shadow(0 4px 6px rgba(0,0,0,.4));transform:scale(1)}50%{filter:drop-shadow(0 0 16px rgba(255,214,110,.95)) drop-shadow(0 4px 6px rgba(0,0,0,.4));transform:scale(1.025)}}
+@media (prefers-reduced-motion:reduce){.tabs button[data-tab="duo"],.hello .btn.myres{animation:none}}
 /* ENTER：わくわく演出（光のにじみ・のぼる光の粒・脈打ち・文字のきらめき） */
 .topenterw .entbtn{animation:entpulse 2.4s ease-in-out infinite}
 .topenterw .entbtn>.topenter{position:relative;z-index:1;animation:enttxt 2.4s ease-in-out infinite}
