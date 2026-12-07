@@ -4110,8 +4110,24 @@ function pnBuild() {
   try {
     var a = new Audio(Au.cur || "bgm.mp3"); a.loop = true; a.preload = "auto"; a.crossOrigin = "anonymous";
     var src = Au.ctx.createMediaElementSource(a), g = Au.ctx.createGain(); g.gain.value = 0; src.connect(g); g.connect(Au.ctx.destination);
-    Au.pn = a; Au.pg = g; return true;
+    Au.pn = a; Au.pg = g; Au.psrc = src; return true;
   } catch (e) { return false; }
+}
+function pnRebuild() {
+  try { if (Au.pn) { Au.pn.pause(); Au.pn.removeAttribute("src"); Au.pn.load(); } } catch (e) {}
+  try { if (Au.psrc) Au.psrc.disconnect(); if (Au.pg) Au.pg.disconnect(); } catch (e) {}
+  Au.pn = null; Au.pg = null; Au.psrc = null;
+  return pnBuild();
+}
+/* 再生を試し、鳴っていなければ（画面消灯後などで止まっていたら）プレイヤーを作り直して再試行 */
+function pnPlay(retry) {
+  if (!Au.on || !Au.pn || !Au.ctx) return;
+  try { if (Au.ctx.state !== "running") Au.ctx.resume(); } catch (e) {}
+  try { Au.pg.gain.cancelScheduledValues(Au.ctx.currentTime); Au.pg.gain.setTargetAtTime(PN_VOL, Au.ctx.currentTime, 1.0); } catch (e) {}
+  var t0 = Au.pn.currentTime, pr = null, again = function () { if (retry) return; try { if (pnRebuild()) pnPlay(true); } catch (e) {} };
+  try { pr = Au.pn.play(); } catch (e) { again(); return; }
+  if (pr && pr.catch) pr.catch(again);
+  window.setTimeout(function () { try { if (Au.on && Au.pn && (Au.pn.paused || Au.pn.currentTime <= t0 + 0.05)) again(); } catch (e) {} }, 1300);
 }
 function bgmDuck(ms) {
   try { if (!Au.pg || !Au.on) return; var c = Au.ctx, t = c.currentTime; Au.pg.gain.cancelScheduledValues(t); Au.pg.gain.setTargetAtTime(0.06, t, 0.25); window.clearTimeout(Au.dk); Au.dk = window.setTimeout(function () { try { if (Au.on) Au.pg.gain.setTargetAtTime(PN_VOL, c.currentTime, 1.2); } catch (e) {} }, ms); } catch (e) {}
@@ -4126,7 +4142,7 @@ function bgmSet(on) {
   window.clearInterval(Au.timer);
   if (!pnBuild()) return;
   window.clearTimeout(Au.dk); Au.pg.gain.cancelScheduledValues(t);
-  if (on) { Au.pg.gain.setTargetAtTime(PN_VOL, t, 1.5); var pr = Au.pn.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  if (on) { Au.pg.gain.setTargetAtTime(PN_VOL, t, 1.5); pnPlay(false); }
   else { Au.pg.gain.setTargetAtTime(0, t, 0.3); window.setTimeout(function () { if (!Au.on) { try { Au.pn.pause(); } catch (e) {} } }, 1200); }
 }
 function bgmInit() {
@@ -4137,15 +4153,16 @@ function bgmInit() {
   function arm() {
     if (!Au.on) return;
     if (running() && Au.pn && !Au.pn.paused) { disarm(); return; }
-    if (Au.ctx) { try { Au.ctx.resume(); } catch (e) {} if (Au.pn && Au.pn.paused) { try { Au.pg.gain.setTargetAtTime(PN_VOL, Au.ctx.currentTime, 1.0); var pr0 = Au.pn.play(); if (pr0 && pr0.catch) pr0.catch(function () {}); } catch (e) {} } else if (!Au.pn) { bgmSet(true); } } else { bgmSet(true); }
+    if (Au.ctx) { try { Au.ctx.resume(); } catch (e) {} if (Au.pn && Au.pn.paused) { try { pnPlay(false); } catch (e) {} } else if (!Au.pn) { bgmSet(true); } } else { bgmSet(true); }
     window.setTimeout(function () { if (running() && Au.pn && !Au.pn.paused) disarm(); }, 500);
   }
-  evs.forEach(function (ev) { document.addEventListener(ev, arm, true); window.addEventListener(ev, arm, true); });
+  Au.armAll = function () { evs.forEach(function (ev) { document.addEventListener(ev, arm, true); window.addEventListener(ev, arm, true); }); };
+  Au.armAll();
   if (Au.on) { try { bgmSet(true); } catch (e) {} }
   btn.addEventListener("click", function (e) { e.stopPropagation(); bgmSet(!Au.on); if (Au.on) { evs.forEach(function (ev) { document.addEventListener(ev, arm, true); }); } });
   document.addEventListener("visibilitychange", function () {
     if (!Au.ctx) return;
-    if (document.hidden) { try { Au.ctx.suspend(); if (Au.pn) Au.pn.pause(); } catch (e) {} } else if (Au.on) { try { Au.ctx.resume(); if (Au.pn) { var pr = Au.pn.play(); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {} }
+    if (document.hidden) { try { Au.ctx.suspend(); if (Au.pn) Au.pn.pause(); } catch (e) {} } else if (Au.on) { try { Au.ctx.resume(); if (Au.armAll) Au.armAll(); if (Au.pn) pnPlay(false); } catch (e) {} }
   });
 }
 
