@@ -5350,7 +5350,7 @@ document.addEventListener("click", function (e) {
     goRes(); window.setTimeout(goRes, 350); return;
   }
   var t = e.target && e.target.closest ? e.target.closest("[data-sm]") : null; if (!t) return;
-  var a = analyze(S.A); if (!a) return; var k = t.dataset.sm, u = invUrl(a), tx = invText(a), msg = document.querySelector("[data-smmsg]");
+  var a = analyze(S.A); if (!a) return; var k = t.dataset.sm, u = invUrl(a), tx = invText(a), sc0 = t.closest(".sendme"), msg = (sc0 && sc0.querySelector("[data-smmsg]")) || document.querySelector("[data-smmsg]");
   if (k !== "card" && !window.confirm("リンクには、診断のためのデータ（生年月日など）が含まれます\nお相手の画面には表示されませんが、信頼できる相手にだけ送ってください\n\n送りますか？")) return;
   if (k === "line") window.open("https://line.me/R/msg/text/?" + encodeURIComponent(tx + "\n" + u), "_blank", "noopener");
   else if (k === "card") openCard("self");
@@ -7355,7 +7355,7 @@ renderDuo = function () {
   try {
     var bx = $("res-duo"); if (!bx || bx.hidden || S.page.duo === "in") return;
     if (bx.querySelector(".moreduo")) return;
-    bx.insertAdjacentHTML("beforeend", '<div class="moreduo"><button type="button" class="btn main" data-moreduo="1">💞 別の人とも<br>相性を診る<small>家族・友だち・職場の人も、診てみよう</small></button></div>');
+    bx.insertAdjacentHTML("beforeend", '<div class="moreduo"><button type="button" class="btn main" data-moreduo="1">💞 別の人とも<br>相性を診る<small>家族・友だち・職場の人も、診てみよう</small></button></div><div class="sendme moresend"><div class="smt">📨 お相手にも、診てもらおう</div><p class="smn">リンクを送ると、お相手は自分の診断だけで<br>ふたりの相性まで見られます</p><div class="sbs"><button type="button" class="sb sline" data-sm="line">LINEで送る</button><button type="button" class="sb sx" data-sm="card">画像カードを作る</button>' + (navigator.share ? '<button type="button" class="sb" data-sm="native">その他で送る</button>' : '<button type="button" class="sb" data-sm="copy">リンクをコピー</button>') + '</div><p data-smmsg></p></div>');
   } catch (e) {}
 };
 document.addEventListener("click", function (e) {
@@ -7557,6 +7557,9 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 .topenterw{padding-top:64px}
 .moreduo{display:flex;justify-content:center;margin:22px 0 10px}
 .moreduo .btn{width:100%;max-width:340px;min-height:96px;font-size:22px;font-weight:900;line-height:1.35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:myrespulse 2.4s ease-in-out infinite}
+.moresend{margin:6px auto 20px}
+.moresend [data-smmsg]{font-size:12.5px;margin:6px 0 0;min-height:1em}
+.moresend .smn{font-size:13px;line-height:1.7;margin:8px 0 2px}
 .moreduo .btn small{font-size:12px;font-weight:700;color:#ffe9a8;opacity:1}
 /* 辛口モード：「辛口にした」と分かる演出 */
 body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 90px 6px rgba(255,48,20,.42),inset 0 0 8px 2px rgba(255,90,40,.5);animation:kbeat 3.2s ease-in-out infinite}
