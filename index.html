@@ -7363,6 +7363,30 @@ function sceneExtra(a, b, na, nb, rel, rl) {
     return '<div class="block" style="--c:var(--mind)"><span class="lab">' + esc(rl) + '：' + esc(r[0]) + '</span><h3>' + esc(r[1]) + '</h3><p class="txt">' + esc(body) + '</p></div>';
   }).join("");
 }
+
+/* 招待ボーナス：3人・5人・10人で、ガチャ券がさらにもらえる */
+var REF_MS = [[3, 2], [5, 3], [10, 5]];
+function refBonus(n) { n = Math.min(REF_CAP, n || 0); var t = 0; REF_MS.forEach(function (m) { if (n >= m[0]) t += m[1]; }); return t; }
+tkAvail = function () { var e = (ME.days || []).length + Math.floor((ME.pt || 0) / 1000) + Math.min(REF_CAP, ME.rn || 0) + (ME.rg ? 1 : 0) + (ME.fz || 0) + refBonus(ME.rn); return Math.max(0, e - (ME.tu || 0)); };
+var refBoxHTML0 = refBoxHTML;
+refBoxHTML = function () {
+  var h = refBoxHTML0(), n = ME.rn || 0, nx = null;
+  REF_MS.forEach(function (m) { if (!nx && n < m[0]) nx = m; });
+  var pr = '<div class="rmil">' + (nx ? '🎁 ボーナス：あと <b>' + (nx[0] - n) + '人</b>で、さらに<br>🎟 ガチャ券 <b>' + nx[1] + '枚</b><br>' + REF_MS.map(function (m) { return m[0] + '人'; }).join("・") + 'で、それぞれもらえます' : '🎉 招待ボーナスを、ぜんぶ達成しました！') + '</div>';
+  return h.replace('<div class="rbs">', pr + '<div class="rbs">');
+};
+function refMsCheck() {
+  try {
+    var n = Math.min(REF_CAP, ME.rn || 0), got = 0, lv = 0;
+    REF_MS.forEach(function (m) { if (n >= m[0]) { got = m[1]; lv = m[0]; } });
+    if (!lv || lv <= (ME.rms || 0)) return;
+    var add = refBonus(n) - refBonus(ME.rms || 0); ME.rms = lv; meSave();
+    var ov = xEl("div", "gxov tkov", '<div class="gxbox" style="text-align:center"><div style="font-size:54px">🎁</div><h3>招待ボーナス達成！</h3><p class="gxs">お友だちが ' + lv + ' 人、診断してくれました<br>ボーナスとして、ガチャ券をさらに ' + add + ' 枚プレゼント！</p><div class="actions" style="margin-top:10px"><button type="button" class="btn gold" data-gxclose="1">ありがとう！</button></div></div>');
+    document.body.appendChild(ov); try { xBurst(window.innerWidth / 2, window.innerHeight / 3, 16); } catch (e) {}
+  } catch (e) {}
+}
+var refSync0 = refSync;
+refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 </script>
 
 
@@ -7551,6 +7575,7 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 @keyframes entbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.topenterw .entmas{animation:none}}
 .topenterw{padding-top:64px}
+.rmil{margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(255,226,122,.35);font-size:12.5px;line-height:1.7}.rmil b{display:inline!important;font-size:15px;color:var(--star,#c9812b)}
 .drank{margin-bottom:12px}
 .drank .rrow{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card,rgba(255,255,255,.55))}
 .drank .rrow.r0{border-color:#e6b422;background:linear-gradient(90deg,rgba(255,226,122,.55),transparent)}
