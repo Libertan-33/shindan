@@ -7330,6 +7330,28 @@ document.addEventListener("click", function (e) {
   } catch (er) {}
   try { window.scrollTo(0, 0); } catch (er) {}
 });
+
+/* 相性ランキング（診た相手を点数順）＋LINEで送る */
+function rankName(x) { return x.n ? fnm(x.n) : "名前なし"; }
+function rankHTML() {
+  var H = (ME.hist || []).slice(); if (H.length < 2) return "";
+  H.sort(function (a, b) { return b.sc - a.sc; });
+  var md = ["🥇", "🥈", "🥉", "4位", "5位"];
+  return '<div class="dhist drank"><b class="ht">🏆 相性ランキング</b><p class="hn">診た人の中で、点数が高い順です</p>' + H.slice(0, 5).map(function (x, i) {
+    var c = CHR[x.c] || CHR[0];
+    return '<div class="rrow r' + i + '"><span class="rm">' + md[i] + '</span><img src="' + c.s + '" alt="" draggable="false"><span class="rn">' + esc(rankName(x)) + '</span><span class="rs">' + x.sc + '<small>点</small></span></div>';
+  }).join("") + '<button type="button" class="sb sline rkshare" data-rankshare="1">ランキングをLINEで送る</button></div>';
+}
+var histHTML0 = histHTML;
+histHTML = function () { return rankHTML() + histHTML0(); };
+document.addEventListener("click", function (e) {
+  var T = e.target && e.target.closest ? e.target.closest("[data-rankshare]") : null; if (!T) return;
+  try {
+    var H = (ME.hist || []).slice().sort(function (a, b) { return b.sc - a.sc; }).slice(0, 5);
+    var tx = "わたしの相性ランキング🏆\n" + H.map(function (x, i) { return (i + 1) + "位　" + rankName(x) + "（" + x.sc + "点）"; }).join("\n") + "\n\nあなたとの相性も診てみよう👇\n" + SHARE_URL;
+    window.open("https://line.me/R/msg/text/?" + encodeURIComponent(tx), "_blank");
+  } catch (er) {}
+});
 </script>
 
 
@@ -7518,6 +7540,16 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 @keyframes entbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.topenterw .entmas{animation:none}}
 .topenterw{padding-top:64px}
+.drank{margin-bottom:12px}
+.drank .rrow{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card,rgba(255,255,255,.55))}
+.drank .rrow.r0{border-color:#e6b422;background:linear-gradient(90deg,rgba(255,226,122,.55),transparent)}
+.drank .rrow.r1{border-color:#b9c0c8}.drank .rrow.r2{border-color:#c98b52}
+.drank .rm{width:44px;text-align:center;font-size:20px;font-weight:900;flex:none;white-space:nowrap}
+.drank .rrow:nth-of-type(n+4) .rm{font-size:15px}
+.drank .rrow img{width:38px;height:38px;object-fit:contain;flex:none}
+.drank .rn{flex:1;min-width:0;text-align:left;font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drank .rs{font-size:20px;font-weight:900;color:var(--star,#c9812b)}.drank .rs small{font-size:11px}
+.drank .rkshare{display:block;margin:12px auto 0;padding:11px 22px;border:none;border-radius:999px;background:#06c755;color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #04943f}
 .actions .btn.main[data-page="self:why"]{white-space:nowrap;min-width:min(78vw,280px)}
 .moreduo{display:flex;justify-content:center;margin:22px 0 10px}
 .moreduo .btn{width:100%;max-width:340px;min-height:96px;font-size:22px;font-weight:900;line-height:1.35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:myrespulse 2.4s ease-in-out infinite}
