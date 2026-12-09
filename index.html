@@ -48,6 +48,11 @@
 .az .ai.bn img{animation:azb .5s ease}
 @keyframes azb{30%{transform:translateY(-8px) scale(1.08)}60%{transform:translateY(0) scale(.96)}}
 @media (prefers-reduced-motion:reduce){.az{transition:none;opacity:1;transform:none}}
+
+.dpn2{margin:18px 0}.dpn2>h3{text-align:center}.dpncard{margin:14px 0;padding:16px 14px;border-radius:16px;background:rgba(255,248,230,.94);border:1px solid #c9a35a;color:#3b2610;text-align:center}.dpncard *{color:#3b2610}
+.dpncard h4{margin:0 0 8px;font-size:15px}.dpncard p{font-size:13.5px;line-height:1.9;margin:6px 0}.dpncard .dpwd{font-size:22px;font-weight:700;color:#8a4b00}.dpncard .dpwd{color:#8a4b00!important}
+.dpncard span{color:#3b2610!important;background:none!important}.dpncard .kw{color:#8a4b00!important;font-weight:700}.dpletter,.dptc{font-size:14px;letter-spacing:.03em;text-align:left;line-height:2;background:rgba(255,255,255,.55);border-radius:10px;padding:12px 14px;display:block}.dptcin{width:100%;min-height:90px;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #c9a35a;margin:8px 0}
+.dpncard label{display:block;margin:8px 0;font-size:12.5px}.dpncard input{margin-top:4px;width:100%;box-sizing:border-box}.dpgb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 </style></head><body>
 <title>ワタス解体新書</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6767,6 +6772,104 @@ var DP_FB = '<div class="dpfb lk" data-pg="8" data-room="hall">' + dpMas("bow", 
   '<div class="dpfr" data-dpr="none" hidden><p>読んでくれて、ありがとうございます⏎合う・合わないは、あって当然です⏎またいつでも、読みにきてください⏎</p></div>' +
   '<button type="button" class="dpreset" data-dpreset="1">（確認用）ぼかしの状態にもどす</button></div>';
 function dpMas(name, cls) { return '<img class="dpmas ' + cls + '" src="deep/mas/' + name + '.webp" alt="" loading="lazy" onerror="this.remove()">'; }
+/* ===== 深淵編：あなたの手帖（今月の合言葉／手紙／1年後の自分へ／取扱説明書） ===== */
+var DPW = {
+  1: ["まず、一歩", "後回しにしていたことを、一つだけ始める"], 2: ["ひとりで抱えない", "誰かに、今の気持ちを一言伝える"],
+  3: ["楽しむ、広げる", "気になっていた人か場所に、誘いを一つ出す"], 4: ["足もとから", "机か財布を、五分だけ整える"],
+  5: ["いつもと違う道", "帰り道か、昼ごはんを変えてみる"], 6: ["自分にも、やさしく", "人のためでなく、自分のために一つ使う"],
+  7: ["静かに、深く", "15分、スマホを置いて考える時間をとる"], 8: ["ありがとうを添える", "成果を伝えるとき、感謝を一言つける"],
+  9: ["手放して、軽く", "使っていない物を、一つ手放す"]
+};
+var DPL_LB = {
+  1: "始めることが、あなたの才能です⏎完璧でなくて、大丈夫です", 2: "人と人の間に立てる、⏎やさしさがあります⏎自分の気持ちも、⏎同じ重さで扱ってください",
+  3: "言葉と笑顔で、⏎場を軽くできる人です⏎楽しむことを、⏎後回しにしないでください", 4: "積み上げる力は、静かな才能です⏎休むことも、仕事のうちです",
+  5: "変化を、味方にできる人です⏎動いたぶんだけ、世界が広がります", 6: "誰かを支えられる、⏎あたたかさがあります⏎あなたを支える人も、⏎ちゃんといます",
+  7: "深く考える力は、⏎あなたの武器です⏎ひとりで抱えず、⏎ときどき声に出してください", 8: "結果を出す力が、⏎あなたにはあります⏎勝ち負けより、⏎人との縁を大事にしてください",
+  9: "広く見渡す、⏎やさしい目をもっています⏎手放すことは、⏎負けではありません"
+};
+var DPG_LB = {
+  1: ["「さすがだね」「任せるよ」", "「どうせ無理」「前例がない」", "結論と期限を、先に伝える"], 2: ["「いてくれて助かる」「気づいてくれてありがとう」", "無視や、強い言い方", "やさしく、理由を添えて"],
+  3: ["「おもしろい！」「一緒だと楽しい」", "「つまらない」と決めつけること", "楽しそうに、軽く"], 4: ["「いつも助かってる」「きちんとしてるね」", "急な予定変更や、ドタキャン", "手順と期限を、はっきりと"],
+  5: ["「自由にやっていいよ」「それ新しいね」", "縛ることと、細かく管理すること", "短く、選べる形で"], 6: ["「あなたのおかげ」「頼りにしてる」", "当たり前扱いと、お礼がないこと", "お礼を先に、気持ちを添えて"],
+  7: ["「よく考えてるね」「ひとりの時間も大事だよ」", "急かすことと、詮索すること", "時間に余裕をもたせて"], 8: ["「結果、すごいね」「頼りになる」", "あいまいな返事と、約束を破ること", "目的と条件を、はっきりと"],
+  9: ["「広い心だね」「ありがとう、助かった」", "小さなことを、とがめること", "意味や目的を、先に話す"]
+};
+var DPG_EL = {
+  "火": "熱い言葉や、目標を応援するものが喜ばれます⏎例：名前入りの文具、勝負運のお守り", "地": "実用的で、長く使えるものが喜ばれます⏎例：質のいいタオル、ごはんに関わるもの",
+  "風": "新しい体験や、軽くて気の利いたものが喜ばれます⏎例：本、チケット、ちょっと珍しい食べ物", "水": "気持ちのこもったものが喜ばれます⏎例：手書きのカード、やさしい香り、あたたかい飲み物"
+};
+function dpNm(n) { return n ? (/(さん|ちゃん|くん)$/.test(n) ? n : n + "さん") : "あなた"; }
+function dpLetter(a) {
+  var n = dpNm(a.nm), now = new Date(), w = DPW[dpPM(a, now.getFullYear(), now.getMonth() + 1)] || DPW[1], L = [];
+  L.push(n + "へ", "", "ここまで読んでくれて、ありがとう。", "");
+  L.push(a.type.charAt(0) === "E" ? "人の中で力を出せる人ほど、⏎ときどき自分の声を聞く時間を、⏎とってあげてください" : "ひとりで考える時間を、⏎大切にする人です⏎それを弱さだと思わなくて、⏎大丈夫です");
+  L.push(a.type.charAt(2) === "T" ? "理由があれば、動ける人です⏎気持ちには、⏎答えを出さなくていい⏎日もあります" : "気持ちを、大事にできる人です⏎自分の気持ちも、⏎同じように扱ってください");
+  L.push(a.sg[1] + "の人は、⏎キーワードが「" + a.sg[4] + "」で、⏎" + a.sg[6] + "が、⏎強みです");
+  L.push(DPL_LB[a.lb] || DPL_LB[1], "", "今月の合言葉は、「" + w[0] + "」です", "", "迷ったら、⏎またここに戻ってきてください", "", "ワタス解体新書より");
+  return L.join("⏎").split("⏎");
+}
+function dpGift(nick, date) {
+  var a = analyze({ date: date, unk: true, nick: nick, mbti: { EI: "I", SN: "N", TF: "F", JP: "P" } });
+  if (!a) return null; var n = dpNm(nick), g = DPG_LB[a.lb] || DPG_LB[1], L = [];
+  L.push(n + "の取扱説明書", "", a.sg[1] + "の人です", "キーワードは「" + a.sg[4] + "」で、", a.sg[6] + "が強みです", "", "うれしい言葉", g[0], "", "避けたいこと", g[1], "", "お願いするとき", g[2], "", "つまずきやすいところ", a.sg[7], "", "贈り物のヒント");
+  (DPG_EL[a.sEl] || DPG_EL["地"]).split("⏎").forEach(function (t) { L.push(t); });
+  L.push("", "ワタス解体新書で作りました");
+  var O = [];
+  L.join("\n").replace(/」「/g, "」\n「").split("\n").forEach(function (t) {
+    while (t.length > 15 && t.indexOf("、") > 0 && t.indexOf("、") < t.length - 1) { var k = -1, i; for (i = 0; i < t.length; i++) if (t.charAt(i) === "、" && i < 15) k = i; if (k < 0) k = t.indexOf("、"); O.push(t.slice(0, k + 1)); t = t.slice(k + 1); }
+    O.push(t);
+  });
+  return O;
+}
+function dpImgSave(title, lines, fname) {
+  var W = 900, P = 70, fs = 40, cv = document.createElement("canvas"), c = cv.getContext("2d"), ff = "'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif", mx = 0;
+  c.font = fs + "px " + ff; lines.forEach(function (t) { mx = Math.max(mx, c.measureText(t).width); });
+  while (mx > W - P * 2 && fs > 20) { fs -= 2; c.font = fs + "px " + ff; mx = 0; lines.forEach(function (t) { mx = Math.max(mx, c.measureText(t).width); }); }
+  var lh = Math.round(fs * 1.75), H = P * 2 + lines.length * lh + 20; cv.width = W; cv.height = H; c = cv.getContext("2d");
+  var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#fbf1d8"); g.addColorStop(1, "#ecd7a4"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "#b8893a"; c.lineWidth = 6; c.strokeRect(24, 24, W - 48, H - 48); c.lineWidth = 2; c.strokeRect(36, 36, W - 72, H - 72);
+  c.fillStyle = "#4a2f0c"; c.font = fs + "px " + ff; c.textBaseline = "middle";
+  lines.forEach(function (t, i) { c.fillText(t, P, P + 30 + i * lh + lh / 2); });
+  cv.toBlob(function (b) {
+    if (!b) return; var f; try { f = new File([b], fname + ".png", { type: "image/png" }); } catch (e) { f = null; }
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: title }).catch(function () {}); return; }
+    var u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = fname + ".png"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
+  }, "image/png");
+}
+function dpTcHTML() {
+  var t = ME.tc, now = Date.now(), open = t && now >= t.at + 365 * 864e5, d = function (ms) { var x = new Date(ms); return x.getFullYear() + "年" + (x.getMonth() + 1) + "月" + x.getDate() + "日"; };
+  if (t && open) return '<p class="dpl">1年前の' + esc(d(t.at)) + 'に、<br>あなたが書いた言葉です</p><p class="dptc">' + esc(t.t).replace(/\n/g, "<br>") + '</p><button type="button" class="dpbtn" data-dpn="tcnew">もう一度、1年後の自分へ書く</button>';
+  if (t) return '<p class="dpl">封をしました<br>' + esc(d(t.at + 365 * 864e5)) + ' 以降に、<br>ここで開けられます</p><p class="dpnote">あと ' + Math.ceil((t.at + 365 * 864e5 - now) / 864e5) + ' 日</p>';
+  return '<p class="dpl">今の悩みや、願いを書いて<br>封をしてください<br>1年後に、ここで開けられます</p><textarea class="dptcin" maxlength="200" placeholder="いま気になっていること、1年後の自分に聞きたいこと"></textarea><button type="button" class="dpbtn big" data-dpn="tcseal">封をする 💌</button>';
+}
+function dpNote(a) {
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
+  var w = DPW[dpPM(a, y, m)] || DPW[1], w2 = DPW[dpPM(a, ny, nm)] || DPW[1], lt = dpLetter(a);
+  window.__dpletter = lt;
+  return '<div class="dpn2" data-pg="8" data-room="hall"><h3>' + dpNm(a.nm) + 'の手帖</h3><p class="dpl">深淵編を読んだ人への、おまけです</p>' +
+    '<div class="dpncard"><h4>🌙 今月の合言葉</h4><p class="dpwd">「' + esc(w[0]) + '」</p><p>' + esc(m) + '月の小さな行動<br>' + esc(w[1]) + '</p><p class="dpnote">来月1日に、新しい合言葉が出ます<br>来月は「' + esc(w2[0]) + '」</p></div>' +
+    '<div class="dpncard"><h4>💌 ' + dpNm(a.nm) + 'への手紙</h4><p class="dpletter">' + lt.map(esc).join("<br>") + '</p><button type="button" class="dpbtn" data-dpn="letter">画像で保存・送る</button></div>' +
+    '<div class="dpncard dptcw"><h4>⏳ 1年後の自分へ</h4><div class="dptcb">' + dpTcHTML() + '</div></div>' +
+    '<div class="dpncard"><h4>🎁 大切な人への取扱説明書</h4><p>ニックネームと誕生日を入れると<br>その人の取扱説明書ができます<br>誕生日は、保存も表示もしません</p>' +
+    '<label>ニックネーム<input type="text" class="dpgn" maxlength="12" autocomplete="off"></label><label>誕生日<input type="date" class="dpgd" min="1900-01-01"></label>' +
+    '<button type="button" class="dpbtn big gold" data-dpn="gift">つくる 🎁</button><div class="dpgr" hidden></div></div></div>';
+}
+document.addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest("[data-dpn]") : null; if (!b) return; var k = b.dataset.dpn, root = b.closest(".dpn2") || document;
+  if (k === "letter") { dpImgSave("手紙", window.__dpletter || [], "tegami"); return; }
+  if (k === "tcseal") { var v = (root.querySelector(".dptcin") || {}).value || ""; v = v.trim(); if (!v) return; ME.tc = { t: v, at: Date.now() }; meSave(); var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
+  if (k === "tcnew") { ME.tc = null; meSave(); var w2 = root.querySelector(".dptcb"); if (w2) w2.innerHTML = dpTcHTML(); return; }
+  if (k === "gift") {
+    var nk = (root.querySelector(".dpgn").value || "").trim(), dt = root.querySelector(".dpgd").value, box = root.querySelector(".dpgr"), L = dt && dpGift(nk, dt);
+    if (!nk || !L) { box.hidden = false; box.innerHTML = '<p class="dpnote">ニックネームと誕生日を入れてください</p>'; return; }
+    window.__dpgl = L; window.__dpgt = L[0];
+    box.hidden = false; box.innerHTML = '<p class="dpletter">' + L.map(esc).join("<br>") + '</p><div class="dpgb"><button type="button" class="dpbtn" data-dpn="gline">LINEで送る</button><button type="button" class="dpbtn" data-dpn="gcopy">コピー</button><button type="button" class="dpbtn" data-dpn="gimg">画像で保存</button></div>'; return;
+  }
+  var L2 = window.__dpgl || [], url = "https://libertan-33.github.io/shindan/";
+  if (k === "gline") window.open("https://line.me/R/msg/text/?" + encodeURIComponent(L2.join("\n") + "\n" + url), "_blank", "noopener");
+  if (k === "gcopy") { try { navigator.clipboard.writeText(L2.join("\n") + "\n" + url); b.textContent = "コピーしました"; } catch (er) {} }
+  if (k === "gimg") dpImgSave(window.__dpgt || "取扱説明書", L2, "toriatsukai");
+});
 function dpPage(a) {
   var rv = !!ME.dpv, who = a.nm ? a.nm : "あなた"; window.__dpnm = who;
   var chs = [["全診断をつなげた読みもの", "あなたの結果を重ねて見えた、芯・裏側・ズレ・処方（甘口／辛口）"], ["しんどいときの取扱説明書", "限界のサイン／やってはいけない回復法／ほんとうに効くこと"], ["人間関係の読みもの（甘口／辛口）", "相手から見えるあなた／距離のクセ／すれ違いの翻訳／一言ルール"], ["仕事・お金・恋愛の深掘り", "得意と落とし穴を、ひとつずつ"], ["この先1年の地図", "今年と来年のテーマ、避けたいこと"], ["ふたりの深層（相性編）", "安心できる型／刺激をくれる型／すれ違う型"], ["いつもの診断の完全版", "数秘マップ／数・月・あるあるの続き（無料から移動）"]];
@@ -6779,7 +6882,7 @@ function dpPage(a) {
   window.__dpchs = chs;
   h += '<div class="dpnx" data-pg="0"><button type="button" class="dpnxb" data-dptoc="1"><span class="nxa">読みはじめる　→</span><span class="nxt">第1章　' + chs[0][0] + '</span></button></div>';
   h += '<div class="dpbody">' + dpC0(a) + dpC1(a) + dpC3(a) + dpC4(a) + dpC6(a) + dpC5(a) + dpC8(a) + '</div>';
-  h += dpGachaHTML() + DP_FB + '</div>';
+  h += dpGachaHTML() + dpNote(a) + DP_FB + '</div>';
   if (a.nm) { var nn = esc(/(さん|ちゃん|くん)$/.test(a.nm) ? a.nm : a.nm + "さん"); h = h.replace(/(^|>)([^<]*)/g, function (m, g, t) { return g + t.replace(/あなた(?!たち)/g, nn); }); }
   return h;
 }
