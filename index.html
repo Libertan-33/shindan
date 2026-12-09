@@ -4911,7 +4911,7 @@ hello = function () {
     host.querySelectorAll(".todayact, .molink, .rmbtn").forEach(function (n) { n.remove(); });
     var n = new Date(), sc = moScore(a, n.getFullYear(), n.getMonth(), n.getDate());
     var act = xEl("span", "todayact" + (sc < 50 ? " low" : ""), "✨ 今日の開運スコア<span class=\"scbig\" aria-label=\"" + sc + "点\"><i>" + sc + "</i><u>点</u></span><span class=\"acttag\">" + (sc >= 50 ? "🎯 今日の開運ポイント" : "🌙 今日は、内側をととのえる日") + "</span><b>" + nbz(moAct(a, n.getFullYear(), n.getMonth(), n.getDate(), sc)) + "</b>" + (sc < 50 ? "<span class=\"inner\">今日は内側に力をためる日　休む・整える・ふり返るほど、あとで運が育ちます</span>" : ""));
-    var lk = xEl("button", "btn molink", "📅 今月の運勢グラフを見る"); lk.type = "button"; lk.dataset.mo = "1"; var rmb = xEl("button", "btn rmbtn" + (ME.rm ? "" : " rmnew"), (ME.rm ? "🔔 毎日 " + ME.rm + " にお知らせ中" : "🔔 毎日の運勢を、通知で受け取る") + (ME.rm ? "<small>設定ずみ　（時間の変更はここから）</small>" : "<small>1回の設定で、毎朝スマホに届きます<br>見る習慣が、運を育てます🍀</small>")); rmb.type = "button"; rmb.dataset.rm = "1";
+    var lk = xEl("button", "btn molink", "📅 運勢グラフ・🌊 バイオリズム"); lk.type = "button"; lk.dataset.mo = "1"; var rmb = xEl("button", "btn rmbtn" + (ME.rm ? "" : " rmnew"), (ME.rm ? "🔔 毎日 " + ME.rm + " にお知らせ中" : "🔔 毎日の運勢を、通知で受け取る") + (ME.rm ? "<small>設定ずみ　（時間の変更はここから）</small>" : "<small>1回の設定で、毎朝スマホに届きます<br>見る習慣が、運を育てます🍀</small>")); rmb.type = "button"; rmb.dataset.rm = "1";
     var em = host.querySelector("em"); host.insertBefore(act, em); host.insertBefore(lk, host.querySelector(".link[data-zk]")); host.insertBefore(rmb, host.querySelector(".link[data-zk]"));
   } catch (e) {}
 };
@@ -5432,7 +5432,7 @@ function todayCard(a) {
     var n = new Date(), sc = moScore(a, n.getFullYear(), n.getMonth(), n.getDate()), sd = null; try { sd = shiDay(a, n.getFullYear(), n.getMonth(), n.getDate()); } catch (e) {}
     return '<div class="block todaycard" style="--c:var(--star)"><span class="lab">今日のあなた</span><h3>今日の開運スコア　<b class="tdsc">' + sc + '</b>点</h3>' +
       (sd ? '<p class="txt">今日は「' + esc(sd.stem) + '」の日⏎' + esc(sd.txt.replace(/　/g, "⏎")) + '⏎</p>' : '') +
-      '<div class="actions"><button type="button" class="btn" data-mo="1">📅 今月の運勢グラフを見る</button></div></div>';
+      '<div class="actions"><button type="button" class="btn" data-mo="1">📅 今月の運勢グラフと<br>🌊 バイオリズムを見る</button></div></div>';
   } catch (e) { return ""; }
 }
 
