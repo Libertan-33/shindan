@@ -197,6 +197,7 @@ details.quiz summary { cursor: pointer; font-size: 14px; color: var(--mind); min
 .nmc b { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; }
 .nmc strong { display: grid; place-items: center; min-width: 2.3em; height: 2.3em; padding: 0 6px; margin: 2px 0; border-radius: 999px; background: hsl(var(--h) 75% 62% / 0.32); font-size: 17px; font-weight: 700; }
 .nmc small { font-size: 9.5px; opacity: 0.75; }
+.nmc strong { white-space: nowrap; word-break: keep-all; } .nmc strong.long { font-size: 14px; letter-spacing: 0; }
 .nm1 { --h: 38; } .nm2 { --h: 340; } .nm3 { --h: 210; } .nm4 { --h: 150; } .nm5 { --h: 265; } .nm6 { --h: 190; } .nm7 { --h: 20; } .nm8 { --h: 300; } .nm9 { --h: 55; }
 .nb { display: inline-block; white-space: nowrap; }
 .dsel { display: flex; gap: 8px; justify-content: center; }
@@ -344,7 +345,10 @@ details.quiz summary { text-wrap: balance; line-height: 1.6; }
 .blk > .lab, .blk > h3, .blk > .big { cursor: pointer; }
 .blk-tg { font: inherit; font-size: 12px; font-weight: 700; min-height: 34px; padding: 5px 18px; border-radius: 99px; cursor: pointer; color: var(--c, var(--num)); background: color-mix(in srgb, var(--c, var(--num)) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c, var(--num)) 45%, transparent); }
 .blk.shut > :not(.lab):not(h3):not(.big):not(.blk-tg):not(.tbg) { display: none; }
-.blk.shut { padding-bottom: 6px; gap: 8px; }
+.blk.shut { padding-top: 12px; padding-bottom: 8px; gap: 3px; }
+.blk.shut > .big { font-size: 1.5rem; line-height: 1.2; }
+#dpc7 .blk > h3, #dpc7 .blk > h3 *, #dpc7 .blk > .big, #dpc7 .blk > .big * { color: #5a3a00 !important; -webkit-text-fill-color: #5a3a00 !important; text-shadow: none !important; background: none !important; }
+.blk.shut > .blk-tg { min-height: 28px; padding: 2px 14px; font-size: 11.5px; margin-top: 2px; }
 
 .q6note { margin: 10px 0 2px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--mind) 10%, transparent); font-size: 12.5px; line-height: 1.7; font-weight: 700; color: var(--fg); text-wrap: balance; }
 .quiz-note .nl { display: block; margin-top: 3px; }
@@ -6268,7 +6272,7 @@ function dpC1(a) {
   s += dpSub("仕事中", DP1S.work[T.charAt(2)]);
   s += '<div class="dpsub lk">' + dpMas("sleep", "mi") + '<h4>家に帰ってから</h4><p>' + esc(DP1S.home[T.charAt(0)]) + '</p></div>';
   s += dpSub("人と会う予定がある日", DP1S.plan[T.charAt(3)]);
-  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎あなたの状態を断定するものではありません⏎眠れない、食べられない、気分の落ち込みが何週間も続くときは、⏎一人で抱えず、身近な人や、医療機関・相談窓口にも相談してください⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎あなたの状態を断定するものではありません⏎") + '</div>';
   var card = '<div class="dpcard lk"><b>🧾 ' + esc(who) + 'の取扱説明書</b><p>' + esc(dpCard1(a).split("\n").slice(1, 4).join("\n")).replace(/\n/g, "<br>") + '</p><button type="button" class="dpbtn" data-dpcopy="1">この説明書をコピーする</button></div>';
   return dpCh(2, "しんどいときの<wbr>取扱説明書", "診断が重なった「弱み」と「強み」から、しんどい日の説明書にしました", s, card);
 }
@@ -6401,7 +6405,7 @@ function dpC3(a) {
   s += dpSub("職場で", DP3S.work[T.charAt(3)]);
   s += dpSub("友人との間で", DP3S.friend[T.charAt(0)]);
   s += dpSub("恋人・家族との間で", DP3S.love[T.charAt(2)]);
-  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎相手の気持ちや、あなたの人間関係を断定するものではありません⏎人付き合いのつらさが続くときは、身近な人や、専門の窓口にも相談してください⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎相手の気持ちや、あなたの人間関係を断定するものではありません⏎") + '</div>';
   return dpCh(3, "人間関係の<wbr>読みもの", "強みと弱みが、人との間で、どう映りどう出るか", s);
 }
 /* 第4章 */
@@ -6987,7 +6991,7 @@ function dpxBuild(a, L, m) {
   post += '<div class="dpsub lk dpsec"><h4>ここまで読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP(m === "g" ?
     "ここまで読んでくださって、ありがとうございます⏎ここに書いたことは、断定ではなく、あなたの診断結果を重ねて見えた「傾向」です⏎当てはまるところだけ持ち帰って、合わないところは、そっと置いていってください⏎" :
     "ここまで読んで、痛い所もあったと思います⏎でも、全部あなたを責めるために書いたのではありません　扱い方を知れば、同じ性質は、強みとして使えます⏎当てはまらないところは、読み流して大丈夫です　診断は、あなたの味方であって、裁判官ではありません⏎") +
-    '<p class="dpnt">この章は、診断結果にもとづく読みものです　占いと自己理解の材料であって、医療や専門的な助言ではありません⏎つらさが続くときは、身近な人や専門の窓口にも相談してください</p></div>';
+    '<p class="dpnt">この章は、診断結果にもとづく読みものです　占いと自己理解の材料として、気軽に読んでください</p></div>';
   return { pre: pre, post: post };
 }
 function dpxMaterials(L) {
@@ -7575,7 +7579,7 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 @keyframes entbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.topenterw .entmas{animation:none}}
 .topenterw{padding-top:64px}
-.rmil{margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(255,226,122,.35);font-size:12.5px;line-height:1.7}.rmil b{display:inline!important;font-size:15px;color:var(--star,#c9812b)}
+.rmil{margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(255,226,122,.45);color:#5a3a00!important;font-size:13px;font-weight:700;line-height:1.8}.rmil *{color:#5a3a00!important}.rmil b{display:inline!important;font-size:16px;color:#b34a00!important}
 .drank{margin-bottom:12px}
 .drank .rrow{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card,rgba(255,255,255,.55))}
 .drank .rrow.r0{border-color:#e6b422;background:linear-gradient(90deg,rgba(255,226,122,.55),transparent)}
