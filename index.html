@@ -53,6 +53,12 @@
 .dpncard h4{margin:0 0 8px;font-size:15px}.dpncard p{font-size:13.5px;line-height:1.9;margin:6px 0}.dpncard .dpwd{font-size:22px;font-weight:700;color:#8a4b00}.dpncard .dpwd{color:#8a4b00!important}
 .dpncard span{color:#3b2610!important;background:none!important}.dpncard .kw{color:#8a4b00!important;font-weight:700}.dpletter,.dptc{font-size:14px;letter-spacing:.03em;text-align:left;line-height:2;background:rgba(255,255,255,.55);border-radius:10px;padding:12px 14px;display:block}.dptcin{width:100%;min-height:90px;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #c9a35a;margin:8px 0}
 .dpncard label{display:block;margin:8px 0;font-size:12.5px}.dpncard input{margin-top:4px;width:100%;box-sizing:border-box}.dpgb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+#dpcredit{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:99990;display:flex;justify-content:center;pointer-events:none;animation:dpcr 5s ease-in-out forwards}
+#dpcredit>div{background:rgba(0,0,0,.62);color:#fff;padding:22px 38px;border-radius:14px;text-align:center;line-height:2;letter-spacing:.12em}
+#dpcredit b{display:block;font-size:19px;font-weight:600;letter-spacing:.18em}#dpcredit span{display:block;font-size:15px}
+@keyframes dpcr{0%{opacity:0;filter:blur(16px)}28%{opacity:1;filter:blur(0)}68%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(14px)}}
+@media (prefers-reduced-motion:reduce){#dpcredit{animation-name:dpcrr}@keyframes dpcrr{0%{opacity:0}20%,70%{opacity:1}100%{opacity:0}}}
 </style></head><body>
 <title>ワタス解体新書</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -7236,8 +7242,15 @@ document.addEventListener("click", function (e) {
 
 /* ===== 深淵の間：背景・BGM・入室演出 ===== */
 var DP_RM = { 1: "hall", 2: "moon", 3: "sakura", 4: "tree", 5: "crystal", 6: "pool", 7: "moon" };
-var DP_TRK = { carpet: "deep/room-a.mp3", hall: "deep/room-a.mp3", pool: "deep/room-a.mp3", moon: "deep/room-a.mp3", sakura: "deep/room-c.mp3", tree: "deep/room-b.mp3", crystal: "deep/room-c.mp3" };
+var DP_TRK = { carpet: "deep/room-a.mp3", hall: "deep/room-a.mp3", pool: "deep/room-a.mp3", moon: "deep/room-d.mp3", sakura: "deep/room-c.mp3", tree: "deep/room-b.mp3", crystal: "deep/room-c.mp3" };
 var DPR = { inRoom: false, room: "", idx: 0, trk: "" };
+function dpCredit() {
+  try {
+    var old = document.getElementById("dpcredit"); if (old) old.remove();
+    var d = document.createElement("div"); d.id = "dpcredit"; d.innerHTML = '<div><b>Special Thanks</b><span>奏者：hikari</span></div>';
+    document.body.appendChild(d); window.setTimeout(function () { try { d.remove(); } catch (e) {} }, 5300);
+  } catch (e) {}
+}
 function roomBgm(src) {
   try {
     if (Au.cur === src) return; Au.cur = src;
@@ -7248,6 +7261,7 @@ function roomBgm(src) {
       try {
         Au.pn.src = src; Au.pn.load();
         if (Au.on) { var pr = Au.pn.play(); if (pr && pr.catch) pr.catch(function () {}); Au.pg.gain.setTargetAtTime(PN_VOL, Au.ctx.currentTime, 1.4); }
+        if (Au.on && /room-d\.mp3$/.test(src)) dpCredit();
       } catch (e) {}
     }, 800);
   } catch (e) {}
