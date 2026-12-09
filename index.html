@@ -54,10 +54,10 @@
 .dpncard span{color:#3b2610!important;background:none!important}.dpncard .kw{color:#8a4b00!important;font-weight:700}.dpletter,.dptc{font-size:14px;letter-spacing:.03em;text-align:left;line-height:2;background:rgba(255,255,255,.55);border-radius:10px;padding:12px 14px;display:block}.dptcin{width:100%;min-height:90px;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #c9a35a;margin:8px 0}
 .dpncard label{display:block;margin:8px 0;font-size:12.5px}.dpncard input{margin-top:4px;width:100%;box-sizing:border-box}.dpgb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 
-#dpcredit{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:99990;display:flex;justify-content:center;pointer-events:none;animation:dpcr 5s ease-in-out forwards}
-#dpcredit>div{background:rgba(0,0,0,.62);color:#fff;padding:22px 38px;border-radius:14px;text-align:center;line-height:2;letter-spacing:.12em}
-#dpcredit b{display:block;font-size:19px;font-weight:600;letter-spacing:.18em}#dpcredit span{display:block;font-size:15px}
-@keyframes dpcr{0%{opacity:0;filter:blur(16px)}28%{opacity:1;filter:blur(0)}68%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(14px)}}
+#dpcredit{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:99990;pointer-events:none;animation:dpcr 10s ease-in-out forwards}
+#dpcredit>div{background:rgba(0,0,0,.66);color:#fff;padding:12px 18px;border-radius:12px;text-align:left;line-height:1.85;letter-spacing:.08em;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#dpcredit b{display:block;font-size:15px;font-weight:600;letter-spacing:.16em}#dpcredit em{display:block;font-style:normal;font-size:14px}#dpcredit span{display:block;font-size:13px;opacity:.92}
+@keyframes dpcr{0%{opacity:0;filter:blur(14px)}16%{opacity:1;filter:blur(0)}80%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(12px)}}
 @media (prefers-reduced-motion:reduce){#dpcredit{animation-name:dpcrr}@keyframes dpcrr{0%{opacity:0}20%,70%{opacity:1}100%{opacity:0}}}
 </style></head><body>
 <title>ワタス解体新書</title>
@@ -1608,7 +1608,7 @@ var SG = [
   ["羊", "おひつじ座", "火", "3/21〜4/19", "一番乗り", "思い立ったら動く開拓者⏎", "決断力とぐいぐい進む力", "せっかちで飽きやすい", "始める力を、続ける仕組みと組み合わせる⏎"],
   ["牛", "おうし座", "地", "4/20〜5/20", "安定", "五感を大切に、着実に積み上げる⏎", "粘り強さと美しいものを見る目", "頑固で変化を嫌う", "守りたいものを決めたうえで、小さな変化を試す⏎"],
   ["双", "ふたご座", "風", "5/21〜6/21", "好奇心", "情報と会話で軽やかに動く⏎", "機転と情報収集力", "気が散りやすい", "興味を3つまでに絞って深掘りする⏎"],
-  ["蟹", "かに座", "水", "6/22〜7/22", "まもる力", "身内を大切にする情の深さ⏎", "思いやりと守る力", "傷つきやすく抱え込む", "気持ちを言葉にして、頼る相手を決めておく⏎"],
+  ["蟹", "かに座", "水", "6/22〜7/22", "まもる力", "身内を大切にする情の深さ⏎", "思いやりと守る力", "傷つきやすく抱え込む", "気持ちを声に出して、頼る相手を決めておく⏎"],
   ["獅", "しし座", "火", "7/23〜8/22", "はなやか", "堂々とした自己表現と寛大さ⏎", "存在感と寛大さ", "プライドが高く、評価に敏感", "称賛は周りにも分け、自信を貢献に変える⏎"],
   ["女", "おとめ座", "地", "8/23〜9/22", "こまやか", "細部を整え、役に立とうとする⏎", "分析力と誠実さ", "完璧を求めて自分を責める", "合格ラインを先に決めて、8割で出す⏎"],
   ["秤", "てんびん座", "風", "9/23〜10/23", "バランス", "バランスと美を重んじる⏎", "調整力とセンス", "優柔不断で、嫌われるのを恐れる", "選択肢を2つに絞り、期限を決めて選ぶ⏎"],
@@ -6915,6 +6915,45 @@ var TG_NK = ["drive,sense", "steady", "brain", "sense", "free,brain", "steady", 
 function dpxList(s) { return s ? s.split(",") : []; }
 function dpxClean(s) { return String(s || "").replace(/⏎/g, ""); }
 /* その人の診断結果を、同じ形にそろえる */
+/* 月・ラグナの文章は、太陽と同じ星座表から来ているため、言い方を変えて重ならないようにする */
+var SG_MOON = [
+  ["心の中は、いつも前へ向かっている", "迷いを振り切る勢い", "気持ちが先に走り、冷めるのも早い", "熱が冷めた頃に、続ける理由をもう一度探す"],
+  ["心は、安心できる日常で落ち着く", "どっしりした安定感と、味わう力", "変わることへの不安が強く、手放せない", "変えたくない部分を決めてから、少しずつ試す"],
+  ["心の中は、話して整理するタイプ", "気持ちを言葉に切り替える早さ", "考えがあちこちに飛んで、落ち着きにくい", "気になることを三つに絞り、紙に書き出す"],
+  ["心は、近しい人への情で動く", "あたたかく包みこむ優しさ", "小さな言葉に傷つき、一人で抱えがち", "つらい日は、近しい人にひとこと打ち明ける"],
+  ["心の奥で、認められたい気持ちが燃えている", "周りを明るくする、おおらかな心", "ほめられないと不安になりやすい", "自分で自分をほめる習慣を、先につくる"],
+  ["心は、整っていないと落ち着かない", "ていねいに見て、人を支える誠実さ", "小さな失敗を、いつまでも責めてしまう", "「ここまでで十分」の線を、先に決めておく"],
+  ["心は、人との調和で安定する", "場をなごませる、ほどよい距離感", "決めきれず、人の顔色で揺れる", "迷ったら候補を二つにして、期限を切る"],
+  ["心は、深く結びつくほど安心する", "ひとつのことを深く感じ取る力", "疑いが強まると、手放せなくなる", "不安なときは、疑う前に本人に聞く"],
+  ["心は、自由に動けると元気になる", "前向きで、切り替えの早い心", "勢いで話して、あとで後悔する", "夢に、今週の小さな一歩をそえる"],
+  ["心は、弱音を見せないよう頑張る", "責任を持ち、粘り強く耐える心", "気を張りすぎて、休むのが下手", "予定表に、何もしない時間をそっと入れる"],
+  ["心は、ひとりの時間で整う", "流されず、冷静に見つめる心", "人と距離をとり、孤独を深めやすい", "気持ちを、信頼できる一人にだけ話す"],
+  ["心は、まわりの感情に染まりやすい", "人の痛みにすぐ気づく感受性", "他人の気持ちと自分の境目が溶けやすい", "静かな時間をとって、自分の気持ちを確かめる"]
+];
+var SG_LAG = [
+  ["初対面から、勢いよく動く人に見える", "迷わず決める、頼もしい押し出し", "急ぎすぎて、飽きっぽく見える", "続けたいことには、仕組みを先につくる"],
+  ["落ち着いた、頼れる雰囲気に見える", "慌てず進める安心感と、上質なものへのセンス", "頑固で、変化に動じない印象", "譲れないものを決めたうえで、新しい物を一つ試す"],
+  ["話しやすく、軽やかな人に見える", "会話の切り返しの速さと、情報の広さ", "落ち着かず、気が散る人に見えやすい", "追うものを三つまでにして、一つを深める"],
+  ["やわらかく、世話好きな雰囲気", "初対面でも安心させる、やさしい空気", "気を遣いすぎて、傷つきやすく見られる", "感じたことは、信頼できる人にことばで伝える"],
+  ["堂々として、華のある人に見える", "場を引っぱる存在感と、懐の大きさ", "自信家で、評価に敏感に見える", "称賛を周りとも分けあって、信頼につなげる"],
+  ["きちんとして、気が利く人に見える", "細かな点まで見る、誠実な仕事ぶり", "完璧主義で、近寄りがたく見えることも", "合格ラインを決めて、八割で手を離す"],
+  ["感じがよく、品のある人に見える", "場をととのえる、ほどよいセンス", "本音が見えず、優柔不断に映ることも", "迷いは二択まで絞り、締め切りを決める"],
+  ["静かで、奥が読めない人に見える", "見すごさない目と、ぶれない集中", "疑い深く、近づきにくく映ることも", "信じる前に、相手に直接ひとこと確かめる"],
+  ["明るく、のびやかな人に見える", "楽観的で、どこへでも行ける軽やかさ", "率直すぎて、大ざっぱに見られやすい", "大きな夢を、週ごとの小さな目標に分ける"],
+  ["まじめで、頼りがいのある人に見える", "責任を最後まで果たす、実行の力", "堅く、自分に厳しい人に映りやすい", "成果のあとに、休む日を先に決めておく"],
+  ["ひょうひょうとして、個性的に見える", "独自の視点と、落ち着いた観察眼", "ひとり離れた、近づきにくい人に映ることも", "考えをわかちあえる小さな場を持つ"],
+  ["やわらかく、夢見がちな雰囲気", "気持ちをくみとる、ふしぎな包容力", "流されやすい人に見られることも", "予定の合間に、ひとりで気持ちをととのえる時間を置く"]
+];
+var analyze0 = analyze;
+analyze = function (p) {
+  var a = analyze0(p);
+  try {
+    var put = function (row, t) { if (!row || !t) return row; var r = row.slice(); r[5] = t[0] + "⏎"; r[6] = t[1]; r[7] = t[2]; r[8] = t[3] + "⏎"; return r; };
+    if (a && a.mrs && a.mr != null) a.mrs = put(a.mrs, SG_MOON[a.mr]);
+    if (a && a.lags && a.lag != null) a.lags = put(a.lags, SG_LAG[a.lag]);
+  } catch (e) {}
+  return a;
+};
 function dpxSystems(a) {
   var L = [], mb = a.mb, tm = TG_MB[a.type] || ["", ""];
   L.push({ id: "mbti", w: 1, label: "MBTI（" + a.type + "）", short: "MBTI", S: dpxList(tm[0]), W: dpxList(tm[1]), line: dpxClean(mb[1]), light: dpxClean(mb[2]), shadow: dpxClean(mb[3]), how: dpxClean(mb[4]) });
@@ -7242,13 +7281,13 @@ document.addEventListener("click", function (e) {
 
 /* ===== 深淵の間：背景・BGM・入室演出 ===== */
 var DP_RM = { 1: "hall", 2: "moon", 3: "sakura", 4: "tree", 5: "crystal", 6: "pool", 7: "moon" };
-var DP_TRK = { carpet: "deep/room-a.mp3", hall: "deep/room-a.mp3", pool: "deep/room-a.mp3", moon: "deep/room-d.mp3", sakura: "deep/room-c.mp3", tree: "deep/room-b.mp3", crystal: "deep/room-c.mp3" };
+var DP_TRK = { carpet: "deep/room-a.mp3", hall: "deep/room-d.mp3", pool: "deep/room-a.mp3", moon: "deep/room-a.mp3", sakura: "deep/room-c.mp3", tree: "deep/room-b.mp3", crystal: "deep/room-c.mp3" };
 var DPR = { inRoom: false, room: "", idx: 0, trk: "" };
 function dpCredit() {
   try {
     var old = document.getElementById("dpcredit"); if (old) old.remove();
-    var d = document.createElement("div"); d.id = "dpcredit"; d.innerHTML = '<div><b>Special Thanks</b><span>奏者：hikari</span></div>';
-    document.body.appendChild(d); window.setTimeout(function () { try { d.remove(); } catch (e) {} }, 5300);
+    var d = document.createElement("div"); d.id = "dpcredit"; d.innerHTML = '<div><b>Special Thanks</b><em>「魂の旅のはじまり」</em><span>奏者：hikari</span></div>';
+    document.body.appendChild(d); window.setTimeout(function () { try { d.remove(); } catch (e) {} }, 10300);
   } catch (e) {}
 }
 function roomBgm(src) {
