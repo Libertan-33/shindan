@@ -54,11 +54,23 @@
 .dpncard span{color:#3b2610!important;background:none!important}.dpncard .kw{color:#8a4b00!important;font-weight:700}.dpletter,.dptc{font-size:14px;letter-spacing:.03em;text-align:left;line-height:2;background:rgba(255,255,255,.55);border-radius:10px;padding:12px 14px;display:block}.dptcin{width:100%;min-height:90px;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #c9a35a;margin:8px 0}
 .dpncard label{display:block;margin:8px 0;font-size:12.5px}.dpncard input{margin-top:4px;width:100%;box-sizing:border-box}.dpgb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 
-#dpcredit{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:99990;pointer-events:none;animation:dpcr 10s ease-in-out forwards}
-#dpcredit>div{background:rgba(0,0,0,.66);color:#fff;padding:12px 18px;border-radius:12px;text-align:left;line-height:1.85;letter-spacing:.08em;box-shadow:0 4px 18px rgba(0,0,0,.4)}
-#dpcredit b{display:block;font-size:15px;font-weight:600;letter-spacing:.16em}#dpcredit em{display:block;font-style:normal;font-size:14px}#dpcredit span{display:block;font-size:13px;opacity:.92}
-@keyframes dpcr{0%{opacity:0;filter:blur(14px)}16%{opacity:1;filter:blur(0)}80%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(12px)}}
-@media (prefers-reduced-motion:reduce){#dpcredit{animation-name:dpcrr}@keyframes dpcrr{0%{opacity:0}20%,70%{opacity:1}100%{opacity:0}}}
+#dpcredit{position:fixed;left:6px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:99990;pointer-events:none;animation:dpcr 10s ease-in-out forwards;font-family:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif}
+#dpcredit>div{position:relative;color:#fff;padding:20px 28px;text-align:left;line-height:1.9;letter-spacing:.1em;background:radial-gradient(ellipse at center,rgba(0,0,0,.72) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,0) 100%);-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dpcm 10s ease-in-out forwards}
+#dpcredit>div::before,#dpcredit>div::after{content:"";position:absolute;inset:-14px;z-index:-1;border-radius:50%;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.22),transparent 55%),radial-gradient(circle at 72% 62%,rgba(190,200,255,.18),transparent 52%);filter:blur(10px);animation:dpmist 10s ease-in-out forwards}
+#dpcredit>div::after{inset:-8px;animation-delay:-1.4s;animation-duration:9s}
+#dpcredit b{display:block;font-size:15px;font-weight:600;letter-spacing:.2em}#dpcredit em{display:block;font-style:normal;font-size:15px}#dpcredit span{display:block;font-size:13px;opacity:.92}
+@keyframes dpcr{0%{opacity:0}18%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes dpcm{0%{-webkit-mask-size:0% 0%;mask-size:0% 0%;transform:translate(-6px,6px) scale(.96)}22%{-webkit-mask-size:130% 130%;mask-size:130% 130%;transform:none}72%{-webkit-mask-size:130% 130%;mask-size:130% 130%;transform:translate(2px,-1px)}100%{-webkit-mask-size:0% 0%;mask-size:0% 0%;transform:translate(8px,-8px) scale(1.04)}}
+@keyframes dpmist{0%{opacity:0;transform:translate(-14px,10px) scale(.7)}25%{opacity:1}60%{opacity:.8;transform:translate(6px,-4px) scale(1.08)}100%{opacity:0;transform:translate(16px,-12px) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){#dpcredit>div,#dpcredit>div::before,#dpcredit>div::after{animation:none}}
+
+.dpmenub b{display:block;font-size:12.5px;line-height:1.3}
+#dpmenu{position:fixed;inset:0;z-index:99980;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.dpmsheet{width:100%;max-width:520px;max-height:82vh;overflow:auto;box-sizing:border-box;padding:16px 14px 20px;border-radius:20px 20px 0 0;background:#1d1238;border:1px solid rgba(243,201,105,.5);color:#fff3d6;font-family:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif}
+.dpmsheet h4{margin:0 0 10px;text-align:center;font-size:16px;color:#ffe29a}.dpmsheet ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.dpmsheet li button{width:100%;text-align:left;display:flex;flex-direction:row;align-items:baseline;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid rgba(243,201,105,.3);background:rgba(255,255,255,.08);color:#fff3d6;font:inherit}
+.dpmsheet li b{font-size:12.5px;color:#ffe29a;flex:none;min-width:5.2em}.dpmsheet li span{font-size:14px;line-height:1.5}
+.dpmout,.dpmclose{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;font:inherit;font-size:13px}.dpmout{background:none;border:1px dashed rgba(255,255,255,.4);color:#d8cfee}.dpmclose{background:#ffe29a;border:0;color:#3a2410;font-weight:700}
 </style></head><body>
 <title>ワタス解体新書</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3459,6 +3471,7 @@ function nbBuild(tab, pages, cur) {
   var i = pages.map(function (p) { return p[0]; }).indexOf(cur), n = i + 1, tot = pages.length, btn;
   if (i < tot - 1) btn = '<button type="button" class="btn next" data-page="' + tab + ':' + pages[i + 1][0] + '">次へ：' + pages[i + 1][1] + ' →<small>' + (PG_DESC[pages[i + 1][0]] || "") + '</small></button>';
   else btn = tab === "self" ? '<button type="button" class="btn next gold" data-goto="duo">相性診断へ進む →<small>気になる人との相性を見てみましょう</small></button>' : '<button type="button" class="btn next gold" data-goto="self">自分の結果にもどる →<small>見のがしたところを見てみましょう</small></button>';
+  if (tab === "self" && cur === "deep" && i > 0) { NB[tab] = '<button type="button" class="nbp nbback dpmenub" data-dpmenu="' + pages[i - 1][0] + '" aria-label="深淵編の章をえらぶ"><b>📖 章を<br>えらぶ</b><small>' + n + ' / ' + tot + '</small></button>' + btn; return; }
   NB[tab] = (i > 0 ? '<button type="button" class="nbp nbback" data-page="' + tab + ':' + pages[i - 1][0] + '" aria-label="前のページへもどる"><b>← 前へ</b><small>' + n + ' / ' + tot + '</small></button>' : '<span class="nbp">' + n + ' / ' + tot + '</span>') + btn;
 }
 function showNB(tab) {
@@ -6804,6 +6817,18 @@ var DPG_EL = {
   "火": "熱い言葉や、目標を応援するものが喜ばれます⏎例：名前入りの文具、勝負運のお守り", "地": "実用的で、長く使えるものが喜ばれます⏎例：質のいいタオル、ごはんに関わるもの",
   "風": "新しい体験や、軽くて気の利いたものが喜ばれます⏎例：本、チケット、ちょっと珍しい食べ物", "水": "気持ちのこもったものが喜ばれます⏎例：手書きのカード、やさしい香り、あたたかい飲み物"
 };
+/* 深淵編：章をえらぶメニュー */
+document.addEventListener("click", function (e) {
+  var m = e.target.closest ? e.target.closest("[data-dpmenu]") : null, old = document.getElementById("dpmenu");
+  if (!m) { if (old && e.target.closest && (e.target.closest("#dpmenu [data-dptoc], #dpmenu [data-page]") || e.target === old)) old.remove(); return; }
+  if (old) { old.remove(); return; }
+  var chs = window.__dpchs || [], pv = m.dataset.dpmenu, h = '<div class="dpmsheet"><h4>深淵編の、どこへ行きますか</h4><ol>';
+  h += '<li><button type="button" data-dptoc="0"><b>表紙・もくじ</b></button></li>';
+  chs.forEach(function (c, i) { h += '<li><button type="button" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章</b><span>' + esc(c[0]) + '</span></button></li>'; });
+  h += '<li><button type="button" data-dptoc="8"><b>最後のページ</b><span>手帖・ガチャ・ご意見</span></button></li></ol>';
+  h += '<button type="button" class="dpmout" data-page="self:' + esc(pv) + '">通常編のページにもどる</button><button type="button" class="dpmclose" data-dpmenu="x">とじる</button></div>';
+  var d = document.createElement("div"); d.id = "dpmenu"; d.innerHTML = h; document.body.appendChild(d);
+});
 function dpNm(n) { return n ? (/(さん|ちゃん|くん)$/.test(n) ? n : n + "さん") : "あなた"; }
 function dpLetter(a) {
   var n = dpNm(a.nm), now = new Date(), w = DPW[dpPM(a, now.getFullYear(), now.getMonth() + 1)] || DPW[1], L = [];
@@ -7299,7 +7324,11 @@ function roomBgm(src) {
     DPR.sw = window.setTimeout(function () {
       try {
         Au.pn.src = src; Au.pn.load();
-        if (Au.on) { var pr = Au.pn.play(); if (pr && pr.catch) pr.catch(function () {}); Au.pg.gain.setTargetAtTime(PN_VOL, Au.ctx.currentTime, 1.4); }
+        if (Au.on) {
+          var pr = Au.pn.play(); if (pr && pr.catch) pr.catch(function () {});
+          if (/room-d\.mp3$/.test(src)) { var t0 = Au.ctx.currentTime; Au.pg.gain.cancelScheduledValues(t0); Au.pg.gain.setValueAtTime(0, t0); Au.pg.gain.linearRampToValueAtTime(PN_VOL, t0 + 7); }
+          else Au.pg.gain.setTargetAtTime(PN_VOL, Au.ctx.currentTime, 1.4);
+        }
         if (Au.on && /room-d\.mp3$/.test(src)) dpCredit();
       } catch (e) {}
     }, 800);
