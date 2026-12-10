@@ -4659,7 +4659,20 @@ function gxRefresh() { try { renderSelf(); } catch (er) {} try { renderDuo(); } 
 document.addEventListener("click", function (e) {
   var T = e.target && e.target.closest ? e.target : null; if (!T) return; var a = GX_CUR;
   if (!a && T.closest("[data-gx]")) { try { a = GX_CUR = analyze(ME.A); } catch (er) {} }
-  if (T.closest("[data-gx]")) { if (a) { try { document.querySelectorAll(".tkov").forEach(function (q) { q.remove(); }); } catch (er) {} gxOpen(a); } return; }
+  if (T.closest("[data-gx]")) {
+    if (a) {
+      try { document.querySelectorAll(".tkov").forEach(function (q) { q.remove(); }); } catch (er) {}
+      var lbo = T.closest(".lbxov");
+      if (lbo) {
+        /* ログインボーナスからガチャへ：重い演出（光の筋・紙吹雪）を先に止めて消してから、次のフレームでガチャを開く */
+        lbo._closing = true;
+        try { document.querySelectorAll(".lbcf").forEach(function (x) { x.remove(); }); } catch (er) {}
+        try { lbo.remove(); } catch (er) {}
+        var ga = a; window.setTimeout(function () { try { gxOpen(ga); } catch (er) {} try { addMyRes(); } catch (er) {} }, 90);
+      } else { gxOpen(a); }
+    }
+    return;
+  }
   if (T.closest("[data-gxclose]")) { var o = document.querySelector(".gxov"); if (o) o.remove(); return; }
   if (T.closest("[data-gxdetx]")) { var dd = document.querySelector(".gxdet"); if (dd) dd.remove(); return; }
   var gcd = T.closest(".gxc");
@@ -6048,7 +6061,7 @@ document.addEventListener("click", function (e) { var b = e.target && e.target.c
 try { if (document.getElementById("gate") && !bgmPref()) { var gbo = document.querySelector(".gb.off"), gbn = document.querySelector(".gb.on"); if (gbo && gbn) { gbn.style.animation = "none"; gbo.style.background = "linear-gradient(90deg,#ffcf5a,#ff9f3a)"; gbo.style.color = "#4a2400"; gbo.style.boxShadow = "0 5px 16px rgba(0,0,0,.35)"; } } } catch (e) {}
 
 tkCelebrate = function () { lbShow(); };
-document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-lbok]") : null; if (!b) return; lbClose(b.closest(".lbxov")); });
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-lbok]") : null; if (!b) return; if (b.dataset.gx) return; lbClose(b.closest(".lbxov")); });
 
 /* ===== 今日の運勢（URキャラが吹き出しで語る）===== */
 var FZ_MSG = [
