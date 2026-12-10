@@ -74,6 +74,7 @@
 
 .dppchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}.dppc{padding:7px 14px;border-radius:99px;border:1px solid rgba(243,201,105,.6);background:rgba(255,255,255,.1);color:#fff3d6;font:inherit;font-size:13px}.dppc.on{background:#ffe29a;color:#3a2410;font-weight:700}
 body.dpon .dppw .dpbtn{margin-top:8px}
+.dpevs{margin:6px 0 2px;font-size:12px;line-height:1.8;opacity:.85;text-align:center}.dpevs b{font-weight:700}
 </style></head><body>
 <title>ワタス解体新書</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -7265,7 +7266,8 @@ var DPX_OPP = [
 var DPX_SC = [["work", "💼", "仕事"], ["love", "💗", "恋愛"], ["fam", "🏠", "家族"], ["solo", "🌙", "ひとり"]];
 function dpxP(t) { return '<p>' + esc(t) + '</p>'; }
 function dpxEv(list, key) {
-  return '<ul class="dpev">' + list.map(function (s) { var q = s[key]; if (!q) return ""; var ln = key === "light" && s.line ? '「' + esc(s.line) + '」<br>' : ""; return '<li><b>' + esc(s.label) + '</b><span>' + ln + '「' + esc(q) + '」</span></li>'; }).join("") + '</ul>';
+  var L = list.filter(function (s) { return s[key]; }).map(function (s) { return '<b>' + esc(s.label) + '</b>'; });
+  return L.length ? '<p class="dpevs">根拠になった診断：' + L.join("・") + '</p>' : "";
 }
 function dpxScenes(T, m) {
   return '<div class="dpscs">' + DPX_SC.map(function (x) { return '<div class="dpscn"><i>' + x[1] + '</i><b>' + x[2] + '</b><span>' + esc(T.sc[x[0]][m]) + '</span></div>'; }).join("") + '</div>';
