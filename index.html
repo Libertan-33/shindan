@@ -6720,7 +6720,18 @@ function dpC6(a) {
 }
 function dpC8(a) {
   var parts = [["数秘マップ", "nmap"], ["数の詳しい読み", "number"], ["月の詳しい読み", "jyotish"], ["あなたの「あるある」", "aruaru"]], s = "";
+  var scx = "";
+  try {
+    var mp = numMap(a, "py"), g1 = function (v) { return Array.isArray(v) ? v[0] : v; }, nz = function (n) { return NU[n] ? NU[n] : null; };
+    var u = nz(g1(mp.des)), f = nz(g1(mp.per)), so = nz(g1(mp.soul)), lp = nz(g1(mp.lp)), sc = "";
+    if (u) sc += dpSub("仕事の場面⏎（使命の数）", "仕事では、「" + u[0] + "」の数が出ています⏎" + u[2] + "が、いちばんの武器です⏎ただ、忙しいときほど、" + u[3] + "ことがあります⏎そんなときは、" + u[4]);
+    if (f) sc += dpSub("はじめて会う人の前⏎（外面の数）", "はじめて会う人には、「" + f[0] + "」の雰囲気で見えやすいようです⏎" + f[2] + "が、先に伝わります⏎本当のあなたを知ってもらうまでは、" + f[3] + "ように見られることもあります⏎");
+    if (so) sc += dpSub("大切な人の前⏎（内面の数）", "心の中では、「" + so[0] + "」の数が静かに動いています⏎" + so[1] + "ここが満たされると、気持ちが安定します⏎逆に、" + so[3] + "ときは、疲れのサインです⏎");
+    if (lp) sc += dpSub("迷ったときの手がかり⏎（運命の数）", "人生の軸には、「" + lp[0] + "」の数があります⏎迷ったら、「" + lp[2] + "を、いま使えているか」を見てください⏎使えていないなら、まずそこから戻します⏎小さな一歩は、これです⏎" + lp[4]);
+    if (sc) scx = '<div class="dpsub lk dpsec"><h4>数を、場面別に⏎使ってみる</h4></div>' + sc;
+  } catch (e) {}
   parts.forEach(function (q) { var html = ""; try { html = selfPage0(a, q[1]); } catch (e) { html = ""; } if (html) s += '<div class="dpsub lk dpmv"><h4>' + q[0] + '</h4>' + html + '</div>'; });
+  s += scx;
   return dpCh(7, "いつもの診断の<wbr>完全版", "無料の画面から移した、いちばん詳しい読み", s);
 }
 /* 第7章 */
