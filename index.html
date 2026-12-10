@@ -71,6 +71,9 @@
 .dpmsheet li button{width:100%;text-align:left;display:flex;flex-direction:row;align-items:baseline;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid rgba(243,201,105,.3);background:rgba(255,255,255,.08);color:#fff3d6;font:inherit}
 .dpmsheet li b{font-size:12.5px;color:#ffe29a;flex:none;min-width:5.2em}.dpmsheet li span{font-size:14px;line-height:1.5}
 .dpmout,.dpmclose{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;font:inherit;font-size:13px}.dpmout{background:none;border:1px dashed rgba(255,255,255,.4);color:#d8cfee}.dpmclose{background:#ffe29a;border:0;color:#3a2410;font-weight:700}
+
+.dppchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}.dppc{padding:7px 14px;border-radius:99px;border:1px solid rgba(243,201,105,.6);background:rgba(255,255,255,.1);color:#fff3d6;font:inherit;font-size:13px}.dppc.on{background:#ffe29a;color:#3a2410;font-weight:700}
+body.dpon .dppw .dpbtn{margin-top:8px}
 </style></head><body>
 <title>ワタス解体新書</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6579,6 +6582,66 @@ var DP6N_K = { good: "相性がいいぶん、甘えて、手を抜きやすく�
 function dpBars(arr, legend) {
   return '<div class="dpbars">' + arr.map(function (x) { return '<div class="dpbar"><i class="' + x.c + (x.me ? " me" : "") + '" style="height:' + (Math.round((x.sc - 30) * 1.5) + 8) + 'px"><u>' + x.u + '</u></i><b>' + x.l + '</b></div>'; }).join("") + '</div><p class="dpleg"><span class="go" data-t="' + legend[0] + '"></span><span class="kp" data-t="' + legend[1] + '"></span><span class="rs" data-t="' + legend[2] + '"></span></p>';
 }
+/* ===== 6章：ふたり専用の読み（相性診断で診た相手ごと） ===== */
+var DPP_TF = {
+  TT: "ふたりとも理屈で動くので、気持ちが置き去りになりがちです⏎仲直りは、結論より先に「嫌な思いをさせたね」と一言添えます⏎そのあとで、原因を二人で整理しましょう⏎",
+  TF: "{A}さんは理屈から、{B}さんは気持ちから動きます⏎仲直りは、{A}さんから「どう感じた？」と聞いてください⏎{B}さんは、気持ちを話したあとに、事実を一つ添えると通じます⏎",
+  FT: "{A}さんは気持ちから、{B}さんは理屈から動きます⏎仲直りは、{B}さんから「どう感じた？」と聞いてください⏎{A}さんは、気持ちを話したあとに、事実を一つ添えると通じます⏎",
+  FF: "ふたりとも気持ちを大切にするので、仲直りは早いです⏎ただ、原因があいまいなまま終わりがちです⏎落ち着いたら、次からの工夫を一つだけ決めましょう⏎"
+};
+var DPP_AX = {
+  EId: "会いたい頻度と、ひとりの時間の量がずれます⏎週に何回会うかを、先に決めておくと揉めません⏎",
+  EIE: "ふたりとも外向きで、予定が詰まりがちです⏎二人だけの静かな時間を、予定に入れてください⏎",
+  EII: "ふたりとも内向きで、連絡が減りがちです⏎どちらかが動かないと、自然に遠のきやすい組み合わせです⏎",
+  SNd: "片方は現実の話、片方は可能性の話をします⏎相手の話は「別の見方」として、最後まで聞きましょう⏎",
+  SNs: "見ているものが近く、話が通じやすい二人です⏎そのぶん、同じ盲点も持っています⏎大きな決断は、第三者の意見を一つ聞いてください⏎",
+  JPd: "決めたい人と、流れに任せたい人の組み合わせです⏎「決める日」と「決めない日」を分けましょう⏎",
+  JPJ: "ふたりとも計画派で、予定が変わるとぶつかります⏎余白の日を、先に一日つくっておきましょう⏎",
+  JPP: "ふたりとも流れ派で、大事なことが先送りになります⏎お金と約束だけは、期限を決めましょう⏎"
+};
+var DPP_NR = {
+  good: "数の相性は、よい組み合わせです⏎自然体でいるほど、うまくいきます⏎",
+  tough: "数の相性は、ぶつかりやすい組み合わせです⏎ただ、違いが刺激になる関係でもあります⏎「違って当たり前」を、合言葉にしましょう⏎",
+  same: "同じ数どうしです⏎似たところが多く、弱点も似ます⏎相手の欠点を責めると、自分にも返ってきます⏎",
+  mid: "数の相性は、ふつうです⏎育てるほど、味が出る関係です⏎"
+};
+var DPP_PN = {
+  1: "ふたりで、新しいことを始めるのに向きます⏎小さな計画を、一つ一緒に立ててください⏎", 2: "静かに話す時間が、いちばん効く二人です⏎夜の散歩や、お茶の時間をつくってください⏎",
+  3: "笑い合う時間が、関係を育てます⏎一緒に何か作る・食べる・遊ぶことを増やしましょう⏎", 4: "生活の土台を一緒に整えると、絆が深まります⏎片づけや家計を、一緒にやってみてください⏎",
+  5: "いつもと違う場所に出かけると、距離が縮まります⏎小さな旅や、はじめての店がおすすめです⏎", 6: "お互いを大切にする、あたたかい二人です⏎してもらったことに、小さな「ありがとう」を重ねましょう⏎",
+  7: "ひとりの時間も尊重できる関係です⏎同じ本や映画の感想を、あとで話し合うのが向いています⏎", 8: "目標を共有すると、強いチームになります⏎一緒に叶えたいことを、一つ決めてみてください⏎",
+  9: "ゆるして、受け入れ合える関係です⏎古い不満を、一つ手放す日をつくりましょう⏎"
+};
+function dpRed(n) { while (n > 9) n = String(n).split("").reduce(function (s, c) { return s + (+c); }, 0); return n; }
+function dpPartner(a, e) {
+  var b = null; try { b = analyze(e.B && e.B.date ? { g: e.B.g, date: e.B.date, time: e.B.time, unk: !!e.B.unk, place: e.B.place, nick: e.n || "", mbti: e.B.mbti } : null); } catch (er) { b = null; }
+  if (!b) return '<p class="dpnote">この人のデータを読み込めませんでした</p>';
+  var A = a.nm || "あなた", B = e.n || "お相手", t1 = a.type, t2 = b.type, h = "", c = {};
+  A = A.replace(/(さん|ちゃん|くん)$/, ""); B = B.replace(/(さん|ちゃん|くん)$/, "");
+  var f = function (t) { return t.replace(/\{A\}/g, A).replace(/\{B\}/g, B); };
+  h += dpSub("ふたりの型", A + "さん：" + t1 + "　×　" + B + "さん：" + t2 + "⏎" + (e.sc ? "診断のスコアは " + e.sc + " 点でした⏎" : ""));
+  h += dpSub("仲直りの仕方", f(DPP_TF[t1.charAt(2) + t2.charAt(2)] || DPP_TF.TT));
+  var ax = [], ei = t1.charAt(0) === t2.charAt(0) ? (t1.charAt(0) === "E" ? "EIE" : "EII") : "EId", sn = t1.charAt(1) === t2.charAt(1) ? "SNs" : "SNd", jp = t1.charAt(3) === t2.charAt(3) ? (t1.charAt(3) === "J" ? "JPJ" : "JPP") : "JPd";
+  h += dpSub("ケンカの火種", [ei, sn, jp].filter(function (k) { return k !== "SNs" || t1 === t2; }).slice(0, 2).map(function (k) { return DPP_AX[k]; }).join(""));
+  var r = (a.lb && b.lb) ? rel(a.lb, b.lb) : null, nr = r === "good" ? "good" : r === "tough" ? "tough" : r === "same" ? "same" : "mid";
+  h += dpSub("数から見た、ふたり", DPP_NR[nr]);
+  var pn = dpRed((a.lb || 0) + (b.lb || 0) || 1);
+  h += dpSub("距離が縮まる過ごし方⏎（ふたりの数「" + pn + "」）", DPP_PN[pn] || DPP_PN[1]);
+  return h;
+}
+function dpPartHTML(a) {
+  var H = (ME.hist || []).filter(function (x) { return x && x.B && x.B.date; }).slice(0, 5);
+  if (!H.length) return '<div class="dpsub lk"><h4>まだ、読む相手がいません</h4><p>相性診断で誰かを診ると、⏎ここに、その人との⏎「ふたり専用の読み」が出ます⏎</p><button type="button" class="dpbtn" data-goto="duo">相性診断へ</button></div>';
+  var chips = '<div class="dppchips">' + H.map(function (x, i) { return '<button type="button" class="dppc' + (i ? "" : " on") + '" data-dpp="' + i + '">' + esc(x.n || "お相手") + '</button>'; }).join("") + '</div>';
+  return chips + '<div class="dppbody">' + dpPartner(a, H[0]) + '</div>';
+}
+document.addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest("[data-dpp]") : null; if (!b) return;
+  var H = (ME.hist || []).filter(function (x) { return x && x.B && x.B.date; }).slice(0, 5), x = H[+b.dataset.dpp], a = ME.A ? analyze(ME.A) : null, body = b.parentNode.parentNode.querySelector(".dppbody");
+  if (!x || !a || !body) return;
+  b.parentNode.querySelectorAll(".dppc").forEach(function (q) { q.classList.toggle("on", q === b); });
+  body.innerHTML = dpPartner(a, x).replace(/⏎/g, "<br>");
+});
 function dpC5(a) {
   var T = a.type, s = "", n = (a.nm ? a.nm : ""), lb = a.lb, si = a.si;
   var mm = function (f) { return '<div class="mg">' + f(0) + '</div><div class="mk">' + f(1) + '</div>'; };
@@ -6621,7 +6684,8 @@ function dpC5(a) {
     s += '<div class="dpsub lk dpsec"><h4>④ 場面別：⏎関係ごとの、付き合い方</h4></div>';
     r6.forEach(function (t) { var q = t.split("⏎"); s += dpSub(q[0] + "⏎" + q[1], q.slice(2).join("⏎")); });
   }
-  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (n ? esc(n) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、相手の名前も生年月日もない、あなた側だけから見た目安です⏎ふたりの本当の相性は、相手の生年月日とMBTIを入れると、二人だけの話になります⏎相性が悪くても、うまくいく関係はたくさんあります⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>⑤ 診た相手との、⏎ふたり専用の読み</h4></div>' + '<div class="dppw">' + dpPartHTML(a) + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (n ? esc(n) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("①〜④は、相手の名前も生年月日もない、あなた側だけから見た目安です⏎ふたりの本当の相性は、相手の生年月日とMBTIを入れると、二人だけの話になります⏎相性が悪くても、うまくいく関係はたくさんあります⏎") + '</div>';
   var cta = '<div class="dpcta lk"><p>身近な人の生年月日とMBTIを入れると、<br>この章の話が、二人だけの話になります</p><button type="button" class="dpbtn" data-goto="duo">ふたりの相性を診る →</button></div>';
   return dpCh(6, "ふたりの深層<br>（相性編）", "数・星座・性格タイプから見た、あなたの相手", s, cta);
 }
