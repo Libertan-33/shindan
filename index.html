@@ -1047,6 +1047,7 @@ p, li, dd { text-wrap: pretty; }
 .zkcard .zb{display:block;height:12px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden;margin:4px 6px 8px}
 .zkcard .zb i{display:block;height:100%;background:linear-gradient(90deg,#8a2fc7,#ff6fa5);border-radius:99px}
 .zkcard .zr{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:6px}
+.zkpl{margin:4px 0 12px;text-align:center;color:#6b4300}.zp{display:block;margin-top:6px;font-size:12.5px;font-weight:900;text-align:center;line-height:1.7}.zp small{font-size:11px;font-weight:700;opacity:.8}
 .zkcard .zr span{background:rgba(255,255,255,.75);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:900;white-space:nowrap}
 .zkcard .zg{display:block;font-size:13px;font-weight:800;line-height:1.6}
 .link[data-zk]{display:none!important}
@@ -4014,7 +4015,7 @@ function zukan() {
   ov.className = "zk"; ov.setAttribute("role", "dialog");
   var all = []; for (i = 0; i < CHR.length; i++) all.push([i, col.indexOf(i)]);
   all.sort(function (x, y) { return ((CHR[y[0]].r || 0) - (CHR[x[0]].r || 0)) || ((y[1] >= 0) - (x[1] >= 0)) || (y[1] - x[1]) || (x[0] - y[0]); }).forEach(function (e) { var k = e[0]; if (e[1] >= 0) h += '<button type="button" class="zc got" data-zc="' + k + '"><img src="' + CHR[k].s + '" alt="" draggable="false" loading="lazy" decoding="async"><span>' + esc(CHR[k].n) + '</span></button>'; else h += '<div class="zc lock r' + (CHR[k].r || 0) + '"><b>？</b><span class="rkb s r' + (CHR[k].r || 0) + '">' + RKN[CHR[k].r || 0] + '</span></div>'; });
-  ov.innerHTML = '<div class="zkh"><b>キャラ図鑑　' + col.length + ' / ' + CHR.length + '</b><button type="button" class="btn ghost" data-zx="1">とじる</button></div><p class="zkn">ちがう生年月日や、大切な人を診ると、新しいキャラに出会えます</p><div class="zg">' + h + '</div>';
+  ov.innerHTML = '<div class="zkh"><b>キャラ図鑑　' + col.length + ' / ' + CHR.length + '</b><button type="button" class="btn ghost" data-zx="1">とじる</button></div><p class="zkn">ちがう生年月日や、大切な人を診ると、新しいキャラに出会えます</p>' + (zkPullHTML() ? '<div class="zkpl">' + zkPullHTML() + '</div>' : '') + '<div class="zg">' + h + '</div>';
   document.body.appendChild(ov);
 }
 function bgmPref() { try { return window.localStorage.getItem("hkk-bgm") !== "off"; } catch (e) { return true; } }
@@ -4702,7 +4703,7 @@ document.addEventListener("click", function (e) {
     if (sgm) { if (sgAvail() < 1) return; ME.su = (ME.su || 0) + 1; ME.gb = ME.gb || {}; ME.gb[a.seed >>> 0] = (ME.gb[a.seed >>> 0] || 0) + 1; meSave(); }
     else if (pulls.length >= gxCap(a)) { if (tkAvail() < 1) return; ME.tu = (ME.tu || 0) + 1; ME.gb = ME.gb || {}; ME.gb[a.seed >>> 0] = (ME.gb[a.seed >>> 0] || 0) + 1; meSave(); }
     var ex = [pickChar0(a)].concat(pulls), force = !sgm && pulls.length === 2 && !pulls.some(function (q) { return (CHR[q].r || 0) >= 2; }), n = gxDraw(a, ex, force, sgm), o3 = document.querySelector(".gxov"), oldI = pickChar(a); if (o3) o3.remove();
-    var dup = fuseCheck(n); pulls.push(n); meSave(); if (!dup) GX_NEW = [n]; curtainShow(oldI, n, function () { if (dup) fuseShow(n, function () { gxOpen(a); }); else gxOpen(a); }, !dup);
+    var dup = fuseCheck(n); pulls.push(n); ME.gt = (ME.gt || 0) + 1; if (dup) ME.dd = (ME.dd || 0) + 1; meSave(); if (!dup) GX_NEW = [n]; curtainShow(oldI, n, function () { if (dup) fuseShow(n, function () { gxOpen(a); }); else gxOpen(a); }, !dup);
   }
 });
 var renderSelf1 = renderSelf; renderSelf = function () {
@@ -5514,12 +5515,20 @@ document.addEventListener("click", function (e) {
   var T = e.target && e.target.closest ? e.target.closest("[data-ib],[data-ibchar]") : null; if (!T) return;
   if (T.dataset.ibchar != null) { ibOpen(2, +T.dataset.ibchar); } else ibOpen(0);
 });
+function zkPullHTML() {
+  try {
+    var tot = 0, gp = ME.gp || {}; Object.keys(gp).forEach(function (k) { tot += (gp[k] || []).length; });
+    var gt = Math.max(ME.gt || 0, tot); if (!gt) return "";
+    var dd = ME.dd != null ? ME.dd : Math.max(0, tot - (ME.sn || []).length);
+    return '<span class="zp">🎰 ガチャ ' + gt + '回　／　ダブり ' + dd + '回<br><small>ダブりは、図鑑の数には増えません</small></span>';
+  } catch (e) { return ""; }
+}
 function zkCardHTML() {
   var col = ME.col || [], tot = CHR.length, c = [0, 0, 0, 0, 0], tt = [0, 0, 0, 0, 0];
   CHR.forEach(function (q) { tt[q.r || 0]++; }); col.forEach(function (i) { if (CHR[i]) c[CHR[i].r || 0]++; });
   var pc = Math.round(col.length / tot * 100), chips = "";
   for (var r = 4; r >= 2; r--) chips += '<span>' + RKN[r] + ' ' + c[r] + '/' + tt[r] + '</span>';
-    return '<span class="zt">📖 キャラ図鑑</span><span class="zn">' + col.length + ' <small>/ ' + tot + ' 人</small></span><span class="zb"><i style="width:' + Math.max(2, pc) + '%"></i></span><span class="zr">' + chips + '</span><span class="zg">' + (col.length >= tot ? '🎉 コンプリート！' : 'あと ' + (tot - col.length) + ' 人！　ガチャで集めよう') + '</span>';
+    return '<span class="zt">📖 キャラ図鑑</span><span class="zn">' + col.length + ' <small>/ ' + tot + ' 人</small></span><span class="zb"><i style="width:' + Math.max(2, pc) + '%"></i></span><span class="zr">' + chips + '</span><span class="zg">' + (col.length >= tot ? '🎉 コンプリート！' : 'あと ' + (tot - col.length) + ' 人！　ガチャで集めよう') + '</span>' + zkPullHTML();
 }
 function invCardHTML() {
   var n = ME.rn || 0;
