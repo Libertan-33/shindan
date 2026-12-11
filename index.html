@@ -7464,7 +7464,7 @@ function dpDoor() {
   var bl = document.querySelector(".dpbloom"); if (bl) window.setTimeout(function () { bl.classList.add("out"); window.setTimeout(function () { bl.remove(); }, 1300); }, 300);
   var done = 0, go = function () { if (done) return; done = 1; d.classList.add("out"); window.setTimeout(function () { d.remove(); }, 1300); };
   d.addEventListener("click", go); window.setTimeout(go, smkCalm() ? 2500 : 6800);
-  if (!smkCalm()) window.setTimeout(function () { try { if (!done && d.parentNode) dsndPlay("pill"); } catch (e) {} }, 3050);
+  if (!smkCalm()) window.setTimeout(function () { try { if (!done && d.parentNode) dsndPlay("pill"); } catch (e) {} }, 4100);
 }
 function dpFonts() {
   if (document.getElementById("dpfont")) return;
