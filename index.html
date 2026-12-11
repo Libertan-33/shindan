@@ -890,8 +890,8 @@ input::placeholder { opacity: 0.55; }
 .hello .todayact b { font-size: 19px !important; } .hello .todayact b .nb { white-space: normal; overflow-wrap: anywhere; }
 .hello .todayact.low .acttag { background: linear-gradient(135deg, #5f5cc0, #3b3a88); color: #fff; }
 .hello .todayact.low b { color: #4a47a8; }
-.hello .molink { font-size: 19px !important; white-space: nowrap; min-height: 70px !important; padding: 16px 16px !important; background: linear-gradient(180deg, #fff3c4, #f2c45a 55%, #e0a63a); color: #4a2f0a; border: 2px solid #8a5e1a; box-shadow: 0 4px 0 #8a5e1a; }
-.hello .rmbtn { font-size: 18px !important; white-space: nowrap; min-height: 74px !important; padding: 12px 14px !important; }
+.hello .molink { font-size: 18px !important; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; min-height: 70px !important; padding: 16px 16px !important; background: linear-gradient(180deg, #fff3c4, #f2c45a 55%, #e0a63a); color: #4a2f0a; border: 2px solid #8a5e1a; box-shadow: 0 4px 0 #8a5e1a; }
+.hello .rmbtn { font-size: 17px !important; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; min-height: 74px !important; padding: 12px 14px !important; }
 .mochart { overflow: visible; }
 
 /* キャラ名（トップのタイトルと同じフォント） */
@@ -1093,7 +1093,7 @@ p, li, dd { text-wrap: pretty; }
 .lbch .lbsay::before { content: ""; position: absolute; left: -6px; bottom: 12px; width: 12px; height: 12px; background: #fffdf8; transform: rotate(45deg); }
 .lbxbox .lbnx { margin: 0; font-size: 12px; opacity: 0.85; line-height: 1.7; animation: lbxUp 0.5s 2.2s both; } .lbxbox .lbnx b { font-variant-numeric: tabular-nums; color: #ffe08a; }
 .lbxbox .lbact { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 2px; animation: lbxUp 0.5s var(--d, 2.6s) both; }
-.lbxbox .lbact .btn { border: 0; border-radius: 99px; padding: 12px 22px; font-size: 15px; font-weight: 900; line-height: 1.3; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+.lbxbox .lbact .btn { border: 0; border-radius: 99px; padding: 12px 22px; font-size: 15px; font-weight: 900; line-height: 1.4; cursor: pointer; white-space: normal; overflow-wrap: anywhere; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
 .lbxbox .lbact .btn.gold { background: linear-gradient(90deg, #ffcf5a, #ff9f3a); color: #4a2400; }
 .lbxbox .lbact .btn.ghost { background: rgba(255, 250, 236, 0.14); color: #fff6e4; box-shadow: inset 0 0 0 2px rgba(255, 214, 120, 0.65); }
 @keyframes lbxFade { from { opacity: 0; } to { opacity: 1; } }
@@ -4925,7 +4925,7 @@ hello = function () {
     host.querySelectorAll(".todayact, .molink, .rmbtn").forEach(function (n) { n.remove(); });
     var n = new Date(), sc = moScore(a, n.getFullYear(), n.getMonth(), n.getDate());
     var act = xEl("span", "todayact" + (sc < 50 ? " low" : ""), "✨ 今日の開運スコア<span class=\"scbig\" aria-label=\"" + sc + "点\"><i>" + sc + "</i><u>点</u></span><span class=\"acttag\">" + (sc >= 50 ? "🎯 今日の開運ポイント" : "🌙 今日は、内側をととのえる日") + "</span><b>" + nbz(moAct(a, n.getFullYear(), n.getMonth(), n.getDate(), sc)) + "</b>" + (sc < 50 ? "<span class=\"inner\">今日は内側に力をためる日　休む・整える・ふり返るほど、あとで運が育ちます</span>" : ""));
-    var lk = xEl("button", "btn molink", "📅 運勢グラフ・🌊 バイオリズム"); lk.type = "button"; lk.dataset.mo = "1"; var rmb = xEl("button", "btn rmbtn" + (ME.rm ? "" : " rmnew"), (ME.rm ? "🔔 毎日 " + ME.rm + " にお知らせ中" : "🔔 毎日の運勢を、通知で受け取る") + (ME.rm ? "<small>設定ずみ　（時間の変更はここから）</small>" : "<small>1回の設定で、毎朝スマホに届きます<br>見る習慣が、運を育てます🍀</small>")); rmb.type = "button"; rmb.dataset.rm = "1";
+    var lk = xEl("button", "btn molink", "📅 運勢グラフと<br>🌊 バイオリズム"); lk.type = "button"; lk.dataset.mo = "1"; var rmb = xEl("button", "btn rmbtn" + (ME.rm ? "" : " rmnew"), (ME.rm ? "🔔 毎日 " + ME.rm + " に<br>お知らせ中" : "🔔 毎日の運勢を、<br>通知で受け取る") + (ME.rm ? "<small>設定ずみ　（時間の変更はここから）</small>" : "<small>1回の設定で、毎朝スマホに届きます<br>見る習慣が、運を育てます🍀</small>")); rmb.type = "button"; rmb.dataset.rm = "1";
     var em = host.querySelector("em"); host.insertBefore(act, em); host.insertBefore(lk, host.querySelector(".link[data-zk]")); host.insertBefore(rmb, host.querySelector(".link[data-zk]"));
   } catch (e) {}
 };
