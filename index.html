@@ -2774,7 +2774,7 @@ function formHTML(id) {
     '<div class="field"><label for="' + id + '-sur">姓（ひらがな）' + (rq ? ' <em class="req">必須</em>' : '') + '</label><input id="' + id + '-sur" type="text" autocomplete="off"' + (rq ? ' required' : '') + ' placeholder="' + nmPh(p)[0] + '" value="' + esc(p.sur) + '"></div>' +
     '<div class="field"><label for="' + id + '-giv">名（ひらがな）' + (rq ? ' <em class="req">必須</em>' : '') + '</label><input id="' + id + '-giv" type="text" autocomplete="off"' + (rq ? ' required' : '') + ' placeholder="' + nmPh(p)[1] + '" value="' + esc(p.giv) + '"></div></div>' +
     '<small class="hint" id="' + id + '-nh">ひらがなで入力してください⏎（カタカナ・ローマ字でもOK、漢字は使えません）⏎診断（カバラ数など）にだけ使い、画面には出ません⏎</small>' +
-    '<div class="field" style="margin-top:14px"><label for="' + id + '-nick">ニックネーム（結果や相手に表示される名前・任意）</label><input id="' + id + '-nick" type="text" maxlength="12" autocomplete="off" placeholder="例：りばたん" value="' + esc(p.nick || "") + '"></div>' +
+    '<div class="field" style="margin-top:14px"><label for="' + id + '-nick">ニックネーム（結果や相手に表示される名前・任意）</label><input id="' + id + '-nick" type="text" maxlength="12" autocomplete="off" placeholder="例：フンバルト・ミーデル" value="' + esc(p.nick || "") + '"></div>' +
     '<small class="hint">相性診断や、キャラ交換のお相手に表示される名前です⏎あなたの結果にも、この名前で出てきます⏎診断（計算）には使いません⏎本名は、お相手には見えません⏎</small></div>';
   h += '<div class="step"><div class="sh"><b>STEP 2</b><span>性別（任意）</span></div>' +
     '<div class="field"><label>性別</label><div class="opts" role="group" aria-label="性別">' + chipsHTML(id, "g", GENDERS, p.g) + '</div></div>' +
@@ -6198,12 +6198,14 @@ function dpNx(n) {
   return '<div class="dpnx"><button type="button" class="dpnxb" data-dptoc="' + (nt ? n + 1 : 8) + '"><span class="nxa">' + (nt ? '次の章へ　→' : '最後のページへ　→') + '</span><span class="nxt">' + (nt ? '第' + (n + 1) + '章　' + nt[0] : 'ガチャと、お気持ち') + '</span></button>' +
     '<button type="button" class="dpprev" data-dptoc="' + (n - 1) + '">← ' + (pv ? '前の章へ（第' + (n - 1) + '章）' : '表紙・もくじへ') + '</button><small>いま　第' + n + '章 ／ 全' + c.length + '章</small></div>';
 }
+var DPWARN = '<div class="dpwarn mk"><b>⚠ 辛口モードに入りました</b><p>ここから先は、遠慮なく、はっきり言います⏎耳が痛いことも、あえて書いてあります⏎どれも「傾向」の話で、あなたの価値を決めるものではありません⏎つらい日は、🍯甘口にもどしてください⏎</p></div>';
 function dpModeSw() {
   var mode = ME.dpm === "k" ? "k" : "g";
-  return '<div class="dpmodes dpmodes2" role="group" aria-label="読み方"><button type="button" data-dpm="g" aria-pressed="' + (mode === "g") + '">🍯 甘口</button><button type="button" data-dpm="k" aria-pressed="' + (mode === "k") + '">🌶 辛口</button></div>';
+  return '<div class="dpmodes dpmodes2" role="group" aria-label="読み方"><button type="button" data-dpm="g" aria-pressed="' + (mode === "g") + '">🍯 甘口</button><button type="button" data-dpm="k" aria-pressed="' + (mode === "k") + '">🌶 辛口</button></div>' + DPWARN;
 }
 function dpCh(n, title, lead, subs, extra) {
   if (n > 1 && /class="m[gk]"/.test(subs)) subs = dpModeSw() + subs;
+  if (n === 3 || n === 4 || n === 5) subs = '<div class="dpsub lk dpopp"><h4>反対に見える話が、並ぶときは</h4>' + dpxP("診断ごとに、見ている面が違います⏎外から見た姿、心の中の姿、場面ごとの顔など、です⏎反対に見える話は、矛盾ではなく、「場面で顔が変わる」と読んでください⏎どちらが本当か、選ぶ必要はありません⏎") + '</div>' + subs;
   return '<section class="dpch" id="dpc' + n + '" data-pg="' + n + '" data-room="' + DP_RM[n] + '">' + dpMas(["dance", "cry", "laugh", "dizzy", "peek", "jump", "sleep"][n - 1], "ch") + '<div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + dpNx(n) + '</section>';
 }
 /* 第1章 */
@@ -6446,7 +6448,7 @@ function dpC3(a) {
   s += '<div class="dpsub lk"><h4>あなたが言う言葉は、相手にこう届く</h4>' + h4a + '</div><div class="dpsub lk"><h4>反対タイプの相手が言う言葉の、ほんとうの意図</h4>' + h4b + '</div>';
   /* ⑤ 処方：一言ルール */
   var rl = "";
-  var addR = function (c, R, lab) { if (!c || !R) return; rl += '<li><b>' + esc(lab) + '</b><span><span class="mg">' + esc(R.r[0].replace(/⏎/g, "")) + '</span><span class="mk">' + esc(R.r[1].replace(/⏎/g, "")) + '</span></span></li>'; };
+  var addR = function (c, R, lab) { if (!c || !R) return; rl += '<li><b>' + esc(lab) + '</b><span><span class="mg">' + dpbr(R.r[0]) + '</span><span class="mk">' + dpbr(R.r[1]) + '</span></span></li>'; };
   if (core[0]) addR(core[0], DPR_S[core[0].t], "強み：" + (DPX_S[core[0].t] ? DPX_S[core[0].t].n.replace(/、.*$/, "") : ""));
   weak.forEach(function (c, i) { if (i === 1 && c.n < 2) return; addR(c, DPR_W[c.t], "弱み：" + (DPX_W[c.t] ? DPX_W[c.t].n.replace(/が、.*$|を求めて.*$/, "") : "")); });
   s += '<div class="dpsub lk dpsec"><h4>⑤ 処方：人との間の、⏎小さな一言ルール</h4>' + dpxP("どれも、今日からできる、一言か一拍のルールです⏎全部やる必要はなく、ひとつだけ選んでください⏎") + '<ul class="dpev">' + rl + '</ul></div>';
@@ -6510,7 +6512,7 @@ var DPR4_W = {
     l: ["恋愛では、気持ちの確認や、次の一歩を決めにくいです⏎「今日は、ここまで」と、小さく区切って進めましょう⏎", "相手に決めさせて、うまくいかなかったら、相手のせいにしていませんか⏎決めないことも、一つの選択です⏎"] },
   scatter: { w: ["仕事では、興味が広く、始めたことが増えすぎやすいです⏎同時に進める数を、三つまでと決めておきましょう⏎", "始めるのは得意でも、終わらせた数が、あなたの実績です⏎広げた分だけ、どれも中途半端に見られます⏎"],
     m: ["お金は、興味のあるものに、少しずつ分散して使いがちです⏎「今月の最優先は一つ」と決めると、残るお金が増えます⏎", "サブスクや習い事の「とりあえず」が、残っていませんか⏎小さな固定費が、いちばん静かにお金を減らします⏎"],
-    l: ["恋愛では、新しい出会いや刺激に、心が動きやすいです⏎いまの相手との時間にも、新しい楽しみを一つ足しましょう⏎", "盛り上がりが落ち着くと、次に目が向きがちです⏎続かないのは、相手のせいではなく、その癖のせいかもしれません⏎"] },
+    l: ["恋愛では、新しい出会いや刺激に、心が動きやすいです⏎いまの相手との時間にも、新しい楽しみを一つ足しましょう⏎", "関係が落ち着くと、刺激が足りなく感じる日があります⏎それは心変わりではなく、新しさを求める性質です　ふたりで新しいことを一つ足してみましょう⏎"] },
   push: { w: ["仕事では、意見をはっきり言えて、推進力があります⏎伝える前に、「相手が受け取れる言い方か」を、一拍だけ考えましょう⏎", "言い方がきつくて、正論でも、反発を生んでいます⏎正しいことを言って人が離れるなら、その伝え方は、失敗です⏎"],
     m: ["お金は、自分の判断を、強く通しやすいです⏎大きな出費は、信頼できる人に、一度だけ聞いてみましょう⏎", "人の意見を聞かずに決めて、あとでもめていませんか⏎家族やパートナーと共有する金額は、一人で決めないでください⏎"],
     l: ["恋愛では、思ったことを、まっすぐ伝える人です⏎伝える前に、「責めていない？」と、一度確かめましょう⏎", "つい、正論で相手を追い詰めていませんか⏎言い負かしても、相手の気持ちは、手に入りません⏎"] },
@@ -6679,7 +6681,7 @@ function dpC5(a) {
     s += '<div class="dpsub lk dpsec"><h4>② 太陽星座「' + esc(SG[si][1]) + '」⏎から見た相性</h4></div>';
     s += '<div class="dpsub lk"><h4>星座ごとの、相性グラフ</h4>' + dpBars(rs, ["好相性", "ふつう", "ぶつかりやすい"]) + dpxP("枠で囲んだ棒が、あなた自身の星座です⏎") + '</div>';
     var order = [4, 6, 2, 0, 1, 5, 3];
-    var li = function (m) { return '<ul class="dpev">' + order.filter(function (dd) { return aspList[dd]; }).map(function (dd) { return '<li><b>' + esc(ASP[dd][0]) + '　' + esc(aspList[dd].join("・")) + '</b><span>' + esc((m ? DP6A_K[dd] : ASP[dd][1]).replace(/⏎/g, "")) + '</span></li>'; }).join("") + '</ul>'; };
+    var li = function (m) { return '<ul class="dpev">' + order.filter(function (dd) { return aspList[dd]; }).map(function (dd) { return '<li><b>' + esc(ASP[dd][0]) + '　' + esc(aspList[dd].join("・")) + '</b><span>' + dpbr(m ? DP6A_K[dd] : ASP[dd][1]) + '</span></li>'; }).join("") + '</ul>'; };
     s += '<div class="dpsub lk"><h4>星座の角度ごとの、付き合い方</h4>' + mm(li) + '</div>';
   }
   s += '<div class="dpsub lk dpsec"><h4>③ 思考の型「' + esc(T) + '」⏎から見た、相手のタイプ</h4></div>';
@@ -7117,53 +7119,53 @@ function dpxRank(L, key, order, seed) {
 var DPX_S = {
   sense: { n: "人の気持ちや場の空気を、細かく受け取る力",
     g: "まわりの表情や声の調子、場の空気の変化を、ふつうより細かく受け取る人です⏎相手が言葉にしない「ほんとうは」に気づくので、そばにいる人は安心しやすくなります⏎あなたのそばが落ち着くと言われるなら、この力のおかげです⏎",
-    k: "あなたは、人の気持ちや場の空気を、必要以上に細かく拾ってしまう人です⏎それは才能ですが、いまは「拾いすぎ」のほうが目立っていませんか⏎誰かの機嫌が悪いと、まず自分に原因を探す癖が、どこかにあるはずです⏎",
-    sc: { work: ["職場では、「あの人いま余裕ないな」と気づいて、さりげなく助けられます", "職場では、気づいたせいで余計な仕事を引き受けて、あとから疲れていませんか"],
-      love: ["恋愛では、相手の小さな変化に気づける、あたたかい人です", "恋愛では、相手の反応を読みすぎて、自分の気持ちが後回しになりがちです"],
-      fam: ["家族のなかでは、みんなの調子を静かに見ている人です", "家族のなかで、気づいているのに言わず、一人で気をつかい続けていませんか"],
-      solo: ["ひとりの時間は、受け取ったものを下ろす、大切な充電の時間です", "ひとりになっても、人の言葉を頭の中で何度も再生していませんか"] } },
+    k: "あなたは、人の顔色を読みすぎて、自分を後回しにする人です⏎気が利くのではなく、嫌われるのが怖くて先回りしている日が、多いはずです⏎誰かの機嫌が悪いと、まず自分のせいにする癖を、いい加減やめてください⏎",
+    sc: { work: ["職場では、「あの人いま余裕ないな」と気づいて、さりげなく助けられます", "職場では、気づいたせいで余計な仕事を引き受けて、自分の仕事が遅れています　それは優しさではなく、断れないだけです"],
+      love: ["恋愛では、相手の小さな変化に気づける、あたたかい人です", "恋愛では、相手の反応を読みすぎて、本音を言わなくなっています　読んで当ててもらう関係は、長く続きません"],
+      fam: ["家族のなかでは、みんなの調子を静かに見ている人です", "家族の前でも気をつかい続けて、ほんとうの気持ちを言わなくなっています　言わない気持ちは、誰にも伝わりません"],
+      solo: ["ひとりの時間は、受け取ったものを下ろす、大切な充電の時間です", "ひとりになっても、人の言葉を何度も再生して、休んでいません　それは休憩ではなく、反省会です"] } },
   ideal: { n: "頭の中に、自分だけの世界と理想を持っている力",
     g: "「こうだったらいいな」という理想や、頭の中の世界を、はっきり持っている人です⏎その世界が、ものづくりや言葉、人への優しさの源になっています⏎現実だけでは満たされない部分を、自分で育てられるのは、大きな強みです⏎",
-    k: "あなたは、理想や頭の中の世界に、かなり長く住める人です⏎それが強みなのは確かですが、現実との差を見るたびに、自分に失望していませんか⏎理想を持つことと、理想どおりに生きられない自分を責めることは、別の話です⏎",
-    sc: { work: ["仕事では、「もっとこうなれば」という改善や、新しい見方を出せる人です", "仕事では、理想が高い分、「まだ出せない」と抱えたまま時間が過ぎがちです"],
-      love: ["恋愛では、相手の良さを深く見つけて、大切にできる人です", "恋愛では、頭の中の相手像と実際の相手を比べて、勝手にがっかりしていませんか"],
-      fam: ["家族に、あなたの感性や空想を受け止めてくれる場所があると、いちばん伸びます", "家族には理解されないと決めて、最初から話さなくなっていませんか"],
-      solo: ["ひとりの時間に、本や音楽や空想で満たされるのは、大切な栄養です", "ひとりの時間が、空想から抜け出せない反すうの時間になっていませんか"] } },
+    k: "あなたは、理想の中に逃げて、現実で何も動かしていない時間が長い人です⏎頭の中では完成しているのに、形にした数は、ほぼゼロではありませんか⏎理想どおりにできない自分を責める暇があるなら、雑でもいいので、ひとつ出してください⏎",
+    sc: { work: ["仕事では、「もっとこうなれば」という改善や、新しい見方を出せる人です", "仕事では、理想が高いと言いながら、出すのを恐れているだけです　出さないものは、評価すらされません"],
+      love: ["恋愛では、相手の良さを深く見つけて、大切にできる人です", "恋愛では、頭の中の相手像と比べて、目の前の人を勝手に減点しています　減点される側は、すぐ気づきます"],
+      fam: ["家族に、あなたの感性や空想を受け止めてくれる場所があると、いちばん伸びます", "家族には理解されないと決めつけて、最初から話していません　伝えていないものは、分かってもらえません"],
+      solo: ["ひとりの時間に、本や音楽や空想で満たされるのは、大切な栄養です", "ひとりの時間が、空想から出られない反すうに変わっています　現実から逃げる時間を、休息と呼ばないでください"] } },
   brain: { n: "物事を分けて考え、深く見ぬく力",
     g: "物事を分けて考え、「なぜそうなるのか」を深く見ぬこうとする人です⏎感情に流されず、全体の仕組みや本質を見つけられるのが強みです⏎説明を求められる場面で、頼りにされやすい人です⏎",
-    k: "あなたは、考えるのが得意なぶん、考えて終わりにしがちな人です⏎分析は上手でも、動かなければ、評論家で終わってしまいます⏎「もう十分わかっている」ところから、あと一歩が遠くありませんか⏎",
-    sc: { work: ["仕事では、状況を整理して、筋道を立てるのが得意です", "仕事では、完璧に分かるまで動かず、チャンスを逃していませんか"],
-      love: ["恋愛では、相手のことを深く理解しようとする、誠実な人です", "恋愛では、分析ばかりで、気持ちを伝える順番が遅くなっていませんか"],
-      fam: ["家族には、落ち着いた視点で、冷静な意見を出せる人です", "家族に、理屈で返して、気持ちを置き去りにしてしまうことはありませんか"],
-      solo: ["ひとりで考える時間は、あなたが整うために必要な時間です", "ひとりの時間が、考えすぎのループになっていませんか"] } },
+    k: "あなたは、考えるのが得意なぶん、考えただけで終わらせる人です⏎分析は上手でも、動かなければ、ただの評論家です⏎「もう十分わかっている」は、動きたくないときの言い訳です⏎",
+    sc: { work: ["仕事では、状況を整理して、筋道を立てるのが得意です", "仕事では、完璧に分かるまで動かず、チャンスを逃し続けています　待っている間に、動いた人が先に取っていきます"],
+      love: ["恋愛では、相手のことを深く理解しようとする、誠実な人です", "恋愛では、気持ちを分析して、感情の話を解決の話にすり替えています　相手が欲しいのは、正解ではなく共感です"],
+      fam: ["家族には、落ち着いた視点で、冷静な意見を出せる人です", "家族の気持ちまで、理屈で片づけて、冷たいと思われています　正しい説明は、慰めになりません"],
+      solo: ["ひとりで考える時間は、あなたが整うために必要な時間です", "ひとりの時間に、同じことを何周も考えて回しています　回した数だけ、答えが出るわけではありません"] } },
   drive: { n: "決めたら動く力、熱量と推進力",
     g: "「やる」と決めたら、動き出せる人です⏎熱量と勢いが、まわりを引っぱることもあります⏎止まっていたものを動かす役は、あなたに向いています⏎",
-    k: "あなたは、勢いで動ける人です⏎ただ、その勢いに、あとから自分が追いつけなくなる場面はありませんか⏎動けることと、続けられることは、別の力です⏎",
-    sc: { work: ["仕事では、最初の一歩を踏み出す役として、頼りにされます", "仕事では、始めるのは早いのに、仕上げを人に任せて終わっていませんか"],
-      love: ["恋愛では、好きになったら、気持ちを行動で示せる人です", "恋愛では、勢いで進んで、相手のペースを置き去りにしていませんか"],
-      fam: ["家族のなかでは、「やってみよう」と空気を動かす人です", "家族に、「また急に決めた」と思われていませんか"],
-      solo: ["ひとりの時間は、体を動かすと整いやすい人です", "ひとりでじっとしていられず、予定を詰めて疲れていませんか"] } },
+    k: "あなたは、勢いで動けるぶん、止まれない人です⏎走り出してから、後始末をまわりに押しつけていることに、気づいていません⏎動いたことに満足して、続ける地味な部分は、いつも他人任せです⏎",
+    sc: { work: ["仕事では、最初の一歩を踏み出す役として、頼りにされます", "仕事では、始めるのは早いのに、仕上げを人に任せて終わっています　始めた数ではなく、終わらせた数が実力です"],
+      love: ["恋愛では、好きになったら、気持ちを行動で示せる人です", "恋愛では、勢いで進んで、相手のペースを置き去りにしています　ついてこられない人は、静かに離れます"],
+      fam: ["家族のなかでは、「やってみよう」と空気を動かす人です", "家族に、また急に決めたと、あきれられています　相談のない決定は、報告ではなく、押しつけです"],
+      solo: ["ひとりの時間は、体を動かすと整いやすい人です", "ひとりでじっとしていられず、予定を詰めて、ずっと疲れています　休めないのは、止まると不安になるからです"] } },
   steady: { n: "コツコツ積み上げる力、責任感と継続力",
     g: "決めたことを、責任をもって積み上げていける人です⏎派手ではなくても、あなたの積み重ねが、まわりの安心になっています⏎長い目で見ると、いちばん信頼される強みです⏎",
-    k: "あなたは、まじめに積み上げる人ですが、まじめさで自分を縛っていませんか⏎「ちゃんとしなきゃ」が口ぐせなら、それは強みを超えて、重荷になっています⏎休むことにも許可が必要な人に、なっていませんか⏎",
-    sc: { work: ["仕事では、約束と期限を守る人として、静かに信頼されています", "仕事では、頼まれるまま抱えて、自分の時間を削り続けていませんか"],
-      love: ["恋愛では、一度決めたら長く大切にできる人です", "恋愛では、相手に尽くす役を、いつの間にか固定していませんか"],
-      fam: ["家族のなかでは、暮らしの土台を支える人です", "家族のなかで、あなたがやるのが当然になっていませんか"],
-      solo: ["ひとりの時間に、決まった習慣があると、いちばん落ち着けます", "ひとりの時間まで、やることリストで埋めていませんか"] } },
+    k: "あなたは、まじめさで、自分を縛り続けている人です⏎「ちゃんとしなきゃ」が口ぐせなら、それはもう強みではなく、重荷です⏎休むのに許可がいる状態は、もう頑張りすぎです⏎",
+    sc: { work: ["仕事では、約束と期限を守る人として、静かに信頼されています", "仕事では、頼まれるまま抱えて、自分の時間を削り続けています　断らない人は、感謝される前に、便利に使われます"],
+      love: ["恋愛では、一度決めたら長く大切にできる人です", "恋愛では、尽くす役を固定して、相手を甘やかしています　やってあげすぎた関係は、対等ではなくなります"],
+      fam: ["家族のなかでは、暮らしの土台を支える人です", "家族のなかで、あなたがやるのが当然になっています　それは信頼ではなく、あなたが言わなかった結果です"],
+      solo: ["ひとりの時間に、決まった習慣があると、いちばん落ち着けます", "ひとりの時間まで、やることで埋めています　空白を、怖がっているだけです"] } },
   free: { n: "好奇心と自由さ、新しい風を入れる力",
     g: "好奇心が強く、新しいものに心を開ける人です⏎凝り固まった場所に、風を通せるのが、あなたの強みです⏎「面白そう」と思えること自体が、才能です⏎",
-    k: "あなたは、新しいものに惹かれやすい人ですが、「次へ」が早すぎませんか⏎自由でいたいという気持ちが、「逃げ道を残しておきたい」に変わっていないか、確かめてください⏎広く浅くで終わるか、広く触れて一つを深めるかは、あなたが決められます⏎",
-    sc: { work: ["仕事では、新しい企画や、発想の転換で力を発揮します", "仕事では、飽きる前に、一度は最後まで仕上げましたか"],
-      love: ["恋愛では、新鮮さを大切にして、相手を楽しませる人です", "恋愛では、安定すると不安になって、壊したくなることはありませんか"],
-      fam: ["家族のなかでは、場に新しい風を入れる人です", "家族に、「どこまで本気？」と思われる場面はありませんか"],
-      solo: ["ひとりの時間は、新しいことを試す実験の時間です", "ひとりの時間に、手を出しすぎて、⏎全部が中途半端に⏎なっていませんか"] } },
+    k: "あなたは、自由を口にしながら、「逃げ道を残したい」だけの日がある人です⏎次へ行くのが早いのは、飽きっぽいからではなく、深く入るのが怖いからかもしれません⏎広く浅くで終わるのは、才能ではなく、あなたの選択です⏎",
+    sc: { work: ["仕事では、新しい企画や、発想の転換で力を発揮します", "仕事では、飽きる前に、最後まで仕上げた数が、ほとんどありません　実績は、始めた数では数えてもらえません"],
+      love: ["恋愛では、新鮮さを大切にして、相手を楽しませる人です", "恋愛では、安定すると不安になって、自分から壊しています　壊してから後悔するのは、毎回同じ流れです"],
+      fam: ["家族のなかでは、場に新しい風を入れる人です", "家族に、どこまで本気か分からないと思われています　約束を軽く扱う人は、重く扱われません"],
+      solo: ["ひとりの時間は、新しいことを試す実験の時間です", "ひとりの時間に手を出しすぎて、全部が中途半端です　増やしたぶんだけ、積み残しも増えています"] } },
   lead: { n: "決める力、人を動かす強さ",
     g: "状況を見て決め、まわりを動かせる人です⏎迷っている場に、「こっちへ行こう」と言える人は、そう多くありません⏎責任を引き受ける覚悟があるから、人がついてきます⏎",
-    k: "あなたは、決める力が強いぶん、「自分が決めたほうが早い」で動いていませんか⏎それは頼もしさと同時に、まわりが考える機会を奪う面もあります⏎強さが孤独に変わっていないか、ときどき見てください⏎",
-    sc: { work: ["仕事では、方向を決めて、人を動かす役を担える人です", "仕事では、任せるより、自分でやってしまうほうが多くありませんか"],
-      love: ["恋愛では、頼りがいがあり、相手を引っぱれる人です", "恋愛では、相手の「待っていてほしい」を、見落としていませんか"],
-      fam: ["家族のなかでは、いざというときに頼られる存在です", "家族のなかで、弱みを見せる場所がなくなっていませんか"],
-      solo: ["ひとりの時間は、次の決断に向けて、気持ちを整える時間です", "ひとりのときまで、強い自分を演じていませんか"] } }
+    k: "あなたは、「自分が決めたほうが早い」で、人から考える機会を奪っている人です⏎頼もしさの裏で、まわりは、意見を言うのをやめています⏎強さが孤独に変わっていることに、あなたがいちばん気づいていません⏎",
+    sc: { work: ["仕事では、方向を決めて、人を動かす役を担える人です", "仕事では、任せるふりをして、結局ぜんぶ自分でやっています　人が育たないのは、あなたが育てていないからです"],
+      love: ["恋愛では、頼りがいがあり、相手を引っぱれる人です", "恋愛では、相手の「待ってほしい」を、聞き流しています　引っぱる人と、ついていく人は、対等ではありません"],
+      fam: ["家族のなかでは、いざというときに頼られる存在です", "家族のなかで、弱みを見せる場所を、自分でなくしています　頼られるだけの人は、静かに消耗します"],
+      solo: ["ひとりの時間は、次の決断に向けて、気持ちを整える時間です", "ひとりのときまで、強い自分を演じています　見ている人がいない場所で、誰に向けた演技ですか"] } }
 };
 var DPX_W = {
   perf: { n: "完璧を求めて、自分を責めやすいところ",
@@ -7278,6 +7280,7 @@ var DPX_OPP = [
 ];
 var DPX_SC = [["work", "💼", "仕事"], ["love", "💗", "恋愛"], ["fam", "🏠", "家族"], ["solo", "🌙", "ひとり"]];
 function dpxP(t) { return '<p>' + esc(t) + '</p>'; }
+function dpbr(t) { return esc(t).replace(/⏎+$/, "").replace(/⏎/g, "<br>"); }
 function dpxEv(list, key) {
   var L = list.filter(function (s) { return s[key]; }).map(function (s) { return '<b>' + esc(s.label) + '</b>'; });
   return L.length ? '<p class="dpevs">根拠になった診断：' + L.join("・") + '</p>' : "";
@@ -7358,7 +7361,7 @@ function dpxMat2(L, a) {
 function dpC0(a) {
   var L = dpxSystems(a), G = dpxBuild(a, L, "g"), K = dpxBuild(a, L, "k");
   var mode = ME.dpm === "k" ? "k" : "g";
-  var sw = '<div class="dpmodes" role="group" aria-label="読み方"><button type="button" data-dpm="g" aria-pressed="' + (mode === "g") + '">🍯 甘口</button><button type="button" data-dpm="k" aria-pressed="' + (mode === "k") + '">🌶 辛口</button></div><p class="dpnt">同じ診断結果を、見る角度だけ変えています　どちらでも読めます</p>';
+  var sw = '<div class="dpmodes" role="group" aria-label="読み方"><button type="button" data-dpm="g" aria-pressed="' + (mode === "g") + '">🍯 甘口</button><button type="button" data-dpm="k" aria-pressed="' + (mode === "k") + '">🌶 辛口</button></div>' + DPWARN + '<p class="dpnt">同じ診断結果を、見る角度だけ変えています　どちらでも読めます</p>';
   var veil = '<div class="dpveil"><p>この先は、ぼかしの向こうです<br>ボタンを押すと、全部読めます</p><button type="button" class="dpbtn big gold" data-dpv="1">この先を見る（有料）</button></div>';
   var body = sw + dpxMaterials(L) + dpxMat2(L, a) + '<div class="mg">' + G.pre + '</div><div class="mk">' + K.pre + '</div>' + veil + '<div class="mg">' + G.post + '</div><div class="mk">' + K.post + '</div>';
   return dpCh(1, "全診断をつなげた<wbr>読みもの", "ばらばらに出た結果を、ひとつの物語として読みます", body);
@@ -7454,6 +7457,7 @@ function dpSetRoom(name) {
   if (DP_TRK[name] && DPR.trk !== DP_TRK[name]) { DPR.trk = DP_TRK[name]; roomBgm(DPR.trk); }
 }
 function dpDoor() {
+  if (window.__dpSkipDoor) { window.__dpSkipDoor = false; return; }
   var nm = window.__dpnm || "あなた", d = document.createElement("div"); d.className = "dpdoor"; d.style.backgroundImage = "url(deep/carpet.webp)";
   var rep2 = (ME.dpn || 0) >= 1; ME.dpn = (ME.dpn || 0) + 1; try { meSave(); } catch (e) {}
   var r = function (x, y) { return x + Math.random() * (y - x); }, i, sm = '<div class="smkov dps" aria-hidden="true">';
@@ -7623,6 +7627,33 @@ function dpMerge(dp) {
     });
   });
 }
+/* 深淵編 → 相性診断 → 読んでいた章へ、すぐ戻る */
+(function () {
+  document.addEventListener("click", function (e) {
+    try {
+      var t = e.target && e.target.closest ? e.target.closest("[data-goto='duo'], [data-tab='duo']") : null;
+      if (t && S.page && S.page.self === "deep" && document.querySelector(".dp")) { window.__dpBack = { n: window.__dpcp || 0, y: window.pageYOffset || 0 }; }
+    } catch (er) {}
+  }, true);
+  var bt = null;
+  function dpBackTick() {
+    try {
+      var b = window.__dpBack, dpe = document.querySelector(".dp"), inDeep = !!(S.page && S.page.self === "deep" && dpe && dpe.getClientRects().length);
+      if (!b || inDeep) { if (bt) { bt.remove(); bt = null; } return; }
+      if (!bt) {
+        bt = document.createElement("button"); bt.type = "button"; bt.className = "dpbackb"; bt.id = "dpback";
+        var ch = (window.__dpchs || [])[b.n - 1];
+        bt.innerHTML = "📖 深淵編の続きに、もどる<small>" + (b.n > 0 && ch ? "第" + b.n + "章　" + ch[0] : "表紙・もくじ") + "</small>";
+        document.body.appendChild(bt);
+        bt.addEventListener("click", function () {
+          var n = (window.__dpBack || {}).n || 0; window.__dpBack = null; if (bt) { bt.remove(); bt = null; }
+          try { window.__dpSkipDoor = true; window.__dpcp = n; setTab("self"); S.page.self = "deep"; renderSelf(); window.scrollTo(0, 0); window.setTimeout(function () { if (n > 0) { try { dpGo(n); } catch (er) {} } }, 120); } catch (er) {}
+        });
+      }
+    } catch (er) {}
+  }
+  window.setInterval(dpBackTick, 400);
+})();
 function dpGo(n) {
   var dp = document.querySelector(".dp"); if (!dp || SMK_BUSY) return;
   var f = function () {
@@ -7967,7 +7998,9 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 .moresend [data-smmsg]{font-size:12.5px;margin:6px 0 0;min-height:1em}
 .moresend .smn{font-size:13px;line-height:1.7;margin:8px 0 2px}
 .moreduo .btn small{font-size:12px;font-weight:700;color:#ffe9a8;opacity:1}
+.dpbackb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:100003;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 22px;border-radius:999px;border:2px solid #8a5e1a;background:linear-gradient(180deg,#fff3c4,#f2c45a 55%,#e0a63a);color:#4a2f0a;font:900 14px/1.35 inherit;box-shadow:0 4px 0 #8a5e1a,0 6px 18px rgba(0,0,0,.45);cursor:pointer;width:max-content;max-width:92vw;white-space:nowrap;animation:dpbackp 2s ease-in-out infinite}.dpbackb small{font-size:11.5px;font-weight:800;opacity:.85}@keyframes dpbackp{0%,100%{box-shadow:0 4px 0 #8a5e1a,0 6px 18px rgba(0,0,0,.45)}50%{box-shadow:0 4px 0 #8a5e1a,0 0 22px 4px rgba(255,214,90,.75)}}
 /* 辛口モード：「辛口にした」と分かる演出 */
+.dpwarn{margin:10px 0 12px;padding:12px 14px;border-radius:12px;border:1.5px solid #ff6a4a;background:linear-gradient(180deg,rgba(120,18,8,.78),rgba(60,8,4,.78));color:#ffe9dc;text-align:center;box-shadow:0 0 14px rgba(255,70,30,.45)}.dpwarn b{display:block;font-size:15px;color:#ff9a7a;margin-bottom:4px;letter-spacing:.04em}.dpwarn p{margin:0;font-size:13px;line-height:1.9;color:#ffe9dc}
 body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 90px 6px rgba(255,48,20,.42),inset 0 0 8px 2px rgba(255,90,40,.5);animation:kbeat 3.2s ease-in-out infinite}
 @keyframes kbeat{0%,100%{opacity:.75}50%{opacity:1}}
 .dp[data-mode="k"] .dpchh h3,.dp[data-mode="k"] .dpsec h4{color:#ff6a4a!important;text-shadow:0 0 12px rgba(255,60,30,.65)!important}
