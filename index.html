@@ -6086,14 +6086,19 @@ window.GATE_DONE = !document.getElementById("gate");
 try { if (!window.GATE_DONE) document.body.classList.add("gate-on"); } catch (e) {}
 function gateGo(on) {
   var g = document.getElementById("gate"); if (!g || g._go) return; g._go = true;
+  /* 先に画面を閉じる：音まわりでエラーが出ても、入口で止まらないようにする */
+  try { g.classList.add("out"); document.body.classList.remove("gate-on"); } catch (e) {}
+  window.GATE_DONE = true;
+  window.setTimeout(function () { try { g.remove(); } catch (e) {} try { document.body.classList.remove("gate-on"); } catch (e) {} }, 700);
+  window.setTimeout(function () { try { var g2 = document.getElementById("gate"); if (g2) g2.remove(); document.body.classList.remove("gate-on"); } catch (e) {} }, 2500);
   try { var c = laughCtx(); if (c && c.state !== "running") c.resume(); } catch (e) {}
-  try { bgmSet(on); } catch (e) {}
-  if (on) lbSnd("hello");
-  g.classList.add("out"); document.body.classList.remove("gate-on"); window.GATE_DONE = true;
-  window.setTimeout(function () { try { g.remove(); } catch (e) {} }, 700);
+  /* 音の準備は重いので、画面が閉じはじめたあとに行う（押しても反応しないように見えるのを防ぐ） */
+  window.setTimeout(function () { try { bgmSet(on); } catch (e) {} try { if (on) lbSnd("hello"); } catch (e) {} }, 80);
   window.setTimeout(function () { try { tkCelebrate(); } catch (e) {} }, on ? 1000 : 800);
 }
 document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-gate]") : null; if (b) gateGo(b.dataset.gate === "on"); });
+/* スマホでclickが取りこぼされるときのため、指を離した時点でも受け付ける（二重実行は gateGo 側で防ぐ） */
+document.addEventListener("pointerup", function (e) { try { var b = e.target && e.target.closest ? e.target.closest("[data-gate]") : null; if (b && e.pointerType !== "mouse") gateGo(b.dataset.gate === "on"); } catch (er) {} });
 try { if (document.getElementById("gate") && !bgmPref()) { var gbo = document.querySelector(".gb.off"), gbn = document.querySelector(".gb.on"); if (gbo && gbn) { gbn.style.animation = "none"; gbo.style.background = "linear-gradient(90deg,#ffcf5a,#ff9f3a)"; gbo.style.color = "#4a2400"; gbo.style.boxShadow = "0 5px 16px rgba(0,0,0,.35)"; } } } catch (e) {}
 
 tkCelebrate = function () { lbShow(); };
