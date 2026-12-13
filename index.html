@@ -7729,7 +7729,10 @@ function topOrder() {
   if (TOP_BUSY) return; var h = $("hello"); if (!h) return;
   try {
     TOP_BUSY = true;
-    var ns = TOP_ORD.map(function (q) { return h.querySelector(q); }).filter(Boolean), anc = h.querySelector(".vdeco"), i, bad = false, all = Array.prototype.slice.call(h.children), last = -1;
+    /* 無限ループ防止：直下の子だけを並べ替え対象にし、短時間に何度も動かそうとしたら止める */
+    var now = Date.now(); if (!window.__topT || now - window.__topT > 3000) { window.__topT = now; window.__topC = 0; }
+    if (++window.__topC > 12) return;
+    var all = Array.prototype.slice.call(h.children), ns = TOP_ORD.map(function (q) { return h.querySelector(":scope > " + q); }).filter(Boolean), anc = h.querySelector(":scope > .vdeco"), i, bad = false, last = -1;
     for (i = 0; i < ns.length; i++) { var ix = all.indexOf(ns[i]); if (ix < last) { bad = true; break; } last = ix; }
     if (bad || !ns.length) { if (bad) ns.forEach(function (n) { if (anc) h.insertBefore(n, anc); else h.appendChild(n); }); }
   } catch (e) {} finally { TOP_BUSY = false; }
