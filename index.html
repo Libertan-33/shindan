@@ -4886,7 +4886,7 @@ document.addEventListener("click", function (e) {
   if (t.dataset.mo) { moOpen(); return; }
   var ov = t.closest(".moov"); if (!ov) return;
   if (t.dataset.mox) { ov.remove(); return; }
-  moM += +t.dataset.mon; if (moM < 0) { moM = 11; moY--; } if (moM > 11) { moM = 0; moY++; } moRender(ov);
+  if (t.dataset.mon === "0") { var n0 = new Date(); moY = n0.getFullYear(); moM = n0.getMonth(); } else { moM += +t.dataset.mon; if (moM < 0) { moM = 11; moY--; } if (moM > 11) { moM = 0; moY++; } } moRender(ov);
 }, false);
 
 /* --- 毎日のリマインド：カレンダーの繰り返し予定(.ics)として登録 --- */
@@ -5022,25 +5022,26 @@ function moRender(ov) {
     if (x.d === 1 || x.d % 5 === 0) svg += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (H + 12) + '" class="molab">' + x.d + '</text>';
   });
   svg += '</svg>';
-  var BH = 70, bsv = '<svg viewBox="0 0 ' + W + ' ' + (BH + 12) + '" class="mochart" role="img" aria-label="バイオリズム"><line x1="8" x2="' + (W - 8) + '" y1="' + (BH / 2) + '" y2="' + (BH / 2) + '" class="mogrid"/>';
+  var BH = 96, bsv = '<svg viewBox="0 0 ' + W + ' ' + (BH + 16) + '" class="mochart" role="img" aria-label="バイオリズム"><line x1="8" x2="' + (W - 8) + '" y1="' + (BH / 2) + '" y2="' + (BH / 2) + '" class="mogrid"/>';
   [["p", "var(--warn)"], ["e", "var(--mind)"], ["i", "var(--star)"]].forEach(function (z) {
     bsv += '<polyline fill="none" stroke="' + z[1] + '" stroke-width="1.8" stroke-linejoin="round" points="' + arr.map(function (x, i) { return (8 + i * bw + bw / 2).toFixed(1) + "," + (BH / 2 - (x.bio ? x.bio[z[0]] : 0) / 100 * (BH / 2 - 3)).toFixed(1); }).join(" ") + '"/>';
   });
   if (isNow) {
     var tx = 8 + (now.getDate() - 1) * bw + bw / 2, tbb = arr[now.getDate() - 1].bio;
-    bsv += '<line x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="0" y2="' + BH + '" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="3 3"/>';
-    [["p", "var(--warn)"], ["e", "var(--mind)"], ["i", "var(--star)"]].forEach(function (z) { bsv += '<circle cx="' + tx.toFixed(1) + '" cy="' + (BH / 2 - tbb[z[0]] / 100 * (BH / 2 - 3)).toFixed(1) + '" r="4.5" fill="' + z[1] + '" stroke="#fff" stroke-width="1.5"/>'; });
-    bsv += '<text x="' + Math.min(W - 22, Math.max(22, tx)).toFixed(1) + '" y="' + (BH + 5) + '" text-anchor="middle" font-size="9" font-weight="900" fill="var(--fg)">▲今日</text>';
+    bsv += '<rect x="' + (tx - bw * 0.9).toFixed(1) + '" y="0" width="' + (bw * 1.8).toFixed(1) + '" height="' + BH + '" rx="3" fill="var(--fg)" opacity=".14"/>';
+    bsv += '<line x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="0" y2="' + BH + '" stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 3"/>';
+    [["p", "var(--warn)"], ["e", "var(--mind)"], ["i", "var(--star)"]].forEach(function (z) { bsv += '<circle cx="' + tx.toFixed(1) + '" cy="' + (BH / 2 - tbb[z[0]] / 100 * (BH / 2 - 3)).toFixed(1) + '" r="6.5" fill="' + z[1] + '" stroke="#fff" stroke-width="2"/>'; });
+    bsv += '<text x="' + Math.min(W - 22, Math.max(22, tx)).toFixed(1) + '" y="' + (BH + 13) + '" text-anchor="middle" font-size="11" font-weight="900" fill="var(--fg)">▲今日</text>';
   }
   bsv += '</svg>';
-  var tb = isNow && arr[now.getDate() - 1].bio, bnow = tb ? '<p class="bnow">今日のあなた<br>💪 体：<b style="color:var(--warn)">' + bioWord(tb.p) + '</b><br>💗 感情：<b style="color:var(--mind)">' + bioWord(tb.e) + '</b><br>🧠 知性：<b style="color:var(--star)">' + bioWord(tb.i) + '</b></p>' : "";
+  var tb = null; try { tb = moDay(a, now.getFullYear(), now.getMonth(), now.getDate()).bio; } catch (er) {} var bnow = tb ? '<p class="bnow">📍 今日（' + (now.getMonth() + 1) + '/' + now.getDate() + '）のあなた<br>💪 体：<b style="color:var(--warn)">' + bioWord(tb.p) + '</b><br>💗 感情：<b style="color:var(--mind)">' + bioWord(tb.e) + '</b><br>🧠 知性：<b style="color:var(--star)">' + bioWord(tb.i) + '</b></p>' + (isNow ? "" : '<button type="button" class="btn ghost" data-mon="0" style="margin:6px 0 10px">📍 今月（' + (now.getMonth() + 1) + '月）にもどって、今日の位置を見る</button>') : "";
   var list = arr.map(function (x) {
     var dt = new Date(moY, moM, x.d), ag = moAge(new Date(moY, moM, x.d, 12).getTime()), mk = (ag < 0.5 || ag > 29.03) ? " 🌑" : Math.abs(ag - 14.77) < 0.5 ? " 🌕" : "", td = isNow && x.d === now.getDate();
     return '<li class="morow' + (td ? ' today' : '') + '"><span class="mod">' + x.d + '<small>' + MO_WS[dt.getDay()] + '</small></span><b class="mos ' + moTier(x.s) + '">' + x.s + '</b><span class="moa">' + wxIcon(x.s) + ' ' + esc(acts[x.d - 1]) + mk + '<small class="motag">' + esc(moTag(x)) + '</small></span></li>';
   }).join("");
   ov.querySelector(".mobody").innerHTML = '<div class="mohead"><button type="button" class="btn ghost" data-mon="-1">‹</button><b>' + moY + '年' + (moM + 1) + '月</b><button type="button" class="btn ghost" data-mon="1">›</button></div>' + svg +
     '<p class="mocap">棒の高さが、その月のなかでの高さです　高い日は外へ動く日、🌙の低い日は「内側をととのえる日」で、休んだり片づけたりすることが開運になります</p><div class="moadv">' + fin(moAdvice(a, moY, moM, arr)) + '</div>' + shiBlock(a) +
-    '<div class="shbox"><b>バイオリズム（体・感情・知性の波）</b>' + bsv + '<p class="mocap"><b style="color:var(--warn)">━ 体（23日周期）</b>　<b style="color:var(--mind)">━ 感情（28日周期）</b>　<b style="color:var(--star)">━ 知性（33日周期）</b><br>点線と●＝今日の位置（今月を見ているときだけ表示）</p>' + bnow + BIO_HELP + '</div>' +
+    '<div class="shbox"><b>バイオリズム（体・感情・知性の波）</b>' + bnow + bsv + '<p class="mocap"><b style="color:var(--warn)">━ 体（23日周期）</b>　<b style="color:var(--mind)">━ 感情（28日周期）</b>　<b style="color:var(--star)">━ 知性（33日周期）</b><br>' + (isNow ? '縦の点線と●が、今日の位置です（▲今日）' : 'いま見ているのは、今月ではない月です　今日の位置は、上の「今日のあなた」と、ボタンで見られます') + '</p>' + BIO_HELP + '</div>' +
     '<p class="mocap">日ごとの小さな開運アクション</p><ul class="molist">' + list + '</ul>' +
     '<p class="mocap">得点は、診断の「流れ」の運気に、四柱推命（日柱と今日の干支の相性）・バイオリズム・曜日・月の満ち欠けを合わせた目安です　エンタメとしてお楽しみください</p>';
 }
