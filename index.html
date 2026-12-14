@@ -1208,6 +1208,7 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dpcard b{display:block;margin-bottom:4px;font-size:14px;color:#6b4513}
 .dpcard p{margin:0 0 4px;font-size:12.5px;line-height:1.85;color:#4a3320}
 .dpcard .dpbtn{color:#6b4513;border-color:#b98a2c}
+.dppfresh{margin:4px 0 10px;padding:8px 10px;border-radius:10px;background:rgba(243,201,105,.18);border:1px solid rgba(243,201,105,.55);font-size:12.5px;line-height:1.85;text-align:center;color:#ffe9b0}
 .dpcta{margin-top:10px;text-align:center}
 .dpcta p{margin:0 0 4px;font-size:12.5px;line-height:1.85;color:var(--dm)}
 .dpdays{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
@@ -6731,6 +6732,7 @@ function dpPartDays(a, b) {
   var p0 = pick(q[0][0], q[0][1]), p1 = pick(q[1][0], q[1][1]), j = function (u, v) { return [u, v].filter(Boolean).join("・") || "なし"; };
   return '<div class="dpsub lk"><h4>ふたりで会うのに、⏎向く日・避けたい日</h4>' + dpxP("向く日：" + j(p0.g, p1.g) + "⏎ふたりの調子が、そろって高い日です⏎大事な話は、この日に回します⏎避けたい日：" + j(p0.b, p1.b) + "⏎どちらかの調子が、低い日です⏎重い話は、避けます⏎") + '</div>';
 }
+function dpHistSig() { return (ME.hist || []).filter(function (x) { return x && x.B && x.B.date; }).slice(0, 5).map(function (x) { return (x.k || "") + (x.n || ""); }).join(","); }
 function dpPartHTML(a) {
   var H = (ME.hist || []).filter(function (x) { return x && x.B && x.B.date; }).slice(0, 5);
   var how = '<div class="dpsub lk"><h4>この読みの、使い方</h4><p>相性診断で、お相手を診ると、⏎その人のニックネームが、ここに並びます⏎ニックネームを押すと、⏎その人との読みに切り替わります⏎診たあとは、画面の上に出る⏎「深淵編の続きに、もどる」から戻ります⏎</p></div>';
@@ -7720,7 +7722,7 @@ function dpMerge(dp) {
   document.addEventListener("click", function (e) {
     try {
       var t = e.target && e.target.closest ? e.target.closest("[data-goto='duo'], [data-tab='duo']") : null;
-      if (t && S.page && S.page.self === "deep" && document.querySelector(".dp")) { window.__dpBack = { n: window.__dpcp || 0, y: window.pageYOffset || 0 }; }
+      if (t && S.page && S.page.self === "deep" && document.querySelector(".dp")) { window.__dpBack = { n: window.__dpcp || 0, y: window.pageYOffset || 0, sg: dpHistSig(), k0: ((ME.hist || [])[0] || {}).k || "" }; }
     } catch (er) {}
   }, true);
   var bt = null;
@@ -7734,8 +7736,8 @@ function dpMerge(dp) {
         bt.innerHTML = "📖 深淵編の続きに、もどる<small>" + (b.n > 0 && ch ? "第" + b.n + "章　" + ch[0] : "表紙・もくじ") + "</small>";
         document.body.appendChild(bt);
         bt.addEventListener("click", function () {
-          var n = (window.__dpBack || {}).n || 0; window.__dpBack = null; if (bt) { bt.remove(); bt = null; }
-          try { window.__dpSkipDoor = true; window.__dpcp = n; setTab("self"); S.page.self = "deep"; renderSelf(); window.scrollTo(0, 0); window.setTimeout(function () { if (n > 0) { try { dpGo(n); } catch (er) {} } }, 120); } catch (er) {}
+          var n = (window.__dpBack || {}).n || 0, b0 = window.__dpBack || {}, h0 = (ME.hist || [])[0] || {}; window.__dpBackLast = { fresh: b0.sg !== undefined && b0.sg !== dpHistSig(), nm: h0.n || "" }; window.__dpBack = null; if (bt) { bt.remove(); bt = null; }
+          try { window.__dpSkipDoor = true; window.__dpcp = n; setTab("self"); S.page.self = "deep"; renderSelf(); window.scrollTo(0, 0); var bk = window.__dpBackLast || {}; window.setTimeout(function () { if (n > 0) { try { dpGo(n); } catch (er) {} } if (n === 6 && bk.fresh) { window.setTimeout(function () { try { var pw = document.querySelector(".dppw"); if (!pw) return; var nm = bk.nm ? "「" + esc(bk.nm) + "」さん" : "いま診た人"; if (!pw.querySelector(".dppfresh")) pw.insertAdjacentHTML("afterbegin", '<p class="dppfresh">' + nm + 'を、いちばん左に出しています<br>ほかの人は、名前を押して切り替えます</p>'); var sec = pw.previousElementSibling || pw; window.scrollTo(0, Math.max(0, sec.getBoundingClientRect().top + window.pageYOffset - 70)); } catch (er) {} }, 1700); } }, 120); } catch (er) {}
         });
       }
     } catch (er) {}
