@@ -1392,6 +1392,13 @@ body.dpon .dpsub.bpre p,body.dpon .dpsub.bpre li,body.dpon .dpsub.bpre .dpscn,bo
 .dpev li{display:flex;flex-direction:column;gap:1px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.07)}
 .dpev b{font-size:11.5px;color:var(--dg)}
 .dpev .dpms{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,230,160,.35);font-size:12px;line-height:1.8;opacity:.92}
+.dpcal{margin:4px 0 8px}.dpcalh{font-size:13px;font-weight:800;color:var(--dg);margin-bottom:5px}
+.dpcalg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dpcw{font-style:normal;font-size:10.5px;text-align:center;opacity:.8}
+.dpcd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:38px;border-radius:8px;background:rgba(255,255,255,.07);font-weight:400}
+.dpcd em{font-style:normal;font-size:11.5px;line-height:1.2}.dpcd u{text-decoration:none;font-size:13px;line-height:1.2;min-height:15px}
+.dpcd.w{background:rgba(255,205,90,.34);color:#fff3c0}.dpcd.r{background:rgba(120,140,210,.3)}.dpcd.t{background:rgba(255,150,170,.26)}.dpcd.k{background:rgba(150,210,190,.24)}
+.dpcd.now{outline:2px solid #fff;outline-offset:-2px}
 .dpev span{font-size:12.5px;line-height:1.7;color:#fff3d6}
 .dpscs{display:flex;flex-direction:column;gap:5px;margin-top:8px}
 .dpscn{display:grid;grid-template-columns:20px 3.1em 1fr;align-items:start;gap:3px;padding:8px 6px;border-radius:10px;background:rgba(0,0,0,.18);text-align:left}
@@ -6667,7 +6674,62 @@ function dpPartner(a, e) {
   h += dpSub("数から見た、ふたり", DPP_NR[nr]);
   var pn = dpRed((a.lb || 0) + (b.lb || 0) || 1);
   h += dpSub("距離が縮まる過ごし方⏎（ふたりの数「" + pn + "」）", DPP_PN[pn] || DPP_PN[1]);
+  try { h += dpPartDays(a, b); } catch (er3) {}
   return h;
+}
+/* ===== 日にち単位：運気カレンダー／ふたりの日 ===== */
+function dpDayPick(a, y, m, from) {
+  var n = new Date(y, m + 1, 0).getDate(), L = [], d, r;
+  for (d = from || 1; d <= n; d++) { r = moDay(a, y, m, d); L.push({ d: d, s: r.s, e: r.bio ? r.bio.e : 0, i: r.bio ? r.bio.i : 0 }); }
+  var tag = {}, by = function (k, dir) { return L.slice().sort(function (x, z) { return dir * (z[k] - x[k]) || x.d - z.d; }); };
+  by("s", 1).slice(0, 3).forEach(function (x) { tag[x.d] = "w"; });
+  by("s", -1).slice(0, 3).forEach(function (x) { if (!tag[x.d]) tag[x.d] = "r"; });
+  by("e", 1).filter(function (x) { return !tag[x.d]; }).slice(0, 2).forEach(function (x) { tag[x.d] = "t"; });
+  by("i", -1).filter(function (x) { return !tag[x.d]; }).slice(0, 2).forEach(function (x) { tag[x.d] = "k"; });
+  return { n: n, L: L, tag: tag };
+}
+function dpCalGrid(y, m, P, today) {
+  var f = new Date(y, m, 1).getDay(), h = '<div class="dpcal"><div class="dpcalh">' + (m + 1) + '月</div><div class="dpcalg">', i, d;
+  for (i = 0; i < 7; i++) h += '<i class="dpcw">' + MO_WS[i] + '</i>';
+  for (i = 0; i < f; i++) h += '<i class="dpcn"></i>';
+  for (d = 1; d <= P.n; d++) {
+    var t = P.tag[d] || "", ic = ({ w: "★", r: "☾", t: "♪", k: "…" })[t] || "";
+    h += '<b class="dpcd' + (t ? " " + t : "") + (today === d ? " now" : "") + '"><em>' + d + '</em><u>' + ic + '</u></b>';
+  }
+  return h + '</div></div>';
+}
+function dpDayList(P, m) {
+  var g = function (t) { return P.L.filter(function (x) { return P.tag[x.d] === t; }).map(function (x) { return (m + 1) + "/" + x.d; }).join("・") || "なし"; };
+  return { w: g("w"), r: g("r"), t: g("t"), k: g("k") };
+}
+function dpCalSec(a) {
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth(), t = now.getDate(), h = "";
+  var mm2 = function (f) { return '<div class="mg">' + f(0) + '</div><div class="mk">' + f(1) + '</div>'; };
+  var ys = [[y, m], m === 11 ? [y + 1, 0] : [y, m + 1]];
+  h += '<div class="dpsub lk"><h4>日にち単位の、⏎運気カレンダー</h4>' + dpxP("今月と来月を、日ごとに見ます⏎★は勝負日、☾は休む日、♪は話す日、…は連絡を待つ日です⏎") + '</div>';
+  ys.forEach(function (q, i) {
+    var P = dpDayPick(a, q[0], q[1], i === 0 ? t : 1), D = dpDayList(P, q[1]);
+    h += '<div class="dpsub lk">' + dpCalGrid(q[0], q[1], P, i === 0 ? t : 0);
+    h += mm2(function (k) {
+      return dpxP(k
+        ? "★勝負日：" + D.w + "⏎ここで動かないなら、いつ動くのですか⏎☾休む日：" + D.r + "⏎無理に詰めた予定は、あとで高くつきます⏎♪話す日：" + D.t + "⏎言いにくいことは、この日に回します⏎…待つ日：" + D.k + "⏎追いかけず、返事を待つ日です⏎"
+        : "★勝負日：" + D.w + "⏎大事な話や申し込みに向きます⏎☾休む日：" + D.r + "⏎予定を詰めず、早めに休みます⏎♪話す日：" + D.t + "⏎気持ちを言葉にしやすい日です⏎…待つ日：" + D.k + "⏎連絡は、急がず待ちます⏎");
+    }) + '</div>';
+  });
+  return h;
+}
+function dpPartDays(a, b) {
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth(), q = [[y, m], m === 11 ? [y + 1, 0] : [y, m + 1]];
+  var pick = function (yy, mm) {
+    var n = new Date(yy, mm + 1, 0).getDate(), L = [], d;
+    for (d = 1; d <= n; d++) { if (yy === y && mm === m && d < now.getDate()) continue; var x = moDay(a, yy, mm, d).s, z = moDay(b, yy, mm, d).s; L.push({ d: d, lo: Math.min(x, z) }); }
+    var good = L.slice().sort(function (u, v) { return v.lo - u.lo || u.d - v.d; }).slice(0, 3).map(function (u) { return u.d; });
+    var bad = L.slice().sort(function (u, v) { return u.lo - v.lo || u.d - v.d; }).slice(0, 2).map(function (u) { return u.d; }).filter(function (d) { return good.indexOf(d) < 0; });
+    var f = function (A) { return A.sort(function (u, v) { return u - v; }).map(function (d) { return (mm + 1) + "/" + d; }).join("・"); };
+    return { g: f(good), b: f(bad) };
+  };
+  var p0 = pick(q[0][0], q[0][1]), p1 = pick(q[1][0], q[1][1]), j = function (u, v) { return [u, v].filter(Boolean).join("・") || "なし"; };
+  return '<div class="dpsub lk"><h4>ふたりで会うのに、⏎向く日・避けたい日</h4>' + dpxP("向く日：" + j(p0.g, p1.g) + "⏎ふたりの調子が、そろって高い日です⏎大事な話は、この日に回します⏎避けたい日：" + j(p0.b, p1.b) + "⏎どちらかの調子が、低い日です⏎重い話は、避けます⏎") + '</div>';
 }
 function dpPartHTML(a) {
   var H = (ME.hist || []).filter(function (x) { return x && x.B && x.B.date; }).slice(0, 5);
@@ -6825,6 +6887,7 @@ function dpC6(a) {
   ms.forEach(function (x) { var v = EN[x.n][0]; if (v > mxv) mxv = v; if (v < mnv) mnv = v; });
   ms.forEach(function (x) { var v = EN[x.n][0]; if (v === mxv) hi.push(x.y + "年" + x.m + "月"); if (v === mnv) lo.push(x.y + "年" + x.m + "月"); });
   s += '<div class="dpsub lk"><h4>この12か月の、⏎山と谷</h4>' + dpxP("いちばん動きやすい月：⏎" + hi.join("・") + "⏎いちばん慎重にしたい月：⏎" + lo.join("・") + "⏎") + dpxP("山の月に、大事な話・申し込み・発表を置きましょう⏎谷の月は、予定を詰めず、余白を残しましょう⏎良い悪いではなく、使い方の目安です⏎") + '</div>';
+  try { s += dpCalSec(a); } catch (er4) {}
   var li = function (m) { return '<ul class="dpev">' + ms.map(function (x) { var d = DPM[x.n]; return '<li><b>' + x.y + '年' + x.m + '月　' + d[0] + '</b><span>' + esc((m ? d[2] : d[1]).replace(/⏎/g, "")) + '</span><span class="dpms">仕事　' + esc(DPMS[x.n][0]) + '<br>お金　' + esc(DPMS[x.n][1]) + '<br>人づきあい　' + esc(DPMS[x.n][2]) + '</span></li>'; }).join("") + '</ul>'; };
   s += '<div class="dpsub lk"><h4>月ごとの、使い方</h4>' + mm(li) + '</div>';
   var cur = null; try { cur = curDash(a); } catch (e) {}
