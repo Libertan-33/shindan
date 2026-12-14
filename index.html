@@ -6604,7 +6604,7 @@ function dpC4(a) {
     s += dpSub("MBTI（" + T + "）の視点では：⏎向いている役割", DP4X[T][0]);
     s += dpSub("MBTI（" + T + "）の視点では：⏎消耗しやすい環境", DP4X[T][1]);
     s += dpSub("MBTI（" + T + "）の視点では：⏎転機のサイン", DP4X[T][2]);
-    if (a.lb && DP4N[a.lb]) s += dpSub("数秘術の視点では：⏎運命数「" + a.lb + "」の働き方", DP4N[a.lb]);
+    if (a.lb && DP4N[a.lb]) s += dpSub("数秘術の視点では：⏎運命数「" + (a.lp > 9 ? a.lp + "（基礎は" + a.lb + "）" : a.lb) + "」の働き方", DP4N[a.lb]);
     s += dpSub("ここだけの注意", "これは、傾向を読んだものです⏎転職や退職を、すすめるものではありません⏎");
   }
   var d4 = DP4D[T.charAt(2) + T.charAt(3)];
@@ -6791,7 +6791,7 @@ function dpPartMore(a, b, A, B, c) {
   var e1 = a.sg ? a.sg[2] : "", e2 = b.sg ? b.sg[2] : "", ord = ["火", "地", "風", "水"], pk = ord.indexOf(e1) <= ord.indexOf(e2) ? e1 + e2 : e2 + e1;
   if (DPQ_EL[pk]) h += dpSub("星座の組み合わせ⏎（" + e1 + "と" + e2 + "）", DPQ_EL[pk]);
   var gl = DPQ_GIFT[b.lb || 1] || DPQ_GIFT[1], way = t2.charAt(2) === "F" ? "渡すときは、手紙か、気持ちを一言添えてください⏎" : "渡すときは、選んだ理由を一つ添えて、さらっと渡してください⏎";
-  h += dpSub(B + "さんが、⏎喜ぶこと（数秘「" + (b.lb || 1) + "」）", gl + way);
+  h += dpSub(B + "さんが、⏎喜ぶこと（数秘「" + (b.lp > 9 ? b.lp + "（基礎は" + b.lb + "）" : (b.lb || 1)) + "」）", gl + way);
   var df = 0, i; for (i = 0; i < 4; i++) if (t1.charAt(i) !== t2.charAt(i)) df++;
   var sm = (c && c.golden ? "定番の好相性ペアです⏎" : "") + (df <= 1 ? "ふたりは、よく似ています⏎強みは、分かり合うまでが早いことです⏎落とし穴は、同じところでつまずき、同じ盲点を持つことです⏎" : df === 2 ? "似ているところと、違うところが半々です⏎強みは、分かり合える部分と、補い合える部分の両方があることです⏎落とし穴は、「同じはず」と思い込んで、違いに気づくのが遅れることです⏎" : "ふたりは、かなり違うタイプです⏎強みは、自分にない視点を、相手から受け取れることです⏎落とし穴は、「なぜ分からないの」と、相手を責めてしまうことです⏎");
   h += dpSub("ふたりの強みと、⏎落とし穴", sm);
@@ -6836,7 +6836,7 @@ function dpC5(a) {
     var rn = [], k, r;
     for (k = 1; k <= 9; k++) { r = rel(lb, k); rn.push({ k: k, r: r, sc: RSC[r], c: r === "good" ? "go" : r === "tough" ? "rs" : "kp", u: r === "good" ? "◎" : r === "tough" ? "△" : r === "same" ? "同" : "○", l: k, me: k === lb }); }
     var gl = rn.filter(function (x) { return x.r === "good"; }).map(function (x) { return x.k; }), tl = rn.filter(function (x) { return x.r === "tough"; }).map(function (x) { return x.k; });
-    s += '<div class="dpsub lk dpsec"><h4>① 運命の数秘「' + lb + '」⏎（' + esc(NU[lb][0]) + '）から見た相性</h4></div>';
+    s += '<div class="dpsub lk dpsec"><h4>① 運命の数秘「' + (a.lp > 9 ? a.lp + '（基礎は' + lb + '）' : lb) + '」⏎（' + esc(NU[lb][0]) + '）から見た相性</h4></div>';
     s += '<div class="dpsub lk"><h4>数秘ごとの、相性グラフ</h4>' + dpBars(rn, ["好相性", "ふつう", "ぶつかりやすい"]) + dpxP("枠で囲んだ棒が、あなた自身の数秘です⏎") + '</div>';
     s += '<div class="dpsub lk"><h4>数秘でみる、あなたの相手</h4>' + mm(function (m) {
       return dpxP((m ? "ぶつかりやすい数秘：" + (tl.length ? tl.join("・") : "なし") + "⏎" + DP6N_K.tough : "好相性の数秘：" + gl.join("・") + "⏎" + DP6N_G.good) + (m ? "好相性の数秘（" + gl.join("・") + "）でも：" + DP6N_K.good : "ぶつかりやすい数秘は、" + (tl.length ? tl.join("・") : "ありません") + "⏎" + DP6N_G.tough));
