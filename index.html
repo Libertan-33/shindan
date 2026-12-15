@@ -6745,6 +6745,9 @@ var DPQ_WSN = {
   NN: "ふたりとも発想が豊かで、企画は盛り上がります⏎ただ、実務の細部が抜けやすいので、チェックリストを一枚つくってください⏎",
   SN: "{S}さんが実現性を、{N}さんが方向性を担当すると、強い組み合わせになります⏎{S}さんは、{N}さんの案を、まず「面白い」と受けてから検討してください⏎{N}さんは、{S}さんの確認を、足止めと思わないことです⏎"
 };
+var DPQ_CEI2 = { E: "{T}さんは、話しているうちに、考えがまとまるタイプです⏎途中で口をはさまず、最後まで聞いてあげてください⏎", I: "{T}さんは、頭の中で整理してから話すタイプです⏎返事が遅くても、催促せずに待つほうが、本音が出ます⏎" };
+var DPQ_CTF2 = { T: "用件は、「何を」「いつまでに」から入ると、通じます⏎気持ちを伝えたいときは、先に「気持ちの話をしたい」と断ってください⏎", F: "最初に、相手の頑張りへの感謝を、一言添えます⏎そのあとに用件を話すと、素直に受け取ってもらえます⏎" };
+var DPQ_CJP2 = { J: "頼みごとは、いつまでに、どの順で、を一緒に渡します⏎予定の変更は、分かった時点で、すぐ知らせてください⏎", P: "頼みごとは、やり方を決めすぎず、ゴールだけを渡します⏎進め方の自由が、やる気につながります⏎" };
 var DPQ_CEI = { E: "{T}さんは、話しながら考えるタイプです⏎結論を急がず、相づちを入れながら聞くと、本音が出てきます⏎", I: "{T}さんは、考えてから話すタイプです⏎質問のあと、すぐ答えを求めず、少し待ってください⏎" };
 var DPQ_CTF = { T: "用件は、結論から先に伝えます⏎感情の話は、事実と分けて話すと通じます⏎", F: "用件の前に、気持ちへのひと言を入れます⏎「大変だったね」のあとに用件を伝えると、通じます⏎" };
 var DPQ_CJP = { J: "お願いごとは、期限と段取りを添えます⏎直前の変更は、早めに謝って伝えてください⏎", P: "お願いごとは、選択肢を二つ並べて渡します⏎決めさせすぎず、自由に動ける余白を残します⏎" };
@@ -6785,9 +6788,9 @@ function dpPartMore(a, b, A, B, c) {
   var jj = t1.charAt(3), jp2 = t2.charAt(3), wj = jj === jp2 ? (jj === "J" ? "JJ" : "PP") : "JP", Jn = jj === "J" ? A : B, Pn = jj === "J" ? B : A;
   var sn1 = t1.charAt(1), sn2 = t2.charAt(1), ws = sn1 === sn2 ? (sn1 === "S" ? "SS" : "NN") : "SN", Sn = sn1 === "S" ? A : B, Nn = sn1 === "S" ? B : A;
   h += dpSub("仕事の、ふたり", DPQ_WJP[wj].replace(/\{J\}/g, Jn).replace(/\{P\}/g, Pn) + DPQ_WSN[ws].replace(/\{S\}/g, Sn).replace(/\{N\}/g, Nn));
-  var cm = function (tt, T) { return (DPQ_CEI[tt.charAt(0)] + DPQ_CTF[tt.charAt(2)] + DPQ_CJP[tt.charAt(3)]).replace(/\{T\}/g, T); };
+  var cm = function (tt, T, v) { return (v ? DPQ_CEI2[tt.charAt(0)] + DPQ_CTF2[tt.charAt(2)] + DPQ_CJP2[tt.charAt(3)] : DPQ_CEI[tt.charAt(0)] + DPQ_CTF[tt.charAt(2)] + DPQ_CJP[tt.charAt(3)]).replace(/\{T\}/g, T); };
   h += dpSub(A + "さんから" + B + "さんへ：⏎伝え方のコツ", cm(t2, B));
-  h += dpSub(B + "さんから" + A + "さんへ：⏎伝え方のコツ", cm(t1, A));
+  h += dpSub(B + "さんから" + A + "さんへ：⏎伝え方のコツ", cm(t1, A, 1));
   var e1 = a.sg ? a.sg[2] : "", e2 = b.sg ? b.sg[2] : "", ord = ["火", "地", "風", "水"], pk = ord.indexOf(e1) <= ord.indexOf(e2) ? e1 + e2 : e2 + e1;
   if (DPQ_EL[pk]) h += dpSub("星座の組み合わせ⏎（" + e1 + "と" + e2 + "）", DPQ_EL[pk]);
   var gl = DPQ_GIFT[b.lb || 1] || DPQ_GIFT[1], way = t2.charAt(2) === "F" ? "渡すときは、手紙か、気持ちを一言添えてください⏎" : "渡すときは、選んだ理由を一つ添えて、さらっと渡してください⏎";
@@ -6969,7 +6972,9 @@ function dpC6(a) {
   ms.forEach(function (x) { var v = EN[x.n][0]; if (v === mxv) hi.push(x.y + "年" + x.m + "月"); if (v === mnv) lo.push(x.y + "年" + x.m + "月"); });
   s += '<div class="dpsub lk"><h4>この12か月の、⏎山と谷</h4>' + dpxP("いちばん動きやすい月：⏎" + hi.join("・") + "⏎いちばん慎重にしたい月：⏎" + lo.join("・") + "⏎") + dpxP("山の月に、大事な話・申し込み・発表を置きましょう⏎谷の月は、予定を詰めず、余白を残しましょう⏎良い悪いではなく、使い方の目安です⏎") + '</div>';
   try { s += dpCalSec(a); } catch (er4) {}
-  var li = function (m) { return '<ul class="dpev">' + ms.map(function (x) { var d = DPM[x.n]; return '<li><b>' + x.y + '年' + x.m + '月　' + d[0] + '</b><span>' + esc((m ? d[2] : d[1]).replace(/⏎/g, "")) + '</span><span class="dpms">仕事　' + esc(DPMS[x.n][0]) + '<br>お金　' + esc(DPMS[x.n][1]) + '<br>人づきあい　' + esc(DPMS[x.n][2]) + '</span></li>'; }).join("") + '</ul>'; };
+  var li = function (m) { var seen = {}, rc = 0; return '<ul class="dpev">' + ms.map(function (x) { var d = DPM[x.n], pv = seen[x.n]; seen[x.n] = pv || x.m;
+    if (pv) { var AL = ["{m}月と、同じ流れの月です⏎あのときの経験を、今回に活かしてください", "{m}月で通った道を、もう一度歩く月です⏎前より、うまく動けるはずです", "{m}月と、同じ数秘の月です⏎一度経験した分、落ち着いて向き合えます"], AK = ["{m}月と、同じ課題が戻ってくる月です⏎あのとき後回しにしたことを、今度こそ片づけてください", "{m}月で逃げたことが、もう一度出てきます⏎二度目は、言い訳がききません", "{m}月と、同じ壁が出る月です⏎同じやり方を、繰り返さないでください"], t = (m ? AK : AL)[rc++ % 3].replace("{m}", pv); return '<li><b>' + x.y + '年' + x.m + '月　' + d[0] + '</b><span>' + esc(t.replace(/⏎/g, "，")) + '</span></li>'; }
+    return '<li><b>' + x.y + '年' + x.m + '月　' + d[0] + '</b><span>' + esc((m ? d[2] : d[1]).replace(/⏎/g, "")) + '</span><span class="dpms">仕事　' + esc(DPMS[x.n][0]) + '<br>お金　' + esc(DPMS[x.n][1]) + '<br>人づきあい　' + esc(DPMS[x.n][2]) + '</span></li>'; }).join("") + '</ul>'; };
   s += '<div class="dpsub lk"><h4>月ごとの、使い方</h4>' + mm(li) + '</div>';
   var cur = null; try { cur = curDash(a); } catch (e) {}
   if (cur && PL[cur.k]) {
