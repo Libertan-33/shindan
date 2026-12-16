@@ -72,6 +72,7 @@
 .dpmsheet li b{font-size:12.5px;color:#ffe29a;flex:none;min-width:5.2em}.dpmsheet li span{font-size:14px;line-height:1.5}
 .dpmout,.dpmclose{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;font:inherit;font-size:13px}.dpmout{background:none;border:1px dashed rgba(255,255,255,.4);color:#d8cfee}.dpmclose{background:#ffe29a;border:0;color:#3a2410;font-weight:700}
 
+.dppc{white-space:nowrap}
 .dppchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}.dppc{padding:7px 14px;border-radius:99px;border:1px solid rgba(243,201,105,.6);background:rgba(255,255,255,.1);color:#fff3d6;font:inherit;font-size:13px}.dppc.on{background:#ffe29a;color:#3a2410;font-weight:700}
 body.dpon .dppw .dpbtn{margin-top:8px}
 .dpevs{margin:6px 0 2px;font-size:12px;line-height:1.8;opacity:.85;text-align:center}.dpevs b{font-weight:700}
@@ -1201,6 +1202,7 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dp:not(.lock) .dpveil{display:none}
 .dpbtn{display:inline-block;margin:6px 4px 0;padding:10px 16px;border-radius:999px;border:1.5px solid var(--dg);background:transparent;color:var(--dg);font:800 13.5px/1.4 inherit;cursor:pointer}
 .dpbtn.big{padding:12px 22px;font-size:15px}
+.dpsub{--fg:#3B2F29;--muted:#6F6259;--line:rgba(110,90,70,.28);--num:#86590F;--mind:#2E6B63;--star:#6A56A0;--warn:#B23B2A;--btn-bg:#4A3B32;--btn-fg:#FBF6EF;--on:#FFFFFF;color-scheme:light}
 .dpsub .dpbtn{color:#5b2410;border-color:#8a4a22;background:rgba(255,255,255,.4)}.dpsub .dpbtn:active{background:rgba(255,255,255,.7)}
 .dpbtn.gold{background:linear-gradient(135deg,#f6d27a,#e5a93a);color:#2a1f4a;border-color:#f6d27a;box-shadow:0 6px 16px rgba(229,169,58,.35)}
 .dpbtn:disabled{opacity:.5}
@@ -1394,13 +1396,13 @@ body.dpon .dpsub.bpre p,body.dpon .dpsub.bpre li,body.dpon .dpsub.bpre .dpscn,bo
 .dpev li{display:flex;flex-direction:column;gap:1px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.07)}
 .dpev b{font-size:11.5px;color:var(--dg)}
 .dpev .dpms{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,230,160,.35);font-size:12px;line-height:1.8;opacity:.92}
-.dpcal{margin:4px 0 8px}.dpcalh{font-size:13px;font-weight:800;color:var(--dg);margin-bottom:5px}
+.dpcal{margin:4px 0 8px}.dpcalh{font-size:13px;font-weight:800;color:#7a3b12;margin-bottom:5px}
 .dpcalg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .dpcw{font-style:normal;font-size:10.5px;text-align:center;opacity:.8}
-.dpcd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:38px;border-radius:8px;background:rgba(255,255,255,.07);font-weight:400}
+.dpcd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:38px;border-radius:8px;background:rgba(120,80,40,.1);color:#3b2410;font-weight:400}
 .dpcd em{font-style:normal;font-size:11.5px;line-height:1.2}.dpcd u{text-decoration:none;font-size:13px;line-height:1.2;min-height:15px}
-.dpcd.w{background:rgba(255,205,90,.34);color:#fff3c0}.dpcd.r{background:rgba(120,140,210,.3)}.dpcd.t{background:rgba(255,150,170,.26)}.dpcd.k{background:rgba(150,210,190,.24)}
-.dpcd.now{outline:2px solid #fff;outline-offset:-2px}
+.dpcd.w{background:rgba(236,176,52,.55);color:#4a2c00}.dpcd.r{background:rgba(110,130,205,.38);color:#26305e}.dpcd.t{background:rgba(232,110,140,.34);color:#5a1830}.dpcd.k{background:rgba(80,165,140,.34);color:#12453a}
+.dpcd.now{outline:2px solid #7a3b12;outline-offset:-2px}
 .dpev span{font-size:12.5px;line-height:1.7;color:#fff3d6}
 .dpscs{display:flex;flex-direction:column;gap:5px;margin-top:8px}
 .dpscn{display:grid;grid-template-columns:20px 3.1em 1fr;align-items:start;gap:3px;padding:8px 6px;border-radius:10px;background:rgba(0,0,0,.18);text-align:left}
@@ -5188,11 +5190,13 @@ if (typeof module !== "undefined") { module.exports = { party: party, analyze: a
     var U = [], i, k, n;
     for (k = 0; k < items.length; k++) {
       var nd = items[k].n, v = nd.nodeValue, f = fontOf(nd.parentElement, fc), st0 = U.length;
+      var wjPrev = false;
       for (var o = 0; o < v.length; o++) {
         var ch = v.charAt(o), len = 1, c = v.charCodeAt(o);
-        if (ch === WJ || ch === '​') continue;
+        if (ch === WJ) { wjPrev = true; continue; }
+        if (ch === '​') continue;
         if (c >= 0xD800 && c <= 0xDBFF && o + 1 < v.length) { ch = v.substr(o, 2); len = 2; o++; }
-        U.push({ ch: ch, node: nd, off: o - len + 1, len: len, at: items[k].at, atEl: items[k].atEl, w: ctx ? cwid(ch, f.key, f.font, f.ls) : 16 });
+        U.push({ ch: ch, wj: wjPrev, node: nd, off: o - len + 1, len: len, at: items[k].at, atEl: items[k].atEl, w: ctx ? cwid(ch, f.key, f.font, f.ls) : 16 }); wjPrev = false;
       }
       if (U.length && items[k].xr) U[U.length - 1].w += items[k].xr;
       if (items[k].xl && U.length > st0) U[st0].w += items[k].xl;
@@ -5218,6 +5222,7 @@ if (typeof module !== "undefined") { module.exports = { party: party, analyze: a
       for (i = 1; i < n; i++) {
         var a = U[i - 1].ch, b = U[i].ch;
         if (U[i].at && U[i].at === U[i - 1].at) continue;
+        if (U[i].wj) continue;
         if (/\s/.test(a) || /\s/.test(b)) continue;
         if (noStart(b) || OPEN.test(a) || EMO.test(a)) continue;
         /* 複合語（組み合わせ・置き去り・ひと言 など）は、途中で切らない */
@@ -6667,10 +6672,10 @@ function dpRed(n) { while (n > 9) n = String(n).split("").reduce(function (s, c)
 function dpPartner(a, e) {
   var b = null; try { b = analyze(e.B && e.B.date ? { g: e.B.g, date: e.B.date, time: e.B.time, unk: !!e.B.unk, place: e.B.place, nick: e.n || "", mbti: e.B.mbti } : null); } catch (er) { b = null; }
   if (!b) return '<p class="dpnote">この人のデータを読み込めませんでした</p>';
-  var A = a.nm || "あなた", B = e.n || "お相手", t1 = a.type, t2 = b.type, h = "", c = {};
+  var NBJ = function (x) { return String(x).split("").join("\u2060"); }, A = NBJ(a.nm || "あなた"), B = NBJ(e.n || "お相手"), t1 = a.type, t2 = b.type, h = "", c = {};
   A = A.replace(/(さん|ちゃん|くん)$/, ""); B = B.replace(/(さん|ちゃん|くん)$/, "");
   var f = function (t) { return t.replace(/\{A\}/g, A).replace(/\{B\}/g, B); };
-  h += dpSub("ふたりの型", A + "さん：" + t1 + "　×　" + B + "さん：" + t2 + "⏎" + (e.sc ? "診断のスコアは " + e.sc + " 点でした⏎" : ""));
+  h += dpSub("ふたりの型", A + "\u2060さん：" + t1 + "　×　" + B + "\u2060さん：" + t2 + "⏎" + (e.sc ? "診断のスコアは " + e.sc + " 点でした⏎" : ""));
   h += dpSub("仲直りの仕方", f(DPP_TF[t1.charAt(2) + t2.charAt(2)] || DPP_TF.TT));
   var ax = [], ei = t1.charAt(0) === t2.charAt(0) ? (t1.charAt(0) === "E" ? "EIE" : "EII") : "EId", sn = t1.charAt(1) === t2.charAt(1) ? "SNs" : "SNd", jp = t1.charAt(3) === t2.charAt(3) ? (t1.charAt(3) === "J" ? "JPJ" : "JPP") : "JPd";
   h += dpSub("ケンカの火種", [ei, sn, jp].filter(function (k) { return k !== "SNs" || t1 === t2; }).slice(0, 2).map(function (k) { return DPP_AX[k]; }).join(""));
@@ -7711,13 +7716,14 @@ function dpBurn() {
   if (!DPO && "IntersectionObserver" in window) DPO = new IntersectionObserver(function (es) {
     es.forEach(function (en) {
       var el = en.target; if (!en.isIntersecting) return;
+      if (en.intersectionRatio < 0.12 && en.intersectionRect.height < window.innerHeight * 0.3) return;
       if (el.closest(".lk") && el.closest(".dp.lock")) return;
       DPO.unobserve(el);
       if (!el.dataset.sp) { el.dataset.sp = "1"; Array.prototype.forEach.call(el.querySelectorAll("h4,p"), function (c) { dpWords(c, true); }); try { document.dispatchEvent(new Event("change")); } catch (er) {} }
       el.dataset.bt = String(Date.now());
       el.classList.add("burn"); el.classList.remove("bpre");
     });
-  }, { threshold: 0.12 });
+  }, { threshold: [0, 0.03, 0.06, 0.12, 0.2] });
   if (!DPO) return;
   Array.prototype.forEach.call(dp.querySelectorAll(".dpsub:not(.dpone), .dpone > .dpbk"), function (el) {
     if (el.dataset.bo) return; el.dataset.bo = "1";
