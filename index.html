@@ -3398,16 +3398,16 @@ function charPage(a, st) {
   h += '<div class="block" style="--c:var(--mind)"><span class="lab">仕事</span><h3>あなたの仕事</h3>' +
     '<p class="txt">' + esc(WORK_STYLE[t1]) + '⏎' + esc(WORK_TIP[t2]) + '⏎</p><p class="txt">' + esc(DOM.work[dom]) + '</p></div>';
   h += '<div class="block" style="--c:var(--num)"><span class="lab">人間関係</span><h3>あなたの人間関係</h3>' +
-    '<p class="txt">' + esc(REL_STYLE[t1]) + '「' + esc(a.mb[2]) + '」を見せると、まわりとの距離が縮まります⏎</p></div>';
+    '<p class="txt">' + esc(REL_STYLE[t1]) + 'あなたらしさを、先に見せたほうが、まわりとの距離は縮まります⏎</p></div>';
   h += '<div class="block" style="--c:var(--fg)"><span class="lab" style="color:var(--muted)">成長のテーマ</span><h3>これから伸びるところ</h3>' +
-    '<p class="txt">' + esc(DOM.grow[tg]) + esc(DOM.grow[dom]) + '運命数' + a.lp + 'の課題は、「' + esc(nt(a.num[4])) + '」ことです⏎</p></div>';
+    '<p class="txt">' + esc(DOM.grow[tg]) + esc(DOM.grow[dom]) + '運命数' + a.lp + 'の課題は、すぐ下の「作用のさせ方」③に書きました⏎</p></div>';
   h += '<div class="block" style="--c:var(--num)"><span class="lab">光と影の作用</span><h3>強みの伸ばし方、影との付き合い方</h3>' +
     '<dl class="lmh"><dt class="l">いちばん輝く場面</dt><dd>「' + esc(a.mb[2]) + '」と「' + esc(a.sg[6]) + '」が重なるとき、強みは最大になります⏎そこに「' + esc(a.num[2]) + '」と「' + esc(lord[3]) + '」の追い風が加わります⏎</dd>' +
     '<dt class="s">影が濃くなる場面</dt><dd>疲れたときは「' + esc(a.mb[3]) + '」と「' + esc(a.sg[7]) + '」が重なります⏎「' + esc(a.num[3]) + '」も同時に出やすいので、早めの休息が効きます⏎</dd>' +
     '<dt class="h">作用のさせ方</dt><dd>① ' + esc(a.mb[4]) + '<br>② ' + esc(a.sg[8]) + '<br>③ ' + esc(a.num[4]) + '<br>④ ' + esc(lord[5]) + '</dd></dl>' +
     '<p class="txt">影は、避けるものではなく、使い方の手がかりです⏎上の4つを、ひとつずつ生活に取り入れてみてください⏎</p></div>';
   h += '<div class="chap" style="--c:var(--fg)"><span class="no2">最後にひとこと</span><p class="because">' + esc(st.title) + 'のあなたへ</p>' +
-    '<p class="txt">あなたが最強になるのは、「' + esc(a.mb[2]) + '」を活かしながら、「' + esc(nt(a.num[4])) + '」ことを意識するときです⏎</p>' +
+    '<p class="txt">あなたが最強になるのは、強みを使う場面を、自分で選べているときです⏎</p>' +
     '<p class="txt">' + (cd ? 'いまは「' + esc(PL[cd.k][2]) + '」の時期です⏎焦らず、' + esc(nt(PL[cd.k][5])) + 'ことから始めましょう⏎' : '影が出てきたら、いったん休んで、また戻ってくれば大丈夫です⏎') + '</p></div>';
   h += '<div class="actions"><button type="button" class="btn" data-copy="self">結果をコピー</button><button type="button" class="btn ghost" data-goto="duo">この結果で相性を診る</button></div><div id="copyarea-self"></div>';
   return h;
@@ -4259,7 +4259,7 @@ function s3card(ic, col, lines) {
 }
 function sum3Self(cur, a, st) {
   var m = a.mb, nu = a.num, sg = a.sg, cd = curDash(a), q = function (x) { return "「" + esc(x) + "」"; }, ic, col = "--fg", L = null;
-  if (cur === "why") { ic = IC_MB[a.type]; col = "--mind"; L = ["考え方のクセは" + q(m[2]), "数の質は" + q(nu[2]), "星のくせは" + q(sg[6])]; }
+  if (cur === "why") { ic = IC_MB[a.type]; col = "--mind"; L = ["考え方のクセは、" + esc(a.type) + "（" + esc(m[0]) + "）の型から出ています", "数の質は、運命数" + a.lp + "（" + esc(nu[0]) + "）から出ています", "星のくせは、太陽" + esc(sg[1]) + "から出ています"]; }
   else if (cur === "aruaru") { ic = "🃏"; col = "--num"; L = ["「あるある」は、5つの視点で並んでいます", "「うんうん」と思ったものが、あなたの核です", "全部重ねた姿が、最後のキャラになります"]; }
   else if (cur === "combo") { ic = IC_MB[a.type]; col = "--mind"; L = ["考え方" + esc(a.type) + "と、星" + esc(sg[1]) + "を掛け合わせます", "見せる自分と、心の中の自分も比べます", "その差が、あなたの「らしさ」になります"]; }
   else if (cur === "mind") { ic = IC_MB[a.type]; col = "--mind"; L = [esc(m[0]) + "（" + esc(a.type) + "）の気質です", "強みは" + q(m[2]), "影は" + q(m[3])]; }
@@ -4268,7 +4268,7 @@ function sum3Self(cur, a, st) {
   else if (cur === "star") { ic = IC_SG[a.si]; col = "--star"; L = ["太陽は" + esc(sg[1]) + "（" + esc(sg[2]) + "の星座）", "強みは" + q(sg[6]), "影は" + q(sg[7])]; }
   else if (cur === "jyotish") { ic = IC_SG[a.mr]; col = "--star"; L = ["インドの月は" + esc(a.mrs[1]), "月は、心の奥の気持ちを表します", "月を支える星は" + esc(PL[a.lord][0]) + "です"]; }
   else if (cur === "flow") { ic = "🌀"; col = "--star"; L = cd ? ["いまは" + q(PL[cd.k][0] + "期") + "です", "テーマは" + q(PL[cd.k][2]), "まずは、" + esc(nt(PL[cd.k][5])) + "ことから"] : ["人生の流れを、時期ごとに見ます", "これまでと、これからを順に読みます", "いまの時期の過ごし方も出てきます"]; }
-  else if (cur === "char") { ic = "🎭"; col = "--star"; L = ["あなたの分身は" + q(st.title), "強みは" + q(m[2]), "伸びるカギは、" + esc(nt(nu[4])) + "こと"]; }
+  else if (cur === "char") { ic = "🎭"; col = "--star"; L = ["あなたの分身は" + q(st.title), "考え方" + esc(a.type) + "と、運命数" + a.lp + "と、星" + esc(sg[1]) + "が重なった姿です", "伸びるカギと、影との付き合い方も、下に出ます"]; }
   return L ? s3card(ic || "✨", col, L) : "";
 }
 function sum3Duo(cur, a, b, c) {
