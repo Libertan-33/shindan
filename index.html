@@ -52,7 +52,7 @@
 .dpn2{margin:18px 0}.dpn2>h3{text-align:center}.dpncard{margin:14px 0;padding:16px 14px;border-radius:16px;background:rgba(255,248,230,.94);border:1px solid #c9a35a;color:#3b2610;text-align:center}.dpncard *{color:#3b2610}
 .dpncard h4{margin:0 0 8px;font-size:15px}.dpncard p{font-size:13.5px;line-height:1.9;margin:6px 0}.dpncard .dpwd{font-size:22px;font-weight:700;color:#8a4b00}.dpncard .dpwd{color:#8a4b00!important}
 .dpncard span{color:#3b2610!important;background:none!important}.dpncard .kw{color:#8a4b00!important;font-weight:700}.dpletter,.dptc{font-size:14px;letter-spacing:.03em;text-align:left;line-height:2;background:rgba(255,255,255,.55);border-radius:10px;padding:12px 14px;display:block}.dptcin{width:100%;min-height:90px;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #c9a35a;margin:8px 0}
-.dpncard label{display:block;margin:8px 0;font-size:12.5px}.dpncard input{margin-top:4px;width:100%;box-sizing:border-box}.dpgb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.dpncard input,.dpncard select,.dpncard textarea{color:#3b2610!important;-webkit-text-fill-color:#3b2610!important;background:#fffdf6!important;border:1.5px solid #b8893a!important;caret-color:#3b2610}.dpncard input::placeholder,.dpncard textarea::placeholder{color:#9a8a70!important;-webkit-text-fill-color:#9a8a70!important;opacity:1}.dpncard .dpgdl{margin:10px 0 4px;font-size:12.5px}.dpbd{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}.dpbd select{min-width:0;padding-inline:4px!important;font-size:16px}.dpncard .dpbdv{margin:8px 0 2px;font-size:15px;font-weight:700;color:#8a4b00!important}.dpncard label{display:block;margin:8px 0;font-size:12.5px}.dpncard input{margin-top:4px;width:100%;box-sizing:border-box}.dpgb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 
 #dpcredit{position:fixed;left:6px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:99990;pointer-events:none;animation:dpcr 10s ease-in-out forwards;font-family:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif}
 #dpcredit>div{position:relative;color:#fff;padding:20px 28px;text-align:left;line-height:1.9;letter-spacing:.1em;background:radial-gradient(ellipse at center,rgba(0,0,0,.72) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,0) 100%);-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dpcm 10s ease-in-out forwards}
@@ -6583,6 +6583,17 @@ var DP4X = {
   ESFP: ["場を盛り上げ、人を楽しませる役割です⏎接客・発信・イベントのように、人の反応が力になる持ち場です⏎", "ひとり作業が続く環境や、堅いだけの職場です⏎反応が返ってこない場所で、疲れます⏎", "楽しさより、義務感が勝ちはじめたときです⏎やり方を変える節目のサインです⏎"]
 };
 var DP4N = { 1: "先頭に立って、自分で決めたい数秘です⏎指示待ちが長いと、力が落ちやすいです⏎", 2: "組み合わせて整える、調整の数秘です⏎孤立した仕事より、相手のいる仕事で活きます⏎", 3: "表現と発信の数秘です⏎人に見せる、伝える場があると力が出ます⏎", 4: "土台を固める、積み上げの数秘です⏎急な方針転換より、段階を踏む仕事が合います⏎", 5: "変化と自由の数秘です⏎毎日同じ仕事より、動きのある仕事で活きます⏎", 6: "世話と責任の数秘です⏎人を支える仕事で力が出る反面、背負い込みに注意です⏎", 7: "探究と分析の数秘です⏎ひとりで深く調べる時間があると、力が出ます⏎", 8: "成果と力の数です⏎数字や結果で評価される場所で、力が出やすいです⏎", 9: "完成と奉仕の数秘です⏎広い視野で、人のためになる仕事に向いています⏎" };
+var DP4N_K = {
+  1: "先頭に立ちたいと言いながら、決める責任からは、逃げていないでしょうか⏎指示待ちが長いのは、環境のせいだけではありません⏎自分で決めた一件を、今週中に持ってください⏎",
+  2: "調整役に回れば、役に立った気分になれます⏎でもそれは、自分の意見を出す怖さを、避けている日もあります⏎ひとりで決めて、ひとりでやる仕事を、ひとつ持ってください⏎",
+  3: "発信する場がないと、言い続けています⏎場がないのではなく、出す前に、人の目を気にして止めています⏎未完成のままで、一度、出してください⏎",
+  4: "段階を踏むのは強みですが、慎重さを理由に、動かない日が増えていませんか⏎積み上げは、動いた量でしか、増えません⏎今週、小さく変えるものを、ひとつ決めてください⏎",
+  5: "変化が好きなのではなく、続けることに飽きているだけの日もあります⏎動きのある仕事に移っても、同じところで、また飽きます⏎ひとつを半年続けた実績が、次の自由を作ります⏎",
+  6: "人を支えているようで、頼まれると断れない自分に、安心していないでしょうか⏎背負い込みは、やさしさではなく、断る怖さです⏎今月、ひとつ断ってください⏎",
+  7: "ひとりで深く調べる時間を守りたいのは、分かります⏎ただ、調べたことを出さなければ、仕事としては、ないのと同じです⏎結論を、未完成でも、人に見せてください⏎",
+  8: "結果で評価されたい人ほど、評価されないときに、いちばん荒れます⏎数字だけで人を測ると、周りが先に離れます⏎成果と同じ重さで、人への配慮を見直してください⏎",
+  9: "人のためになる仕事を掲げているうちは、自分の生活が、後回しになります⏎奉仕は、自分が持たなくなった時点で、終わります⏎自分の報酬の線を、先に決めてください⏎"
+};
 function dpC4(a) {
   var T = a.type, L = dpxSystems(a), seed = a.seed || 0, n = L.length;
   var rs = dpxRank(L, "S", DPX_TH, seed), rw = dpxRank(L, "W", DPX_WK, seed);
@@ -6610,7 +6621,7 @@ function dpC4(a) {
     s += dpSub("MBTI（" + T + "）の視点では：⏎向いている役割", DP4X[T][0]);
     s += dpSub("MBTI（" + T + "）の視点では：⏎消耗しやすい環境", DP4X[T][1]);
     s += dpSub("MBTI（" + T + "）の視点では：⏎転機のサイン", DP4X[T][2]);
-    if (a.lb && DP4N[a.lb]) s += dpSub("数秘術の視点では：⏎運命数「" + (a.lp > 9 ? a.lp + "（基礎は" + a.lb + "）" : a.lb) + "」の働き方", DP4N[a.lb]);
+    if (a.lb && DP4N[a.lb]) s += dpSub2("数秘術の視点では：⏎運命数「" + (a.lp > 9 ? a.lp + "（基礎は" + a.lb + "）" : a.lb) + "」の働き方", DP4N[a.lb], DP4N_K[a.lb] || DP4N[a.lb]);
     s += dpSub("ここだけの注意", "これは、傾向を読んだものです⏎転職や退職を、すすめるものではありません⏎");
   }
   var d4 = DP4D[T.charAt(2) + T.charAt(3)];
@@ -6669,6 +6680,23 @@ var DPP_PN = {
   7: "ひとりの時間も尊重できる関係です⏎同じ本や映画の感想を、あとで話し合うのが向いています⏎", 8: "目標を共有すると、強いチームになります⏎一緒に叶えたいことを、一つ決めてみてください⏎",
   9: "ゆるして、受け入れ合える関係です⏎古い不満を、一つ手放す日をつくりましょう⏎"
 };
+var DPP_NR_K = {
+  good: "うまくいく組み合わせは、問題が、見えにくい組み合わせです⏎見えないものは、直せません⏎うまくいっているうちに、不満を、ひとつずつ出し合ってください⏎",
+  tough: "ぶつかりやすい数秘は、放っておくと、お互いが相手のせいにする関係になります⏎口で言うだけでは、何も変わりません⏎ケンカのあとに、先に歩み寄る役を、今夜のうちに、ふたりで取り決めてください⏎",
+  same: "同じ数秘どうしは、似ているぶん、相手の欠点が、自分の欠点でもあると、気づきません⏎相手に腹が立つ日は、鏡を見ています⏎",
+  mid: "ふつうの相性は、何もしなければ、ふつうのまま終わります⏎育てなかった関係は、ある日、思い出になります⏎今月、ふたりで、新しいことをひとつしてください⏎"
+};
+var DPP_PN_K = {
+  1: "ふたりで始めると決めて、始めないまま、一年が過ぎる組み合わせです⏎一緒に立てる計画は、今週中に、日付まで決めてください⏎",
+  2: "静かな時間が効く二人は、沈黙を、会話の代わりにしがちです⏎黙って過ごすだけの夜が続くと、距離は、縮まらず、固まります⏎ひとこと目は、先に気づいたほうが、言ってください⏎",
+  3: "笑い合う関係は、笑えない話を、避ける関係でもあります⏎楽しいだけで続いた二人ほど、困ったときに、話せなくなります⏎",
+  4: "生活の土台を整える二人は、愛情を、家事の分担に、すり替えがちです⏎片づけと家計の話ばかりで、気持ちの話が、消えていませんか⏎",
+  5: "出かけないと距離が縮まらないのは、ふたりの日常が、退屈になっているサインです⏎旅行に頼らず、日常のほうを、先に変えてください⏎",
+  6: "あたたかい二人は、してもらったことを、当たり前にした途端に、冷めます⏎「ありがとう」を、しばらく言っていない自覚は、ありますか⏎",
+  7: "ひとりの時間を尊重できる関係は、放っておく関係に、変わりやすいです⏎感想を話し合う約束を、先に決めないと、会話はなくなります⏎",
+  8: "目標を共有する二人は、目標がなくなると、話すことがなくなります⏎共有する目標を探す前に、お互いの本音を、聞いてください⏎",
+  9: "ゆるし合える関係は、不満を、ためこみやすい関係でもあります⏎手放したつもりの古い不満が、ケンカのたびに、顔を出していませんか⏎"
+};
 function dpRed(n) { while (n > 9) n = String(n).split("").reduce(function (s, c) { return s + (+c); }, 0); return n; }
 function dpPartner(a, e) {
   var b = null; try { b = analyze(e.B && e.B.date ? { g: e.B.g, date: e.B.date, time: e.B.time, unk: !!e.B.unk, place: e.B.place, nick: e.n || "", mbti: e.B.mbti } : null); } catch (er) { b = null; }
@@ -6681,9 +6709,9 @@ function dpPartner(a, e) {
   var ax = [], ei = t1.charAt(0) === t2.charAt(0) ? (t1.charAt(0) === "E" ? "EIE" : "EII") : "EId", sn = t1.charAt(1) === t2.charAt(1) ? "SNs" : "SNd", jp = t1.charAt(3) === t2.charAt(3) ? (t1.charAt(3) === "J" ? "JPJ" : "JPP") : "JPd";
   h += dpSub("ケンカの火種", [ei, sn, jp].filter(function (k) { return k !== "SNs" || t1 === t2; }).slice(0, 2).map(function (k) { return DPP_AX[k]; }).join(""));
   var r = (a.lb && b.lb) ? rel(a.lb, b.lb) : null, nr = r === "good" ? "good" : r === "tough" ? "tough" : r === "same" ? "same" : "mid";
-  h += dpSub("数秘から見た、ふたり", DPP_NR[nr]);
+  h += dpSub2("数秘から見た、ふたり", DPP_NR[nr], DPP_NR_K[nr]);
   var pn = dpRed((a.lb || 0) + (b.lb || 0) || 1);
-  h += dpSub("距離が縮まる過ごし方⏎（ふたりの数秘「" + pn + "」）", DPP_PN[pn] || DPP_PN[1]);
+  h += dpSub2("距離が縮まる過ごし方⏎（ふたりの数秘「" + pn + "」）", DPP_PN[pn] || DPP_PN[1], DPP_PN_K[pn] || DPP_PN_K[1]);
   try { h += dpPartMore(a, b, A, B, compat(a, b)); } catch (er5) {}
   try { h += dpPartDays(a, b); } catch (er3) {}
   return h;
@@ -6982,6 +7010,17 @@ var DP6W = {
   8: ["成果・評価・立場が、形になりやすい年です⏎責任も大きくなるので、休みの確保も仕事のうちです⏎", "収入や資産に、動きが出やすい年です⏎増える年は、使い方の差が大きく出ます。目的を決めて動かしてください⏎", "対等に向き合う関係が、問われる年です⏎仕事の話ばかりにならないよう、時間を分けてください⏎"],
   9: ["ひとつの区切りと、整理の年です⏎続けるものと手放すものを、仕分けする年と考えてください⏎", "不要な出費や、古い契約を整理するのに向く年です⏎新しい大きな投資は、来年に回す考え方もあります⏎", "終わる縁も、深まる縁もある年です⏎去る人を追いすぎず、残る縁を大事にしてください⏎"]
 };
+var DP6W_K = {
+  1: ["手を挙げる年なのに、準備が足りないと言って待てば、席は、ほかの人に埋まります⏎完璧な準備を待つ人は、始まったあとで、追いつけません⏎", "新しい使い道を決める年に、決めないままだと、お金は、何となく消えます⏎大きな出費の翌日に後悔する人は、決める基準を、持っていません⏎", "自分の意見を、強く通しやすい年です⏎通した分だけ、黙って離れる人が出ます⏎反対された日は、まず、相手の話を最後まで聞いてください⏎"],
+  2: ["組む年なのに、ひとりで抱えて、成果が見えないと焦っていませんか⏎見えないのは、頼らずに、土台づくりを飛ばしているからです⏎", "収支をそろえる年なのに、細かい出費を、気にしないふりをしています⏎小さな漏れの合計が、年末に、大きく見えてきます⏎", "待つ年なのに、待つのが怖くて、先に連絡を重ねてしまいます⏎催促は、信頼を育てるどころか、削ります⏎"],
+  3: ["アイデアを頭の中で磨いている間は、誰にも評価されません⏎出さない人のアイデアは、年が終わっても、存在しないままです⏎", "楽しみに、お金が出ていく年です⏎「たまには」と言った回数を、数えてください⏎思っているより、ずっと多いはずです⏎", "軽いノリで広げた約束は、あとで、あなたの信用から引かれます⏎守れない約束は、最初から、断ってください⏎"],
+  4: ["地味な作業を続けた人が強い年に、続かない理由を、探していませんか⏎投げ出した作業は、来年のあなたの足を、引っぱります⏎", "貯める年と聞くと、守りに入りすぎて、使うべき所まで削る人がいます⏎貯金が増えても、人生は、増えません⏎固める線と、使う線を、紙に分けてください⏎", "守れない約束を、「いずれ」で結んでいませんか⏎長く続く関係は、小さな約束を守った数で、決まります⏎"],
+  5: ["変化を嫌がる人から、先に取り残される年です⏎「前のやり方のほうが」は、今年は、言い訳としか受け取られません⏎", "勢いで決めた支出は、年末に、まとめて返ってきます⏎数字を紙に書かない人から、お金に振り回されます⏎", "距離が変わった途端に、結論を出して、関係を切る人がいます⏎あとで戻りたくなっても、戻れるかは、そのときの言い方で決まります⏎"],
+  6: ["責任を任されるのは、信頼ではなく、断れなかった結果の日もあります⏎引き受けすぎて倒れてからでは、遅いです⏎断る線は、倒れる前に決めてください⏎", "身近な人に使うお金で、自分のぶんを、毎回、後回しにしています⏎それは愛情ではなく、自分への、雑な扱いです⏎", "世話を焼きすぎるのは、相手のためではなく、必要とされたいからです⏎それに気づかないと、相手には、息苦しさだけが届きます⏎"],
+  7: ["学ぶ年が、先延ばしの言い訳に変わりやすい年です⏎学んだことを出さないまま年を越すと、残るのは、知識だけです⏎", "中身の分からない話に、急いで出す人が、いちばん損をします⏎点検する年なのに、点検しないまま続いている契約は、ありませんか⏎", "ひとりの時間が必要なのは、本当です⏎ただ、それを盾に返事を放置すると、相手には、拒絶として届きます⏎"],
+  8: ["成果が形になる年は、責任を問われる年でもあります⏎休みを削って結果を出しても、倒れたら、全部、なかったことになります⏎", "増える年ほど、使い方に、人柄が出ます⏎目的のない支出が増えたら、その時点で、年の流れに、負けています⏎", "仕事の話ばかりの関係は、対等ではなく、ただの業務連絡です⏎時間を分けない人から、相手の気持ちは離れます⏎"],
+  9: ["手放すべきものを、手放さないまま、新しいものを足そうとしていませんか⏎整理しない年は、翌年に、重さが倍になって返ってきます⏎", "古い契約や、惰性の出費を、見て見ぬふりしていませんか⏎年にいくら出ているのかを、今日、数えてください⏎", "終わる縁を追いかけている間に、残る縁は、静かに離れていきます⏎去る人より、残る人に、時間を使ってください⏎"]
+};
 var DP4L = {"EF": ["人の輪の中で、自然に惹かれ合う⏎話が弾んだ人を、好きになりやすいです⏎ただ、優しさを好意と取り違えることも⏎相手の「特別扱い」を、見てから動きましょう⏎", "気持ちが顔と態度に出やすい人です⏎相手にも伝わりやすいぶん、駆け引きは苦手です⏎思い切って、二人で会う約束をつくってください⏎", "ケンカの原因は、気持ちの温度差です⏎「どうして分かってくれないの」が出たら要注意です⏎責める前に、「寂しかった」と言いましょう⏎"], "ET": ["行動の中で、相手を見極める人です⏎一緒に何かを成し遂げた相手に、心が動きます⏎出会いは、仕事や趣味の場に多いです⏎", "好きな人の前では、つい頼りになる人を演じがちです⏎弱いところを一つ見せると、距離が縮まります⏎", "ケンカになると、正論で押し切りがちです⏎相手が黙ったのは、納得ではなく疲れです⏎結論の前に、相手の気持ちを一度繰り返しましょう⏎"], "IF": ["時間をかけて、少しずつ心を開く人です⏎気づいたら好きだった、という恋が多いです⏎ゆっくりでも、相手に伝わる小さな合図を⏎", "想いを胸にしまいすぎる傾向があります⏎伝えないまま、相手が離れることもあります⏎挨拶や一言の連絡を、増やしてみましょう⏎", "言いたいことを飲み込み、あとで一気に限界が来ます⏎小さな不満は、その日のうちに一言で出しましょう⏎「怒ってない、悲しいだけ」と言えれば十分です⏎"], "IT": ["観察して、信頼できると分かってから動く人です⏎共通の話題や、考え方が合う人に惹かれます⏎慎重すぎて、機会を逃さないように⏎", "感情を表に出さないので、脈なしに見られがちです⏎好意は、言葉か行動で、はっきり見せてください⏎", "ケンカの最中に、黙って距離を置きがちです⏎相手には、拒絶に見えます⏎「少し考えたい、あとで話そう」と先に伝えましょう⏎"]};
 var DP4E = {"火": ["情熱的な愛情表現が得意です⏎「好き」を言葉と行動ではっきり出します⏎相手にも、同じ熱量を求めすぎないこと⏎"], "地": ["安定と実用で、愛を示す人です⏎食事や生活のめんどうを見ることが、あなたの「好き」です⏎言葉にも、ときどき出してみましょう⏎"], "風": ["会話と軽やかさで、愛を育てる人です⏎一緒に笑える時間が、いちばんの栄養です⏎束縛は苦手なので、自由も大事にして⏎"], "水": ["気持ちの深さで、愛を伝える人です⏎相手の変化にすぐ気づく、細やかさがあります⏎感じ取りすぎて、疲れないように⏎"]};
 var DP4J = {"J": ["距離ができたとき、けじめをつけたい人です⏎気持ちの整理が済むまで、無理に前を向かなくて大丈夫です⏎連絡を取る・取らないは、一週間待ってから決めましょう⏎"], "P": ["距離ができたとき、流れに任せる人です⏎曖昧なまま続くと、自分が苦しくなります⏎期限を決めて、気持ちを一度紙に書いてみましょう⏎"]};
@@ -7004,7 +7043,7 @@ function dpC6(a) {
   [[y, n0], [y + 1, n1]].filter(function (q) { return q[0] >= FROM; }).forEach(function (q) {
     var W = DP6W[q[1]]; if (!W) return;
     s += '<div class="dpsub lk"><h4>数秘術の視点では：⏎' + q[0] + '年（個人年' + q[1] + '）</h4></div>';
-    s += dpSub("仕事", W[0]) + dpSub("お金", W[1]) + dpSub("人づきあい・恋愛", W[2]);
+    var WK = DP6W_K[q[1]] || W; s += dpSub2("仕事", W[0], WK[0]) + dpSub2("お金", W[1], WK[1]) + dpSub2("人づきあい・恋愛", W[2], WK[2]);
   });
   /* ③ これからの12か月 */
   var ms = [], i, yy = y, mo = now.getMonth() + 1, go = [], keep = [], rest = [];
@@ -7260,6 +7299,23 @@ function dpTcHTML() {
   if (t) return '<p class="dpl">封をしました<br>' + esc(d(t.at + 365 * 864e5)) + ' 以降に、<br>ここで開けられます</p><p class="dpnote">あと ' + Math.ceil((t.at + 365 * 864e5 - now) / 864e5) + ' 日</p>';
   return '<p class="dpl">今の悩みや、願いを書いて<br>封をしてください<br>1年後に、ここで開けられます</p><textarea class="dptcin" maxlength="200" placeholder="いま気になっていること、1年後の自分に聞きたいこと"></textarea><button type="button" class="dpbtn big" data-dpn="tcseal">封をする 💌</button>';
 }
+function dpBdSel() {
+  var cy = new Date().getFullYear(), o = function (lab, from, to, unit, desc) { var h = '<option value="">' + lab + '</option>', k; for (k = from; desc ? k >= to : k <= to; k += desc ? -1 : 1) h += '<option value="' + k + '">' + k + unit + '</option>'; return h; };
+  return '<div class="dpbd"><select class="dpbdy" aria-label="西暦">' + o("西暦", cy, 1900, "年", 1) + '</select><select class="dpbdm" aria-label="月">' + o("月", 1, 12, "月") + '</select><select class="dpbdd" aria-label="日">' + o("日", 1, 31, "日") + '</select></div><p class="dpbdv" aria-live="polite">西暦・月・日を、選んでください</p>';
+}
+function dpBdVal(root) {
+  var y = +(root.querySelector(".dpbdy") || {}).value, m = +(root.querySelector(".dpbdm") || {}).value, d = +(root.querySelector(".dpbdd") || {}).value;
+  if (!y || !m || !d) return "";
+  var t = new Date(y, m - 1, d); if (t.getFullYear() !== y || t.getMonth() !== m - 1 || t.getDate() !== d) return "";
+  return y + "-" + ("0" + m).slice(-2) + "-" + ("0" + d).slice(-2);
+}
+document.addEventListener("change", function (e) {
+  var t = e.target; if (!t || !t.classList || !/^dpbd[ymd]$/.test(t.className)) return;
+  var root = t.closest(".dpn2") || document, v = root.querySelector(".dpbdv"); if (!v) return;
+  var y = (root.querySelector(".dpbdy") || {}).value, m = (root.querySelector(".dpbdm") || {}).value, d = (root.querySelector(".dpbdd") || {}).value;
+  if (y && m && d) v.textContent = dpBdVal(root) ? y + "年" + m + "月" + d + "日" : "その日付は、ありません。日を選び直してください";
+  else v.textContent = (y ? y + "年" : "＿＿年") + (m ? m + "月" : "＿月") + (d ? d + "日" : "＿日");
+});
 function dpNote(a) {
   var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
   var w = DPW[dpPM(a, y, m)] || DPW[1], w2 = DPW[dpPM(a, ny, nm)] || DPW[1], lt = dpLetter(a), ltk = dpLetterK(a);
@@ -7269,7 +7325,7 @@ function dpNote(a) {
     '<div class="dpncard"><h4>💌 ' + dpNm(a.nm) + 'への手紙</h4><p class="dpletter mg">' + lt.map(esc).join("<br>") + '</p><p class="dpletter mk">' + ltk.map(esc).join("<br>") + '</p><button type="button" class="dpbtn" data-dpn="letter">画像で保存・送る</button></div>' +
     '<div class="dpncard dptcw"><h4>⏳ 1年後の自分へ</h4><div class="dptcb">' + dpTcHTML() + '</div></div>' +
     '<div class="dpncard"><h4>🎁 大切な人への取扱説明書</h4><p>ニックネームと誕生日を入れると<br>その人の取扱説明書ができます<br>誕生日は、保存も表示もしません</p>' +
-    '<label>ニックネーム<input type="text" class="dpgn" maxlength="12" autocomplete="off"></label><label>誕生日<input type="date" class="dpgd" min="1900-01-01"></label>' +
+    '<label>ニックネーム<input type="text" class="dpgn" maxlength="12" autocomplete="off"></label><div class="dpgdl">誕生日（西暦・月・日）</div>' + dpBdSel() + '' +
     '<button type="button" class="dpbtn big gold" data-dpn="gift">つくる 🎁</button><div class="dpgr" hidden></div></div></div>';
 }
 document.addEventListener("click", function (e) {
@@ -7278,8 +7334,8 @@ document.addEventListener("click", function (e) {
   if (k === "tcseal") { var v = (root.querySelector(".dptcin") || {}).value || ""; v = v.trim(); if (!v) return; ME.tc = { t: v, at: Date.now() }; meSave(); var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
   if (k === "tcnew") { ME.tc = null; meSave(); var w2 = root.querySelector(".dptcb"); if (w2) w2.innerHTML = dpTcHTML(); return; }
   if (k === "gift") {
-    var nk = (root.querySelector(".dpgn").value || "").trim(), dt = root.querySelector(".dpgd").value, box = root.querySelector(".dpgr"), L = dt && dpGift(nk, dt);
-    if (!nk || !L) { box.hidden = false; box.innerHTML = '<p class="dpnote">ニックネームと誕生日を入れてください</p>'; return; }
+    var nk = (root.querySelector(".dpgn").value || "").trim(), dt = dpBdVal(root), box = root.querySelector(".dpgr"), L = dt && dpGift(nk, dt);
+    if (!nk || !L) { box.hidden = false; box.innerHTML = '<p class="dpnote">ニックネームと、西暦・月・日を選んでください</p>'; return; }
     window.__dpgl = L; window.__dpgt = L[0];
     box.hidden = false; box.innerHTML = '<p class="dpletter">' + L.map(esc).join("<br>") + '</p><div class="dpgb"><button type="button" class="dpbtn" data-dpn="gline">LINEで送る</button><button type="button" class="dpbtn" data-dpn="gcopy">コピー</button><button type="button" class="dpbtn" data-dpn="gimg">画像で保存</button></div>'; return;
   }
