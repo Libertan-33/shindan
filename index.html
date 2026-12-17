@@ -6215,6 +6215,7 @@ var DP_FLIP = { E: "I", I: "E", S: "N", N: "S", T: "F", F: "T", J: "P", P: "J" }
 function dpFlip(t, idx) { return t.split("").map(function (c, i) { return idx.indexOf(i) >= 0 ? DP_FLIP[c] : c; }).join(""); }
 function dpGroup(t) { return t.charAt(1) === "N" ? (t.charAt(2) === "T" ? "NT" : "NF") : (t.charAt(3) === "J" ? "SJ" : "SP"); }
 function dpSub(t, body) { return '<div class="dpsub lk"><h4>' + t + '</h4><p>' + esc(body) + '</p></div>'; }
+function dpSub2(t, g, k) { return '<div class="dpsub lk"><h4>' + t + '</h4><p class="mg">' + esc(g) + '</p><p class="mk">' + esc(k) + '</p></div>'; }
 function dpNx(n) {
   var c = window.__dpchs || [], nt = c[n], pv = n > 1 ? c[n - 2] : null;
   return '<div class="dpnx"><button type="button" class="dpnxb" data-dptoc="' + (nt ? n + 1 : 8) + '"><span class="nxa">' + (nt ? '次の章へ　→' : '最後のページへ　→') + '</span><span class="nxt">' + (nt ? '第' + (n + 1) + '章　' + nt[0] : 'ガチャと、お気持ち') + '</span></button>' +
@@ -6779,6 +6780,39 @@ var DPQ_GIFT = {
   8: "努力や成果を、認めてもらえること⏎贈り物は、質のよいものを、ひとつだけ選ぶのが向きます⏎",
   9: "気持ちの深さを、受け取ってもらえること⏎贈り物は、思い出が残るものや、手紙が向きます⏎"
 };
+/* ===== ふたり専用の読み：恋愛の相性版（距離・気持ち・約束・すれ違い）［甘口, 辛口］===== */
+var DPQ2_EI = {
+  EE: ["会う回数を増やすより、⏎一回の中身を深くするほうが、近づきます⏎人のいない場所で、⏎ひとつの話題を、最後まで話してみてください⏎",
+    "ふたりとも、⏎楽しい時間に逃げやすい組み合わせです⏎にぎやかなだけの関係は、深まりません⏎弱いところを見せ合う時間を、⏎意識して作ってください⏎"],
+  II: ["近づく合図は、小さなもので十分な二人です⏎同じ本、同じ音楽、同じ景色など、⏎ひとつ共有するだけで、距離が縮まります⏎",
+    "ふたりとも、⏎相手が動くのを待つ組み合わせです⏎待っているだけでは、何も始まりません⏎先に動く役を、交代で決めてください⏎"],
+  EI: ["{E}さんが場を作り、⏎{I}さんが、心の扉を開ける組み合わせです⏎{E}さんは、⏎ふたりだけの静かな場所を選ぶこと⏎{I}さんは、⏎好きなことを一つ、自分から話すことです⏎",
+    "{E}さんは、引っぱりすぎていないでしょうか⏎{I}さんは、受け身のまま、⏎察してもらうのを待っていないでしょうか⏎どちらも、相手のせいにする前に、⏎自分の動きを見直してください⏎"]
+};
+var DPQ2_TF = {
+  TT: ["ふたりとも、⏎気持ちの話を、解決しようとしてしまう二人です⏎悩みを聞いたとき、答えを出す前に、⏎「そうか」とひとこと、受けてください⏎",
+    "ふたりとも、⏎相手の弱音を、「改善点」として扱いがちです⏎正しい助言でも、聞きたくない日があります⏎先に、聞き役に回ってください⏎"],
+  FF: ["ふたりとも、⏎相手の表情から、気持ちを読み取れる二人です⏎ただ、読み取れるぶん、⏎確かめる前に、分かった気になりがちです⏎大切な場面では、⏎「いまの気持ち、合ってる？」と聞き合ってください⏎",
+    "ふたりとも、察してもらうのを待ちがちです⏎察し合えているという手応えは、⏎たいてい、片方だけのものです⏎口に出さない期待は、⏎相手にとって、ないのと同じです⏎"],
+  TF: ["{T}さんは、事実を先に話します⏎{F}さんは、気持ちを先に話します⏎話の順番が違うだけなので、⏎{T}さんは、先に「つらかったね」と受けてから、⏎{F}さんは、先に「結論から言うね」と断ってから、⏎話してみてください⏎",
+    "{T}さんの正論は、⏎{F}さんには、責められたように聞こえます⏎{F}さんの「察して」は、⏎{T}さんには、何も伝わっていません⏎どちらも、⏎相手の言葉に合わせる努力が、足りていません⏎"]
+};
+var DPQ2_JP = {
+  JJ: ["ふたりとも、約束を大事にできる二人です⏎会う日や連絡の頻度を、先に決めておくと、⏎安心して続きます⏎決めたことは、半年に一度、見直してください⏎",
+    "ふたりとも、⏎ルールを守ることが、愛情だと思いがちです⏎守れなかったほうを、責め続けると、⏎関係が、息苦しくなります⏎ルールより先に、理由を聞いてください⏎"],
+  PP: ["ふたりとも、その日の気分で動ける二人です⏎自由で、息苦しくない関係になります⏎ただ、ずるずる流れやすいので、⏎「次に会う日」だけは、⏎帰る前に決めておきましょう⏎",
+    "ふたりとも、先延ばしが得意な組み合わせです⏎「また今度」が続くと、⏎相手は、大切にされていないと感じはじめます⏎次の約束は、⏎その場で、日にちまで決めてください⏎"],
+  JP: ["{J}さんは、予定が決まると、安心します⏎{P}さんは、決まりすぎると、窮屈になります⏎週に一日だけ、予定なしの日を作り、⏎ほかは前もって決める、という約束が、⏎ちょうど合います⏎",
+    "{J}さんは、{P}さんの自由を、⏎だらしなさと呼んでいないでしょうか⏎{P}さんは、{J}さんの確認を、⏎束縛と呼んでいないでしょうか⏎呼び方を変えるだけで、⏎ケンカの数は、かなり減ります⏎"]
+};
+var DPQ2_SN = {
+  SS: ["ふたりとも、事実を見て話す二人です⏎すれ違ったときは、「いつ」「何が」あったかを、⏎順番に並べてみてください⏎誤解が、すぐほどけます⏎",
+    "ふたりとも、⏎「あのとき、こう言った」と、⏎事実で相手を追いつめがちです⏎正確な記憶は、勝つための道具ではありません⏎知りたいのは、そのときの気持ちです⏎"],
+  NN: ["ふたりとも、言葉の裏を読む二人です⏎読み合いは、当たると深く、外れるとこじれます⏎迷ったら、裏を読まずに、⏎「それは、どういう意味？」と聞いてください⏎",
+    "ふたりとも、⏎相手の言葉に、自分の想像を重ねすぎです⏎相手が言っていないことで、⏎傷ついていないか、確かめてください⏎想像は、事実ではありません⏎"],
+  SN: ["{S}さんは、起きたことを、そのまま見ます⏎{N}さんは、その先の意味を、見ています⏎どちらも、間違いではありません⏎{S}さんは「どう感じた？」と、⏎{N}さんは「具体的には？」と、⏎お互いに、聞いてみてください⏎",
+    "{S}さんの「事実はこうだ」は、⏎{N}さんには、気持ちを無視されたように聞こえます⏎{N}さんの「本当はこう思ってる」は、⏎{S}さんには、ただの決めつけに聞こえます⏎先に、相手の見方を、ひとことで言い直してから、⏎自分の話に入ってください⏎"]
+};
 function dpPartMore(a, b, A, B, c) {
   var t1 = a.type, t2 = b.type, h = "", nm = function (t, X, Y) { return t.replace(/\{A\}/g, X).replace(/\{B\}/g, Y); };
   var RL = { love: "恋愛", home: "結婚・同居", work: "仕事", friend: "友人", family: "家族" }, ks = ["love", "home", "work", "friend", "family"];
@@ -6790,7 +6824,15 @@ function dpPartMore(a, b, A, B, c) {
   }
   var eiK = t1.charAt(0) === t2.charAt(0) ? (t1.charAt(0) === "E" ? "EE" : "II") : "EI", tfK = t1.charAt(2) + t2.charAt(2);
   h += dpSub("恋愛の、ふたり", DPQ_LEI[eiK] + nm(DPQ_LTF[tfK], A, B));
-  var jj = t1.charAt(3), jp2 = t2.charAt(3), wj = jj === jp2 ? (jj === "J" ? "JJ" : "PP") : "JP", Jn = jj === "J" ? A : B, Pn = jj === "J" ? B : A;
+  var jj = t1.charAt(3), jp2 = t2.charAt(3);
+  var o2 = { E: t1.charAt(0) === "E" ? A : B, I: t1.charAt(0) === "E" ? B : A, T: t1.charAt(2) === "T" ? A : B, F: t1.charAt(2) === "T" ? B : A, J: t1.charAt(3) === "J" ? A : B, P: t1.charAt(3) === "J" ? B : A, S: t1.charAt(1) === "S" ? A : B, N: t1.charAt(1) === "S" ? B : A };
+  var nx = function (v) { return v.map(function (x) { return x.replace(/\{([EITFJPSN])\}/g, function (m, q) { return o2[q]; }); }); };
+  var tf2 = t1.charAt(2) === t2.charAt(2) ? tfK : "TF", jp3 = jj === jp2 ? jj + jj : "JP", sn3 = t1.charAt(1) === t2.charAt(1) ? t1.charAt(1) + t1.charAt(1) : "SN", q2;
+  q2 = nx(DPQ2_EI[eiK]); h += dpSub2("恋愛の、ふたり：⏎距離の縮め方", q2[0], q2[1]);
+  q2 = nx(DPQ2_TF[tf2]); h += dpSub2("恋愛の、ふたり：⏎気持ちの伝え方", q2[0], q2[1]);
+  q2 = nx(DPQ2_JP[jp3]); h += dpSub2("恋愛の、ふたり：⏎続けるための約束", q2[0], q2[1]);
+  q2 = nx(DPQ2_SN[sn3]); h += dpSub2("恋愛の、ふたり：⏎すれ違ったとき", q2[0], q2[1]);
+  var wj = jj === jp2 ? (jj === "J" ? "JJ" : "PP") : "JP", Jn = jj === "J" ? A : B, Pn = jj === "J" ? B : A;
   var sn1 = t1.charAt(1), sn2 = t2.charAt(1), ws = sn1 === sn2 ? (sn1 === "S" ? "SS" : "NN") : "SN", Sn = sn1 === "S" ? A : B, Nn = sn1 === "S" ? B : A;
   h += dpSub("仕事の、ふたり", DPQ_WJP[wj].replace(/\{J\}/g, Jn).replace(/\{P\}/g, Pn) + DPQ_WSN[ws].replace(/\{S\}/g, Sn).replace(/\{N\}/g, Nn));
   var cm = function (tt, T, v) { return (v ? DPQ_CEI2[tt.charAt(0)] + DPQ_CTF2[tt.charAt(2)] + DPQ_CJP2[tt.charAt(3)] : DPQ_CEI[tt.charAt(0)] + DPQ_CTF[tt.charAt(2)] + DPQ_CJP[tt.charAt(3)]).replace(/\{T\}/g, T); };
@@ -7173,6 +7215,17 @@ function dpLetter(a) {
   L.push(DPL_LB[a.lb] || DPL_LB[1], "", "今月の合言葉は、「" + w[0] + "」です", "", "迷ったら、⏎またここに戻ってきてください", "", "ワタス解体新書より");
   return L.join("⏎").split("⏎");
 }
+function dpLetterK(a) {
+  var n = dpNm(a.nm), now = new Date(), w = DPW[dpPM(a, now.getFullYear(), now.getMonth() + 1)] || DPW[1], L = [];
+  L.push(n + "へ", "", "ここまで読んで、⏎少し痛かったと思います", "", "それでも、最後まで⏎目をそらさなかったこと⏎それは、強さです", "");
+  L.push(a.type.charAt(0) === "E" ? "人の中にいれば、⏎自分の声は、消えやすくなります⏎にぎやかさに、⏎逃げていないか、⏎一度、見直してください" : "ひとりでいれば、⏎傷つかずに済みます⏎けれど、それが守りではなく、⏎先延ばしの日も、あります");
+  L.push("");
+  L.push(a.type.charAt(2) === "T" ? "正しさで、人を黙らせた日は⏎なかったでしょうか⏎正しいことと、⏎伝わることは、別です" : "相手の気持ちを優先して、⏎本音を飲み込んでいませんか⏎それはやさしさではなく、⏎我慢の積み立てです");
+  L.push("");
+  L.push(a.sg[1] + "の人は、⏎「" + a.sg[7] + "」⏎ところで、つまずきます⏎自分でも、⏎分かっているはずです");
+  L.push("", "今月の合言葉は、「" + w[0] + "」です", "言葉だけで、⏎終わらせないでください", "", "痛かったところは、⏎" + n + "が変われる場所です", "ひとつだけ、⏎今日、変えてみてください", "", "ワタス解体新書より");
+  return L.join("⏎").split("⏎");
+}
 function dpGift(nick, date) {
   var a = analyze({ date: date, unk: true, nick: nick, mbti: { EI: "I", SN: "N", TF: "F", JP: "P" } });
   if (!a) return null; var n = dpNm(nick), g = DPG_LB[a.lb] || DPG_LB[1], L = [];
@@ -7209,11 +7262,11 @@ function dpTcHTML() {
 }
 function dpNote(a) {
   var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
-  var w = DPW[dpPM(a, y, m)] || DPW[1], w2 = DPW[dpPM(a, ny, nm)] || DPW[1], lt = dpLetter(a);
-  window.__dpletter = lt;
+  var w = DPW[dpPM(a, y, m)] || DPW[1], w2 = DPW[dpPM(a, ny, nm)] || DPW[1], lt = dpLetter(a), ltk = dpLetterK(a);
+  window.__dpletter = lt; window.__dpletterK = ltk;
   return '<div class="dpn2" data-pg="8" data-room="hall"><h3>' + dpNm(a.nm) + 'の手帖</h3><p class="dpl">深淵編を読んだ人への、おまけです</p>' +
     '<div class="dpncard"><h4>🌙 今月の合言葉</h4><p class="dpwd">「' + esc(w[0]) + '」</p><p>' + esc(m) + '月の小さな行動<br>' + esc(w[1]) + '</p><p class="dpnote">来月1日に、新しい合言葉が出ます<br>来月は「' + esc(w2[0]) + '」</p></div>' +
-    '<div class="dpncard"><h4>💌 ' + dpNm(a.nm) + 'への手紙</h4><p class="dpletter">' + lt.map(esc).join("<br>") + '</p><button type="button" class="dpbtn" data-dpn="letter">画像で保存・送る</button></div>' +
+    '<div class="dpncard"><h4>💌 ' + dpNm(a.nm) + 'への手紙</h4><p class="dpletter mg">' + lt.map(esc).join("<br>") + '</p><p class="dpletter mk">' + ltk.map(esc).join("<br>") + '</p><button type="button" class="dpbtn" data-dpn="letter">画像で保存・送る</button></div>' +
     '<div class="dpncard dptcw"><h4>⏳ 1年後の自分へ</h4><div class="dptcb">' + dpTcHTML() + '</div></div>' +
     '<div class="dpncard"><h4>🎁 大切な人への取扱説明書</h4><p>ニックネームと誕生日を入れると<br>その人の取扱説明書ができます<br>誕生日は、保存も表示もしません</p>' +
     '<label>ニックネーム<input type="text" class="dpgn" maxlength="12" autocomplete="off"></label><label>誕生日<input type="date" class="dpgd" min="1900-01-01"></label>' +
@@ -7221,7 +7274,7 @@ function dpNote(a) {
 }
 document.addEventListener("click", function (e) {
   var b = e.target.closest ? e.target.closest("[data-dpn]") : null; if (!b) return; var k = b.dataset.dpn, root = b.closest(".dpn2") || document;
-  if (k === "letter") { dpImgSave("手紙", window.__dpletter || [], "tegami"); return; }
+  if (k === "letter") { var dq = b.closest(".dp"), isK = !!dq && dq.dataset.mode === "k"; dpImgSave("手紙", (isK ? window.__dpletterK : window.__dpletter) || [], isK ? "tegami-k" : "tegami"); return; }
   if (k === "tcseal") { var v = (root.querySelector(".dptcin") || {}).value || ""; v = v.trim(); if (!v) return; ME.tc = { t: v, at: Date.now() }; meSave(); var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
   if (k === "tcnew") { ME.tc = null; meSave(); var w2 = root.querySelector(".dptcb"); if (w2) w2.innerHTML = dpTcHTML(); return; }
   if (k === "gift") {
