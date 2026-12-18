@@ -3321,6 +3321,10 @@ function nmGrid(m, title) {
   NM_CELLS.forEach(function (c, i) { h += '<div class="nmc nm' + (i + 1) + '"><b>' + c[1] + '</b><strong>' + esc(nmShow(m[c[0]])) + '</strong><small>' + c[3] + '</small></div>'; });
   return h + '</div></div>';
 }
+function dpDualBlk(star, h3, leadG, leadK, itG, itK) {
+  var mk = function (lead, its) { var h = '<div class="block" style="--c:var(--' + star + ')"><span class="lab">注目ポイント</span><h3>' + h3 + '</h3><p class="txt">' + lead + '</p>'; its.forEach(function (it) { h += '<div class="sub2"><h4>' + it[0] + '</h4><p>' + esc(it[1]) + '</p></div>'; }); return h + '</div>'; };
+  return '<div class="mg">' + mk(leadG, itG) + '</div><div class="mk">' + mk(leadK, itK) + '</div>';
+}
 function nmHighlights(a, p, c) {
   var cnt = {}, lab = {}, tot = 0, same = [], keys = ["des", "per", "soul", "past", "lp", "fut", "mat"], i, k, n;
   function add(n, t) { if (n == null) return; cnt[n] = (cnt[n] || 0) + 1; (lab[n] = lab[n] || []).push(t); }
@@ -3331,15 +3335,20 @@ function nmHighlights(a, p, c) {
     if (x != null && x === y) same.push(nm[k]);
   });
   var top = 0, tn = null; for (n in cnt) if (cnt[n] > top) { top = cnt[n]; tn = +n; }
-  var items = [], t = function (n) { return NU[n] ? "「" + NU[n][0] + "」（" + n + "）" : "（" + n + "）"; };
+  var items = [], itK = [], t = function (n) { return NU[n] ? "「" + NU[n][0] + "」（" + n + "）" : "（" + n + "）"; };
   if (tn != null && top >= 3) items.push(["いちばん何度も出る数", t(tn) + "が、" + top + "回も出ました⏎" + (lab[tn].slice(0, 4).join("・")) + "のあたりに顔を出しています⏎これが、あなたの人生に通っている太い軸です⏎" + (NU[tn] ? nt(NU[tn][2]) + "という持ち味が、場面を変えて何度も現れます⏎" : "")]);
+  if (tn != null && top >= 3) itK.push(["いちばん何度も出る数", t(tn) + "が、" + top + "回も出ました⏎" + (lab[tn].slice(0, 4).join("・")) + "のあたりに顔を出しています⏎" + (NU[tn] ? "この数の落とし穴は、「" + NU[tn][3] + "」ことです⏎同じ場面で、何度も繰り返していませんか⏎" : "")]);
   if (same.length >= 2) items.push(["二つの式がそろったところ", same.slice(0, 5).join("・") + "は、どちらの数え方でも同じ数でした⏎ここは迷わず、自信にしてよい部分です⏎"]);
-  [p, c].forEach(function (m, j) { keys.forEach(function (k) { var v = m[k]; if ((v === 11 || v === 22 || v === 33) && !items.some(function (it) { return it[0] === "特別な数が出ています"; })) items.push(["特別な数が出ています", (j ? "カルディアン式" : "ピュタゴリアン式") + "の" + nm[k] + "に、" + v + "が出ました⏎" + v + "は、強い使命感や感受性を表す、特別な数です⏎" + "ふつうの人より、感じ取る力が大きいぶん、疲れやすいことも覚えておきましょう⏎"]); }); });
+  if (same.length >= 2) itK.push(["二つの式がそろったところ", same.slice(0, 5).join("・") + "は、どちらの数え方でも同じ数でした⏎ここは、言い訳のきかない、あなたの核です⏎良くも悪くも、変えにくい部分です⏎"]);
+  [p, c].forEach(function (m, j) { keys.forEach(function (k) { var v = m[k]; if ((v === 11 || v === 22 || v === 33) && !items.some(function (it) { return it[0] === "特別な数が出ています"; })) items.push(["特別な数が出ています", (j ? "カルディアン式" : "ピュタゴリアン式") + "の" + nm[k] + "に、" + v + "が出ました⏎" + v + "は、強い使命感や感受性を表す、特別な数です⏎" + "ふつうの人より、感じ取る力が大きいぶん、疲れやすいことも覚えておきましょう⏎"]); if (!itK.some(function (it) { return it[0] === "特別な数が出ています"; })) itK.push(["特別な数が出ています", (j ? "カルディアン式" : "ピュタゴリアン式") + "の" + nm[k] + "に、" + v + "が出ました⏎強い使命感や感受性は、使いこなせないと、疲れと自己否定に変わります⏎特別な数を、特別扱いの言い訳にしないでください⏎"]); }); });
   var pe = p.per, so = p.soul;
   if (pe != null && so != null && pe !== so) items.push(["外面と内面のちがい", "まわりに見える印象は" + t(pe) + "、心の中は" + t(so) + "です⏎ふたつは別の数なので、見た目と本音のズレが魅力になります⏎"]);
+  if (pe != null && so != null && pe !== so) itK.push(["外面と内面のちがい", "まわりに見える印象は" + t(pe) + "、心の中は" + t(so) + "です⏎ふたつが別の数なので、見た目と本音が、ずれています⏎ズレを魅力と呼んで放置すると、周りは、本音を知らないままです⏎"]);
   var ls = (Array.isArray(p.les) && p.les.length ? p.les : c.les) || [];
   if (ls.length && NU[ls[0]]) items.push(["伸びしろの数", t(ls[0]) + "の力が、名前にありません⏎ここを意識して育てると、バランスがとれます⏎"]);
+  if (ls.length && NU[ls[0]]) itK.push(["伸びしろの数", t(ls[0]) + "の力が、名前にありません⏎育てずに来た部分が、悩みの原因になっていないか、見直してください⏎"]);
   if (!items.length) return "";
+  if (window.__dpdual && itK.length) return dpDualBlk("num", "数を組み合わせて見えたこと", "運命数だけでなく、9つの数ぜんぶを組み合わせて、目立つところを拾いました⏎", "運命数だけでなく、9つの数ぜんぶから、都合の悪いところも含めて拾いました⏎", items.slice(0, 4), itK.slice(0, 4));
   var h = '<div class="block" style="--c:var(--num)"><span class="lab">注目ポイント</span><h3>数を組み合わせて見えたこと</h3><p class="txt">運命数だけでなく、9つの数ぜんぶを組み合わせて、目立つところを拾いました⏎</p>';
   items.slice(0, 4).forEach(function (it) { h += '<div class="sub2"><h4>' + it[0] + '</h4><p>' + esc(it[1]) + '</p></div>'; });
   return h + '</div>';
@@ -3481,6 +3490,15 @@ function jyoHighlights(a) {
   }
   if (nx.length) items.push(["これから切り替わる時期", nx.map(function (e) { return fmtYM(e.s) + "（" + Math.floor(e.a0) + "歳前後）から「" + PL[e.k][0] + "期」：" + PL[e.k][2]; }).join("⏎") + "⏎切り替わりの前後は、環境や気持ちが動きやすい時期です⏎"]);
   if (a.lags) items.push(["第一印象と心", "ラグナは" + a.lags[1] + "、月は" + a.mrs[1] + "です⏎" + (a.laEl === a.moEl ? "見せる顔と心の中が同じ「" + a.laEl + "」の質で、分かりやすい人です⏎" : "初対面は「" + a.laEl + "」（" + EL_TR[a.laEl] + "）、親しくなると「" + a.moEl + "」（" + EL_TR[a.moEl] + "）が出てきます⏎")]);
+  if (window.__dpdual) {
+    var ik = [];
+    ik.push(["月が生まれた場所", "西洋では太陽が" + a.sg[1] + "ですが、インド占星術では月が" + a.mrs[1] + "にあります⏎" + (a.si === a.mr ? "太陽と月が同じ星座です⏎表も裏も同じ色なので、ぶれにくい代わりに、自分を疑う視点が足りません⏎" : "太陽（表）と月（心）が別の星座です⏎見えている姿と心の中が、ずれています⏎そのずれを隠して過ごすほど、疲れがたまります⏎")]);
+    ik.push(["ナクシャトラの意味", "月の星座をさらに27に分けた「" + a.nk[0] + "」に、あなたの月はいます⏎「" + a.nk[1] + "」という質を、心の奥に持っています⏎無意識に使っているうちは、長所ではなく、癖です⏎"]);
+    if (cur) ik.push(["いまの周期", "いまは「" + PL[cur.k][0] + "期」です⏎テーマは「" + PL[cur.k][2] + "」で、あと約" + Math.max(1, Math.round((cur.e - now) / YM)) + "年続きます⏎この時期の落とし穴：" + PL[cur.k][4] + "⏎光だけを見て動くと、足元をすくわれます⏎"]);
+    if (nx.length) ik.push(["これから切り替わる時期", nx.map(function (e) { return fmtYM(e.s) + "（" + Math.floor(e.a0) + "歳前後）から「" + PL[e.k][0] + "期」：" + PL[e.k][2]; }).join("⏎") + "⏎切り替わりの前後は、準備不足が、そのまま出ます⏎"]);
+    if (a.lags) ik.push(["第一印象と心", "ラグナは" + a.lags[1] + "、月は" + a.mrs[1] + "です⏎" + (a.laEl === a.moEl ? "見せる顔と心の中が同じ「" + a.laEl + "」の質です⏎隠し事が、すぐ顔に出ます⏎" : "初対面は「" + a.laEl + "」（" + EL_TR[a.laEl] + "）、親しくなると「" + a.moEl + "」（" + EL_TR[a.moEl] + "）が出てきます⏎親しくなってから、相手が戸惑う理由は、ここにあります⏎")]);
+    return dpDualBlk("star", "月と周期を組み合わせて見えたこと", "月・ナクシャトラ・いまの周期を組み合わせて、目立つところを拾いました⏎", "月・ナクシャトラ・いまの周期から、耳の痛いところも拾いました⏎", items, ik);
+  }
   var h = '<div class="block" style="--c:var(--star)"><span class="lab">注目ポイント</span><h3>月と周期を組み合わせて見えたこと</h3><p class="txt">月・ナクシャトラ・いまの周期を組み合わせて、目立つところを拾いました⏎</p>';
   items.forEach(function (it) { h += '<div class="sub2"><h4>' + it[0] + '</h4><p>' + esc(it[1]) + '</p></div>'; });
   return h + '</div>';
@@ -6217,6 +6235,29 @@ function dpFlip(t, idx) { return t.split("").map(function (c, i) { return idx.in
 function dpGroup(t) { return t.charAt(1) === "N" ? (t.charAt(2) === "T" ? "NT" : "NF") : (t.charAt(3) === "J" ? "SJ" : "SP"); }
 function dpSub(t, body) { return '<div class="dpsub lk"><h4>' + t + '</h4><p>' + esc(body) + '</p></div>'; }
 function dpSub2(t, g, k) { return '<div class="dpsub lk"><h4>' + t + '</h4><p class="mg">' + esc(g) + '</p><p class="mk">' + esc(k) + '</p></div>'; }
+function dpmm(f) { return '<div class="mg">' + f(0) + '</div><div class="mk">' + f(1) + '</div>'; }
+var DP2G_K = {
+  NT: ["「人に頼りたくない」と「分かってくれる人がほしい」", "頼らないのは強さではなく、断られるのが怖いからです⏎分かってほしいくせに、本音を見せないので、誰も分かれません⏎ひとりに絞って、本音を、今週、先に見せてください⏎"],
+  NF: ["「みんなに優しくしたい」と「自分を優先したい」", "みんなに優しいのは、嫌われたくないからでもあります⏎自分の願いを後回しにし続けて、あとで、相手を恨んでいませんか⏎週に一度、自分の願いを先に叶える日をつくってください⏎"],
+  SJ: ["「ちゃんとしたい」と「もう少し自由でいたい」", "休むことに罪悪感が出るのは、責任感ではなく、評価への不安です⏎休まない人は、周りにも、休むことを許しません⏎休むことも役目と決めて、予定に入れてください⏎"],
+  SP: ["「今を楽しみたい」と「先のことも不安」", "自由でいたいと言いながら、夜になると不安に追いつかれます⏎不安から目をそらして遊んでも、不安は、消えません⏎週に一度、先の予定を、紙に書き出してください⏎"]
+};
+var DP3_K = {
+  E: ["「いいね、行こう！」", "中身を考えず、勢いだけで言っていると、受け取られても仕方ありません⏎", "楽しんでいるのが本当でも、中身が伴わなければ、軽い人で終わります"],
+  I: ["「考えておくね」", "断る勇気がないだけだと、見抜かれています⏎", "本当に考えているなら、返事の期限を、自分から言ってください"],
+  S: ["「具体的には？」", "相手の話を、疑いの目で聞いている、と受け取られます⏎", "確認のつもりでも、聞き方が冷たければ、責めているのと同じです"],
+  N: ["「要するに、こういうこと？」", "相手の話を、最後まで聞けない人、と思われます⏎", "理解のつもりでも、遮った時点で、相手は話す気を失います"],
+  T: ["「それなら、こうしたら？」", "解決策を押しつけて、相手の気持ちを置き去りにしています⏎", "力になりたいなら、先に、気持ちを聞いてください"],
+  F: ["「大丈夫、気にしないで」", "本音を隠して、相手に気を遣わせています⏎", "安心させたいなら、本音を、一言だけ見せてください"],
+  J: ["「早めに決めちゃおう」", "相手に考える時間を与えない人、と思われます⏎", "不安を減らしたいのは、あなたの都合です⏎相手のペースも、計算に入れてください"],
+  P: ["「まあ、なんとかなるよ」", "責任を持たない人、と思われます⏎", "気持ちを軽くしたいなら、「何とかする」と、行動を添えてください"]
+};
+var DP7K = [
+  [["朝、スマホより先にカーテンを開けて、深呼吸を三回", "今日の睡眠時間をメモして、足りなければ今夜の就寝時刻を決める", "甘い飲み物の代わりに、水を三杯飲む", "机か鞄の中の、捨てられずにいる物を一つ捨てる", ["10分だけ、スマホを見ずに外を歩く（誰かと一緒でもOK）", "10分だけ、スマホを持たずに、ひとりで外を歩く"], "食事を一食だけ、スマホを見ずに味わう", "この一週間で、先延ばしにしたことを一つ書き出す"]],
+  [[["気になる人に、返事を待たず、短い連絡を一つ送る", "返信を溜めている人に、短い返信を一つ書く"], "心の中で済ませていた感謝を、一つ声に出す", "断りたかったことを、言い訳なしで一つ断る", ["避けてきた相手と、15分だけ話す", "避けていた人に、短い連絡を一つ入れる"], "苦手な人の、自分と似ているところを一つ探す", "本音を一言で伝える（「実は、〜がいやだった」）", "今週、言わずに飲み込んだ言葉を一つ書き出す"]],
+  [["やりたいことを五つ書き、できない理由も添える", "その中の一つを、準備なしで10分だけやる", "惰性で続けていることを、一つやめる", "行きたい場所を調べ、日付を仮で入れる", "衝動買いではなく、前から欲しかった物を一つだけ買う", "「いつか」と言っていることを、今日、日付つきの予定にする", "自分との約束を一つ決めて、誰かに宣言する"]],
+  [["一日のうち一時間、スマホから離れる", "寝る前に、今日さぼったことを一つ書く", "自分を責める言葉を、事実だけに言い直して、声に出す", "好きな飲み物を、何もせずに味わう（暇に耐える練習）", "この三週間で、変わらなかったことを書く", "お世話になった人に、お礼を伝える", "続けた日があれば、自分に小さなごほうびを贈る"]]
+];
 /* ===== 辛口版：第2〜4・6章の共通文（甘口と同じだった表）===== */
 var DP1K = {
   ei: { E: "しんどいほど予定を詰めて、元気そうに振る舞います⏎それは強さではなく、止まるのが怖いだけです⏎まわりが気づくころには、あなたはもう、限界を超えています⏎", I: "しんどいと、返信を止めて、ひとりの世界に逃げ込みます⏎休んでいるつもりで、頭の中は、ずっと反省会です⏎連絡を絶つ前に、「今は無理」と、一行だけ送ってください⏎" },
@@ -6302,7 +6343,7 @@ function dpRx(n) {
 }
 function dpCh(n, title, lead, subs, extra) {
   if (n > 1 && /class="m[gk]"/.test(subs)) subs = dpModeSw() + subs;
-  if (n === 3 || n === 4 || n === 5) subs = '<div class="dpsub lk dpopp"><h4>反対に見える話が、並ぶときは</h4>' + dpxP("診断によって、見ているところが違います⏎人に見せる顔、心の中の顔、仕事のときの顔、というように、⏎同じ人でも、場面で顔が変わるからです⏎なので、ここに反対のことが並んでいても、⏎どちらかが間違いなのではありません⏎どちらも、あなたの一面です⏎") + '</div>' + subs;
+  if (n === 3 || n === 4 || n === 5) subs = '<div class="dpsub lk dpopp"><h4>反対に見える話が、並ぶときは</h4>' + dpmm(function (k) { return dpxP(k ? "反対のことが並ぶのは、場面ごとに、顔を使い分けているからです⏎どれも本当ですが、都合のいい一面だけを、本当の自分と信じないでください⏎使い分けの裏に、避けている場面がないか、考えてみてください⏎" : "診断によって、見ているところが違います⏎人に見せる顔、心の中の顔、仕事のときの顔、というように、⏎同じ人でも、場面で顔が変わるからです⏎なので、ここに反対のことが並んでいても、⏎どちらかが間違いなのではありません⏎どちらも、あなたの一面です⏎"); }) + '</div>' + subs;
   return '<section class="dpch" id="dpc' + n + '" data-pg="' + n + '" data-room="' + DP_RM[n] + '">' + dpMas(["dance", "cry", "laugh", "dizzy", "peek", "jump", "sleep"][n - 1], "ch") + '<div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + dpRx(n) + dpNx(n) + '</section>';
 }
 /* 第1章 */
@@ -6425,8 +6466,12 @@ function dpC1(a) {
   return dpCh(2, "しんどいときの<wbr>取扱説明書", "診断が重なった「弱み」と「強み」から、しんどい日の説明書にしました", s, card);
 }
 /* 第2章 */
-function dpTug(l1, e1, l2, e2) {
+function dpTug(l1, e1, l2, e2, k) {
   if (!e1 || !e2) return "";
+  if (k) {
+    if (e1 === e2) return l1 + "も" + l2 + "も、「" + e1 + "」の質です⏎ぶれにくいのは、反対側の力を、使っていないからでもあります⏎同じクセが重なる分、盲点も、重なって見えません⏎ときどき「" + DP_OPP[e1] + "」の質（" + EL_TR[DP_OPP[e1]] + "）を、あえて使ってください⏎";
+    return l1 + "は「" + e1 + "」（" + EL_TR[e1] + "）、" + l2 + "は「" + e2 + "」（" + EL_TR[e2] + "）です⏎頭で決めたことを、心が裏切る日があります⏎それは心が弱いのではなく、片方の声しか、聞いてこなかったからです⏎" + l1 + "で決めて、" + l2 + "の言い分も、一度は聞いてください⏎";
+  }
   if (e1 === e2) return l1 + "も" + l2 + "も、「" + e1 + "」の質です⏎迷いが少なく、ぶれにくい組み合わせです⏎ただ、同じクセが重なる分、気づきにくい盲点も重なります⏎ときどき「" + DP_OPP[e1] + "」の質（" + EL_TR[DP_OPP[e1]] + "）を、意識して取り入れましょう⏎";
   return l1 + "は「" + e1 + "」（" + EL_TR[e1] + "）、" + l2 + "は「" + e2 + "」（" + EL_TR[e2] + "）です⏎だから、頭ではこうしたいのに、心が向かない日が出ます⏎どちらかが間違いなのではなく、どちらもあなたです⏎" + l1 + "で決めて、" + l2 + "で味つけするくらいが、ちょうどいいです⏎";
 }
@@ -6438,10 +6483,10 @@ var DP2G = {
 };
 function dpC2(a) {
   var T = a.type, g = DP2G[dpGroup(T)], s = "";
-  s += dpSub("考え方 と 心の中", dpTug("考え方（" + T + "）", a.mEl, "心の中（月）", a.moEl));
-  s += dpSub("表の顔 と 運命数", dpTug("表の顔（太陽）", a.sEl, "運命数", a.nEl));
-  if (a.laEl) s += dpSub("第一印象 と 心の中", dpTug("第一印象（ラグナ）", a.laEl, "心の中（月）", a.moEl));
-  s += dpSub("ずっと抱えやすい綱引き", g[0] + "⏎" + g[1]);
+  s += dpSub2("考え方 と 心の中", dpTug("考え方（" + T + "）", a.mEl, "心の中（月）", a.moEl), dpTug("考え方（" + T + "）", a.mEl, "心の中（月）", a.moEl, 1));
+  s += dpSub2("表の顔 と 運命数", dpTug("表の顔（太陽）", a.sEl, "運命数", a.nEl), dpTug("表の顔（太陽）", a.sEl, "運命数", a.nEl, 1));
+  if (a.laEl) s += dpSub2("第一印象 と 心の中", dpTug("第一印象（ラグナ）", a.laEl, "心の中（月）", a.moEl), dpTug("第一印象（ラグナ）", a.laEl, "心の中（月）", a.moEl, 1));
+  s += dpSub2("ずっと抱えやすい綱引き", g[0] + "⏎" + g[1], DP2G_K[dpGroup(T)][0] + "⏎" + DP2G_K[dpGroup(T)][1]);
   return dpCh(2, "内なる矛盾の<wbr>読み解き", "「自分でも分からない自分」の、正体をほどきます", s);
 }
 /* 第3章 */
@@ -6539,9 +6584,9 @@ function dpC3(a) {
   s += '<div class="dpsub lk dpsec"><h4>③ 距離の取り方のクセ</h4></div>' + h3;
   /* ④ すれ違いの翻訳 */
   var DP3x = T.split(""), h4a = "", h4b = "";
-  DP3x.forEach(function (c) { var r = DP3[c]; h4a += '<p class="dptr">' + esc("あなたが言う：" + r[0] + "⏎相手には：" + r[1] + "⏎あなたの本音：" + r[2].replace(/^ほんとうは、/, "")) + '</p>'; });
-  DP3x.forEach(function (c) { var r = DP3[DP_FLIP[c]]; h4b += '<p class="dptr">' + esc("相手が言う：" + r[0] + "⏎相手の本音：" + r[2].replace(/^ほんとうは、/, "")) + '</p>'; });
-  s += '<div class="dpsub lk dpsec"><h4>④ 言葉のすれ違い⏎あなた側と、⏎相手側</h4>' + dpxP("MBTIのタイプ（" + T + "）から見た、言葉の届き方です⏎前半は、あなたが言う言葉が、相手にどう聞こえるか⏎後半は、反対タイプの相手が言う言葉の、ほんとうの意図です⏎") + '</div>';
+  DP3x.forEach(function (c) { var r = DP3[c], rk = DP3_K[c]; h4a += '<p class="dptr mg">' + esc("あなたが言う：" + r[0] + "⏎相手には：" + r[1] + "⏎あなたの本音：" + r[2].replace(/^ほんとうは、/, "")) + '</p><p class="dptr mk">' + esc("あなたが言う：" + rk[0] + "⏎相手には：" + rk[1] + "あなたの本音：" + rk[2]) + '</p>'; });
+  DP3x.forEach(function (c) { var r = DP3[DP_FLIP[c]]; h4b += '<p class="dptr mg">' + esc("相手が言う：" + r[0] + "⏎相手の本音：" + r[2].replace(/^ほんとうは、/, "")) + '</p><p class="dptr mk">' + esc("相手が言う：" + r[0] + "⏎相手の本音：" + r[2].replace(/^ほんとうは、/, "") + "⏎確かめずに決めつけるのは、聞く側の落ち度です") + '</p>'; });
+  s += '<div class="dpsub lk dpsec"><h4>④ 言葉のすれ違い⏎あなた側と、⏎相手側</h4>' + dpmm(function (k) { return dpxP(k ? "MBTIのタイプ（" + T + "）から見た、言葉の届き方です⏎前半は、あなたの言葉が、相手に与えている印象です⏎後半は、反対タイプの相手の言葉を、あなたが取り違えていないかの確認です⏎" : "MBTIのタイプ（" + T + "）から見た、言葉の届き方です⏎前半は、あなたが言う言葉が、相手にどう聞こえるか⏎後半は、反対タイプの相手が言う言葉の、ほんとうの意図です⏎"); }) + '</div>';
   s += '<div class="dpsub lk"><h4>あなたが言う言葉は、相手にこう届く</h4>' + h4a + '</div><div class="dpsub lk"><h4>反対タイプの相手が言う言葉の、ほんとうの意図</h4>' + h4b + '</div>';
   /* ⑤ 処方：一言ルール */
   var rl = "";
@@ -6697,7 +6742,7 @@ function dpC4(a) {
     for (yy = y0; yy < y0 + 5; yy++) { ny = dpPY(a, yy); if (ny === 1) wy.push(yy + "年：新しい出会いと、はじまりの年"); else if (ny === 2) wy.push(yy + "年：パートナーシップが深まる年"); else if (ny === 6) wy.push(yy + "年：愛と家庭に追い風の年"); }
     s += dpSub("恋と結婚の、⏎追い風の年", wy.length ? "これからの5年で、ご縁に動きが出やすい年です⏎" + wy.join("⏎") + "⏎これは目安です⏎決めるのは、いつもあなた自身です⏎" : "これからの5年は、派手な動きより、⏎足もとを固める年が続きます⏎焦らず、今ある縁を育てるのに向く時期です⏎");
   }
-  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎仕事・お金・恋愛の判断を、決めるものではありません⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (a.nm ? esc(a.nm) + 'さん' : 'あなた') + 'へ</h4>' + mm(function (k) { return dpxP(k ? "ここに書いたことは、診断結果を重ねて見えた「傾向」です⏎傾向を言い訳にして、判断を、誰かに預けないでください⏎仕事・お金・恋愛の決定は、あなたが責任を持って決めることです⏎" : "ここに書いたことは、診断結果を重ねて見えた「傾向」であって、⏎仕事・お金・恋愛の判断を、決めるものではありません⏎"); }) + '</div>';
   return dpCh(4, "仕事・お金・恋愛の<wbr>深掘り", "強みと落とし穴が、三つの場面で、どう出るか　＋　恋愛と結婚の特集", s);
 }
 /* 第5章 */
@@ -6708,6 +6753,93 @@ function dpBars(arr, legend) {
   return '<div class="dpbars">' + arr.map(function (x) { return '<div class="dpbar"><i class="' + x.c + (x.me ? " me" : "") + '" style="height:' + (Math.round((x.sc - 30) * 1.5) + 8) + 'px"><u>' + x.u + '</u></i><b>' + x.l + '</b></div>'; }).join("") + '</div><p class="dpleg"><span class="go" data-t="' + legend[0] + '"></span><span class="kp" data-t="' + legend[1] + '"></span><span class="rs" data-t="' + legend[2] + '"></span></p>';
 }
 /* ===== 6章：ふたり専用の読み（相性診断で診た相手ごと） ===== */
+/* ===== 辛口版：ふたり専用の読み（甘口と同じだった表）===== */
+var DPP_TF_K = {
+  TT: "ふたりとも、正しさで勝とうとします⏎勝った側が正しくても、仲直りには一歩も近づきません⏎先に「嫌な思いをさせた」と言えた側が、この勝負の勝者です⏎",
+  TF: "{A}さんは、正論で押し切っていませんか⏎{B}さんは、気持ちだけを投げて、事実を伏せていませんか⏎{A}さんから「どう感じた？」と聞いてください⏎{B}さんは、感情のあとに、事実をひとつ添えてください⏎",
+  FT: "{B}さんは、正論で押し切っていませんか⏎{A}さんは、気持ちだけを投げて、事実を伏せていませんか⏎{B}さんから「どう感じた？」と聞いてください⏎{A}さんは、感情のあとに、事実をひとつ添えてください⏎",
+  FF: "仲直りが早いのは、話し合っていないからです⏎原因を棚に上げたまま笑い合うので、同じケンカが、形を変えて戻ってきます⏎落ち着いたら、次から変えることを、ひとつだけ決めてください⏎"
+};
+var DPP_AX_K = {
+  EId: "どちらかが、相手を重いと感じています⏎会う頻度の希望を、黙って我慢している側がいるはずです⏎週に何回会うかを、先に口に出して決めてください⏎",
+  EIE: "ふたりとも、予定を詰めて、ごまかしています⏎ふたりきりになると、話すことがなくて怖いのではありませんか⏎ふたりだけの時間を、先に予定へ入れてください⏎",
+  EII: "どちらも、連絡を待つ側に回ります⏎「向こうから来るはず」と思い合って、気づけば、何週間も空きます⏎先に動く役を、今日、決めてください⏎",
+  SNd: "片方は現実だけを、片方は可能性だけを話し、相手を、地に足がついていない・夢がない、と見下しています⏎相手の話は、最後まで聞いてから、反論してください⏎",
+  SNs: "話が通じるのは、同じ盲点を持っているからです⏎ふたりとも気づかない落とし穴に、ふたりで落ちます⏎大きな決断の前に、第三者の意見をひとつ、必ず聞いてください⏎",
+  JPd: "決めたい側は相手を無責任と見て、流れに任せたい側は相手を窮屈と見ています⏎どちらも、自分のやり方を、正しさとして押しつけています⏎「決める日」と「決めない日」を、先に分けてください⏎",
+  JPJ: "ふたりとも、自分の段取りが正解だと思っています⏎予定が崩れると、相手のせいにするのも、同じです⏎余白の日を、一日、先につくってください⏎",
+  JPP: "どちらも「そのうち」で済ませています⏎大事な話ほど後回しになり、気づいたときには、手遅れです⏎お金と約束だけは、日付を決めてください⏎"
+};
+var DPQ_LEI_K = {
+  EE: "ふたりとも外向きで、近づくのは早くても、深まるのは遅い二人です⏎予定の埋まった毎日で、ふたりきりを避けていませんか⏎「ふたりの日」を、月に一度は、他の予定より先に押さえてください⏎",
+  II: "好意が伝わったつもりでも、相手は、何も受け取っていないかもしれません⏎黙っていて通じるのは、観察のうまい一部の人だけです⏎月に一度は、好きだと、言葉にしてください⏎",
+  EI: "外向きの人は、返事を急かして、相手を追い詰めていませんか⏎内向きの人は、返事を遅らせて、相手を不安にさせていませんか⏎返事が遅れるときは、「考えている」と一言だけ送ってください⏎"
+};
+var DPQ_LTF_K = {
+  TT: "ふたりとも、愛情を「態度で分かるでしょ」で済ませています⏎言葉が足りないまま、相手が冷めたと感じるのは、自然な結果です⏎記念日と感謝の一言だけは、言葉にしてください⏎",
+  TF: "{A}さんは、愛情を行動で示したつもりで、言葉を出し惜しんでいませんか⏎{B}さんは、言葉がないと、愛情を疑っていませんか⏎{A}さんは、「好き」を言葉で渡してください⏎{B}さんは、{A}さんの行動を、愛情として受け取る練習をしてください⏎",
+  FT: "{B}さんは、愛情を行動で示したつもりで、言葉を出し惜しんでいませんか⏎{A}さんは、言葉がないと、愛情を疑っていませんか⏎{B}さんは、「好き」を言葉で渡してください⏎{A}さんは、{B}さんの行動を、愛情として受け取る練習をしてください⏎",
+  FF: "ふたりとも、相手の機嫌を読んで、本音を後回しにしています⏎それは優しさではなく、ケンカを避けているだけです⏎週に一度、「ほんとうは、こうしたい」を、ひとつずつ言い合ってください⏎"
+};
+var DPQ_WJP_K = {
+  JJ: "ふたりとも、自分の段取りを譲りません⏎計画が早く固まる代わりに、変更が出たとき、相手のせいにし合います⏎余白を、最初から工程に入れてください⏎",
+  PP: "ふたりとも、締め切りを、守るものではなく、動かせるものと考えています⏎周りに迷惑をかける前に、締め切りの日を、第三者に宣言してください⏎",
+  JP: "{J}さんは、計画を押しつけていませんか⏎{P}さんは、途中経過を黙って、ぎりぎりまで抱えていませんか⏎{J}さんは、細かく決めすぎないこと⏎{P}さんは、途中で一度、見せることです⏎"
+};
+var DPQ_WSN_K = {
+  SS: "ふたりとも、前例のない話を、最初から無理だと切り捨てます⏎堅実でも、新しい案が出ないのは、出す人がいないからです⏎月に一度は、「もしも」の話を、否定せずに聞いてください⏎",
+  NN: "企画が盛り上がるほど、実務の細部は、誰かの犠牲になります⏎気づいたときには、後始末だけが残ります⏎チェックリストを一枚つくり、担当を決めてください⏎",
+  SN: "{S}さんは、{N}さんの案を、確認の名目で止めていませんか⏎{N}さんは、{S}さんの確認を、嫌がらせと受け取っていませんか⏎{S}さんは、まず「面白い」と言ってから、検討してください⏎{N}さんは、確認を、足止めと決めつけないことです⏎"
+};
+var DPQ_CEI_K = {
+  E: "{T}さんは、話しながら考えるので、途中の言葉を、本音と受け取ると、ずれます⏎結論を急がず、相づちを入れて、最後まで聞いてください⏎",
+  I: "{T}さんの沈黙は、拒否ではなく、考えている時間です⏎答えを急かすほど、本音から遠ざかります⏎質問をしたら、少し待ってください⏎"
+};
+var DPQ_CTF_K = {
+  T: "用件が長い前置きから始まると、苛立たせます⏎結論を先に言い、感情の話は、事実と分けてください⏎",
+  F: "用件だけを投げると、冷たい人と受け取られます⏎最初に気持ちへ一言を添えて、それから用件を伝えてください⏎"
+};
+var DPQ_CJP_K = {
+  J: "「だいたいでいい」は、通じない相手です⏎期限と段取りを添えて、変更が出たら、先に謝って知らせてください⏎",
+  P: "細かく指示するほど、やる気を削ぎます⏎選択肢を二つ並べて、自由に動ける余白を残してください⏎"
+};
+var DPQ_CEI2_K = {
+  E: "{T}さんの話の途中に口をはさむと、考えがまとまる前に、遮ることになります⏎最後まで聞くのが、いちばんの近道です⏎",
+  I: "{T}さんに返事を催促するほど、本音は、奥へ引っ込みます⏎待てないなら、そもそも、聞くのをやめてください⏎"
+};
+var DPQ_CTF2_K = {
+  T: "感情を先に出されると、{T}さんは、何を求められているのか分からなくなります⏎「何を」「いつまでに」から入り、気持ちの話は、先に断ってから話してください⏎",
+  F: "用件だけを渡すと、{T}さんは、責められたと受け取ります⏎先に、相手の頑張りへの感謝を、一言添えてください⏎"
+};
+var DPQ_CJP2_K = {
+  J: "「適当にやっておいて」は、{T}さんにとって、いちばん困る頼み方です⏎期限と順番を渡し、変更は、分かった時点で伝えてください⏎",
+  P: "やり方まで指定すると、{T}さんは、やる気を失います⏎ゴールだけ渡して、進め方は、任せてください⏎"
+};
+var DPQ_EL_K = {
+  "火火": "ふたりとも、自分が先に引くのは負けだと思っています⏎火がぶつかると、一気に燃え上がり、あとに残るのは、言い過ぎた言葉だけです⏎熱くなったら、その場を離れ、翌日に話してください⏎",
+  "地地": "ふたりとも変化を嫌い、安心を理由に、新しいことを避けています⏎それは安定ではなく、停滞です⏎年に数回、いつもと違う場所へ出かけてください⏎",
+  "風風": "ふたりとも話は上手でも、決めるのは、後回しです⏎盛り上がった話が、何ひとつ形にならないまま、積み上がっていませんか⏎話した内容は、メモにして残してください⏎",
+  "水水": "ふたりとも、相手の感情を受け取りすぎて、共倒れになります⏎深く分かり合っているつもりで、お互いの気分に、巻き込まれています⏎疲れた日は、別々に休んでください⏎",
+  "火地": "火は、地の慎重さを、足踏みと見下しています⏎地は、火の勢いを、軽はずみと決めつけています⏎お互いの欠点に見えるところが、それぞれの、いちばんの強みです⏎",
+  "火風": "風が煽って火が大きくなる、後始末のない組み合わせです⏎始めるのは得意でも、終わらせるのは、どちらも苦手です⏎終わらせる担当を、先に決めてください⏎",
+  "火水": "惹かれる強さと同じ強さで、すれ違います⏎火は、水の感情を、面倒だと感じていませんか⏎水は、火の言い方の強さを、本心と取り違えていませんか⏎火は聞くこと、水は確かめることから、始めてください⏎",
+  "地風": "地は、風の話を、現実味がないと聞き流していませんか⏎風は、地の慎重さを、つまらないと流していませんか⏎地は最後まで聞くこと、風は先に確認することです⏎",
+  "地水": "水の不安に、地が言葉で応えないので、水はひとりで不安を育てます⏎地は、黙っていても分かるだろうと、甘えています⏎一日一言、気づかいを、言葉にして渡してください⏎",
+  "風水": "風は、水の気持ちを、解決しようとして傷つけます⏎水は、風の軽い言い方を、冷たさと決めつけています⏎風は、解決を急がないこと、水は、軽さを悪意と取らないことです⏎"
+};
+var DPQ_GIFT_K = {
+  1: "新しい挑戦を、否定されずに聞いてもらえること⏎贈り物は、手帳や文具など、始めるための道具です⏎ただし、始めたことを、途中で責めないでください⏎",
+  2: "遠慮して言えない本音を、安全に出せること⏎贈り物は、お茶やハンドクリームなど、ほっとできるものです⏎「何でもいい」を、本当に何でもいいと受け取らないでください⏎",
+  3: "場の空気ではなく、本人の話を聞いてもらえること⏎贈り物は、色のきれいなものや、遊び心のあるものです⏎笑っていても、本心とは限りません⏎",
+  4: "約束を、軽く扱われないこと⏎贈り物は、長く使える実用品です⏎遅刻や直前の変更は、どんな贈り物でも、取り返せません⏎",
+  5: "自由を、縛られないこと⏎贈り物は、モノより、小さな旅や、はじめての店です⏎束縛を愛情と呼ぶのは、やめてください⏎",
+  6: "「ありがとう」を、当たり前にされないこと⏎贈り物は、家で使えるあたたかいものや、手づくりです⏎頼りすぎる関係は、いつか、断られます⏎",
+  7: "ひとりの時間を、取り上げられないこと⏎贈り物は、本や音楽など、ひとりで味わうものです⏎理由を問い詰めるほど、距離は遠のきます⏎",
+  8: "努力や成果を、軽く見られないこと⏎贈り物は、質のよいものを、ひとつだけ選んでください⏎数を並べるより、見る目が試されます⏎",
+  9: "気持ちの深さを、軽く受け流されないこと⏎贈り物は、思い出が残るものや、手紙です⏎理想の相手像を、押しつけないでください⏎"
+};
+var DPQ_WAY_F_K = "渡すときは、手紙か、気持ちを一言添えてください⏎添えなければ、ただの物です⏎";
+var DPQ_WAY_T_K = "渡すときは、選んだ理由をひとつ添えて、さらっと渡してください⏎大げさにすると、相手は構えます⏎";
 var DPP_TF = {
   TT: "ふたりとも理屈で動くので、気持ちが置き去りになりがちです⏎仲直りは、結論より先に「嫌な思いをさせたね」と一言添えます⏎そのあとで、原因を二人で整理しましょう⏎",
   TF: "{A}さんは理屈から、{B}さんは気持ちから動きます⏎仲直りは、{A}さんから「どう感じた？」と聞いてください⏎{B}さんは、気持ちを話したあとに、事実を一つ添えると通じます⏎",
@@ -6762,9 +6894,10 @@ function dpPartner(a, e) {
   A = A.replace(/(さん|ちゃん|くん)$/, ""); B = B.replace(/(さん|ちゃん|くん)$/, "");
   var f = function (t) { return t.replace(/\{A\}/g, A).replace(/\{B\}/g, B); };
   h += dpSub("ふたりの型", A + "\u2060さん：" + t1 + "　×　" + B + "\u2060さん：" + t2 + "⏎" + (e.sc ? "診断のスコアは " + e.sc + " 点でした⏎" : ""));
-  h += dpSub("仲直りの仕方", f(DPP_TF[t1.charAt(2) + t2.charAt(2)] || DPP_TF.TT));
+  h += dpSub2("仲直りの仕方", f(DPP_TF[t1.charAt(2) + t2.charAt(2)] || DPP_TF.TT), f(DPP_TF_K[t1.charAt(2) + t2.charAt(2)] || DPP_TF_K.TT));
   var ax = [], ei = t1.charAt(0) === t2.charAt(0) ? (t1.charAt(0) === "E" ? "EIE" : "EII") : "EId", sn = t1.charAt(1) === t2.charAt(1) ? "SNs" : "SNd", jp = t1.charAt(3) === t2.charAt(3) ? (t1.charAt(3) === "J" ? "JPJ" : "JPP") : "JPd";
-  h += dpSub("ケンカの火種", [ei, sn, jp].filter(function (k) { return k !== "SNs" || t1 === t2; }).slice(0, 2).map(function (k) { return DPP_AX[k]; }).join(""));
+  var axk = [ei, sn, jp].filter(function (k) { return k !== "SNs" || t1 === t2; }).slice(0, 2);
+  h += dpSub2("ケンカの火種", axk.map(function (k) { return DPP_AX[k]; }).join(""), axk.map(function (k) { return DPP_AX_K[k]; }).join(""));
   var r = (a.lb && b.lb) ? rel(a.lb, b.lb) : null, nr = r === "good" ? "good" : r === "tough" ? "tough" : r === "same" ? "same" : "mid";
   h += dpSub2("数秘から見た、ふたり", DPP_NR[nr], DPP_NR_K[nr]);
   var pn = dpRed((a.lb || 0) + (b.lb || 0) || 1);
@@ -6904,11 +7037,13 @@ function dpPartMore(a, b, A, B, c) {
   if (c && c.cats) {
     var lv = function (v) { return v >= 80 ? "とても良い" : v >= 62 ? "良い" : "工夫が要る"; };
     var hi = ks.slice().sort(function (x, y) { return c.cats[y] - c.cats[x]; }), body = ks.map(function (k) { return RL[k] + "：" + c.cats[k] + "点（" + lv(c.cats[k]) + "）"; }).join("⏎") + "⏎";
+    var bodyK = ks.map(function (k) { return RL[k] + "：" + c.cats[k] + "点（" + lv(c.cats[k]) + "）"; }).join("⏎") + "⏎";
     body += "いちばんラクな関係は「" + RL[hi[0]] + "」です⏎いちばん工夫が要る関係は「" + RL[hi[4]] + "」です⏎";
-    h += dpSub("関係ごとの、⏎ふたりの点数", body);
+    bodyK += "高い点数に安心して、手を抜かないでください⏎いちばん工夫が要る「" + RL[hi[4]] + "」は、放っておくと、いちばん先に傷みます⏎";
+    h += dpSub2("関係ごとの、⏎ふたりの点数", body, bodyK);
   }
   var eiK = t1.charAt(0) === t2.charAt(0) ? (t1.charAt(0) === "E" ? "EE" : "II") : "EI", tfK = t1.charAt(2) + t2.charAt(2);
-  h += dpSub("恋愛の、ふたり", DPQ_LEI[eiK] + nm(DPQ_LTF[tfK], A, B));
+  h += dpSub2("恋愛の、ふたり", DPQ_LEI[eiK] + nm(DPQ_LTF[tfK], A, B), DPQ_LEI_K[eiK] + nm(DPQ_LTF_K[tfK], A, B));
   var jj = t1.charAt(3), jp2 = t2.charAt(3);
   var o2 = { E: t1.charAt(0) === "E" ? A : B, I: t1.charAt(0) === "E" ? B : A, T: t1.charAt(2) === "T" ? A : B, F: t1.charAt(2) === "T" ? B : A, J: t1.charAt(3) === "J" ? A : B, P: t1.charAt(3) === "J" ? B : A, S: t1.charAt(1) === "S" ? A : B, N: t1.charAt(1) === "S" ? B : A };
   var nx = function (v) { return v.map(function (x) { return x.replace(/\{([EITFJPSN])\}/g, function (m, q) { return o2[q]; }); }); };
@@ -6919,17 +7054,18 @@ function dpPartMore(a, b, A, B, c) {
   q2 = nx(DPQ2_SN[sn3]); h += dpSub2("恋愛の、ふたり：⏎すれ違ったとき", q2[0], q2[1]);
   var wj = jj === jp2 ? (jj === "J" ? "JJ" : "PP") : "JP", Jn = jj === "J" ? A : B, Pn = jj === "J" ? B : A;
   var sn1 = t1.charAt(1), sn2 = t2.charAt(1), ws = sn1 === sn2 ? (sn1 === "S" ? "SS" : "NN") : "SN", Sn = sn1 === "S" ? A : B, Nn = sn1 === "S" ? B : A;
-  h += dpSub("仕事の、ふたり", DPQ_WJP[wj].replace(/\{J\}/g, Jn).replace(/\{P\}/g, Pn) + DPQ_WSN[ws].replace(/\{S\}/g, Sn).replace(/\{N\}/g, Nn));
-  var cm = function (tt, T, v) { return (v ? DPQ_CEI2[tt.charAt(0)] + DPQ_CTF2[tt.charAt(2)] + DPQ_CJP2[tt.charAt(3)] : DPQ_CEI[tt.charAt(0)] + DPQ_CTF[tt.charAt(2)] + DPQ_CJP[tt.charAt(3)]).replace(/\{T\}/g, T); };
-  h += dpSub(A + "さんから" + B + "さんへ：⏎伝え方のコツ", cm(t2, B));
-  h += dpSub(B + "さんから" + A + "さんへ：⏎伝え方のコツ", cm(t1, A, 1));
+  h += dpSub2("仕事の、ふたり", DPQ_WJP[wj].replace(/\{J\}/g, Jn).replace(/\{P\}/g, Pn) + DPQ_WSN[ws].replace(/\{S\}/g, Sn).replace(/\{N\}/g, Nn), DPQ_WJP_K[wj].replace(/\{J\}/g, Jn).replace(/\{P\}/g, Pn) + DPQ_WSN_K[ws].replace(/\{S\}/g, Sn).replace(/\{N\}/g, Nn));
+  var cm = function (tt, T, v, kk) { return (v ? (kk ? DPQ_CEI2_K[tt.charAt(0)] + DPQ_CTF2_K[tt.charAt(2)] + DPQ_CJP2_K[tt.charAt(3)] : DPQ_CEI2[tt.charAt(0)] + DPQ_CTF2[tt.charAt(2)] + DPQ_CJP2[tt.charAt(3)]) : (kk ? DPQ_CEI_K[tt.charAt(0)] + DPQ_CTF_K[tt.charAt(2)] + DPQ_CJP_K[tt.charAt(3)] : DPQ_CEI[tt.charAt(0)] + DPQ_CTF[tt.charAt(2)] + DPQ_CJP[tt.charAt(3)])).replace(/\{T\}/g, T); };
+  h += dpSub2(A + "さんから" + B + "さんへ：⏎伝え方のコツ", cm(t2, B), cm(t2, B, 0, 1));
+  h += dpSub2(B + "さんから" + A + "さんへ：⏎伝え方のコツ", cm(t1, A, 1), cm(t1, A, 1, 1));
   var e1 = a.sg ? a.sg[2] : "", e2 = b.sg ? b.sg[2] : "", ord = ["火", "地", "風", "水"], pk = ord.indexOf(e1) <= ord.indexOf(e2) ? e1 + e2 : e2 + e1;
-  if (DPQ_EL[pk]) h += dpSub("星座の組み合わせ⏎（" + e1 + "と" + e2 + "）", DPQ_EL[pk]);
-  var gl = DPQ_GIFT[b.lb || 1] || DPQ_GIFT[1], way = t2.charAt(2) === "F" ? "渡すときは、手紙か、気持ちを一言添えてください⏎" : "渡すときは、選んだ理由を一つ添えて、さらっと渡してください⏎";
-  h += dpSub(B + "さんが、⏎喜ぶこと（数秘「" + (b.lp > 9 ? b.lp + "（基礎は" + b.lb + "）" : (b.lb || 1)) + "」）", gl + way);
+  if (DPQ_EL[pk]) h += dpSub2("星座の組み合わせ⏎（" + e1 + "と" + e2 + "）", DPQ_EL[pk], DPQ_EL_K[pk]);
+  var glk = DPQ_GIFT_K[b.lb || 1] || DPQ_GIFT_K[1], wayK = t2.charAt(2) === "F" ? DPQ_WAY_F_K : DPQ_WAY_T_K, gl = DPQ_GIFT[b.lb || 1] || DPQ_GIFT[1], way = t2.charAt(2) === "F" ? "渡すときは、手紙か、気持ちを一言添えてください⏎" : "渡すときは、選んだ理由を一つ添えて、さらっと渡してください⏎";
+  h += dpSub2(B + "さんが、⏎喜ぶこと（数秘「" + (b.lp > 9 ? b.lp + "（基礎は" + b.lb + "）" : (b.lb || 1)) + "」）", gl + way, glk + wayK);
   var df = 0, i; for (i = 0; i < 4; i++) if (t1.charAt(i) !== t2.charAt(i)) df++;
   var sm = (c && c.golden ? "定番の好相性ペアです⏎" : "") + (df <= 1 ? "ふたりは、よく似ています⏎強みは、分かり合うまでが早いことです⏎落とし穴は、同じところでつまずき、同じ盲点を持つことです⏎" : df === 2 ? "似ているところと、違うところが半々です⏎強みは、分かり合える部分と、補い合える部分の両方があることです⏎落とし穴は、「同じはず」と思い込んで、違いに気づくのが遅れることです⏎" : "ふたりは、かなり違うタイプです⏎強みは、自分にない視点を、相手から受け取れることです⏎落とし穴は、「なぜ分からないの」と、相手を責めてしまうことです⏎");
-  h += dpSub("ふたりの強みと、⏎落とし穴", sm);
+  var smK = (c && c.golden ? "好相性という言葉に、甘えないでください⏎" : "") + (df <= 1 ? "ふたりは、よく似ています⏎似ているから分かり合えるのではなく、同じ欠点を、お互いに見逃し合っています⏎同じところでつまずいても、誰も、止められません⏎" : df === 2 ? "似ているところと、違うところが半々です⏎「同じはず」と思い込んだ部分で、すれ違いが起きます⏎違いに気づいたら、責める前に、確かめてください⏎" : "ふたりは、かなり違うタイプです⏎「なぜ分からないの」と思った回数だけ、相手も、同じことを思っています⏎違いを、欠点と呼ぶのをやめてください⏎");
+  h += dpSub2("ふたりの強みと、⏎落とし穴", sm, smK);
   return h;
 }
 function dpPartDays(a, b) {
@@ -6943,7 +7079,7 @@ function dpPartDays(a, b) {
     return { g: f(good), b: f(bad) };
   };
   var p0 = pick(q[0][0], q[0][1]), p1 = pick(q[1][0], q[1][1]), j = function (u, v) { return [u, v].filter(Boolean).join("・") || "なし"; };
-  return '<div class="dpsub lk"><h4>ふたりで会うのに、⏎向く日・避けたい日</h4>' + dpxP("向く日：" + j(p0.g, p1.g) + "⏎ふたりの調子が、そろって高い日です⏎大事な話は、この日に回します⏎避けたい日：" + j(p0.b, p1.b) + "⏎どちらかの調子が、低い日です⏎重い話は、避けます⏎") + '</div>';
+  return '<div class="dpsub lk"><h4>ふたりで会うのに、⏎向く日・避けたい日</h4><div class="mg">' + dpxP("向く日：" + j(p0.g, p1.g) + "⏎ふたりの調子が、そろって高い日です⏎大事な話は、この日に回します⏎避けたい日：" + j(p0.b, p1.b) + "⏎どちらかの調子が、低い日です⏎重い話は、避けます⏎") + '</div><div class="mk">' + dpxP("向く日：" + j(p0.g, p1.g) + "⏎ここで話さないなら、いつ話すのですか⏎避けたい日：" + j(p0.b, p1.b) + "⏎調子の低い日に、重い話を始めると、ケンカの理由が増えます⏎") + '</div></div>';
 }
 function dpHistSig() { return (ME.hist || []).filter(function (x) { return x && x.B && x.B.date; }).slice(0, 5).map(function (x) { return (x.k || "") + (x.n || ""); }).join(","); }
 function dpPartHTML(a) {
@@ -7003,7 +7139,7 @@ function dpC5(a) {
     r6.forEach(function (t, i) { var q = t.split("⏎"), qk = (r6k && r6k[i] ? r6k[i] : t).split("⏎"); s += dpSub2(q[0] + "⏎" + q[1], q.slice(2).join("⏎"), qk.slice(2).join("⏎")); });
   }
   s += '<div class="dpsub lk dpsec"><h4>⑤ 診た相手との、⏎ふたり専用の読み</h4></div>' + '<div class="dppw">' + dpPartHTML(a) + '</div>';
-  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (n ? esc(n) + 'さん' : 'あなた') + 'へ</h4>' + dpxP("①〜④は、相手の名前も生年月日もない、あなた側だけから見た目安です⏎ふたりの本当の相性は、相手の生年月日とMBTIを入れると、二人だけの話になります⏎相性が悪くても、うまくいく関係はたくさんあります⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (n ? esc(n) + 'さん' : 'あなた') + 'へ</h4>' + dpmm(function (k) { return dpxP(k ? "①〜④は、あなた側だけから見た目安です⏎相手の生年月日とMBTIを入れるまでは、相手を、決めつけないでください⏎相性が悪くても続く関係はあり、良くても、放っておけば壊れます⏎" : "①〜④は、相手の名前も生年月日もない、あなた側だけから見た目安です⏎ふたりの本当の相性は、相手の生年月日とMBTIを入れると、二人だけの話になります⏎相性が悪くても、うまくいく関係はたくさんあります⏎"); }) + '</div>';
   var cta = '<div class="dpcta lk"><p>身近な人の生年月日とMBTIを入れると、<br>この章の話が、二人だけの話になります</p><button type="button" class="dpbtn" data-goto="duo">ふたりの相性を診る →</button></div>';
   return dpCh(6, "ふたりの深層<br>（相性編）", "数秘・星座・性格タイプから見た、あなたの相手", s, cta);
 }
@@ -7107,13 +7243,13 @@ function dpC6(a) {
   if (yy < FROM) { yy = FROM; mo = 1; }
   for (i = 0; i < 12; i++) { var pm = dpPM(a, yy, mo); ms.push({ y: yy, m: mo, n: pm }); (({1: go, 3: go, 5: go, 8: go, 2: keep, 4: keep, 6: keep, 7: rest, 9: rest })[pm]).push(mo + "月"); mo++; if (mo > 12) { mo = 1; yy++; } }
   s += '<div class="dpsub lk dpsec"><h4>③ これからの⏎12か月の地図</h4></div>';
-  s += '<div class="dpsub lk"><h4>この12か月の、ざっくり配分</h4>' + dpxP("攻めどき：" + (go.join("・") || "なし") + "⏎整えどき：" + (keep.join("・") || "なし") + "⏎休みどき：" + (rest.join("・") || "なし") + "⏎") + dpxP("攻めどきには、始める・伝える・動く⏎整えどきには、片づける・頼る・守る⏎休みどきには、考える・手放す・休むを、当ててください⏎") + '</div>';
+  s += '<div class="dpsub lk"><h4>この12か月の、ざっくり配分</h4>' + dpxP("攻めどき：" + (go.join("・") || "なし") + "⏎整えどき：" + (keep.join("・") || "なし") + "⏎休みどき：" + (rest.join("・") || "なし") + "⏎") + dpmm(function (k) { return dpxP(k ? "攻めどきに動かない人は、整えどきにも、動けません⏎整えどきに片づけない人は、休みどきに、休めません⏎休みどきに予定を詰めると、次の攻めどきを、つぶします⏎" : "攻めどきには、始める・伝える・動く⏎整えどきには、片づける・頼る・守る⏎休みどきには、考える・手放す・休むを、当ててください⏎"); }) + '</div>';
   var EN = { 1: [4, "go"], 2: [2, "kp"], 3: [4, "go"], 4: [3, "kp"], 5: [5, "go"], 6: [3, "kp"], 7: [1, "rs"], 8: [5, "go"], 9: [2, "rs"] };
   s += '<div class="dpsub lk"><h4>12か月の、勢いグラフ</h4><div class="dpbars">' + ms.map(function (x) { var e = EN[x.n]; return '<div class="dpbar"><i class="' + e[1] + '" style="height:' + (e[0] * 17 + 6) + 'px"><u>' + ({ go: "攻", kp: "整", rs: "休" })[e[1]] + '</u></i><b>' + x.m + '</b><small>' + x.n + '</small></div>'; }).join("") + '</div><p class="dpleg" aria-label="攻めどき・整えどき・休みどき"><span class="go" data-t="攻めどき"></span><span class="kp" data-t="整えどき"></span><span class="rs" data-t="休みどき"></span></p>' + dpxP("棒が高いほど、動くのに向く月です⏎棒の下の小さな数字は、その月の「月の数秘」です⏎") + '</div>';
   var hi = [], lo = [], mxv = 0, mnv = 9;
   ms.forEach(function (x) { var v = EN[x.n][0]; if (v > mxv) mxv = v; if (v < mnv) mnv = v; });
   ms.forEach(function (x) { var v = EN[x.n][0]; if (v === mxv) hi.push(x.y + "年" + x.m + "月"); if (v === mnv) lo.push(x.y + "年" + x.m + "月"); });
-  s += '<div class="dpsub lk"><h4>この12か月の、⏎山と谷</h4>' + dpxP("いちばん動きやすい月：⏎" + hi.join("・") + "⏎いちばん慎重にしたい月：⏎" + lo.join("・") + "⏎") + dpxP("山の月に、大事な話・申し込み・発表を置きましょう⏎谷の月は、予定を詰めず、余白を残しましょう⏎良い悪いではなく、使い方の目安です⏎") + '</div>';
+  s += '<div class="dpsub lk"><h4>この12か月の、⏎山と谷</h4>' + dpxP("いちばん動きやすい月：⏎" + hi.join("・") + "⏎いちばん慎重にしたい月：⏎" + lo.join("・") + "⏎") + dpmm(function (k) { return dpxP(k ? "山の月に動かないなら、いつ動くのですか⏎谷の月に予定を詰めて、疲れた、と言うのは、自分で選んだ結果です⏎良い悪いではなく、使い方の問題です⏎" : "山の月に、大事な話・申し込み・発表を置きましょう⏎谷の月は、予定を詰めず、余白を残しましょう⏎良い悪いではなく、使い方の目安です⏎"); }) + '</div>';
   try { s += dpCalSec(a); } catch (er4) {}
   var li = function (m) { var seen = {}, rc = 0; return '<ul class="dpev">' + ms.map(function (x) { var d = DPM[x.n], pv = seen[x.n]; seen[x.n] = pv || x.m;
     if (pv) { var AL = ["{m}月と、同じ流れの月です⏎あのときの経験を、今回に活かしてください", "{m}月で通った道を、もう一度歩く月です⏎前より、うまく動けるはずです", "{m}月と、同じ数秘の月です⏎一度経験した分、落ち着いて向き合えます"], AK = ["{m}月と、同じ課題が戻ってくる月です⏎あのとき後回しにしたことを、今度こそ片づけてください", "{m}月で逃げたことが、もう一度出てきます⏎二度目は、言い訳がききません", "{m}月と、同じ壁が出る月です⏎同じやり方を、繰り返さないでください"], t = (m ? AK : AL)[rc++ % 3].replace("{m}", pv); return '<li><b>' + x.y + '年' + x.m + '月　' + d[0] + '</b><span>' + esc(t.replace(/⏎/g, "，")) + '</span></li>'; }
@@ -7193,7 +7329,9 @@ function dpC8(a) {
     if (lp) sc += dpSub2("迷ったときの手がかり⏎（運命の数秘）", "人生の軸には、「" + lp[0] + "」の数秘があります⏎迷ったら、「" + lp[2] + "を、いま使えているか」を見てください⏎使えていないなら、まずそこから戻します⏎小さな一歩は、これです⏎" + lp[4], "人生の軸は「" + lp[0] + "」です⏎迷っているのは、道が見えないからではなく、「" + lp[2] + "」を、使うのが怖いからです⏎一歩目は、これです⏎" + lp[4]);
     if (sc) scx = '<div class="dpsub lk dpsec"><h4>数秘を、場面別に⏎使ってみる</h4></div>' + sc;
   } catch (e) {}
+  window.__dpdual = 1;
   parts.forEach(function (q) { var html = ""; try { html = selfPage0(a, q[1]); } catch (e) { html = ""; } if (html) s += '<div class="dpsub lk dpmv"><h4>' + q[0] + '</h4>' + html + '</div>'; });
+  window.__dpdual = 0;
   var nmk = "";
   try {
     var mpk = numMap(a, "py"), g2 = function (v) { return Array.isArray(v) ? v[0] : v; };
@@ -7231,13 +7369,14 @@ function dpC7(a) {
   DP7.forEach(function (w, wi) {
     var h = '<div class="dpsub lk"><h4>第' + (wi + 1) + '週：' + w[0] + '</h4><ul class="dpdays">';
     w[1].forEach(function (t) {
-      d++; var txt = Array.isArray(t) ? t[ei] : t, on = done.indexOf(d) >= 0;
-      h += '<li><button type="button" class="dpday' + (on ? ' on' : '') + '" data-dpday="' + d + '" aria-pressed="' + on + '"><i>' + d + '</i><span>' + esc(txt) + '</span></button></li>';
+      var tk = DP7K[wi][0][d - wi * 7];
+      d++; var txt = Array.isArray(t) ? t[ei] : t, txk = Array.isArray(tk) ? tk[ei] : tk, on = done.indexOf(d) >= 0;
+      h += '<li><button type="button" class="dpday' + (on ? ' on' : '') + '" data-dpday="' + d + '" aria-pressed="' + on + '"><i>' + d + '</i><span class="mg">' + esc(txt) + '</span><span class="mk">' + esc(txk) + '</span></button></li>';
     });
     s += h + '</ul></div>';
   });
-  s += '<div class="dpsub lk"><h4>29〜30日目</h4><ul class="dpdays">' + [["いちばん続けたい習慣を、一つ選ぶ"], ["30日、おつかれさまでした⏎次の30日の一歩を決める"]].map(function (t, i) {
-    var dd = 29 + i, on = done.indexOf(dd) >= 0; return '<li><button type="button" class="dpday' + (on ? ' on' : '') + '" data-dpday="' + dd + '" aria-pressed="' + on + '"><i>' + dd + '</i><span>' + esc(t[0]) + '</span></button></li>';
+  s += '<div class="dpsub lk"><h4>29〜30日目</h4><ul class="dpdays">' + [["いちばん続けたい習慣を、一つ選ぶ", "続かなかった理由を一つ認めたうえで、続けたい習慣を一つ選ぶ"], ["30日、おつかれさまでした⏎次の30日の一歩を決める", "30日の結果を、正直に振り返る⏎チェックのつかなかった日を、数える⏎次の30日の一歩を決める"]].map(function (t, i) {
+    var dd = 29 + i, on = done.indexOf(dd) >= 0; return '<li><button type="button" class="dpday' + (on ? ' on' : '') + '" data-dpday="' + dd + '" aria-pressed="' + on + '"><i>' + dd + '</i><span class="mg">' + esc(t[0]) + '</span><span class="mk">' + esc(t[1]) + '</span></button></li>';
   }).join("") + '</ul></div>';
   return dpCh(7, "30日<wbr>アクション表", "毎日ひとつだけ⏎できた日は、タップでチェック", s);
 }
@@ -7772,9 +7911,9 @@ function dpxMat2(L, a) {
   var dots = function (k) { var t = "", i; for (i = 0; i < n; i++) t += i < k ? "●" : "○"; return t; };
   var sr = dpxRank(L, "S", DPX_TH, seed).filter(function (x) { return DPS_SL[x.t]; }).slice(0, 5);
   var wr = dpxRank(L, "W", DPX_WK, seed).filter(function (x) { return DPS_WL[x.t]; }).slice(0, 5);
-  h += '<div class="dpsub"><h4>診断ごとの、光と影</h4><ul class="dpev dpmat">' + L.filter(function (s) { return s.shadow; }).map(function (s) { return '<li><b>' + esc(s.label) + '</b><span>光：' + esc(s.light) + '<br>影：' + esc(s.shadow) + '</span></li>'; }).join("") + '</ul><p class="dpnt">同じ人でも、診断によって「光」の見え方も「影」の見え方も違います</p></div>';
-  h += '<div class="dpsub"><h4>強みの、重なり具合</h4><ul class="dpev dpmat">' + sr.map(function (x) { return '<li><b>' + esc(DPS_SL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt">●が多いほど、複数の診断に同じ強みが出ています⏎●が少なくても、診断ごとに見え方が違うだけです⏎強みが小さい、という意味ではありません⏎</p></div>';
-  h += '<div class="dpsub"><h4>弱みの、重なり具合</h4><ul class="dpev dpmat">' + wr.map(function (x) { return '<li><b>' + esc(DPS_WL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt">●が多いほど、複数の診断に同じ癖が出ています⏎ひとつだけの診断に出た癖は、あくまで参考です⏎●が少ないのは、癖が分散していて、決まった型にはまりにくい、ということでもあります⏎</p></div>';
+  h += '<div class="dpsub"><h4>診断ごとの、光と影</h4><ul class="dpev dpmat">' + L.filter(function (s) { return s.shadow; }).map(function (s) { return '<li><b>' + esc(s.label) + '</b><span>光：' + esc(s.light) + '<br>影：' + esc(s.shadow) + '</span></li>'; }).join("") + '</ul><p class="dpnt mg">同じ人でも、診断によって「光」の見え方も「影」の見え方も違います</p><p class="dpnt mk">光だけを見て、満足しないでください⏎影は、どの診断でも、形を変えて出ています</p></div>';
+  h += '<div class="dpsub"><h4>強みの、重なり具合</h4><ul class="dpev dpmat">' + sr.map(function (x) { return '<li><b>' + esc(DPS_SL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt mg">●が多いほど、複数の診断に同じ強みが出ています⏎●が少なくても、診断ごとに見え方が違うだけです⏎強みが小さい、という意味ではありません⏎</p><p class="dpnt mk">●が多い強みほど、使わずに腐らせていないかを、疑ってください⏎●が少ない強みを、才能と呼ぶのは、まだ早いです⏎</p></div>';
+  h += '<div class="dpsub"><h4>弱みの、重なり具合</h4><ul class="dpev dpmat">' + wr.map(function (x) { return '<li><b>' + esc(DPS_WL[x.t]) + '</b><span>' + dots(x.n) + '　' + x.n + 'つ／全' + n + 'つ</span></li>'; }).join("") + '</ul><p class="dpnt mg">●が多いほど、複数の診断に同じ癖が出ています⏎ひとつだけの診断に出た癖は、あくまで参考です⏎●が少ないのは、癖が分散していて、決まった型にはまりにくい、ということでもあります⏎</p><p class="dpnt mk">●が多い癖は、診断の話ではなく、あなたの癖です⏎●が少なくても、無いことにはなりません⏎</p></div>';
   return h;
 }
 function dpC0(a) {
