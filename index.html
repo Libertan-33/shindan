@@ -1205,8 +1205,6 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dp.lock{padding-bottom:76px}
 .dp.lock .dphide,.dp.lock .dprx{display:none!important}
 .dp.lock .dpfade{position:relative;max-height:20em;overflow:hidden;user-select:none;-webkit-user-select:none}
-.dp.lock .dpcut{position:absolute;left:50%;bottom:calc(68% - 12px);transform:translateX(-50%);z-index:3;white-space:nowrap;padding:3px 12px;border-radius:999px;background:rgba(28,20,50,.82);color:#ffe9b0;font:700 11px/1.5 inherit;letter-spacing:.04em;pointer-events:none}
-.dp:not(.lock) .dpcut{display:none}
 .dp.lock .dpfade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:68%;pointer-events:none;z-index:2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70%);mask-image:linear-gradient(to bottom,transparent 0,#000 70%);background:linear-gradient(to bottom,rgba(28,20,50,0),rgba(28,20,50,.4))}
 #dpunlock{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:99970;padding:9px 14px;border-radius:999px;border:1.5px solid #ffd77a;background:rgba(28,20,50,.93);color:#ffe9b0;font:800 14px/1.35 inherit;text-align:center;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
 #dpunlock small{display:block;margin-top:1px;font-size:11px;font-weight:600;color:#e9d6a6}
@@ -8218,7 +8216,7 @@ function dpLockify(root) {
       blocks.push(b);
     }
     var K = 1; if (blocks.length <= K) return;
-    blocks.forEach(function (bl, ix) { bl.forEach(function (e) { e.classList.remove("lk", "dpfade", "dphide"); if (ix === K) { e.classList.add("dpfade"); var cl = document.createElement("div"); cl.className = "dpcut"; cl.textContent = "ここから先は“原則”有料"; e.appendChild(cl); } else if (ix > K) e.classList.add("dphide"); }); });
+    blocks.forEach(function (bl, ix) { bl.forEach(function (e) { e.classList.remove("lk", "dpfade", "dphide"); if (ix === K) e.classList.add("dpfade"); else if (ix > K) e.classList.add("dphide"); }); });
     if (opp) opp.classList.add("dphide");
   });
 }
