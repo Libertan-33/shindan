@@ -7981,16 +7981,7 @@ renderSelf = function () {
     if (false && !box.hidden && S.page.self !== "deep" && S.page.self !== "in") box.insertAdjacentHTML("beforeend", '<div class="dfabw"><button type="button" class="dfab" data-page="self:deep">⚜️ 深淵編<small>入室</small></button></div>');
     if (S.page.self === "deep") try { document.body.classList.add("dpon"); var dpx = box.querySelector(".dp"); if (dpx && !dpx.dataset.mg) { dpx.dataset.mg = "1"; dpMerge(dpx); dpLockify(dpx); } } catch (e) {}
     else document.body.classList.remove("dpon");
-    var ub = document.getElementById("dpunlock");
-    if (S.page.self === "deep" && !box.hidden && !ME.dpv) {
-      if (!ub) { ub = document.createElement("button"); ub.id = "dpunlock"; ub.type = "button"; ub.setAttribute("data-dpask", "1"); ub.innerHTML = "深淵編は“原則”有料<small>押すと、ぼかしが取れます</small>"; document.body.appendChild(ub); }
-    } else if (ub) ub.remove();
-    /* 仮：ぼかしON/OFFボタン（どこまで見えるかの確認がすんだら削除） */
-    var tg = document.getElementById("dpblurtg");
-    if (S.page.self === "deep" && !box.hidden) {
-      if (!tg) { tg = document.createElement("button"); tg.id = "dpblurtg"; tg.type = "button"; tg.setAttribute("data-dpblur", "1"); document.body.appendChild(tg); }
-      tg.textContent = ME.dpv ? "ぼかし：OFF（仮）" : "ぼかし：ON（仮）"; tg.className = ME.dpv ? "off" : "on";
-    } else if (tg) tg.remove();
+    dpFloatSync();
   } catch (e) {}
 };
 document.addEventListener("click", function (e) {
@@ -8222,6 +8213,22 @@ document.addEventListener("click", function (e) {
   var r = b.getBoundingClientRect(), o = document.createElement("div"); o.className = "dpbloom"; o.style.setProperty("--bx", Math.round(r.left + r.width / 2) + "px"); o.style.setProperty("--by", Math.round(r.top + r.height / 2) + "px");
   document.body.appendChild(o); try { lbSnd("stamp"); } catch (er) {} window.setTimeout(function () { if (o.parentNode && !DPR.inRoom) { o.classList.add("out"); window.setTimeout(function () { o.remove(); }, 1300); } }, 4000);
 }, true);
+/* 深淵編の解除帯と、仮のぼかしボタン：深淵編のページが見えている間だけ出す */
+function dpFloatSync() {
+  try {
+    var box = document.getElementById("res-self"), ub = document.getElementById("dpunlock"), tg = document.getElementById("dpblurtg");
+    var on = !!(box && !box.hidden && box.offsetParent !== null && S.page && S.page.self === "deep" && box.querySelector(".dp"));
+    if (!on) { if (ub) ub.remove(); if (tg) tg.remove(); var q = document.getElementById("dpask"); if (q) q.remove(); return; }
+    if (!ME.dpv) {
+      if (!ub) { ub = document.createElement("button"); ub.id = "dpunlock"; ub.type = "button"; ub.setAttribute("data-dpask", "1"); ub.innerHTML = "深淵編は“原則”有料<small>押すと、ぼかしが取れます</small>"; document.body.appendChild(ub); }
+    } else if (ub) ub.remove();
+    /* 仮：ぼかしON/OFFボタン（どこまで見えるかの確認がすんだら削除） */
+    if (!tg) { tg = document.createElement("button"); tg.id = "dpblurtg"; tg.type = "button"; tg.setAttribute("data-dpblur", "1"); document.body.appendChild(tg); }
+    tg.textContent = ME.dpv ? "ぼかし：OFF（仮）" : "ぼかし：ON（仮）"; tg.className = ME.dpv ? "off" : "on";
+  } catch (e) {}
+}
+window.setInterval(dpFloatSync, 500);
+try { var dpAppEl = document.getElementById("app"); if (dpAppEl && window.MutationObserver) new MutationObserver(dpFloatSync).observe(dpAppEl, { attributes: true, attributeFilter: ["data-stage"] }); } catch (e) {}
 function dpLockify(root) {
   if (!root || !root.classList.contains("lock")) return;
   var skip = /(^|\s)(dpchh|dpmodes|dpmodes2|dpwarn|dpnt|dprx|dpnx|dpmas|dpveil)(\s|$)/;
