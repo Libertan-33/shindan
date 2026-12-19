@@ -1202,6 +1202,12 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dpveil p{margin:0 0 10px;font-size:13px;line-height:1.9;color:#ffe9b0}
 .dp:not(.lock) .dpveil{display:none}
 .dpveil button+p{margin:10px 0 0}
+.dp.lock{padding-bottom:76px}
+.dp.lock .dphide,.dp.lock .dprx{display:none!important}
+.dp.lock .dpfade{position:relative;max-height:20em;overflow:hidden;user-select:none;-webkit-user-select:none}
+.dp.lock .dpfade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:68%;pointer-events:none;z-index:2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70%);mask-image:linear-gradient(to bottom,transparent 0,#000 70%);background:linear-gradient(to bottom,rgba(28,20,50,0),rgba(28,20,50,.4))}
+#dpunlock{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:99970;padding:9px 14px;border-radius:999px;border:1.5px solid #ffd77a;background:rgba(28,20,50,.93);color:#ffe9b0;font:800 14px/1.35 inherit;text-align:center;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#dpunlock small{display:block;margin-top:1px;font-size:11px;font-weight:600;color:#e9d6a6}
 #dpblurtg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:8px;z-index:99980;padding:7px 12px;border-radius:999px;border:1.5px solid #ffd77a;background:rgba(28,20,50,.88);color:#ffe9b0;font:800 12px/1.2 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #dpblurtg.off{background:rgba(255,233,176,.92);color:#2a1f4a}
 .dpbtn{display:inline-block;margin:6px 4px 0;padding:10px 16px;border-radius:999px;border:1.5px solid var(--dg);background:transparent;color:var(--dg);font:800 13.5px/1.4 inherit;cursor:pointer}
@@ -7963,6 +7969,10 @@ renderSelf = function () {
     if (false && !box.hidden && S.page.self !== "deep" && S.page.self !== "in") box.insertAdjacentHTML("beforeend", '<div class="dfabw"><button type="button" class="dfab" data-page="self:deep">⚜️ 深淵編<small>入室</small></button></div>');
     if (S.page.self === "deep") try { document.body.classList.add("dpon"); var dpx = box.querySelector(".dp"); if (dpx && !dpx.dataset.mg) { dpx.dataset.mg = "1"; dpMerge(dpx); dpLockify(dpx); } } catch (e) {}
     else document.body.classList.remove("dpon");
+    var ub = document.getElementById("dpunlock");
+    if (S.page.self === "deep" && !box.hidden && !ME.dpv) {
+      if (!ub) { ub = document.createElement("button"); ub.id = "dpunlock"; ub.type = "button"; ub.setAttribute("data-dpv", "1"); ub.innerHTML = "ここからは“原則”有料<small>押すと、ぼかしが取れます</small>"; document.body.appendChild(ub); }
+    } else if (ub) ub.remove();
     /* 仮：ぼかしON/OFFボタン（どこまで見えるかの確認がすんだら削除） */
     var tg = document.getElementById("dpblurtg");
     if (S.page.self === "deep" && !box.hidden) {
@@ -7977,7 +7987,7 @@ document.addEventListener("click", function (e) {
   var T = e.target && e.target.closest ? e.target.closest("[data-dpblur],[data-dpreset],[data-dpdk],[data-dpv],[data-dpgo],[data-dpgx],[data-dppick],[data-dpf],[data-dpsend],[data-dpcopy],[data-dpday],[data-dptoc]") : null; if (!T) return;
   var d = T.dataset;
   if (d.dpv) {
-    var root = T.closest(".dp"); if (!root) return; ME.dpv = 1; try { meSave(); } catch (er) {}
+    var root = T.closest(".dp") || document.querySelector(".dp"); if (!root) return; ME.dpv = 1; try { var ub0 = document.getElementById("dpunlock"); if (ub0) ub0.remove(); } catch (er) {} try { meSave(); } catch (er) {}
     root.classList.remove("lock"); root.classList.add("reveal"); try { lbSnd("open"); } catch (er) {} try { var r = T.getBoundingClientRect(); xBurst(r.left + r.width / 2, r.top, 26); } catch (er) {}
     window.setTimeout(function () { root.classList.remove("reveal"); }, 1600); return;
   }
@@ -8205,12 +8215,9 @@ function dpLockify(root) {
       if (kids[i].classList.contains("mg") && kids[i + 1] && kids[i + 1].classList.contains("mk")) { b.push(kids[i + 1]); i++; }
       blocks.push(b);
     }
-    var K = 2; if (blocks.length <= K) return;
-    var veil = document.createElement("div"); veil.className = "dpveil";
-    veil.innerHTML = '<button type="button" class="dpbtn big gold" data-dpv="1">ここからは“原則”有料</button><p>ボタンを押すと、ぼかしが取れます</p>';
-    sec.insertBefore(veil, blocks[K][0]);
-    if (opp) { sec.insertBefore(opp, veil.nextSibling); opp.classList.add("lk"); }
-    blocks.forEach(function (bl, ix) { bl.forEach(function (e) { if (ix < K) e.classList.remove("lk"); else e.classList.add("lk"); }); });
+    var K = 1; if (blocks.length <= K) return;
+    blocks.forEach(function (bl, ix) { bl.forEach(function (e) { e.classList.remove("lk", "dpfade", "dphide"); if (ix === K) e.classList.add("dpfade"); else if (ix > K) e.classList.add("dphide"); }); });
+    if (opp) opp.classList.add("dphide");
   });
 }
 function dpMerge(dp) {
