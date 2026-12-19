@@ -1208,9 +1208,17 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dp:not(.lock) .dpfz{display:none}
 .dp.lock .dpfz{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(28,20,50,0) 40%,rgba(28,20,50,.28) 100%)}
 .dp.lock .dpfz i{position:absolute;left:0;right:0;bottom:0;-webkit-backdrop-filter:blur(2.6px);backdrop-filter:blur(2.6px)}
-#dpunlock{position:fixed;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:99970;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,215,122,.75);background:rgba(28,20,50,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#ffe9b0;font:800 14px/1.35 inherit;text-align:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 18px rgba(255,200,90,.35);animation:dpfloat 4.6s ease-in-out infinite;will-change:transform,opacity,filter}
+#dpunlock{position:fixed;left:14px;right:84px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:99970;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,215,122,.75);background:rgba(28,20,50,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#ffe9b0;font:800 14px/1.35 inherit;text-align:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 18px rgba(255,200,90,.35);animation:dpfloat 4.6s ease-in-out infinite;will-change:transform,opacity,filter}
 @keyframes dpfloat{0%,100%{transform:translateY(0);opacity:.7;filter:blur(1.8px);box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 10px rgba(255,200,90,.2)}50%{transform:translateY(-9px);opacity:1;filter:blur(0);box-shadow:0 12px 22px rgba(0,0,0,.35),0 0 26px rgba(255,200,90,.6)}}
 @media (prefers-reduced-motion:reduce){#dpunlock{animation:none;opacity:.95}}
+#dpask{position:fixed;inset:0;z-index:99995;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,6,24,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#dpask .dpaskc{width:100%;max-width:320px;padding:22px 18px 18px;border-radius:18px;border:1.5px solid rgba(255,215,122,.8);background:rgba(28,20,50,.97);color:#ffe9b0;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#dpask p{margin:0 0 16px;font-size:17px;font-weight:800;line-height:1.7}
+#dpask small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:#e9d6a6}
+#dpask .dpaskb{display:flex;gap:10px}
+#dpask button{flex:1;padding:11px 8px;border-radius:999px;font:800 15px/1.3 inherit;cursor:pointer}
+#dpask .yes{border:1.5px solid #ffd77a;background:linear-gradient(180deg,#ffe29a,#e6b04a);color:#2a1f4a}
+#dpask .no{border:1.5px solid rgba(255,233,176,.55);background:transparent;color:#ffe9b0}
 #dpunlock small{display:block;margin-top:1px;font-size:11px;font-weight:600;color:#e9d6a6}
 #dpblurtg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:8px;z-index:99980;padding:7px 12px;border-radius:999px;border:1.5px solid #ffd77a;background:rgba(28,20,50,.88);color:#ffe9b0;font:800 12px/1.2 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #dpblurtg.off{background:rgba(255,233,176,.92);color:#2a1f4a}
@@ -7975,7 +7983,7 @@ renderSelf = function () {
     else document.body.classList.remove("dpon");
     var ub = document.getElementById("dpunlock");
     if (S.page.self === "deep" && !box.hidden && !ME.dpv) {
-      if (!ub) { ub = document.createElement("button"); ub.id = "dpunlock"; ub.type = "button"; ub.setAttribute("data-dpv", "1"); ub.innerHTML = "深淵編は“原則”有料<small>押すと、ぼかしが取れます</small>"; document.body.appendChild(ub); }
+      if (!ub) { ub = document.createElement("button"); ub.id = "dpunlock"; ub.type = "button"; ub.setAttribute("data-dpask", "1"); ub.innerHTML = "深淵編は“原則”有料<small>押すと、ぼかしが取れます</small>"; document.body.appendChild(ub); }
     } else if (ub) ub.remove();
     /* 仮：ぼかしON/OFFボタン（どこまで見えるかの確認がすんだら削除） */
     var tg = document.getElementById("dpblurtg");
@@ -7988,9 +7996,10 @@ renderSelf = function () {
 document.addEventListener("click", function (e) {
   var MT = e.target && e.target.closest ? e.target.closest("[data-dpm]") : null;
   if (MT) { var rt = MT.closest(".dp"); if (rt) { var mv = MT.dataset.dpm === "k" ? "k" : "g"; rt.dataset.mode = mv; ME.dpm = mv; try { meSave(); } catch (er) {} rt.querySelectorAll("[data-dpm]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === MT)); }); try { later(); } catch (er) {} } return; }
-  var T = e.target && e.target.closest ? e.target.closest("[data-dpblur],[data-dpreset],[data-dpdk],[data-dpv],[data-dpgo],[data-dpgx],[data-dppick],[data-dpf],[data-dpsend],[data-dpcopy],[data-dpday],[data-dptoc]") : null; if (!T) return;
+  var T = e.target && e.target.closest ? e.target.closest("[data-dpask],[data-dpno],[data-dpblur],[data-dpreset],[data-dpdk],[data-dpv],[data-dpgo],[data-dpgx],[data-dppick],[data-dpf],[data-dpsend],[data-dpcopy],[data-dpday],[data-dptoc]") : null; if (!T) return;
   var d = T.dataset;
   if (d.dpv) {
+    try { var mq2 = document.getElementById("dpask"); if (mq2) mq2.remove(); } catch (er) {}
     var root = T.closest(".dp") || document.querySelector(".dp"); if (!root) return; ME.dpv = 1; try { var ub0 = document.getElementById("dpunlock"); if (ub0) ub0.remove(); } catch (er) {} try { meSave(); } catch (er) {}
     root.classList.remove("lock"); root.classList.add("reveal"); try { lbSnd("open"); } catch (er) {} try { var r = T.getBoundingClientRect(); xBurst(r.left + r.width / 2, r.top, 26); } catch (er) {}
     window.setTimeout(function () { root.classList.remove("reveal"); }, 1600); return;
@@ -8000,6 +8009,13 @@ document.addEventListener("click", function (e) {
   if (d.dpgx) { var ov = T.closest(".dpgov"); if (ov) ov.remove(); renderSelf(); return; }
   if (d.dpdk) { ME.dkoff = ME.dkoff ? 0 : 1; try { meSave(); } catch (er) {} var y1 = window.scrollY; renderSelf(); try { window.scrollTo(0, y1); } catch (er) {} try { var zko = document.querySelector(".zk"); if (zko) { zko.remove(); zukan(); } } catch (er) {} return; }
   if (d.dppick != null) { var K = ME.dk || { p: [], s: null }; K.s = +d.dppick; ME.dk = K; ME.dkoff = 0; try { meSave(); } catch (er) {} try { lbSnd("stamp"); var r2 = T.getBoundingClientRect(); xBurst(r2.left + r2.width / 2, r2.top + 40, 24); } catch (er) {} var y0 = window.scrollY; renderSelf(); try { window.scrollTo(0, y0); } catch (er) {} return; }
+  if (d.dpask) {
+    if (document.getElementById("dpask")) return;
+    var md = document.createElement("div"); md.id = "dpask"; md.setAttribute("role", "dialog"); md.setAttribute("aria-modal", "true");
+    md.innerHTML = '<div class="dpaskc"><p>深淵編の内容を<br>開きますか？<small>（“原則”有料）</small></p><div class="dpaskb"><button type="button" class="yes" data-dpv="1">はい</button><button type="button" class="no" data-dpno="1">いいえ</button></div></div>';
+    document.body.appendChild(md); return;
+  }
+  if (d.dpno) { var mq = document.getElementById("dpask"); if (mq) mq.remove(); return; }
   if (d.dpblur) { var yy = window.pageYOffset || 0; ME.dpv = ME.dpv ? 0 : 1; try { meSave(); } catch (er) {} renderSelf(); try { window.scrollTo(0, yy); } catch (er) {} return; }
   if (d.dpreset) { ME.dpv = 0; try { meSave(); } catch (er) {} renderSelf(); try { window.scrollTo(0, 0); } catch (er) {} return; }
   if (d.dpf) {
