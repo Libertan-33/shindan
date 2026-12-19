@@ -1204,9 +1204,13 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dpveil button+p{margin:10px 0 0}
 .dp.lock{padding-bottom:76px}
 .dp.lock .dphide,.dp.lock .dprx{display:none!important}
-.dp.lock .dpfade{position:relative;max-height:20em;overflow:hidden;user-select:none;-webkit-user-select:none}
-.dp.lock .dpfade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:68%;pointer-events:none;z-index:2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70%);mask-image:linear-gradient(to bottom,transparent 0,#000 70%);background:linear-gradient(to bottom,rgba(28,20,50,0),rgba(28,20,50,.4))}
-#dpunlock{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:99970;padding:9px 14px;border-radius:999px;border:1.5px solid #ffd77a;background:rgba(28,20,50,.93);color:#ffe9b0;font:800 14px/1.35 inherit;text-align:center;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.dp.lock .dpfade{position:relative;max-height:30em;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to bottom,#000 74%,transparent 100%);mask-image:linear-gradient(to bottom,#000 74%,transparent 100%)}
+.dp:not(.lock) .dpfz{display:none}
+.dp.lock .dpfz{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(28,20,50,0) 40%,rgba(28,20,50,.28) 100%)}
+.dp.lock .dpfz i{position:absolute;left:0;right:0;bottom:0;-webkit-backdrop-filter:blur(2.6px);backdrop-filter:blur(2.6px)}
+#dpunlock{position:fixed;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:99970;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,215,122,.75);background:rgba(28,20,50,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#ffe9b0;font:800 14px/1.35 inherit;text-align:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 18px rgba(255,200,90,.35);animation:dpfloat 4.6s ease-in-out infinite;will-change:transform,opacity,filter}
+@keyframes dpfloat{0%,100%{transform:translateY(0);opacity:.7;filter:blur(1.8px);box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 10px rgba(255,200,90,.2)}50%{transform:translateY(-9px);opacity:1;filter:blur(0);box-shadow:0 12px 22px rgba(0,0,0,.35),0 0 26px rgba(255,200,90,.6)}}
+@media (prefers-reduced-motion:reduce){#dpunlock{animation:none;opacity:.95}}
 #dpunlock small{display:block;margin-top:1px;font-size:11px;font-weight:600;color:#e9d6a6}
 #dpblurtg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:8px;z-index:99980;padding:7px 12px;border-radius:999px;border:1.5px solid #ffd77a;background:rgba(28,20,50,.88);color:#ffe9b0;font:800 12px/1.2 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #dpblurtg.off{background:rgba(255,233,176,.92);color:#2a1f4a}
@@ -8216,7 +8220,7 @@ function dpLockify(root) {
       blocks.push(b);
     }
     var K = 1; if (blocks.length <= K) return;
-    blocks.forEach(function (bl, ix) { bl.forEach(function (e) { e.classList.remove("lk", "dpfade", "dphide"); if (ix === K) e.classList.add("dpfade"); else if (ix > K) e.classList.add("dphide"); }); });
+    blocks.forEach(function (bl, ix) { bl.forEach(function (e) { e.classList.remove("lk", "dpfade", "dphide"); if (ix === K) { e.classList.add("dpfade"); var fz = document.createElement("div"); fz.className = "dpfz"; fz.setAttribute("aria-hidden", "true"); for (var q = 0; q < 9; q++) { var li = document.createElement("i"); li.style.top = (46 + q * 6) + "%"; fz.appendChild(li); } e.appendChild(fz); } else if (ix > K) e.classList.add("dphide"); }); });
     if (opp) opp.classList.add("dphide");
   });
 }
