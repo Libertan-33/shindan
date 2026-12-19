@@ -3321,6 +3321,26 @@ function nmGrid(m, title) {
   NM_CELLS.forEach(function (c, i) { h += '<div class="nmc nm' + (i + 1) + '"><b>' + c[1] + '</b><strong>' + esc(nmShow(m[c[0]])) + '</strong><small>' + c[3] + '</small></div>'; });
   return h + '</div></div>';
 }
+var DM_TXT_K = [
+  "決めたら曲げないのは、強さではなく、聞く耳を持たない日があるからです⏎頼られて断れないのは、頼られたい自分がいるからでもあります⏎",
+  "周りに合わせるのが上手なぶん、自分が何を望んでいるか、分からなくなっていませんか⏎我慢を重ねて疲れるのは、ずっと選び続けてきたからです⏎",
+  "裏表がないのは、考えずに話している日があるからです⏎熱くなって始めて、飽きて放り出す人と、思われています⏎",
+  "静かな情熱は、外に出さなければ、周りには伝わりません⏎気持ちが揺れるのを、繊細さのせいにしていませんか⏎",
+  "どっしりして見えるのは、動き出すのが遅いからでもあります⏎頑固なのは、変わるのがこわいからです⏎",
+  "世話好きなのは、頼られると安心するからでもあります⏎自分を後回しにし続けて、心の中で相手を責めていませんか⏎",
+  "決めるのが早いぶん、相手の話を、途中で切っていませんか⏎正しさを理由に、きつい言い方を許していませんか⏎",
+  "美意識が高いぶん、人の欠点が目につきます⏎傷つきやすいのは、プライドが高いからでもあります⏎",
+  "自由に見えて、流されているだけの日が多くありませんか⏎気分の波を、自由の証拠だと言い張るのはやめてください⏎",
+  "よく考えるのは、動いて失敗するのがこわいからでもあります⏎考えるだけで終わっている間は、何も動きません⏎"
+];
+function dpShichuHtml(a) {
+  var c = shiChart(a); if (!c) return "";
+  var mx = Math.max.apply(null, c.cnt), mn = Math.min.apply(null, c.cnt), weak = c.cnt.indexOf(mn), strong = c.cnt.indexOf(mx);
+  var tp = DM_TXT[c.dm].split("　"), tn = tp[0], rest = tp.slice(1).join("⏎"), el = "強いのは「" + ELN[strong] + "」、少ないのは「" + ELN[weak] + "」です⏎";
+  return '<p class="txt">' + esc("日主は「" + ST.charAt(c.dm) + "」（" + ST_RD[c.dm] + "）⏎" + tn + "⏎") + '</p>' +
+    '<p class="txt mg">' + esc(rest + "⏎" + el + EL_FIX[weak] + "と整います⏎") + '</p>' +
+    '<p class="txt mk">' + esc(DM_TXT_K[c.dm] + el + "少ない「" + ELN[weak] + "」は、避けてきた分野です⏎" + EL_FIX[weak] + "ことから、始めてください⏎") + '</p>';
+}
 function dpDualBlk(star, h3, leadG, leadK, itG, itK) {
   var mk = function (lead, its) { var h = '<div class="block" style="--c:var(--' + star + ')"><span class="lab">注目ポイント</span><h3>' + h3 + '</h3><p class="txt">' + lead + '</p>'; its.forEach(function (it) { h += '<div class="sub2"><h4>' + it[0] + '</h4><p>' + esc(it[1]) + '</p></div>'; }); return h + '</div>'; };
   return '<div class="mg">' + mk(leadG, itG) + '</div><div class="mk">' + mk(leadK, itK) + '</div>';
@@ -3568,7 +3588,7 @@ function selfPage0(a, key) {
       '<p class="txt">' + esc(a.mb[0]) + 'の気質と、この表現が重なると、「' + esc(a.mb[2]) + '」が自然に伝わります⏎ただし、周りの期待に合わせすぎると「' + esc(a.mb[3]) + '」が強まります⏎「自分はこうだ」と自分の言葉で言ってみることが、いちばんの支えになります⏎</p></div>';
   } else if (key === "number") {
     var kline = a.lb === a.kab ? "道（運命数）と名前（カバラ数）が同じ方向を向いています⏎ぶれにくい配置です⏎" : "道は「" + a.num[0] + "」、名前は「" + a.se[0].split("（")[1].replace("）", "") + "」の質で補います⏎";
-    h += '<div class="block" style="--c:var(--num)"><span class="lab">運命数</span><div class="big">' + a.lp + '</div><h3>運命数　' + esc(a.num[0]) + '</h3><p class="txt">' + esc(a.num[1]) + '</p>' + lmh(a.num[2], a.num[3], a.num[4]) +
+    h += '<div class="block" style="--c:var(--num)"><span class="lab">運命数</span><div class="big">' + a.lp + '</div><h3>運命数　' + esc(a.num[0]) + '</h3><p class="txt">' + esc(a.num[1]) + '</p>' + (window.__dpdual ? '<div class="mg">' + lmh(a.num[2], a.num[3], a.num[4]) + '</div><div class="mk">' + lmh(a.num[2], a.num[3] + "⏎これは才能の裏側ではなく、あなたが繰り返している癖です⏎", a.num[4] + "⏎読んで満足せず、今週中に、一度だけ試してください⏎") + '</div>' : lmh(a.num[2], a.num[3], a.num[4])) +
       '<p class="calc">' + calcText(a.digits, a.chain) + '</p></div>';
     h += '<div class="block" style="--c:var(--num)"><span class="lab">カバラ数</span><div class="big">' + (a.kabM || a.kab) + '</div>' + kabBlock(a) + '<p class="txt">' + esc(kline) + '</p></div>';
   } else if (key === "star") {
@@ -7318,7 +7338,7 @@ function dpPinnSec(a) {
   return s;
 }
 function dpC8(a) {
-  var parts = [["数秘マップ", "nmap"], ["数秘の詳しい読み", "number"], ["月の詳しい読み", "jyotish"], ["あなたの「あるある」", "aruaru"]], s = "";
+  var parts = [["数秘マップ", "nmap"], ["数秘の詳しい読み", "number"], ["月の詳しい読み", "jyotish"], ["四柱推命の読み", "shichu"], ["あなたの「あるある」", "aruaru"]], s = "";
   var scx = "";
   try {
     var mp = numMap(a, "py"), g1 = function (v) { return Array.isArray(v) ? v[0] : v; }, nz = function (n) { return NU[n] ? NU[n] : null; };
@@ -7330,7 +7350,7 @@ function dpC8(a) {
     if (sc) scx = '<div class="dpsub lk dpsec"><h4>数秘を、場面別に⏎使ってみる</h4></div>' + sc;
   } catch (e) {}
   window.__dpdual = 1;
-  parts.forEach(function (q) { var html = ""; try { html = selfPage0(a, q[1]); } catch (e) { html = ""; } if (html) s += '<div class="dpsub lk dpmv"><h4>' + q[0] + '</h4>' + html + '</div>'; });
+  parts.forEach(function (q) { var html = ""; try { html = q[1] === "shichu" ? dpShichuHtml(a) : selfPage0(a, q[1]); } catch (e) { html = ""; } if (html) s += '<div class="dpsub lk dpmv"><h4>' + q[0] + '</h4>' + html + '</div>'; });
   window.__dpdual = 0;
   var nmk = "";
   try {
