@@ -3352,13 +3352,37 @@ var DM_TXT_K = [
   "自由に見えて、流されているだけの日が多くありませんか⏎気分の波を、自由の証拠だと言い張るのはやめてください⏎",
   "よく考えるのは、動いて失敗するのがこわいからでもあります⏎考えるだけで終わっている間は、何も動きません⏎"
 ];
+var DM_TXT_TK = [
+  "一度決めると、周りが意見を言いにくくなります⏎「頼りになる人」で止まっていて、「話しやすい人」ではないかもしれません⏎",
+  "「どっちでもいいよ」と、よく言っていませんか⏎合わせてばかりだと、相手はあなたの本音を知らないままです⏎",
+  "場を明るくするのは得意でも、暗い話を聞くのは苦手です⏎飽きると、人も仕事も、急に興味が薄れる人と見られます⏎",
+  "静かに燃えているぶん、怒りも、長く残ります⏎言わないまま溜めて、ある日だけ強く出していませんか⏎",
+  "動かないのは、落ち着いているからだけではありません⏎変えたくない理由を、「慎重」という言葉で包んでいませんか⏎",
+  "人の世話を焼く間は、自分の問題から目をそらせます⏎感謝されないと、静かに不満をためていませんか⏎",
+  "決断が早いのは、迷うのが苦手だからでもあります⏎正論で勝っても、相手の気持ちは離れていきます⏎",
+  "こだわりが強いぶん、「合わない」と感じた人を、早く切り捨てます⏎傷つくのを避けて、先に距離を置いていませんか⏎",
+  "どこへでも行ける、と言いながら、決めきれずにいませんか⏎流れに乗るだけでは、気づくと、他人の目的地にいます⏎",
+  "気づいても、口に出さないことが多い人です⏎察してもらうのを待つより、ひとこと言うほうが、早く伝わります⏎"
+];
+var DM_TXT_G7 = [
+  "一度決めたことを、最後までやり抜く力があります⏎困っている人を見ると、放っておけない人です⏎",
+  "相手の様子を見て、さりげなく合わせる力があります⏎場の空気がやわらぐのは、あなたのおかげです⏎",
+  "思ったことを、素直に口にできる人です⏎一緒にいると、周りの気持ちが明るくなります⏎",
+  "身近な人の変化に、いちばん早く気づきます⏎ひとりのときに考えを深める時間が、力になります⏎",
+  "ゆっくりでも、決めたら、ぶれずに進める人です⏎どんなときも、そばにいると安心できる存在です⏎",
+  "人の話を聞き、手をさしのべるのが自然にできます⏎育てることが、あなたの得意分野です⏎",
+  "迷わず決めて、すぐ動ける力があります⏎間違いを見過ごせない、まっすぐな人です⏎",
+  "細かい違いに気づく目と、物を大切に扱う心があります⏎時間をかけて磨くほど、よさが出ます⏎",
+  "新しい場所や人に、すっと入っていけます⏎いろいろな考えを、広く受け止められる人です⏎",
+  "言葉にならない気持ちを、感じとる力があります⏎じっくり考えて、深い答えにたどり着けます⏎"
+];
 function dpShichuHtml(a) {
   var c = shiChart(a); if (!c) return "";
   var mx = Math.max.apply(null, c.cnt), mn = Math.min.apply(null, c.cnt), weak = c.cnt.indexOf(mn), strong = c.cnt.indexOf(mx);
-  var tp = DM_TXT[c.dm].split("　"), tn = tp[0], rest = tp.slice(1).join("⏎"), el = "強いのは「" + ELN[strong] + "」、少ないのは「" + ELN[weak] + "」です⏎";
+  var tp = DM_TXT[c.dm].split("　"), tn = tp[0], rest = tp.slice(1).join("⏎"), el = "五行は、「" + ELN[strong] + "」が多く、「" + ELN[weak] + "」が少ない形です⏎";
   return '<p class="txt">' + esc("日主は「" + ST.charAt(c.dm) + "」（" + ST_RD[c.dm] + "）⏎" + tn + "⏎") + '</p>' +
-    '<p class="txt mg">' + esc(rest + "⏎" + el + EL_FIX[weak] + "と整います⏎") + '</p>' +
-    '<p class="txt mk">' + esc(DM_TXT_K[c.dm] + el + "少ない「" + ELN[weak] + "」は、避けてきた分野です⏎" + EL_FIX[weak] + "ことから、始めてください⏎") + '</p>';
+    '<p class="txt mg">' + esc(DM_TXT_G7[c.dm] + el + "少ない「" + ELN[weak] + "」を、意識して足すと、バランスがとれます⏎") + '</p>' +
+    '<p class="txt mk">' + esc(DM_TXT_K[c.dm] + el + "少ない「" + ELN[weak] + "」を、避けたままにしないでください⏎今週中に、その分野で、一つだけ動いてください⏎") + '</p>';
 }
 function dpDualBlk(star, h3, leadG, leadK, itG, itK) {
   var mk = function (lead, its) { var h = '<div class="block" style="--c:var(--' + star + ')"><span class="lab">注目ポイント</span><h3>' + h3 + '</h3><p class="txt">' + lead + '</p>'; its.forEach(function (it) { h += '<div class="sub2"><h4>' + it[0] + '</h4><p>' + esc(it[1]) + '</p></div>'; }); return h + '</div>'; };
@@ -5096,7 +5120,7 @@ function shiBlock(a, K) {
   var c = shiChart(a); if (!c) return ""; var mx = Math.max.apply(null, c.cnt), mn = Math.min.apply(null, c.cnt), weak = c.cnt.indexOf(mn), strong = c.cnt.indexOf(mx), tot = c.cnt.reduce(function (x, v) { return x + v; }, 0);
   var cells = c.pil.map(function (q) { return '<div class="shc"><small>' + q.n + '柱</small><b style="color:' + EL_COL[ST_EL[q.s]] + '">' + ST.charAt(q.s) + '</b><b style="color:' + EL_COL[BR_EL[q.b]] + '">' + BRN.charAt(q.b) + '</b></div>'; }).join("");
   var bars = c.cnt.map(function (v, i) { return '<div class="shm"><span style="color:' + EL_COL[i] + '">' + ELN[i] + '</span><i style="--w:' + Math.round(v / tot * 100 * 2) + '%;background:' + EL_COL[i] + '"></i><em>' + v + '</em></div>'; }).join("");
-  return '<div class="shbox"><b>あなたの命式（四柱推命・簡易）</b><div class="shp">' + cells + '</div><p>日主は「' + ST.charAt(c.dm) + '」' + (K ? '' : '　' + esc(DM_TXT[c.dm])) + '</p><div class="shms">' + bars + '</div><p class="mocap">強いのは「' + ELN[strong] + '」、少ないのは「' + ELN[weak] + '」です　' + (K ? '少ない「' + ELN[weak] + '」は、避けてきた分野です　' + esc(EL_FIX[weak]) + 'ことから、始めてください' : esc(EL_FIX[weak]) + 'と整います') + '</p>' + SHI_HELP + '</div>';
+  return '<div class="shbox"><b>あなたの命式（四柱推命・簡易）</b><div class="shp">' + cells + '</div><p>日主は「' + ST.charAt(c.dm) + '」</p><div class="shms">' + bars + '</div><p class="mocap">強いのは「' + ELN[strong] + '」、少ないのは「' + ELN[weak] + '」です　' + (K ? '「' + ELN[weak] + '」が少ないのは、そこを避けてきたからです　' + esc(EL_FIX[weak]) + 'ことから、始めてください' : esc(EL_FIX[weak]) + 'と整います') + '</p>' + SHI_HELP + '</div>';
 }
 function moAdvice(a, y, m, arr) {
   var n = arr.length, avg = Math.round(arr.reduce(function (x, v) { return x + v.s; }, 0) / n), srt = arr.slice().sort(function (x, z) { return z.s - x.s; });
@@ -5533,7 +5557,7 @@ function shichuPage(a) {
   var c = shiChart(a);
   if (!c) return '<div class="block" style="--c:var(--num)"><span class="lab">四柱推命</span><h3>生年月日が必要です</h3><p class="txt">生年月日を入れると、命式が出ます⏎</p></div>';
   var tp = DM_TXT[c.dm].split("　"), tn = tp[0], rest = tp.slice(1).join("　"), n = new Date(), sd = null; try { sd = shiDay(a, n.getFullYear(), n.getMonth(), n.getDate()); } catch (e) {}
-  var h = '<div class="block" style="--c:var(--num)"><span class="lab">あなたは、これ</span><h3>日主は「' + ST.charAt(c.dm) + '」（' + ST_RD[c.dm] + '）<br>' + esc(tn) + '</h3><p class="txt">' + (ME.dpm === "k" ? esc(DM_TXT_K[c.dm]) : esc(rest.replace(/　/g, "⏎")) + '⏎') + '</p></div>';
+  var h = '<div class="block" style="--c:var(--num)"><span class="lab">あなたは、これ</span><h3>日主は「' + ST.charAt(c.dm) + '」（' + ST_RD[c.dm] + '）<br>' + esc(tn) + '</h3><p class="txt">' + (ME.dpm === "k" ? esc(DM_TXT_TK[c.dm]) : esc(rest.replace(/　/g, "⏎")) + '⏎') + '</p></div>';
   h += shiBlock(a, ME.dpm === "k");
   if (sd) h += '<div class="block" style="--c:var(--num)"><span class="lab">今日の四柱推命</span><h3>今日は「' + esc(sd.stem) + '」の日</h3><p class="txt">' + esc(sd.txt.replace(/　/g, "⏎")) + '⏎毎日の流れは、トップの「今月の運勢グラフ」でも見られます⏎</p></div>';
   if (!(a.p && a.p.time && !a.p.unk)) h += '<p class="mocap">出生時刻がわからないため、「時柱」は出していません　時刻を入れると4本の柱で読めます</p>';
