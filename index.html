@@ -4999,7 +4999,7 @@ function shiBlock(a) {
   var c = shiChart(a); if (!c) return ""; var mx = Math.max.apply(null, c.cnt), mn = Math.min.apply(null, c.cnt), weak = c.cnt.indexOf(mn), strong = c.cnt.indexOf(mx), tot = c.cnt.reduce(function (x, v) { return x + v; }, 0);
   var cells = c.pil.map(function (q) { return '<div class="shc"><small>' + q.n + '柱</small><b style="color:' + EL_COL[ST_EL[q.s]] + '">' + ST.charAt(q.s) + '</b><b style="color:' + EL_COL[BR_EL[q.b]] + '">' + BRN.charAt(q.b) + '</b></div>'; }).join("");
   var bars = c.cnt.map(function (v, i) { return '<div class="shm"><span style="color:' + EL_COL[i] + '">' + ELN[i] + '</span><i style="--w:' + Math.round(v / tot * 100 * 2) + '%;background:' + EL_COL[i] + '"></i><em>' + v + '</em></div>'; }).join("");
-  return '<div class="shbox"><b>あなたの命式（四柱推命・簡易）</b><div class="shp">' + cells + '</div><p>日主は「' + ST.charAt(c.dm) + '」　' + esc(DM_TXT[c.dm]) + '</p><div class="shms">' + bars + '</div><p class="mocap">強いのは「' + ELN[strong] + '」、少ないのは「' + ELN[weak] + '」です　' + esc(EL_FIX[weak]) + 'と整います</p>' + SHI_HELP + '</div>';
+  return '<div class="shbox"><b>あなたの命式（四柱推命・簡易）</b><div class="shp">' + cells + '</div><p>日主は「' + ST.charAt(c.dm) + '」</p><div class="shms">' + bars + '</div><p class="mocap">強いのは「' + ELN[strong] + '」、少ないのは「' + ELN[weak] + '」です　' + esc(EL_FIX[weak]) + 'と整います</p>' + SHI_HELP + '</div>';
 }
 function moAdvice(a, y, m, arr) {
   var n = arr.length, avg = Math.round(arr.reduce(function (x, v) { return x + v.s; }, 0) / n), srt = arr.slice().sort(function (x, z) { return z.s - x.s; });
