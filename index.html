@@ -1220,8 +1220,6 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 #dpask .yes{border:1.5px solid #ffd77a;background:linear-gradient(180deg,#ffe29a,#e6b04a);color:#2a1f4a}
 #dpask .no{border:1.5px solid rgba(255,233,176,.55);background:transparent;color:#ffe9b0}
 #dpunlock small{display:block;margin-top:1px;font-size:11px;font-weight:600;color:#e9d6a6}
-#dpblurtg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:8px;z-index:99980;padding:7px 12px;border-radius:999px;border:1.5px solid #ffd77a;background:rgba(28,20,50,.88);color:#ffe9b0;font:800 12px/1.2 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-#dpblurtg.off{background:rgba(255,233,176,.92);color:#2a1f4a}
 .dpbtn{display:inline-block;margin:6px 4px 0;padding:10px 16px;border-radius:999px;border:1.5px solid var(--dg);background:transparent;color:var(--dg);font:800 13.5px/1.4 inherit;cursor:pointer}
 .dpbtn.big{padding:12px 22px;font-size:15px}
 .dpsub{--surface:rgba(255,252,244,.78);--fg:#3B2F29;--muted:#6F6259;--line:rgba(110,90,70,.28);--num:#86590F;--mind:#2E6B63;--star:#6A56A0;--warn:#B23B2A;--btn-bg:#4A3B32;--btn-fg:#FBF6EF;--on:#FFFFFF;color-scheme:light}
@@ -5094,11 +5092,11 @@ function moTag(r) {
   var t = []; if (r.sh) t.push(r.sh.rel + "の日" + (r.sh.ex ? "・" + r.sh.ex : "")); if (r.bio) { var ar = function (v) { return v > 40 ? "↑" : v < -40 ? "↓" : "→"; }; t.push("体" + ar(r.bio.p) + " 感" + ar(r.bio.e) + " 知" + ar(r.bio.i)); }
   return t.join("　");
 }
-function shiBlock(a) {
+function shiBlock(a, K) {
   var c = shiChart(a); if (!c) return ""; var mx = Math.max.apply(null, c.cnt), mn = Math.min.apply(null, c.cnt), weak = c.cnt.indexOf(mn), strong = c.cnt.indexOf(mx), tot = c.cnt.reduce(function (x, v) { return x + v; }, 0);
   var cells = c.pil.map(function (q) { return '<div class="shc"><small>' + q.n + '柱</small><b style="color:' + EL_COL[ST_EL[q.s]] + '">' + ST.charAt(q.s) + '</b><b style="color:' + EL_COL[BR_EL[q.b]] + '">' + BRN.charAt(q.b) + '</b></div>'; }).join("");
   var bars = c.cnt.map(function (v, i) { return '<div class="shm"><span style="color:' + EL_COL[i] + '">' + ELN[i] + '</span><i style="--w:' + Math.round(v / tot * 100 * 2) + '%;background:' + EL_COL[i] + '"></i><em>' + v + '</em></div>'; }).join("");
-  return '<div class="shbox"><b>あなたの命式（四柱推命・簡易）</b><div class="shp">' + cells + '</div><p>日主は「' + ST.charAt(c.dm) + '」　' + esc(DM_TXT[c.dm]) + '</p><div class="shms">' + bars + '</div><p class="mocap">強いのは「' + ELN[strong] + '」、少ないのは「' + ELN[weak] + '」です　' + esc(EL_FIX[weak]) + 'と整います</p>' + SHI_HELP + '</div>';
+  return '<div class="shbox"><b>あなたの命式（四柱推命・簡易）</b><div class="shp">' + cells + '</div><p>日主は「' + ST.charAt(c.dm) + '」' + (K ? '' : '　' + esc(DM_TXT[c.dm])) + '</p><div class="shms">' + bars + '</div><p class="mocap">強いのは「' + ELN[strong] + '」、少ないのは「' + ELN[weak] + '」です　' + (K ? '少ない「' + ELN[weak] + '」は、避けてきた分野です　' + esc(EL_FIX[weak]) + 'ことから、始めてください' : esc(EL_FIX[weak]) + 'と整います') + '</p>' + SHI_HELP + '</div>';
 }
 function moAdvice(a, y, m, arr) {
   var n = arr.length, avg = Math.round(arr.reduce(function (x, v) { return x + v.s; }, 0) / n), srt = arr.slice().sort(function (x, z) { return z.s - x.s; });
@@ -5535,8 +5533,8 @@ function shichuPage(a) {
   var c = shiChart(a);
   if (!c) return '<div class="block" style="--c:var(--num)"><span class="lab">四柱推命</span><h3>生年月日が必要です</h3><p class="txt">生年月日を入れると、命式が出ます⏎</p></div>';
   var tp = DM_TXT[c.dm].split("　"), tn = tp[0], rest = tp.slice(1).join("　"), n = new Date(), sd = null; try { sd = shiDay(a, n.getFullYear(), n.getMonth(), n.getDate()); } catch (e) {}
-  var h = '<div class="block" style="--c:var(--num)"><span class="lab">あなたは、これ</span><h3>日主は「' + ST.charAt(c.dm) + '」（' + ST_RD[c.dm] + '）<br>' + esc(tn) + '</h3><p class="txt">' + esc(rest.replace(/　/g, "⏎")) + '⏎</p></div>';
-  h += shiBlock(a);
+  var h = '<div class="block" style="--c:var(--num)"><span class="lab">あなたは、これ</span><h3>日主は「' + ST.charAt(c.dm) + '」（' + ST_RD[c.dm] + '）<br>' + esc(tn) + '</h3><p class="txt">' + (ME.dpm === "k" ? esc(DM_TXT_K[c.dm]) : esc(rest.replace(/　/g, "⏎")) + '⏎') + '</p></div>';
+  h += shiBlock(a, ME.dpm === "k");
   if (sd) h += '<div class="block" style="--c:var(--num)"><span class="lab">今日の四柱推命</span><h3>今日は「' + esc(sd.stem) + '」の日</h3><p class="txt">' + esc(sd.txt.replace(/　/g, "⏎")) + '⏎毎日の流れは、トップの「今月の運勢グラフ」でも見られます⏎</p></div>';
   if (!(a.p && a.p.time && !a.p.unk)) h += '<p class="mocap">出生時刻がわからないため、「時柱」は出していません　時刻を入れると4本の柱で読めます</p>';
   return h;
@@ -7987,7 +7985,7 @@ renderSelf = function () {
 document.addEventListener("click", function (e) {
   var MT = e.target && e.target.closest ? e.target.closest("[data-dpm]") : null;
   if (MT) { var rt = MT.closest(".dp"); if (rt) { var mv = MT.dataset.dpm === "k" ? "k" : "g"; rt.dataset.mode = mv; ME.dpm = mv; try { meSave(); } catch (er) {} rt.querySelectorAll("[data-dpm]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === MT)); }); try { later(); } catch (er) {} } return; }
-  var T = e.target && e.target.closest ? e.target.closest("[data-dpask],[data-dpno],[data-dpblur],[data-dpreset],[data-dpdk],[data-dpv],[data-dpgo],[data-dpgx],[data-dppick],[data-dpf],[data-dpsend],[data-dpcopy],[data-dpday],[data-dptoc]") : null; if (!T) return;
+  var T = e.target && e.target.closest ? e.target.closest("[data-dpask],[data-dpno],[data-dpreset],[data-dpdk],[data-dpv],[data-dpgo],[data-dpgx],[data-dppick],[data-dpf],[data-dpsend],[data-dpcopy],[data-dpday],[data-dptoc]") : null; if (!T) return;
   var d = T.dataset;
   if (d.dpv) {
     try { var mq2 = document.getElementById("dpask"); if (mq2) mq2.remove(); } catch (er) {}
@@ -8007,7 +8005,6 @@ document.addEventListener("click", function (e) {
     document.body.appendChild(md); return;
   }
   if (d.dpno) { var mq = document.getElementById("dpask"); if (mq) mq.remove(); return; }
-  if (d.dpblur) { var yy = window.pageYOffset || 0; ME.dpv = ME.dpv ? 0 : 1; try { meSave(); } catch (er) {} renderSelf(); try { window.scrollTo(0, yy); } catch (er) {} return; }
   if (d.dpreset) { ME.dpv = 0; try { meSave(); } catch (er) {} renderSelf(); try { window.scrollTo(0, 0); } catch (er) {} return; }
   if (d.dpf) {
     var fb = T.closest(".dpfb"); fb.querySelectorAll("[data-dpf]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === T)); });
@@ -8222,9 +8219,7 @@ function dpFloatSync() {
     if (!ME.dpv) {
       if (!ub) { ub = document.createElement("button"); ub.id = "dpunlock"; ub.type = "button"; ub.setAttribute("data-dpask", "1"); ub.innerHTML = "深淵編は“原則”有料<small>押すと、ぼかしが取れます</small>"; document.body.appendChild(ub); }
     } else if (ub) ub.remove();
-    /* 仮：ぼかしON/OFFボタン（どこまで見えるかの確認がすんだら削除） */
-    if (!tg) { tg = document.createElement("button"); tg.id = "dpblurtg"; tg.type = "button"; tg.setAttribute("data-dpblur", "1"); document.body.appendChild(tg); }
-    tg.textContent = ME.dpv ? "ぼかし：OFF（仮）" : "ぼかし：ON（仮）"; tg.className = ME.dpv ? "off" : "on";
+    if (tg) tg.remove();
   } catch (e) {}
 }
 window.setInterval(dpFloatSync, 500);
