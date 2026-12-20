@@ -7645,12 +7645,14 @@ function dpLetterPair(a, i) {
   if (p.worst !== p.best) L.push(DPLX.WORST[p.worst][i]);
   L.push(dpLetterAx(a, p.b, i));
   L.push(i ? "言えていないことを、⏎一つだけ、⏎今週中に、伝えてください" : "ふたりの違いは、欠点ではなく、⏎話すきっかけです");
+  if (i) L.push("ふたりで話せた日、⏎関係は、一段、深くなります⏎あなたなら、できます");
   if (info[1]) {
     var q = info[1];
     L.push(i ? q.n + "とは、⏎「" + ({ love: "恋愛", home: "結婚・同居", work: "仕事", friend: "友人", family: "家族" })[q.worst] + "」が、⏎いちばん、ぶつかる形です⏎そこだけ、先に、⏎話しておいてください" : "ほかに診た⏎" + q.n + "とは、⏎「" + ({ love: "恋愛", home: "結婚・同居", work: "仕事", friend: "友人", family: "家族" })[q.best] + "」が、⏎いちばん、合う形です");
   }
   return L.join("⏎⏎");
 }
+function dpWrapC(t) { return String(t).split("、").join("、⏎"); }
 function dpLetterBuild(a, i) {
   var n = dpNm(a.nm), now = new Date(), w = DPW[dpPM(a, now.getFullYear(), now.getMonth() + 1)] || DPW[1], T = a.type, lb = a.lb || 1, L = [], sg = a.sg, c = null, mx, mn, weak, t3;
   var lp = a.lp > 9 ? a.lp : lb;
@@ -7660,7 +7662,9 @@ function dpLetterBuild(a, i) {
   L.push("「" + T + "」で、" + sg[1] + "で、⏎数秘は「" + lp + "」⏎この三つが重なる、⏎あなたのことを、書きます");
   L.push(DPLX.A[T.charAt(0) + T.charAt(3)][i]);
   L.push(DPLX.B[T.charAt(2) + (T.charAt(1) === "S" ? "S" : "N")][i]);
+  if (i && MB[T]) L.push("ただ、あなたには、⏎" + dpWrapC(MB[T][2]) + "⏎という武器が、あります⏎直せる人だと思うから、⏎ここまで、書いています");
   L.push("運命の数秘は「" + lp + "」（" + NU[lb][0] + "）です⏎" + DPLX.C[lb][i]);
+  if (i) L.push("「" + NU[lb][2] + "」は、⏎本物の強みです⏎直す力は、⏎もう、持っています");
   L.push(i ? sg[1] + "の「" + sg[4] + "」は、⏎強みであり、⏎同時に、つまずく入り口です⏎「" + sg[7] + "」⏎という形で、出やすいです⏎" + DPLX.EL[sg[2]][i] : sg[1] + "のあなたは、⏎「" + sg[4] + "」が、キーワードです⏎" + sg[6] + "が、⏎あなたの、強みです⏎" + DPLX.EL[sg[2]][i]);
   try { c = shiChart(a); } catch (e) { c = null; }
   if (c) { mx = Math.max.apply(null, c.cnt); mn = Math.min.apply(null, c.cnt); weak = c.cnt.indexOf(mn); L.push(DPLX.DM[c.dm][i] + "⏎⏎" + DPLX.WK[weak][i]); }
@@ -7669,7 +7673,7 @@ function dpLetterBuild(a, i) {
   L.push(DPLX.TM[t3][i]);
   try { L.push(dpLetterPair(a, i)); } catch (e2) {}
   L.push(i ? "今月の合言葉は、⏎「" + w[0] + "」です⏎すぐ上に書いた行動を、⏎今週中に、一つ、やってください⏎やったかどうかは、⏎あなたにしか、分かりません" : "今月の合言葉は、⏎「" + w[0] + "」です⏎すぐ上に、小さな行動を、書きました⏎全部できなくても、⏎一つで、十分です");
-  L.push(i ? "痛かったところは、⏎" + n + "が、変われる場所です⏎ひとつだけ、⏎今日、変えてください" : "迷ったら、⏎またここに、戻ってきてください");
+  L.push(i ? "ここまで、目をそらさずに、⏎読めた人は、⏎ちゃんと、変われる人です⏎痛かったところは、⏎" + n + "が、変われる場所です⏎ひとつだけ、今日、変えてください⏎私は、応援しています" : "迷ったら、⏎またここに、戻ってきてください");
   L.push("ワタス解体新書より");
   return L.join("⏎⏎").split("⏎");
 }
