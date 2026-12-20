@@ -2620,7 +2620,7 @@ function protect(el) {
   });
 }
 var WB_RE = /([ぁ-んー、。！？」』）])(?=[一-龥々ァ-ヶ「『（A-Za-z0-9])|([、。！？])(?=[ぁ-ん])/g;
-function budoxify(root) { try { if (window.brkRun) window.brkRun(root || document.body); } catch (e) {} }
+function budoxify(root, slice) { try { if (window.brkRun) window.brkRun(root || document.body, !!slice); } catch (e) {} }
 
 /* ---------- view helpers ---------- */
 function $(id) { return document.getElementById(id); }
@@ -3691,7 +3691,7 @@ function renderSelf() {
   var who = a.nm ? fnm(a.nm) : "あなた";
   var h = pageNav("self", PG_SELF, cur) + (cur === "overview" ? todayCard(a) : "") + sayw("self", cur) + sum3Self(cur, a, story(a)) + selfPage(a, cur) + (FB_SET[cur] ? fbRow(a) : "") + pageFoot("self", PG_SELF, cur);
   nbBuild("self", PG_SELF, cur); showNB("self");
-  box.innerHTML = fin(h); emph(box); budoxify(box); lineReveal(box); try { enhance(box, "self", cur, a); } catch (e) {} navCenter(box); fxIn(box);
+  box.innerHTML = fin(h); emph(box); budoxify(box, !!(S.page && S.page.self === "deep")); lineReveal(box); try { enhance(box, "self", cur, a); } catch (e) {} navCenter(box); fxIn(box);
   var stx = story(a);
   lastText = plain("【ワタス解体新書】" + who + (a.gl ? "（" + a.gl + "）" : "") + "\n「" + stx.title + "」\n" + a.type + "（" + a.mb[0] + "）× 運命数" + a.lp + "（" + a.num[0] + "）× " + a.sg[1] + " × 月" + a.mrs[1] + "・" + a.nk[0] +
     "\n" + stx.pair + "\n" + plain(stx.gap) + "\nNo." + num(comboNo(a)[0]) + " / " + num(comboNo(a)[1]));
@@ -5424,32 +5424,40 @@ if (typeof module !== "undefined") { module.exports = { party: party, analyze: a
     if (!(avail > 40)) { kids.forEach(function (k) { gather(k, fc); }); return; }
     var stamp = Math.round(avail) + '|' + text;
     if (runs.length && stamps.get(el) !== stamp) {
-      /* 前回の差し込みを外す */
-      var olds = []; (function f(p) { for (var c = p.firstChild; c; c = c.nextSibling) { if (c.nodeType !== 1) continue; if (c.tagName === 'WBR' && c.className === 'bw') olds.push(c); else if (!kids.includes(c)) f(c); } })(el);
-      olds.forEach(function (w) { w.parentNode && w.parentNode.removeChild(w); });
-      if (JP.test(text)) runs.forEach(function (r) { var t = r.map(function (x) { return x.n.nodeValue; }).join(''); if (JP.test(t)) { try { procRun(r, avail, fc, el); } catch (e) {} } });
-      var t2 = ''; /* 差し込み後の文字列（見えない文字を除く）で記録 */
-      stamps.set(el, Math.round(avail) + '|' + runs.map(function (r) { return r.map(function (x) { return x.n.nodeValue; }).join(''); }).join('\n'));
+      /* 読み取りを先に全部すませ、書き込み(差し込み)は最後にまとめて行う（読み書きを交互にすると、画面の再計算が何度も走って重くなるため） */
+      DEF.push(function () {
+        /* 前回の差し込みを外す */
+        var olds = []; (function f(p) { for (var c = p.firstChild; c; c = c.nextSibling) { if (c.nodeType !== 1) continue; if (c.tagName === 'WBR' && c.className === 'bw') olds.push(c); else if (!kids.includes(c)) f(c); } })(el);
+        olds.forEach(function (w) { w.parentNode && w.parentNode.removeChild(w); });
+        if (JP.test(text)) runs.forEach(function (r) { var t = r.map(function (x) { return x.n.nodeValue; }).join(''); if (JP.test(t)) { try { procRun(r, avail, fc, el); } catch (e) {} } });
+        stamps.set(el, Math.round(avail) + '|' + runs.map(function (r) { return r.map(function (x) { return x.n.nodeValue; }).join(''); }).join('\n'));
+      });
     }
     kids.forEach(function (k) { gather(k, fc); });
   }
-  var FC = null;
+  var FC = null, DEF = [];
   function closestBlock(el) {
     while (el && el !== document.body) { var d = getComputedStyle(el).display; if (d !== 'inline' && d !== 'contents') break; el = el.parentElement; }
     return el || document.body;
   }
-  function run(root) {
-    if (!ctx || busy) return; busy = true;
+  var again = false;
+  function run(root, slice) {
+    if (!ctx) return; if (busy) { again = true; return; } busy = true;
     try { mo && mo.disconnect(); } catch (e) {}
+    var dq = [];
     try {
       root = root || document.body; if (root.nodeType === 9) root = document.body; if (root.nodeType === 3) root = root.parentElement; if (!root) { busy = false; return; }
-      var r = closestBlock(root); FC = new Map(); gather(r, FC);
+      var r = closestBlock(root); FC = new Map(); DEF = []; gather(r, FC); dq = DEF; DEF = [];
     } catch (e) { if (window.console) console.error('brk', e && e.stack || e); }
-    busy = false; try { mo && mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+    function done() { busy = false; try { mo && mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {} if (again) { again = false; run(document.body, slice); } }
+    if (!slice || document.hidden || !window.requestAnimationFrame) { dq.forEach(function (f) { try { f(); } catch (e) {} }); done(); return; }
+    /* 書き込みを、1コマ約9msずつに分けて行う（画面の動きを止めないため） */
+    var i = 0;
+    (function step() { var t0 = performance.now(); while (i < dq.length && performance.now() - t0 < 9) { try { dq[i++](); } catch (e) {} } if (i < dq.length) window.requestAnimationFrame(step); else done(); })();
   }
   function redo() {
     Array.prototype.forEach.call(document.querySelectorAll('wbr.bw'), function (w) { w.parentNode && w.parentNode.removeChild(w); });
-    stamps = new WeakMap(); wcache = {}; run(document.body);
+    stamps = new WeakMap(); wcache = {}; run(document.body, true);
   }
   var pend = [], tmr = 0, mo = null;
   try {
@@ -5459,13 +5467,13 @@ if (typeof module !== "undefined") { module.exports = { party: party, analyze: a
         else Array.prototype.forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1 || x.nodeType === 3) pend.push(x); });
       });
       if (!pend.length) return; clearTimeout(tmr);
-      tmr = setTimeout(function () { var l = pend; pend = []; var seen = []; l.forEach(function (x) { var e = x.nodeType === 3 ? x.parentElement : x; if (e && e.isConnected && seen.indexOf(e) < 0) { seen.push(e); run(e); } }); }, 30);
+      tmr = setTimeout(function () { var l = pend; pend = []; var seen = []; l.forEach(function (x) { var e = x.nodeType === 3 ? x.parentElement : x; if (e && e.isConnected && seen.indexOf(e) < 0) { seen.push(e); run(e, true); } }); }, 30);
     });
   } catch (e) {}
-  window.brkRun = run; window.brkRedo = redo;
+  window.brkRun = run; window.brkRedo = redo; window.brkBusy = function () { return busy; };
   /* あとから表示される部分（開閉・タブ切り替え・画面移動）も、表示されたあとにもう一度そろえる */
   var lt1 = 0, lt2 = 0;
-  function later() { clearTimeout(lt1); clearTimeout(lt2); lt1 = setTimeout(function () { run(document.body); }, 380); lt2 = setTimeout(function () { run(document.body); }, 1100); }
+  function later() { clearTimeout(lt1); clearTimeout(lt2); lt1 = setTimeout(function () { run(document.body, true); }, 380); lt2 = setTimeout(function () { run(document.body, true); }, 1100); }
   document.addEventListener('click', later, true); document.addEventListener('toggle', later, true); document.addEventListener('change', later, true);
   function start() { try { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {} run(document.body); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
@@ -8250,6 +8258,7 @@ function dpBurn() {
       var el = en.target; if (!en.isIntersecting) return;
       if (en.intersectionRatio < 0.12 && en.intersectionRect.height < window.innerHeight * 0.3) return;
       if (el.closest(".lk") && el.closest(".dp.lock")) return;
+      if (window.brkBusy && window.brkBusy()) { window.setTimeout(function () { try { DPO.unobserve(el); DPO.observe(el); } catch (er) {} }, 90); return; } /* 改行の計算が終わるまで、単語に分ける処理は待つ */
       DPO.unobserve(el);
       if (!el.dataset.sp) { el.dataset.sp = "1"; Array.prototype.forEach.call(el.querySelectorAll("h4,p"), function (c) { dpWords(c, true); }); try { document.dispatchEvent(new Event("change")); } catch (er) {} }
       el.dataset.bt = String(Date.now());
@@ -8449,7 +8458,8 @@ function dpGo(n) {
     Array.prototype.forEach.call(dp.querySelectorAll('[data-pg="' + n + '"] .dpsub:not(.dpone)' + lkq + ':not(.burn):not(.bpre), [data-pg="' + n + '"] .dpone' + lkq + ' > .dpbk:not(.burn):not(.bpre)'), function (x) { x.classList.add("bpre"); });
     dp.dataset.cp = String(n); window.__dpcp = n;
     try { window.scrollTo(0, Math.max(0, dp.getBoundingClientRect().top + window.pageYOffset - 70)); } catch (er) {}
-    window.setTimeout(function () { try { document.dispatchEvent(new Event("change")); window.brkRedo && window.brkRedo(); dpBurn(); } catch (er) {} }, 60);
+    try { window.brkRun && window.brkRun(cur, true); } catch (er) {}
+    window.setTimeout(function () { try { dpBurn(); } catch (er) {} }, 60);
     if (window.__dpAfterGo) { var cbk = window.__dpAfterGo; window.__dpAfterGo = null; window.setTimeout(function () { try { cbk(); } catch (er) {} }, 500); }
   };
   if (smkCalm()) f(); else smokeCover(f);
