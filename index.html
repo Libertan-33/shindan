@@ -1430,7 +1430,7 @@ body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
     <div class="topenterw"><span class="entbtn"><img class="entmas" src="deep/mas/laugh.webp" alt="" aria-hidden="true" draggable="false"><button type="button" class="btn main topenter" data-topenter="1">ENTER<small>タップして、入る</small></button></span></div>
     <div id="invite"></div>
     <div class="hello" id="hello" hidden></div>
-    <div class="enter"><span class="entbtn"><span class="climb" id="climb" aria-hidden="true"></span><button type="button" class="enter-btn" data-stage="intro"><span class="entsm">解体されちゃいたい方はこちら</span><span class="entbig">入口</span></button></span></div>
+    <div class="enter topenterw topenterw2"><span class="entbtn"><img class="entmas" src="deep/mas/laugh.webp" alt="" aria-hidden="true" draggable="false"><button type="button" class="btn main topenter" data-stage="intro">ENTER<small>タップして、入る</small></button></span></div>
     <div class="tqs"><button type="button" class="btn ghost" data-stage="list">📖 診断タイプ一覧</button><button type="button" class="btn ghost" data-share="native">👫 友だちに教える</button></div>
   </header>
   <section class="mast" id="intro">
@@ -7550,7 +7550,8 @@ body.dpon .dpsub.dpbn .kw,body.dpon .dpsub.dpbn .em,body.dpon .dpsub.dpbn .pos,b
 #title[data-tv="a"] #hello,#title[data-tv="a"] #invite,#title[data-tv="a"] .enter,#title[data-tv="a"] .tqs{display:none!important}
 #title[data-tv="b"] .madame,#title[data-tv="b"] .ttlwrap,#title[data-tv="b"] .credit,#title[data-tv="b"] .catch,#title[data-tv="b"] #fortune,#title[data-tv="b"] .enter,#title[data-tv="b"] .eyebrow,#title[data-tv="b"] .matome{display:none!important}
 #title[data-tv="n"] #fortune,#title[data-tv="n"] .tqs{display:none!important}
-#title:not([data-tv="a"]) .topenterw{display:none!important}
+#title:not([data-tv="a"]) .topenterw:not(.topenterw2){display:none!important}
+.enter.topenterw2{display:flex;justify-content:center;margin:18px 0 6px;padding-top:64px}
 .topenterw{display:flex;justify-content:center;margin:18px 0 6px}
 .topenter{font-size:1.5rem!important;letter-spacing:.28em;font-weight:900;min-width:min(74vw,300px)}
 .topenter small{display:block;font-size:11.5px;letter-spacing:.08em;font-weight:700;margin-top:2px}
