@@ -5585,7 +5585,7 @@ function addMyRes() {
   try {
     var host = $("hello"); if (!host || host.hidden || !ME.A || !ME.A.date) return;
     host.querySelectorAll(".myres, .redo, .tkcard, .duocard").forEach(function (n) { n.remove(); });
-    var b1 = xEl("button", "btn myres", "📖 自分の<br>診断結果を見る<small>前回の入力で、すぐ結果へ</small><span class=\"mgl\" aria-hidden=\"true\"><i></i></span><span class=\"msp a\" aria-hidden=\"true\">✨</span><span class=\"msp b\" aria-hidden=\"true\">✨</span>"); b1.type = "button"; b1.dataset.myres = "1";
+    var b1 = xEl("button", "btn myres", "自分の診断結果を見る<small>前回の入力で、すぐ結果へ</small><span class=\"mgl\" aria-hidden=\"true\"><i></i></span><span class=\"msp a\" aria-hidden=\"true\">✨</span><span class=\"msp b\" aria-hidden=\"true\">✨</span>"); b1.type = "button"; b1.dataset.myres = "1";
     var b2 = xEl("button", "btn ghost redo", "🔄 もう一度、診断する"); b2.type = "button"; b2.dataset.redo = "1";
     var first = host.querySelector(".todayact") || host.querySelector("em"); host.insertBefore(b1, host.querySelector(".molink") || first); host.insertBefore(xEl("div", "tkwrap", tkCard()), b1); host.insertBefore(xEl("div", "duocard", duoCard()), host.querySelector(".tkwrap")); try { host.querySelectorAll(".zkcard").forEach(function (x) { x.remove(); }); var zb = xEl("button", "zkcard", zkCardHTML()); zb.type = "button"; zb.setAttribute("data-zk", "1"); host.insertBefore(zb, host.querySelector(".tkwrap")); } catch (er) {} try { host.querySelectorAll(".invcard").forEach(function (x) { x.remove(); }); host.insertBefore(xEl("div", "invcard", invCardHTML()), host.querySelector(".tkwrap")); } catch (er) {} try { host.querySelectorAll(".ibcard").forEach(function (x) { x.remove(); }); if (ibOn()) { var zl = host.querySelector(".link[data-zk]"); host.insertBefore(xEl("div", "ibcard", ibCard()), zl ? zl.nextSibling : null); } } catch (er) {}
     var z = host.querySelector(".link[data-zk]"); host.insertBefore(b2, z);
@@ -7721,15 +7721,23 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 /* 「自分の診断結果を見る」：縮んで、ぐっと大きくなる。光と、きらめきが重なる(まわりのボタンには、かからない) */
 .hello .btn.myres{position:relative!important;overflow:visible!important;margin:28px auto 24px!important;animation:myrsBeat 2.2s ease-in-out infinite!important;filter:drop-shadow(0 0 7px rgba(255,200,80,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.4))!important;box-shadow:none!important;will-change:transform}
 .hello .btn.myres::after{display:block!important;content:""!important;position:absolute;inset:0;background:inherit;filter:brightness(1.5) drop-shadow(0 0 16px rgba(255,214,110,1));pointer-events:none;opacity:0;animation:myrsGlow 2.2s ease-in-out infinite;will-change:opacity}
-.hello .btn.myres .mgl{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:url(deep/btn-wood.webp) center/100% 100% no-repeat;mask:url(deep/btn-wood.webp) center/100% 100% no-repeat}
+.hello .btn.myres .mgl{position:absolute;inset:0;overflow:hidden;contain:paint;isolation:isolate;pointer-events:none;border-radius:14px}
 .hello .btn.myres .mgl i{position:absolute;top:-10%;bottom:-10%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(-170%) skewX(-18deg);animation:myrsSheen 2.2s ease-in-out infinite;will-change:transform}
 .hello .btn.myres .msp{position:absolute;font-size:17px;line-height:1;pointer-events:none;opacity:0;animation:myrsTw 2.2s ease-in-out infinite;will-change:transform,opacity}
 .hello .btn.myres .msp.a{top:8px;left:12px}
 .hello .btn.myres .msp.b{bottom:10px;right:14px;animation-delay:1.1s}
 @keyframes myrsBeat{0%,100%{transform:scale(1)}18%{transform:scale(.93)}42%{transform:scale(1.07)}62%{transform:scale(1)}}
-@keyframes myrsGlow{0%,16%,100%{opacity:0}42%{opacity:.8}68%{opacity:0}}
+@keyframes myrsGlow{0%,16%,100%{opacity:0}42%{opacity:.45}68%{opacity:0}}
 @keyframes myrsSheen{0%,30%{transform:translateX(-170%) skewX(-18deg)}70%,100%{transform:translateX(420%) skewX(-18deg)}}
 @keyframes myrsTw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
 @media (prefers-reduced-motion:reduce){.hello .btn.myres,.hello .btn.myres::after,.hello .btn.myres .mgl i,.hello .btn.myres .msp{animation:none!important}.hello .btn.myres .msp{opacity:1}}
+/* 品のある赤 + アンティークゴールドの縁 */
+.hello .btn.myres{width:100%!important;max-width:340px!important;min-height:88px!important;padding:18px 18px 20px!important;box-sizing:border-box!important;border:3px solid transparent!important;border-radius:18px!important;color:#fff4da!important;text-shadow:0 1px 2px rgba(50,0,10,.65)!important;
+  background:linear-gradient(180deg,#a8212e 0%,#8a1625 55%,#6b0f1d 100%) padding-box,linear-gradient(135deg,#7a5a1c 0%,#e2c777 28%,#a98532 52%,#f0dc9e 74%,#8a6a24 100%) border-box!important;
+  box-shadow:inset 0 0 0 2px rgba(60,5,15,.55),inset 0 0 0 3.5px rgba(214,178,92,.6),inset 0 12px 18px rgba(255,255,255,.1)!important;
+  filter:drop-shadow(0 6px 8px rgba(40,0,10,.4))!important;font-size:19px!important;line-height:1.4!important;letter-spacing:.04em}
+.hello .btn.myres::before{display:none!important}
+.hello .btn.myres small{display:block;margin-top:5px;font-size:12.5px!important;font-weight:600;color:#f3dfae!important;letter-spacing:.02em;text-shadow:none!important}
+.hello .btn.myres::after{background:linear-gradient(180deg,#d0414f,#a8212e)!important;border-radius:15px;inset:0!important;width:auto!important;transform:none!important;filter:drop-shadow(0 0 14px rgba(240,205,120,.95))!important}
 </style>
 </body></html>
