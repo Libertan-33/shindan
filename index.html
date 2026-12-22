@@ -7697,7 +7697,7 @@ function dpLetterBuild(a, i) {
   try { L.push(dpLetterPair(a, i)); } catch (e2) {}
   L.push(i ? "今月の合言葉は、⏎「" + w[0] + "」です⏎すぐ上に書いた行動を、⏎今週中に、一つ、やってください⏎やったかどうかは、⏎あなたにしか、分かりません" : "今月の合言葉は、⏎「" + w[0] + "」です⏎すぐ上に、小さな行動を、書きました⏎全部できなくても、⏎一つで、十分です");
   L.push(i ? "ここまで、目をそらさずに、⏎読めた人は、⏎ちゃんと、変われる人です⏎痛かったところは、⏎" + n + "が、変われる場所です⏎ひとつだけ、今日、変えてください⏎私は、応援しています" : "迷ったら、⏎またここに、戻ってきてください");
-  L.push("ワタス解体新書より");
+  L.push("マダガスカル☆りば");
   return L.join("⏎⏎").split("⏎");
 }
 function dpLetter(a) { return dpLetterBuild(a, 0); }
@@ -7715,7 +7715,7 @@ function dpGift(nick, date) {
   });
   return O;
 }
-function dpImgSave(title, lines, fname) {
+function dpImgSave(title, lines, fname, rlast) {
   var W = 900, P = 70, fs = 40, cv = document.createElement("canvas"), c = cv.getContext("2d"), ff = "'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif", mx = 0;
   c.font = fs + "px " + ff; lines.forEach(function (t) { mx = Math.max(mx, c.measureText(t).width); });
   while (mx > W - P * 2 && fs > 20) { fs -= 2; c.font = fs + "px " + ff; mx = 0; lines.forEach(function (t) { mx = Math.max(mx, c.measureText(t).width); }); }
@@ -7723,7 +7723,8 @@ function dpImgSave(title, lines, fname) {
   var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#fbf1d8"); g.addColorStop(1, "#ecd7a4"); c.fillStyle = g; c.fillRect(0, 0, W, H);
   c.strokeStyle = "#b8893a"; c.lineWidth = 6; c.strokeRect(24, 24, W - 48, H - 48); c.lineWidth = 2; c.strokeRect(36, 36, W - 72, H - 72);
   c.fillStyle = "#4a2f0c"; c.font = fs + "px " + ff; c.textBaseline = "middle";
-  lines.forEach(function (t, i) { c.fillText(t, P, P + 30 + i * lh + lh / 2); });
+  lines.forEach(function (t, i) { var last = rlast && i === lines.length - 1; c.textAlign = last ? "right" : "left"; c.fillText(t, last ? W - P : P, P + 30 + i * lh + lh / 2); });
+  c.textAlign = "left";
   cv.toBlob(function (b) {
     if (!b) return; var f; try { f = new File([b], fname + ".png", { type: "image/png" }); } catch (e) { f = null; }
     if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: title }).catch(function () {}); return; }
@@ -7754,6 +7755,9 @@ document.addEventListener("change", function (e) {
   else v.textContent = (y ? y + "年" : "＿＿年") + (m ? m + "月" : "＿月") + (d ? d + "日" : "＿日");
 });
 /* 手紙の扉：まだ誰も開けたことのない重い扉。「ここを押す」で、ゆっくり開いて、手紙が出てくる */
+function dpLtHtml(L) {
+  return L.map(function (t, i) { return i === L.length - 1 ? '<span class="dpsig">' + esc(t) + '</span>' : esc(t); }).join("<br>");
+}
 function dpLetterDoor(a) {
   if (window.__dpLtOpen) return "";
   var du = "", i, xs = [14, 27, 41, 55, 68, 83];
@@ -7786,7 +7790,7 @@ function dpNote(a) {
   window.__dpletter = lt; window.__dpletterK = ltk;
   return '<div class="dpn2" data-pg="8" data-room="hall"><h3>' + dpNm(a.nm) + 'の手帖</h3><p class="dpl">深淵編を読んだ人への、おまけです</p>' +
     '<div class="dpncard"><h4>🌙 今月の合言葉</h4><p class="dpwd">「' + esc(w[0]) + '」</p><p>' + esc(m) + '月の小さな行動<br>' + esc(w[1]) + '</p><p class="dpnote">来月1日に、新しい合言葉が出ます<br>来月は「' + esc(w2[0]) + '」</p></div>' +
-    '<div class="dpncard dpltcard"><h4>💌 ' + dpNm(a.nm) + 'への手紙</h4>' + dpLetterDoor(a) + '<div class="dpltb"' + (window.__dpLtOpen ? '' : ' hidden') + '><p class="dpletter mg">' + lt.map(esc).join("<br>") + '</p><p class="dpletter mk">' + ltk.map(esc).join("<br>") + '</p><button type="button" class="dpbtn" data-dpn="letter">画像で保存・送る</button></div></div>' +
+    '<div class="dpncard dpltcard"><h4>💌 ' + dpNm(a.nm) + 'への手紙</h4>' + dpLetterDoor(a) + '<div class="dpltb"' + (window.__dpLtOpen ? '' : ' hidden') + '><p class="dpletter mg">' + dpLtHtml(lt) + '</p><p class="dpletter mk">' + dpLtHtml(ltk) + '</p><button type="button" class="dpbtn" data-dpn="letter">画像で保存・送る</button></div></div>' +
     '<div class="dpncard dptcw"><h4>⏳ 1年後の自分へ</h4><div class="dptcb">' + dpTcHTML() + '</div></div>' +
     '<div class="dpncard"><h4>🎁 大切な人への取扱説明書</h4><p>ニックネームと誕生日を入れると<br>その人の取扱説明書ができます<br>誕生日は、保存も表示もしません</p>' +
     '<label>ニックネーム<input type="text" class="dpgn" maxlength="12" autocomplete="off"></label><div class="dpgdl">誕生日（西暦・月・日）</div>' + dpBdSel() + '' +
@@ -7795,7 +7799,7 @@ function dpNote(a) {
 document.addEventListener("click", function (e) {
   var b = e.target.closest ? e.target.closest("[data-dpn]") : null; if (!b) return; var k = b.dataset.dpn, root = b.closest(".dpn2") || document;
   if (k === "ltopen") { dpLetterOpen(b); return; }
-  if (k === "letter") { var dq = b.closest(".dp"), isK = !!dq && dq.dataset.mode === "k"; dpImgSave("手紙", (isK ? window.__dpletterK : window.__dpletter) || [], isK ? "tegami-k" : "tegami"); return; }
+  if (k === "letter") { var dq = b.closest(".dp"), isK = !!dq && dq.dataset.mode === "k"; dpImgSave("手紙", (isK ? window.__dpletterK : window.__dpletter) || [], isK ? "tegami-k" : "tegami", true); return; }
   if (k === "tcseal") { var v = (root.querySelector(".dptcin") || {}).value || ""; v = v.trim(); if (!v) return; ME.tc = { t: v, at: Date.now() }; meSave(); var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
   if (k === "tcnew") { ME.tc = null; meSave(); var w2 = root.querySelector(".dptcb"); if (w2) w2.innerHTML = dpTcHTML(); return; }
   if (k === "gift") {
@@ -8973,6 +8977,7 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 @media (prefers-reduced-motion:reduce){.hello .btn.myres,.hello .btn.myres::after,.hello .btn.myres .mgl i,.hello .btn.myres .msp{animation:none!important}.hello .btn.myres .msp{opacity:1}}
 </style>
 <style id="patch-letter">
+.dpletter .dpsig{display:block;text-align:right;margin-top:4px;font-weight:700;letter-spacing:.06em}
 /* ===== 手紙の扉 ===== */
 .dplt{margin:8px 0 4px}
 .dpltst{position:relative;height:340px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#1a1030,#0a0616);perspective:1000px;isolation:isolate;box-shadow:inset 0 0 40px rgba(0,0,0,.85),0 0 0 2px #8a6a2a,0 6px 18px rgba(40,20,0,.4)}
