@@ -5584,7 +5584,7 @@ function addMyRes() {
   try {
     var host = $("hello"); if (!host || host.hidden || !ME.A || !ME.A.date) return;
     host.querySelectorAll(".myres, .redo, .tkcard, .duocard").forEach(function (n) { n.remove(); });
-    var b1 = xEl("button", "btn myres", "📖 自分の<br>診断結果を見る<small>前回の入力で、すぐ結果へ</small>"); b1.type = "button"; b1.dataset.myres = "1";
+    var b1 = xEl("button", "btn myres", "📖 自分の<br>診断結果を見る<small>前回の入力で、すぐ結果へ</small><span class=\"mgl\" aria-hidden=\"true\"><i></i></span><span class=\"mtg\" aria-hidden=\"true\">👆 まずは、ここ！</span><span class=\"msp a\" aria-hidden=\"true\">✨</span><span class=\"msp b\" aria-hidden=\"true\">✨</span>"); b1.type = "button"; b1.dataset.myres = "1";
     var b2 = xEl("button", "btn ghost redo", "🔄 もう一度、診断する"); b2.type = "button"; b2.dataset.redo = "1";
     var first = host.querySelector(".todayact") || host.querySelector("em"); host.insertBefore(b1, host.querySelector(".molink") || first); host.insertBefore(xEl("div", "tkwrap", tkCard()), b1); host.insertBefore(xEl("div", "duocard", duoCard()), host.querySelector(".tkwrap")); try { host.querySelectorAll(".zkcard").forEach(function (x) { x.remove(); }); var zb = xEl("button", "zkcard", zkCardHTML()); zb.type = "button"; zb.setAttribute("data-zk", "1"); host.insertBefore(zb, host.querySelector(".tkwrap")); } catch (er) {} try { host.querySelectorAll(".invcard").forEach(function (x) { x.remove(); }); host.insertBefore(xEl("div", "invcard", invCardHTML()), host.querySelector(".tkwrap")); } catch (er) {} try { host.querySelectorAll(".ibcard").forEach(function (x) { x.remove(); }); if (ibOn()) { var zl = host.querySelector(".link[data-zk]"); host.insertBefore(xEl("div", "ibcard", ibCard()), zl ? zl.nextSibling : null); } } catch (er) {}
     var z = host.querySelector(".link[data-zk]"); host.insertBefore(b2, z);
@@ -7715,5 +7715,22 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 .lbxov{animation:bvFade .9s ease both}
 .lbxov.out{animation:bvFadeOut .55s ease-in both}
 @media (prefers-reduced-motion:reduce){.gate.out{filter:none}.lbxov,.lbxov.out{animation:none}}
+</style>
+<style id="patch-myres">
+/* 「自分の診断結果を見る」：まず、ここを押してほしい。ふわっと浮いて、光が走って、波紋がひろがる */
+.hello .btn.myres{position:relative!important;overflow:visible!important;animation:myrsBob 2.8s ease-in-out infinite!important;filter:drop-shadow(0 0 7px rgba(255,200,80,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.4))!important;box-shadow:none!important;will-change:transform}
+.hello .btn.myres::after{display:block!important;content:""!important;position:absolute;inset:0;background:inherit;filter:brightness(1.5) drop-shadow(0 0 18px rgba(255,214,110,1));pointer-events:none;opacity:0;animation:myrsGlow 2.8s ease-in-out infinite;will-change:opacity}
+.hello .btn.myres .mgl{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:url(deep/btn-wood.webp) center/100% 100% no-repeat;mask:url(deep/btn-wood.webp) center/100% 100% no-repeat}
+.hello .btn.myres .mgl i{position:absolute;top:-10%;bottom:-10%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(-170%) skewX(-18deg);animation:myrsSheen 2.8s ease-in-out infinite;will-change:transform}
+.hello .btn.myres .mtg{position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:3px 13px;border-radius:999px;background:#ffe27a;color:#5a2d00;font-size:12.5px;font-weight:900;letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 7px rgba(0,0,0,.4);pointer-events:none;animation:myrsTag 1.4s ease-in-out infinite}
+.hello .btn.myres .msp{position:absolute;font-size:17px;line-height:1;pointer-events:none;opacity:0;animation:myrsTw 2.2s ease-in-out infinite;will-change:transform,opacity}
+.hello .btn.myres .msp.a{top:6px;left:9px}
+.hello .btn.myres .msp.b{bottom:8px;right:10px;animation-delay:1.1s}
+@keyframes myrsBob{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-7px) scale(1.03)}55%{transform:translateY(0) scale(1)}72%{transform:translateY(-3px) scale(1.012)}}
+@keyframes myrsGlow{0%,100%{opacity:0}45%{opacity:.75}}
+@keyframes myrsSheen{0%,35%{transform:translateX(-170%) skewX(-18deg)}70%,100%{transform:translateX(420%) skewX(-18deg)}}
+@keyframes myrsTag{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+@keyframes myrsTw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.hello .btn.myres,.hello .btn.myres::after,.hello .btn.myres .mgl i,.hello .btn.myres .mtg,.hello .btn.myres .msp{animation:none!important}.hello .btn.myres .msp{opacity:1}}
 </style>
 </body></html>
