@@ -3380,7 +3380,7 @@ function dpShichuHtml(a) {
   var c = shiChart(a); if (!c) return "";
   var mx = Math.max.apply(null, c.cnt), mn = Math.min.apply(null, c.cnt), weak = c.cnt.indexOf(mn), strong = c.cnt.indexOf(mx);
   var tp = DM_TXT[c.dm].split("　"), tn = tp[0], rest = tp.slice(1).join("⏎"), el = "五行は、「" + ELN[strong] + "」が多く、「" + ELN[weak] + "」が少ない形です⏎";
-  return '<p class="txt">' + esc("日主は「" + ST.charAt(c.dm) + "」（" + ST_RD[c.dm] + "）⏎" + tn + "⏎") + '</p>' +
+  return '<p class="txt">' + esc("日主は「" + ST.charAt(c.dm) + "」（" + ST_RD[c.dm] + "）⏎" + tn + "⏎") + '</p><p class="mocap">' + esc(shiNote(c.dm)) + '</p>' +
     '<p class="txt mg">' + esc(DM_TXT_G7[c.dm] + el + "少ない「" + ELN[weak] + "」を、意識して足すと、バランスがとれます⏎") + '</p>' +
     '<p class="txt mk">' + esc(DM_TXT_K[c.dm] + el + "少ない「" + ELN[weak] + "」を、避けたままにしないでください⏎今週中に、その分野で、一つだけ動いてください⏎") + '</p>';
 }
@@ -4416,6 +4416,7 @@ document.addEventListener("click", function (e) {
   if (hit && hit.parentNode === bk) { setBlk(bk, !bk.classList.contains("shut")); syncFold(bk.closest("#res-self,#res-duo") || document); }
 }, false);
 var SHI_LIST = [["甲", "きのえ", "大樹", "まっすぐ伸びる開拓者", "向上心と正義感が強い", "曲がれず、頑固になりやすい"], ["乙", "きのと", "草花", "しなやかに寄り添う調整役", "柔軟で人あたりがよい", "流されて、本音を言いそびれやすい"], ["丙", "ひのえ", "太陽", "周りを明るく照らす人気者", "明るさと気前のよさ", "熱しやすく、飽きやすい"], ["丁", "ひのと", "灯火", "静かに人を温める職人肌", "繊細で、気配りができる", "気にしすぎて、考え込みやすい"], ["戊", "つちのえ", "山", "どっしり頼られる安定感の人", "包容力と信頼感がある", "腰が重く、変化が苦手"], ["己", "つちのと", "田畑", "人も物も育てる世話上手", "面倒見がよく、堅実", "心配性で、抱え込みやすい"], ["庚", "かのえ", "鋼", "決めたら一直線の行動派", "決断力と正義感がある", "言い方が強くなりやすい"], ["辛", "かのと", "宝石", "繊細で美意識の高い完璧主義者", "センスと向上心がある", "傷つきやすく、プライドが高い"], ["壬", "みずのえ", "大海", "スケール大きく自由に流れる人", "器が大きく、行動力がある", "気まぐれで、落ち着きにくい"], ["癸", "みずのと", "雨露", "静かに潤す、想像力ゆたかな人", "感受性が高く、粘り強い", "考えすぎて、動き出しが遅い"]];
+function shiNote(i) { var x = SHI_LIST[i]; return "「" + x[2] + "」は、生まれた日の「" + x[0] + "（" + x[1] + "）」を、自然のものにたとえた名前です　全部で10種類あります"; }
 function fillList() {
   var host = document.getElementById("listpage"); if (!host) return;
   var mine = null; try { if (ME.A && ME.A.date) mine = analyze(ME.A); } catch (e) {}
@@ -5120,7 +5121,7 @@ function shiBlock(a, K) {
   var c = shiChart(a); if (!c) return ""; var mx = Math.max.apply(null, c.cnt), mn = Math.min.apply(null, c.cnt), weak = c.cnt.indexOf(mn), strong = c.cnt.indexOf(mx), tot = c.cnt.reduce(function (x, v) { return x + v; }, 0);
   var cells = c.pil.map(function (q) { return '<div class="shc"><small>' + q.n + '柱</small><b style="color:' + EL_COL[ST_EL[q.s]] + '">' + ST.charAt(q.s) + '</b><b style="color:' + EL_COL[BR_EL[q.b]] + '">' + BRN.charAt(q.b) + '</b></div>'; }).join("");
   var bars = c.cnt.map(function (v, i) { return '<div class="shm"><span style="color:' + EL_COL[i] + '">' + ELN[i] + '</span><i style="--w:' + Math.round(v / tot * 100 * 2) + '%;background:' + EL_COL[i] + '"></i><em>' + v + '</em></div>'; }).join("");
-  return '<div class="shbox"><b>あなたの命式（四柱推命・簡易）</b><div class="shp">' + cells + '</div><p>日主は「' + ST.charAt(c.dm) + '」</p><div class="shms">' + bars + '</div><p class="mocap">強いのは「' + ELN[strong] + '」、少ないのは「' + ELN[weak] + '」です　' + (K ? '「' + ELN[weak] + '」が少ないのは、そこを避けてきたからです　' + esc(EL_FIX[weak]) + 'ことから、始めてください' : esc(EL_FIX[weak]) + 'と整います') + '</p>' + SHI_HELP + '</div>';
+  return '<div class="shbox"><b>あなたの命式（四柱推命・簡易）</b><div class="shp">' + cells + '</div><p>日主は「' + ST.charAt(c.dm) + '」</p><p class="mocap">' + esc(shiNote(c.dm)) + '</p><div class="shms">' + bars + '</div><p class="mocap">強いのは「' + ELN[strong] + '」、少ないのは「' + ELN[weak] + '」です　' + (K ? '「' + ELN[weak] + '」が少ないのは、そこを避けてきたからです　' + esc(EL_FIX[weak]) + 'ことから、始めてください' : esc(EL_FIX[weak]) + 'と整います') + '</p>' + SHI_HELP + '</div>';
 }
 function moAdvice(a, y, m, arr) {
   var n = arr.length, avg = Math.round(arr.reduce(function (x, v) { return x + v.s; }, 0) / n), srt = arr.slice().sort(function (x, z) { return z.s - x.s; });
@@ -5580,7 +5581,7 @@ function shichuPage(a) {
   var c = shiChart(a);
   if (!c) return '<div class="block" style="--c:var(--num)"><span class="lab">四柱推命</span><h3>生年月日が必要です</h3><p class="txt">生年月日を入れると、命式が出ます⏎</p></div>';
   var tp = DM_TXT[c.dm].split("　"), tn = tp[0], rest = tp.slice(1).join("　"), n = new Date(), sd = null; try { sd = shiDay(a, n.getFullYear(), n.getMonth(), n.getDate()); } catch (e) {}
-  var h = '<div class="block" style="--c:var(--num)"><span class="lab">あなたは、これ</span><h3>日主は「' + ST.charAt(c.dm) + '」（' + ST_RD[c.dm] + '）<br>' + esc(tn) + '</h3><p class="txt">' + (ME.dpm === "k" ? esc(DM_TXT_TK[c.dm]) : esc(rest.replace(/　/g, "⏎")) + '⏎') + '</p></div>';
+  var h = '<div class="block" style="--c:var(--num)"><span class="lab">あなたは、これ</span><h3>日主は「' + ST.charAt(c.dm) + '」（' + ST_RD[c.dm] + '）<br>' + esc(tn) + '</h3><p class="mocap">' + esc(shiNote(c.dm)) + '</p><p class="txt">' + (ME.dpm === "k" ? esc(DM_TXT_TK[c.dm]) : esc(rest.replace(/　/g, "⏎")) + '⏎') + '</p></div>';
   h += shiBlock(a, ME.dpm === "k");
   if (sd) h += '<div class="block" style="--c:var(--num)"><span class="lab">今日の四柱推命</span><h3>今日は「' + esc(sd.stem) + '」の日</h3><p class="txt">' + esc(sd.txt.replace(/　/g, "⏎")) + '⏎毎日の流れは、トップの「今月の運勢グラフ」でも見られます⏎</p></div>';
   if (!(a.p && a.p.time && !a.p.unk)) h += '<p class="mocap">出生時刻がわからないため、「時柱」は出していません　時刻を入れると4本の柱で読めます</p>';
@@ -7690,7 +7691,7 @@ function dpLetterBuild(a, i) {
   if (i) L.push("「" + NU[lb][2] + "」は、⏎本物の強みです⏎直す力は、⏎もう、持っています");
   L.push(i ? sg[1] + "の「" + sg[4] + "」は、⏎強みであり、⏎同時に、つまずく入り口です⏎「" + sg[7] + "」⏎という形で、出やすいです⏎" + DPLX.EL[sg[2]][i] : sg[1] + "のあなたは、⏎「" + sg[4] + "」が、キーワードです⏎" + sg[6] + "が、⏎あなたの、強みです⏎" + DPLX.EL[sg[2]][i]);
   try { c = shiChart(a); } catch (e) { c = null; }
-  if (c) { mx = Math.max.apply(null, c.cnt); mn = Math.min.apply(null, c.cnt); weak = c.cnt.indexOf(mn); L.push(DPLX.DM[c.dm][i] + "⏎⏎" + DPLX.WK[weak][i]); }
+  if (c) { mx = Math.max.apply(null, c.cnt); mn = Math.min.apply(null, c.cnt); weak = c.cnt.indexOf(mn); L.push(DPLX.DM[c.dm][i] + "⏎⏎（" + shiNote(c.dm).split("　")[0].replace("、生まれた日の", "、生まれた日の⏎").replace("を、自然のものに", "を、⏎自然のものに") + "）⏎⏎" + DPLX.WK[weak][i]); }
   L.push(DPLX.GP[T.charAt(0) + ([1, 3, 5, 8].indexOf(lb) >= 0 ? "o" : "s")][i]);
   t3 = (T.charAt(1) === "N" ? "N" : "S") + (T.charAt(1) === "N" ? (T.charAt(2) === "T" ? "T" : "F") : (T.charAt(3) === "J" ? "J" : "P"));
   L.push(DPLX.TM[t3][i]);
