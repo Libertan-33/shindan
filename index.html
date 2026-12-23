@@ -9152,6 +9152,9 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 .dpdoor.calm.go .gwt .ttl{animation:dpdin 1s ease .5s both!important}
 </style>
 <style id="patch-press">
+/* スマホの標準のタップ強調(青緑の四角)を、全体で消す */
+html,body,*{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
+button:focus,button:focus-visible,[role=button]:focus{outline:none}
 /* 押したときの暗さは、filter(スマホで青緑の四角が出た)をやめて、透明度で表す */
 .btn:active,.enter-btn:active,.gb:active,.dband:active,.dpnxb:active,.dcb:active,.fzbtn:active,.sbtn:active,.molink:active,.zkcard:active,.rmbtn:active,.myres:active,.myres2:active,.pn:active,.dpbtn:active,.topenter:active,.nextbar button:active,button.link:active{filter:none!important;opacity:.84}
 .btn.next:not([data-page="self:deep"]):active,.btn.myres:active,.btn.myres2:active,.btn.main:active,.enter-btn:active,.topenter:active,.dpnxb:active,.dband:active,.btn.next[data-page="self:deep"]:active{filter:none!important;opacity:.84}
