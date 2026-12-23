@@ -5122,7 +5122,9 @@ document.addEventListener("click", function (e) {
   var t = e.target && e.target.closest ? e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go], [data-myres], [data-redo], [data-hist], [data-moreduo], [data-goduo], [data-invgo]") : null; if (!t) return;
   if (t.matches && t.matches('[data-page="self:deep"]')) return;
   e.stopImmediatePropagation(); e.preventDefault(); if (SMK_BUSY) return;
-  smokeCover(function () { SMK_PASS = true; SFX_SKIP = true; try { t.click(); } catch (x) {} SFX_SKIP = false; SMK_PASS = false; });
+  /* 音は、押した瞬間に鳴らす(暗転のあとの入れ替え時に、もう一度押し直すため、そちらでは鳴らさない) */
+  try { if (Date.now() - SFX_AT > 60) { SFX_AT = Date.now(); sfx("next"); } } catch (x) {}
+  smokeCover(function () { SMK_PASS = true; SFX_SKIP = true; SFX_AT = Date.now(); try { t.click(); } catch (x) {} SFX_SKIP = false; SMK_PASS = false; });
 }, true);
 
 /* the laugh context sleeps when idle so two audio threads never compete with the BGM */
