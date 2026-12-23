@@ -5102,17 +5102,17 @@ function smokeCover(cb) {
   SMK_BUSY = true; var el = bvBuild("in");
   window.setTimeout(function () {
     try { cb(); } catch (e) {}
-    window.setTimeout(function () { SMK_AT = Date.now(); SMK_BUSY = false; bvClear(el); }, 140);
-  }, 560);
+    window.setTimeout(function () { SMK_AT = Date.now(); SMK_BUSY = false; bvClear(el); }, 200);
+  }, 700);
 }
 arrive = function () {};
 var fxIn0 = fxIn;
 var SMK_NAVT = 0;
-document.addEventListener("click", function (e) { try { if (e.target && e.target.closest && e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go]") && !e.target.closest('[data-page="self:deep"]')) SMK_NAVT = Date.now(); } catch (x) {} }, true);
+document.addEventListener("click", function (e) { try { if (e.target && e.target.closest && e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go], [data-myres], [data-redo], [data-hist], [data-moreduo], [data-goduo], [data-invgo]") && !e.target.closest('[data-page="self:deep"]')) SMK_NAVT = Date.now(); } catch (x) {} }, true);
 fxIn = function (el) { fxIn0(el); try { if (SMK_OK && !smkCalm() && Date.now() - SMK_NAVT < 1800 && Date.now() - SMK_AT > 900) { SMK_AT = Date.now(); bvClear(bvBuild("hold")); } } catch (e) {} };
 document.addEventListener("click", function (e) {
   if (SMK_PASS) return;
-  var t = e.target && e.target.closest ? e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go]") : null; if (!t) return;
+  var t = e.target && e.target.closest ? e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go], [data-myres], [data-redo], [data-hist], [data-moreduo], [data-goduo], [data-invgo]") : null; if (!t) return;
   if (t.matches && t.matches('[data-page="self:deep"]')) return;
   e.stopImmediatePropagation(); e.preventDefault(); if (SMK_BUSY) return;
   smokeCover(function () { SMK_PASS = true; SFX_SKIP = true; try { t.click(); } catch (x) {} SFX_SKIP = false; SMK_PASS = false; });
@@ -7739,5 +7739,15 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 .hello .btn.myres::before{display:none!important}
 .hello .btn.myres small{display:block;margin-top:5px;font-size:12.5px!important;font-weight:600;color:#f3dfae!important;letter-spacing:.02em;text-shadow:none!important}
 .hello .btn.myres::after{background:linear-gradient(180deg,#d0414f,#a8212e)!important;border-radius:15px;inset:0!important;width:auto!important;transform:none!important;filter:drop-shadow(0 0 14px rgba(240,205,120,.95))!important}
+</style>
+<style id="patch-dip">
+/* ===== 画面の切り替え：1回ふわっと暗転して、次のページが現れる ===== */
+.bvl{background:radial-gradient(ellipse at 50% 42%,#1c1338,#0b0719 70%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.bvl.in{animation:dipIn .7s cubic-bezier(.4,0,.3,1) both}
+.bvl.hold{opacity:.55!important}
+.bvl.out{animation:dipOut 1.15s cubic-bezier(.3,0,.2,1) both}
+@keyframes dipIn{from{opacity:0}to{opacity:1}}
+@keyframes dipOut{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bvl.in,.bvl.out{animation-duration:.2s}}
 </style>
 </body></html>
