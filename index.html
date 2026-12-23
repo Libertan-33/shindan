@@ -5086,17 +5086,23 @@ function smkClear(el) {
   window.setTimeout(function () { el.remove(); }, 1750);
 }
 /* 画面の切り替え：ぼかしと薄いもやで、ゆっくり包む → 裏で入れ替える → ゆっくり晴れる */
+function bvEl() {
+  var e = document.getElementById("bvl0");
+  if (!e) { e = document.createElement("div"); e.id = "bvl0"; e.className = "bvl0"; e.setAttribute("aria-hidden", "true"); document.body.appendChild(e); }
+  return e;
+}
 function bvBuild(cls) {
-  document.querySelectorAll(".bvl").forEach(function (n) { n.remove(); });
-  var el = document.createElement("div"); el.className = "bvl " + cls; el.setAttribute("aria-hidden", "true"); document.body.appendChild(el);
+  var el = bvEl(); window.clearTimeout(el._t);
+  if (cls === "hold") { el.className = "bvl0 hold"; } else { el.className = "bvl0"; void el.offsetWidth; el.className = "bvl0 on"; }
   document.body.classList.add("smkb"); window.__smkb = true; window.clearTimeout(window.__smkbT);
   window.__smkbT = window.setTimeout(function () { document.body.classList.remove("smkb"); window.__smkb = false; }, 2600);
   return el;
 }
 function bvClear(el) {
-  window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { el.className = "bvl out"; }); });
-  window.setTimeout(function () { try { el.remove(); } catch (e) {} }, 1500);
+  window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { el.className = "bvl0 out"; }); });
+  el._t = window.setTimeout(function () { try { el.className = "bvl0"; } catch (e) {} }, 1500);
 }
+window.addEventListener("load", function () { try { bvEl(); } catch (e) {} });
 function smokeCover(cb) {
   if (smkCalm()) { cb(); return; }
   SMK_BUSY = true; var el = bvBuild("in");
@@ -7749,5 +7755,12 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 @keyframes dipIn{from{opacity:0}to{opacity:1}}
 @keyframes dipOut{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.bvl.in,.bvl.out{animation-duration:.2s}}
+</style>
+<style id="patch-dip2">
+/* 暗転の幕：最初から1枚だけ置いておく(押した瞬間に作らない)。透明度だけを動かす */
+.bvl0{position:fixed;inset:0;z-index:99990;pointer-events:none;background:#0b0719;opacity:.001;will-change:opacity;transform:translateZ(0);transition:opacity .7s cubic-bezier(.4,0,.3,1)}
+.bvl0.on{opacity:1}
+.bvl0.hold{opacity:.55;transition:none}
+.bvl0.out{opacity:.001;transition:opacity 1.15s cubic-bezier(.3,0,.2,1)}
 </style>
 </body></html>
