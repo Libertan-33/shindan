@@ -5203,17 +5203,23 @@ function smkClear(el) {
   window.setTimeout(function () { el.remove(); }, 1750);
 }
 /* 画面の切り替え：ぼかしと薄いもやで、ゆっくり包む → 裏で入れ替える → ゆっくり晴れる */
+function bvEl() {
+  var e = document.getElementById("bvl0");
+  if (!e) { e = document.createElement("div"); e.id = "bvl0"; e.className = "bvl0"; e.setAttribute("aria-hidden", "true"); document.body.appendChild(e); }
+  return e;
+}
 function bvBuild(cls) {
-  document.querySelectorAll(".bvl").forEach(function (n) { n.remove(); });
-  var el = document.createElement("div"); el.className = "bvl " + cls; el.setAttribute("aria-hidden", "true"); document.body.appendChild(el);
+  var el = bvEl(); window.clearTimeout(el._t);
+  if (cls === "hold") { el.className = "bvl0 hold"; } else { el.className = "bvl0"; void el.offsetWidth; el.className = "bvl0 on"; }
   document.body.classList.add("smkb"); window.__smkb = true; window.clearTimeout(window.__smkbT);
   window.__smkbT = window.setTimeout(function () { document.body.classList.remove("smkb"); window.__smkb = false; }, 2600);
   return el;
 }
 function bvClear(el) {
-  window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { el.className = "bvl out"; }); });
-  window.setTimeout(function () { try { el.remove(); } catch (e) {} }, 1500);
+  window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { el.className = "bvl0 out"; }); });
+  el._t = window.setTimeout(function () { try { el.className = "bvl0"; } catch (e) {} }, 1500);
 }
+window.addEventListener("load", function () { try { bvEl(); } catch (e) {} });
 function smokeCover(cb) {
   if (smkCalm()) { cb(); return; }
   SMK_BUSY = true; var el = bvBuild("in");
@@ -8303,9 +8309,11 @@ function dpDoor() {
   var nm = window.__dpnm || "あなた", d = document.createElement("div"); d.className = "dpdoor pre" + (smkCalm() ? " calm" : ""); d.style.backgroundImage = "url(deep/carpet.webp)";
   var rep2 = (ME.dpn || 0) >= 1; ME.dpn = (ME.dpn || 0) + 1; try { meSave(); } catch (e) {}
   var r = function (x, y) { return x + Math.random() * (y - x); }, i, sm = '<div class="smkov dps" aria-hidden="true">';
-  if (!smkCalm()) for (i = 0; i < 10; i++) sm += '<i class="sm' + (i % 3) + '" style="--l:' + (((i % 4) * 30 - 24) + r(-8, 8)).toFixed(0) + '%;--t:' + ((Math.floor(i / 4) * 34 - 14) + r(-10, 10)).toFixed(0) + '%;--s:' + r(78, 125).toFixed(0) + 'vmin;--rt:' + ((i % 2 ? -1 : 1) * r(30, 80)).toFixed(0) + 'deg;--dx:' + r(-60, 60).toFixed(0) + 'px;--dl:' + (i * 0.14 + r(0, 0.4)).toFixed(2) + 's"></i>';
+  if (!smkCalm()) for (i = 0; i < 7; i++) sm += '<i class="sm' + (i % 3) + '" style="--l:' + (((i % 4) * 30 - 24) + r(-8, 8)).toFixed(0) + '%;--t:' + ((Math.floor(i / 4) * 34 - 14) + r(-10, 10)).toFixed(0) + '%;--s:' + r(78, 125).toFixed(0) + 'vmin;--rt:' + ((i % 2 ? -1 : 1) * r(30, 80)).toFixed(0) + 'deg;--dx:' + r(-60, 60).toFixed(0) + 'px;--dl:' + (i * 0.14 + r(0, 0.4)).toFixed(2) + 's"></i>';
   sm += '</div>';
-  d.innerHTML = sm + '<div>' + dpMas("laugh", "dr").replace('loading="lazy"', 'loading="eager" decoding="async"') + '<small>DEEP ROOM</small><img class="ttl" src="deep/title.webp" alt="深淵の間" width="420" height="210" draggable="false" loading="eager" decoding="async"><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div>' + (smkCalm() ? '' : '<i class="dpmist m1" aria-hidden="true"></i><i class="dpmist m2" aria-hidden="true"></i>') + '<em class="dpskip">タップでスキップ</em>';
+  var mas = dpMas("laugh", "dr").replace('loading="lazy"', 'loading="eager" decoding="async"'), masG = mas.replace('class="dpmas dr"', 'class="dpmas dr gh" aria-hidden="true"');
+  var ttl = '<img class="ttl" src="deep/title.webp" alt="深淵の間" width="420" height="210" draggable="false" loading="eager" decoding="async">', ttlG = '<img class="ttl gh" src="deep/title.webp" alt="" aria-hidden="true" width="420" height="210" draggable="false" loading="eager" decoding="async">';
+  d.innerHTML = sm + '<div><span class="gw gwc">' + masG + mas + '</span><small>DEEP ROOM</small><span class="gw gwt">' + ttlG + ttl + '</span><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div>' + (smkCalm() ? '' : '<i class="dpmist m1" aria-hidden="true"></i><i class="dpmist m2" aria-hidden="true"></i>') + '<em class="dpskip">タップでスキップ</em>';
   document.body.appendChild(d);
   /* 煙が立ちのぼるように、キャラと「深淵の間」がぼやけた状態から、少しずつ見えてくる。
      画像が読み込まれてから始める(途中で急に現れないように)。時間はゆっくり、確実に */
@@ -8319,9 +8327,14 @@ function dpDoor() {
     /* 「深淵の間」の文字が見えはじめる瞬間(アニメーション開始から約0.8秒後)に、音の出だしを合わせる */
     if (!calm) {
       var played = 0, snd = function () { if (played) return; played = 1; try { if (!done && d.parentNode) dsndPlay("pill"); } catch (e) {} };
-      var tt = d.querySelector(".ttl");
-      if (tt) tt.addEventListener("animationstart", function (ev) { if (ev.animationName === "dpsmkt2") window.setTimeout(snd, 800); });
-      window.setTimeout(snd, 4600);
+      var gh = d.querySelector(".gwt .gh");
+      var tick = function () {
+        if (played || done || !d.parentNode) return;
+        try { var an = gh && gh.getAnimations().filter(function (x) { return x.animationName === "dpsmkg"; })[0]; if (an && an.currentTime >= 3100) { snd(); return; } } catch (e) {}
+        window.requestAnimationFrame(tick);
+      };
+      window.requestAnimationFrame(tick);
+      window.setTimeout(snd, 6000);
     }
   };
   d.addEventListener("click", function () { if (canSkip) fin(); });
@@ -9107,5 +9120,31 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
  100%{opacity:1;filter:blur(0) brightness(1) drop-shadow(0 0 14px rgba(243,201,105,.35));transform:none}}
 .dpdoor.calm.go .ttl{animation:dpdin 1s ease .5s both!important}
 @media (prefers-reduced-motion:reduce){.dpblk{display:none}.bvl.in,.bvl.out{animation-duration:.2s}}
+</style>
+<style id="patch-dip2">
+/* 暗転の幕：最初から1枚だけ置いておく(押した瞬間に作らない)。透明度だけを動かす */
+.bvl0{position:fixed;inset:0;z-index:99990;pointer-events:none;background:#0b0719;opacity:.001;will-change:opacity;transform:translateZ(0);transition:opacity .7s cubic-bezier(.4,0,.3,1)}
+.bvl0.on{opacity:1}
+.bvl0.hold{opacity:.55;transition:none}
+.bvl0.out{opacity:.001;transition:opacity 1.15s cubic-bezier(.3,0,.2,1)}
+.dpblk{background:#06030d!important;will-change:opacity;transform:translateZ(0)}
+/* 深淵の間：ぼかしを動かさず、ぼかした複製の透明度だけで「もやの中から見えてくる」を作る(スマホでも滑らかに) */
+.dpdoor .gw{position:relative;display:block;flex:none}
+.dpdoor .gwc{width:150px;margin-bottom:2px}
+.dpdoor .gwt{width:min(92vw,420px);margin:-6px 0 -4px}
+.dpdoor .gw .dpmas,.dpdoor .gw .ttl{width:100%!important;margin:0!important;display:block}
+.dpdoor .gw .gh{position:absolute!important;left:0;top:0;height:100%!important;pointer-events:none;opacity:0;filter:blur(15px) brightness(1.7)!important;will-change:opacity,transform}
+.dpdoor .gw :not(.gh){will-change:opacity,transform}
+.dpdoor.go .gwc .dpmas:not(.gh){opacity:0;animation:dpsmkc3 3.2s cubic-bezier(.3,.5,.3,1) .6s both!important}
+.dpdoor.go .gwc .gh{animation:dpsmkcg 2.8s ease .4s both!important}
+.dpdoor.go .gwt .ttl:not(.gh){opacity:0;animation:dpsmkt3 3s cubic-bezier(.3,.5,.3,1) 2.5s both!important}
+.dpdoor.go .gwt .gh{animation:dpsmkg 2.6s ease 2.2s both!important}
+@keyframes dpsmkc3{0%{opacity:0;transform:translateY(28px) scale(1.1)}100%{opacity:1;transform:none}}
+@keyframes dpsmkcg{0%{opacity:0;transform:translateY(34px) scale(1.14)}38%{opacity:.8}100%{opacity:0;transform:none}}
+@keyframes dpsmkt3{0%{opacity:0;transform:translateY(22px) scale(1.07)}100%{opacity:1;transform:none}}
+@keyframes dpsmkg{0%{opacity:0;transform:translateY(30px) scale(1.1)}36%{opacity:.85}100%{opacity:0;transform:none}}
+.dpdoor.calm .gh{display:none}
+.dpdoor.calm.go .gwc .dpmas{animation:dpdin 1s ease .1s both!important}
+.dpdoor.calm.go .gwt .ttl{animation:dpdin 1s ease .5s both!important}
 </style>
 </body></html>
