@@ -3938,6 +3938,7 @@ function laughBind() {
   tilt3d();
   var BTSEL = "button, .enter-btn, [role=tab], .seg, .opt, .chk, .dt, .sbtn, .slk";
   document.addEventListener("pointerdown", function (e) {
+    try { if (LX && LX.state !== "running") LX.resume(); } catch (er) {} /* 音の準備を、タップの瞬間に始めておく(離したときに、遅れず鳴る) */
     var t = e.target, bt = t && t.closest ? t.closest(BTSEL) : null;
     if (bt && !bt.classList.contains("dt")) sparkle(e.clientX, e.clientY);
   }, true);
@@ -5125,7 +5126,7 @@ document.addEventListener("click", function (e) {
 }, true);
 
 /* the laugh context sleeps when idle so two audio threads never compete with the BGM */
-window.setInterval(function () { try { if (LX && LX.state === "running" && Date.now() - LT > 4500) LX.suspend(); } catch (e) {} }, 2000);
+window.setInterval(function () { try { if (LX && LX.state === "running" && Date.now() - LT > 25000) LX.suspend(); } catch (e) {} }, 2000);
 /* warm up the smoke textures once, so the first transition does not stutter */
 window.setTimeout(function () { try { if (SMK_BUSY || document.querySelector(".smkov")) return; var w = smkBuild("in"); w.style.opacity = "0.02"; window.setTimeout(function () { w.remove(); }, 600); } catch (e) {} }, 3500);
 if (typeof module !== "undefined") { module.exports = { party: party, analyze: analyze, compat: compat, toRomaji: toRomaji, charSVG: charSVG, comboNo: comboNo, balance: balance, ascendant: ascendant, sunLon: sunLon, moonLon: moonLon, jd: jd, ayanamsa: ayanamsa }; } else { init(); }
