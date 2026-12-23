@@ -6752,7 +6752,7 @@ function dpPull() {
 }
 /* 本体 */
 var DP_FB = '<div class="dpfb lk" data-pg="8" data-room="hall">' + dpMas("bow", "dpfbm") + '<h3>ここまで読んでくださって、<br>ありがとうございます</h3><p class="dpl">読んで、どう感じましたか？⏎お気持ちは、ここで表せます⏎払わなくても、大丈夫です⏎</p>' +
-  '<div class="dpfbs"><button type="button" data-dpf="pay">💌 お気持ちを支払う（PayPay）</button><button type="button" data-dpf="msg">✉️ メッセージだけでお気持ちを伝える</button><button type="button" data-dpf="none">🌿 何もしない</button></div>' +
+  '<div class="dpfbs"><button type="button" data-dpf="pay">💌 お気持ちを贈る（PayPay）</button><button type="button" data-dpf="msg">✉️ メッセージだけでお気持ちを伝える</button><button type="button" data-dpf="none">🌿 何もしない</button></div>' +
   '<div class="dpfr" data-dpr="pay" hidden><p>価値は、読んだあなたが決めるものです⏎気持ちが動いたぶんだけ、受け取ります⏎</p><img class="dpqr" src="deep/paypay-qr.svg" alt="PayPayのQRコード" width="168" height="168"><p class="dpnote">パソコンの方は、スマホでQRを読み取ってください⏎スマホの方は、下のボタンでPayPayが開きます⏎</p>' +
   '<label>お名前（ニックネームでも、空でもOK）<input type="text" class="dpnm" maxlength="20" autocomplete="off"></label>' +
   '<label>メッセージ（空でもOK）<textarea class="dpms" maxlength="300" placeholder="いちばん刺さったところや、ひとことなど"></textarea></label>' +
@@ -7762,5 +7762,14 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 .bvl0.on{opacity:1}
 .bvl0.hold{opacity:.55;transition:none}
 .bvl0.out{opacity:.001;transition:opacity 1.15s cubic-bezier(.3,0,.2,1)}
+</style>
+<style id="patch-press">
+.fzem{font-size:1.18em;font-weight:900;color:#ffe08a;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.fzf .fzem+br+.nw{font-size:1.05em;font-weight:800}
+/* 押したら、しっかり凹む */
+.btn,.enter-btn,.gb,.dband,.dpnxb,.dcb,.fzbtn,.sbtn,.molink,.zkcard,.rmbtn,.myres,.myres2,.pn,.dpbtn,.topenter,.nextbar button,button.link,.fzm{transition:transform .07s ease,filter .07s ease,box-shadow .07s ease}
+.btn:active,.enter-btn:active,.gb:active,.dband:active,.dpnxb:active,.dcb:active,.fzbtn:active,.sbtn:active,.molink:active,.zkcard:active,.rmbtn:active,.myres:active,.myres2:active,.pn:active,.dpbtn:active,.topenter:active,.nextbar button:active,button.link:active{
+  transform:translateY(5px) scale(.955)!important;filter:brightness(.78) saturate(1.1)!important;box-shadow:inset 0 4px 10px rgba(0,0,0,.45)!important}
+.btn.next:not([data-page="self:deep"]):active,.btn.myres:active,.btn.myres2:active,.btn.main:active,.enter-btn:active,.topenter:active,.dpnxb:active,.dband:active,.btn.next[data-page="self:deep"]:active{box-shadow:none!important;filter:brightness(.72) drop-shadow(0 1px 2px rgba(0,0,0,.5))!important}
 </style>
 </body></html>
