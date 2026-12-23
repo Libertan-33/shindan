@@ -1388,10 +1388,6 @@ body.dpon .dpsub.bpre p,body.dpon .dpsub.bpre li,body.dpon .dpsub.bpre .dpscn,bo
 .dband b{font-family:'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN',serif;font-weight:400;font-size:19px;letter-spacing:.14em;text-shadow:0 0 12px rgba(243,201,105,.6)}
 .dband em{background:linear-gradient(135deg,#f6d27a,#e5a93a);box-shadow:0 0 12px rgba(243,201,105,.6)}
 .dfab{border:2px solid #f6d27a;box-shadow:0 0 0 2px #1a1034,0 0 0 3.5px #b98a2c,0 6px 18px rgba(90,60,150,.55),0 0 18px rgba(243,201,105,.45);font-family:'Yuji Syuku','Shippori Mincho',serif;letter-spacing:.1em}
-.dpbloom{position:fixed;inset:0;z-index:150;pointer-events:none;background:radial-gradient(circle at var(--bx,50%) var(--by,60%),#fffbe8 0,#ffe29a 18%,#8a5cd6 55%,#120c26 100%);clip-path:circle(0 at var(--bx,50%) var(--by,60%));animation:dpbloom 1.1s cubic-bezier(.5,0,.2,1) forwards}
-.dpbloom.out{animation:dpbloomo 1.2s ease forwards}
-@keyframes dpbloom{to{clip-path:circle(150% at var(--bx,50%) var(--by,60%))}}
-@keyframes dpbloomo{from{clip-path:circle(150% at 50% 50%);opacity:1}to{clip-path:circle(150% at 50% 50%);opacity:0}}
 .dpfbs button[data-dpf="pay"]{padding:19px 12px;font-size:17px;border-color:#f6d27a;background:linear-gradient(135deg,#f6d27a,#e5a93a);color:#2a1f4a;box-shadow:0 8px 22px rgba(229,169,58,.5),0 0 0 3px rgba(246,210,122,.25);animation:dppay 2.8s ease-in-out infinite}
 @keyframes dppay{0%,100%{box-shadow:0 8px 22px rgba(229,169,58,.45),0 0 0 3px rgba(246,210,122,.2)}50%{box-shadow:0 8px 28px rgba(229,169,58,.7),0 0 0 7px rgba(246,210,122,.28)}}
 .dpfbs button[data-dpf="msg"],.dpfbs button[data-dpf="none"]{padding:11px 10px;font-size:13px;opacity:.92}
@@ -4065,7 +4061,7 @@ function laughBind() {
   /* 音は「タップが成立したとき」（click）に鳴らす：触れただけ・スクロール開始では鳴らさない */
   document.addEventListener("click", function (e) {
     var t = e.target, bt = t && t.closest ? t.closest(BTSEL) : null;
-    if (bt) { try { if (Date.now() - SFX_AT > 60 && !t.closest("[data-gate]")) { SFX_AT = Date.now(); var dk = t.closest('.pn[data-page="self:deep"]') ? "pill" : (t.closest('.btn.next[data-page="self:deep"], .dband') ? "next" : ""); if (!(dk && dsndPlay(dk))) sfx("next"); } } catch (e2) {} }
+    if (bt) { try { if (Date.now() - SFX_AT > 60 && !t.closest("[data-gate]") && !(t.closest('[data-page="self:deep"]') && typeof DPR !== "undefined" && !DPR.inRoom)) { SFX_AT = Date.now(); var dk = t.closest('.pn[data-page="self:deep"]') ? "pill" : (t.closest('.btn.next[data-page="self:deep"], .dband') ? "next" : ""); if (!(dk && dsndPlay(dk))) sfx("next"); } } catch (e2) {} }
   }, true);
   var unlocked = false;
   function unlock() {
@@ -5223,17 +5219,17 @@ function smokeCover(cb) {
   SMK_BUSY = true; var el = bvBuild("in");
   window.setTimeout(function () {
     try { cb(); } catch (e) {}
-    window.setTimeout(function () { SMK_AT = Date.now(); SMK_BUSY = false; bvClear(el); }, 140);
-  }, 560);
+    window.setTimeout(function () { SMK_AT = Date.now(); SMK_BUSY = false; bvClear(el); }, 200);
+  }, 700);
 }
 arrive = function () {};
 var fxIn0 = fxIn;
 var SMK_NAVT = 0;
-document.addEventListener("click", function (e) { try { if (e.target && e.target.closest && e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go]") && !e.target.closest('[data-page="self:deep"]')) SMK_NAVT = Date.now(); } catch (x) {} }, true);
+document.addEventListener("click", function (e) { try { if (e.target && e.target.closest && e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go], [data-myres], [data-redo], [data-hist], [data-moreduo], [data-goduo], [data-invgo]") && !e.target.closest('[data-page="self:deep"]')) SMK_NAVT = Date.now(); } catch (x) {} }, true);
 fxIn = function (el) { fxIn0(el); try { if (SMK_OK && !smkCalm() && Date.now() - SMK_NAVT < 1800 && Date.now() - SMK_AT > 900) { SMK_AT = Date.now(); bvClear(bvBuild("hold")); } } catch (e) {} };
 document.addEventListener("click", function (e) {
   if (SMK_PASS) return;
-  var t = e.target && e.target.closest ? e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go]") : null; if (!t) return;
+  var t = e.target && e.target.closest ? e.target.closest("button[data-stage], [data-goto], [data-page], [data-goinput], [data-tab], [data-go], [data-myres], [data-redo], [data-hist], [data-moreduo], [data-goduo], [data-invgo]") : null; if (!t) return;
   if (t.matches && t.matches('[data-page="self:deep"]')) return;
   e.stopImmediatePropagation(); e.preventDefault(); if (SMK_BUSY) return;
   smokeCover(function () { SMK_PASS = true; SFX_SKIP = true; try { t.click(); } catch (x) {} SFX_SKIP = false; SMK_PASS = false; });
@@ -7470,6 +7466,44 @@ function dpC7(a) {
 /* ガチャ */
 function dpImg(i, cls) { return '<img class="' + (cls || "") + '" src="chars/deep/' + DK[i][0] + '.webp" alt="' + esc(DK[i][1]) + '" loading="lazy" decoding="async" draggable="false">'; }
 
+/* ===== 深淵編のガチャで手に入れたキャラも、キャラ替えの画面から選べるようにする ===== */
+var gxOpen0dk = gxOpen;
+gxOpen = function (a) {
+  gxOpen0dk(a);
+  try { dpGxAug(); } catch (e) {}
+};
+function dpGxAug() {
+  var K = ME.dk; if (!K || K.s == null || !DK[K.s]) return;
+  var g = document.querySelector(".gxov .gxg"); if (!g) return;
+  var on = !ME.dkoff, i = K.s;
+  if (on) {
+    var cs = g.querySelector(".gxc.sel");
+    if (cs) { cs.classList.remove("sel"); var pb = cs.querySelector("[data-gxpick]"); if (pb) { pb.disabled = false; pb.className = "btn ghost"; pb.textContent = "このキャラにする"; } }
+  }
+  var hd = document.createElement("p"); hd.className = "gxs dkh"; hd.style.cssText = "grid-column:1/-1;margin:10px 0 0;font-weight:900;color:#8a1625"; hd.textContent = "🕯 深淵編で手に入れたキャラ"; g.appendChild(hd);
+  var c = document.createElement("div"); c.className = "gxc dk" + (on ? " sel" : ""); c.dataset.dk = String(i);
+  c.innerHTML = '<div class="gxi"><img alt="" src="chars/deep/' + DK[i][0] + '.webp"><span class="rkb r4">深淵限定</span></div><small>' + esc(DK[i][1]) + '</small><button type="button" class="btn ' + (on ? '' : 'ghost') + '" data-dkpick="' + i + '"' + (on ? ' disabled' : '') + '>' + (on ? 'いまのキャラ' : 'このキャラにする') + '</button>';
+  g.appendChild(c);
+}
+document.addEventListener("click", function (e) {
+  var T = e.target && e.target.closest ? e.target : null; if (!T) return;
+  var K = ME.dk;
+  var pk = T.closest("[data-dkpick]");
+  if (pk) {
+    if (!K || K.s == null) return;
+    try { var d1 = document.querySelector(".gxdet"); if (d1) d1.remove(); } catch (er) {}
+    ME.dkoff = 0; meSave();
+    try { var o1 = document.querySelector(".gxov"); if (o1) o1.remove(); } catch (er) {}
+    gxRefresh(); return;
+  }
+  var cd = T.closest(".gxc.dk");
+  if (cd && !T.closest("button") && K && K.s != null && DK[K.s]) {
+    var i = K.s, cur = !ME.dkoff, dv = document.createElement("div"); dv.className = "gxdet"; dv.setAttribute("role", "dialog");
+    dv.innerHTML = '<div class="gxdb"><div class="gxdi"><img alt="" src="chars/deep/' + DK[i][0] + '.webp"><span class="rkb r4">深淵限定</span></div><div class="gxdn">' + esc(DK[i][1]) + '</div><div class="gxds">' + (cur ? '⭐ いま、メインのキャラです' : esc(DK[i][2] || 'このキャラに、かえますか？')) + '</div>' +
+      (cur ? '' : '<button type="button" class="btn" data-dkpick="' + i + '">✅ このキャラにする</button>') + '<button type="button" class="btn ghost" data-gxdetx="1">もどる</button></div>';
+    document.body.appendChild(dv);
+  }
+});
 /* ===== 深淵キャラを、メインページの自分のキャラとして反映 ===== */
 var charRV0 = charRV;
 charRV = function (a, own) {
@@ -8273,16 +8307,22 @@ function dpDoor() {
   sm += '</div>';
   d.innerHTML = sm + '<div>' + dpMas("laugh", "dr").replace('loading="lazy"', 'loading="eager" decoding="async"') + '<small>DEEP ROOM</small><img class="ttl" src="deep/title.webp" alt="深淵の間" width="420" height="210" draggable="false" loading="eager" decoding="async"><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div>' + (smkCalm() ? '' : '<i class="dpmist m1" aria-hidden="true"></i><i class="dpmist m2" aria-hidden="true"></i>') + '<em class="dpskip">タップでスキップ</em>';
   document.body.appendChild(d);
-  var bl = document.querySelector(".dpbloom"); if (bl) window.setTimeout(function () { bl.classList.add("out"); window.setTimeout(function () { bl.remove(); }, 1300); }, 300);
   /* 煙が立ちのぼるように、キャラと「深淵の間」がぼやけた状態から、少しずつ見えてくる。
      画像が読み込まれてから始める(途中で急に現れないように)。時間はゆっくり、確実に */
   var done = 0, ready = 0, canSkip = 0, fin = function () { if (done) return; done = 1; d.classList.add("out"); window.setTimeout(function () { d.remove(); }, 1300); };
   var start = function () {
     if (ready) return; ready = 1; d.classList.remove("pre"); d.classList.add("go");
     var calm = smkCalm();
-    window.setTimeout(function () { canSkip = 1; }, calm ? 800 : 5000);
-    window.setTimeout(fin, calm ? 3500 : 11000);
-    if (!calm) window.setTimeout(function () { try { if (!done && d.parentNode) dsndPlay("pill"); } catch (e) {} }, 2300);
+    window.setTimeout(function () { canSkip = 1; }, calm ? 800 : 5500);
+    window.setTimeout(fin, calm ? 3500 : 11500);
+    window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { try { dpBlkOut(document.querySelector(".dpblk")); } catch (e) {} }); });
+    /* 「深淵の間」の文字が見えはじめる瞬間(アニメーション開始から約0.8秒後)に、音の出だしを合わせる */
+    if (!calm) {
+      var played = 0, snd = function () { if (played) return; played = 1; try { if (!done && d.parentNode) dsndPlay("pill"); } catch (e) {} };
+      var tt = d.querySelector(".ttl");
+      if (tt) tt.addEventListener("animationstart", function (ev) { if (ev.animationName === "dpsmkt2") window.setTimeout(snd, 800); });
+      window.setTimeout(snd, 4600);
+    }
   };
   d.addEventListener("click", function () { if (canSkip) fin(); });
   var imgs = Array.prototype.slice.call(d.querySelectorAll("img")), left = imgs.length;
@@ -8419,11 +8459,24 @@ function dpGlowTick() {
   }
 }
 if (!DPGL) DPGL = window.setInterval(dpGlowTick, 900);
+/* 深淵の間への入口：まず画面をゆっくり暗転させ、真っ暗の間にページを切り替え、扉の演出が整ってから明るくする */
+var DPB_PASS = false;
+function dpBlkOut(k) {
+  if (!k || k.classList.contains("out")) return;
+  k.classList.add("out"); window.setTimeout(function () { try { k.remove(); } catch (e) {} }, 2000);
+}
 document.addEventListener("click", function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-page="self:deep"]') : null;
-  if (!b || DPR.inRoom) return;
-  var r = b.getBoundingClientRect(), o = document.createElement("div"); o.className = "dpbloom"; o.style.setProperty("--bx", Math.round(r.left + r.width / 2) + "px"); o.style.setProperty("--by", Math.round(r.top + r.height / 2) + "px");
-  document.body.appendChild(o); try { lbSnd("stamp"); } catch (er) {} window.setTimeout(function () { if (o.parentNode && !DPR.inRoom) { o.classList.add("out"); window.setTimeout(function () { o.remove(); }, 1300); } }, 4000);
+  if (!b || DPR.inRoom || DPB_PASS || smkCalm()) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if (document.querySelector(".dpblk")) return;
+  var k = document.createElement("div"); k.className = "dpblk"; k.setAttribute("aria-hidden", "true"); document.body.appendChild(k);
+  window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { k.classList.add("on"); }); });
+  window.setTimeout(function () {
+    DPB_PASS = true; SFX_SKIP = true; SFX_AT = Date.now(); try { b.click(); } catch (x) {} SFX_SKIP = false; DPB_PASS = false;
+    window.setTimeout(function () { if (!document.querySelector(".dpdoor")) dpBlkOut(k); }, 1500);
+  }, 1300);
+  window.setTimeout(function () { dpBlkOut(k); }, 8000);
 }, true);
 /* 深淵編の解除帯と、仮のぼかしボタン：深淵編のページが見えている間だけ出す */
 function dpFloatSync() {
@@ -9034,5 +9087,25 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 .dpltb.dpltin{animation:dpltIn 1.6s cubic-bezier(.2,.7,.25,1) both}
 @keyframes dpltIn{from{opacity:0;filter:blur(14px);transform:translateY(30px) scale(.96)}to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){.dpltbtn,.dpltbtn::after{animation:none!important}}
+</style>
+<style id="patch-dip">
+/* ===== 画面の切り替え：1回ふわっと暗転して、次のページが現れる ===== */
+.bvl{background:radial-gradient(ellipse at 50% 42%,#1c1338,#0b0719 70%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.bvl.in{animation:dipIn .7s cubic-bezier(.4,0,.3,1) both}
+.bvl.hold{opacity:.55!important}
+.bvl.out{animation:dipOut 1.15s cubic-bezier(.3,0,.2,1) both}
+@keyframes dipIn{from{opacity:0}to{opacity:1}}
+@keyframes dipOut{from{opacity:1}to{opacity:0}}
+/* ===== 深淵の間への入口：ゆっくり暗転 ===== */
+.dpblk{position:fixed;inset:0;z-index:100001;pointer-events:all;opacity:0;background:radial-gradient(ellipse at 50% 45%,#150f2c,#06030d 72%);transition:opacity 1.25s cubic-bezier(.4,0,.3,1)}
+.dpblk.on{opacity:1}
+.dpblk.out{opacity:0;pointer-events:none;transition:opacity 1.7s cubic-bezier(.3,0,.2,1)}
+/* 「深淵の間」の文字：ぼやけた状態から、はっきりと見えてくる(音は、見えはじめに合わせる) */
+.dpdoor.go .ttl{opacity:0;animation:dpsmkt2 3.4s cubic-bezier(.22,.6,.3,1) 2.2s both!important}
+@keyframes dpsmkt2{0%{opacity:0;filter:blur(24px) brightness(1.8) drop-shadow(0 0 14px rgba(243,201,105,.35));transform:translateY(34px) scale(1.12)}
+ 24%{opacity:.6;filter:blur(10px) brightness(1.45) drop-shadow(0 0 14px rgba(243,201,105,.35));transform:translateY(16px) scale(1.06)}
+ 100%{opacity:1;filter:blur(0) brightness(1) drop-shadow(0 0 14px rgba(243,201,105,.35));transform:none}}
+.dpdoor.calm.go .ttl{animation:dpdin 1s ease .5s both!important}
+@media (prefers-reduced-motion:reduce){.dpblk{display:none}.bvl.in,.bvl.out{animation-duration:.2s}}
 </style>
 </body></html>
