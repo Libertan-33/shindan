@@ -3950,14 +3950,14 @@ function laughPrep() {
   decB64(ctx, LAUGH[0], function (b) { LB = b; });
   SPD.forEach(function (d, k) { window.setTimeout(function () { decB64(ctx, d, function (bf) { SPB[k] = bf; }); }, 900 + k * 700); });
 }
-var DSND = { pill: null, next: null };
+var DSND = { pill: null, next: null, door: null };
 function dsndLoad() {
   var c = laughCtx(); if (!c) return;
-  ["pill", "next"].forEach(function (k) { try { fetch("deep/snd-" + k + ".mp3").then(function (r) { return r.arrayBuffer(); }).then(function (ab) { var pr = c.decodeAudioData(ab, function (bf) { DSND[k] = bf; }, function () {}); if (pr && pr.catch) pr.catch(function () {}); }).catch(function () {}); } catch (e) {} });
+  ["pill", "next", "door"].forEach(function (k) { try { fetch("deep/snd-" + k + ".mp3").then(function (r) { return r.arrayBuffer(); }).then(function (ab) { var pr = c.decodeAudioData(ab, function (bf) { DSND[k] = bf; }, function () {}); if (pr && pr.catch) pr.catch(function () {}); }).catch(function () {}); } catch (e) {} });
 }
-function dsndPlay(k) {
+function dsndPlay(k, rate) {
   try { var c = laughCtx(); if (!c || !DSND[k] || !Au.on) return false; if (c.state !== "running") { try { c.resume(); } catch (e) {} }
-    var bs = c.createBufferSource(), g = c.createGain(); bs.buffer = DSND[k]; g.gain.value = 0.95; bs.connect(g); g.connect(c.destination); bs.start(0); LT = Date.now(); return true; } catch (e) { return false; }
+    var bs = c.createBufferSource(), g = c.createGain(); bs.buffer = DSND[k]; if (rate) bs.playbackRate.value = rate; g.gain.value = 0.95; bs.connect(g); g.connect(c.destination); bs.start(0); LT = Date.now(); return true; } catch (e) { return false; }
 }
 function laughUnlock() {
   var ctx = laughCtx(); if (!ctx) return;
@@ -7550,7 +7550,7 @@ function dpPull() {
 }
 /* 本体 */
 var DP_FB = '<div class="dpfb lk" data-pg="8" data-room="hall">' + dpMas("bow", "dpfbm") + '<h3>ここまで読んでくださって、<br>ありがとうございます</h3><p class="dpl">読んで、どう感じましたか？⏎お気持ちは、ここで表せます⏎払わなくても、大丈夫です⏎</p>' +
-  '<div class="dpfbs"><button type="button" data-dpf="pay">💌 お気持ちを支払う（PayPay）</button><button type="button" data-dpf="msg">✉️ メッセージだけでお気持ちを伝える</button><button type="button" data-dpf="none">🌿 何もしない</button></div>' +
+  '<div class="dpfbs"><button type="button" data-dpf="pay">💌 お気持ちを贈る（PayPay）</button><button type="button" data-dpf="msg">✉️ メッセージだけでお気持ちを伝える</button><button type="button" data-dpf="none">🌿 何もしない</button></div>' +
   '<div class="dpfr" data-dpr="pay" hidden><p>価値は、読んだあなたが決めるものです⏎気持ちが動いたぶんだけ、受け取ります⏎</p><img class="dpqr" src="deep/paypay-qr.svg" alt="PayPayのQRコード" width="168" height="168"><p class="dpnote">パソコンの方は、スマホでQRを読み取ってください⏎スマホの方は、下のボタンでPayPayが開きます⏎</p>' +
   '<label>お名前（ニックネームでも、空でもOK）<input type="text" class="dpnm" maxlength="20" autocomplete="off"></label>' +
   '<label>メッセージ（空でもOK）<textarea class="dpms" maxlength="300" placeholder="いちばん刺さったところや、ひとことなど"></textarea></label>' +
@@ -7821,7 +7821,11 @@ function dpLetterOpen(btn) {
   if (smkCalm()) { done(); return; }
   try { box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
   box.classList.add("o1");
-  window.setTimeout(function () { box.classList.add("o2"); }, 800);
+  window.setTimeout(function () {
+    box.classList.add("o2");
+    /* 扉が動きはじめる瞬間に、重い扉の音を合わせる(少しゆっくり再生して、開く動きの長さに合わせる) */
+    window.requestAnimationFrame(function () { try { dsndPlay("door", 0.66); } catch (e) {} });
+  }, 800);
   window.setTimeout(function () { box.classList.add("o3"); }, 3500);
   window.setTimeout(done, 4050);
 }
@@ -9146,5 +9150,11 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 .dpdoor.calm .gh{display:none}
 .dpdoor.calm.go .gwc .dpmas{animation:dpdin 1s ease .1s both!important}
 .dpdoor.calm.go .gwt .ttl{animation:dpdin 1s ease .5s both!important}
+</style>
+<style id="patch-press">
+/* 押したときの暗さは、filter(スマホで青緑の四角が出た)をやめて、透明度で表す */
+.btn:active,.enter-btn:active,.gb:active,.dband:active,.dpnxb:active,.dcb:active,.fzbtn:active,.sbtn:active,.molink:active,.zkcard:active,.rmbtn:active,.myres:active,.myres2:active,.pn:active,.dpbtn:active,.topenter:active,.nextbar button:active,button.link:active{filter:none!important;opacity:.84}
+.btn.next:not([data-page="self:deep"]):active,.btn.myres:active,.btn.myres2:active,.btn.main:active,.enter-btn:active,.topenter:active,.dpnxb:active,.dband:active,.btn.next[data-page="self:deep"]:active{filter:none!important;opacity:.84}
+.btn,.enter-btn,.gb,.dband,.dpnxb,.dcb,.fzbtn,.sbtn,.molink,.zkcard,.rmbtn,.myres,.myres2,.pn,.dpbtn,.topenter,.nextbar button,button.link,.fzm{transition:transform .07s ease,opacity .07s ease,box-shadow .07s ease}
 </style>
 </body></html>
