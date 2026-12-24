@@ -4683,13 +4683,13 @@ function fxPlay(r, ov) {
   if (r === 2) { lay.appendChild(add("fxray b")); ov.appendChild(add("fxfl")); fxBurst(ov, W / 2, H * .42, 26, BLU, false); var bg = add("fxbig b"); bg.textContent = "SR!"; ov.appendChild(bg); fxSnd(2); return; }
   if (r === 3) {
     ov.classList.add("r3bg", "shk"); lay.appendChild(add("fxray g")); ov.appendChild(add("fxfl")); var b3 = add("fxbig g"); b3.textContent = "SSR!!"; ov.appendChild(b3); fxSnd(3);
-    fxBurst(ov, W / 2, H * .42, 60, GOLD, true); setTimeout(function () { fxBurst(ov, W * .2, H * .3, 30, GOLD, true); fxBurst(ov, W * .8, H * .3, 30, GOLD, true); }, 450); setTimeout(function () { fxBurst(ov, W / 2, H * .6, 40, GOLD, true); }, 900); try { lbConfetti(50); } catch (e) {}
+    fxBurst(ov, W / 2, H * .42, 36, GOLD, true); setTimeout(function () { fxBurst(ov, W * .2, H * .3, 16, GOLD, true); fxBurst(ov, W * .8, H * .3, 16, GOLD, true); }, 450); setTimeout(function () { fxBurst(ov, W / 2, H * .6, 22, GOLD, true); }, 900); try { lbConfetti(24); } catch (e) {}
     return;
   }
   ov.classList.add("r4bg", "shk"); lay.appendChild(add("fxray rb")); lay.appendChild(add("fxray rb rb2")); ov.appendChild(add("fxfl rb")); var b4 = add("fxbig rb"); b4.textContent = "UR!!!"; ov.appendChild(b4); fxSnd(4);
-  fxBurst(ov, W / 2, H * .42, 90, RB, true);
-  [300, 650, 1000, 1400, 1800, 2200, 2600].forEach(function (t, k) { setTimeout(function () { fxBurst(ov, W * (.15 + Math.random() * .7), H * (.18 + Math.random() * .5), 36, RB, true); try { document.querySelector(".cvov").classList.remove("shk"); void document.querySelector(".cvov").offsetWidth; document.querySelector(".cvov").classList.add("shk"); } catch (e) {} if (k % 2 === 0) { try { lbConfetti(40); } catch (e) {} } }, t); });
-  try { lbConfetti(90); } catch (e) {}
+  fxBurst(ov, W / 2, H * .42, 44, RB, true);
+  [300, 650, 1000, 1400, 1800, 2200, 2600].forEach(function (t, k) { setTimeout(function () { fxBurst(ov, W * (.15 + Math.random() * .7), H * (.18 + Math.random() * .5), 16, RB, true); try { document.querySelector(".cvov").classList.remove("shk"); void document.querySelector(".cvov").offsetWidth; document.querySelector(".cvov").classList.add("shk"); } catch (e) {} if (k === 1 || k === 4) { try { lbConfetti(14); } catch (e) {} } }, t); });
+  try { lbConfetti(34); } catch (e) {}
 }
 /* ===== 10連ガチャ（券10枚・SSR以上確定・いちばんレアは最後）===== */
 function tenGo(a) {
@@ -5656,7 +5656,7 @@ function ibOpen(kind, chr) {
         var gift = ME.ibd !== tk; if (gift) { ME.ibd = tk; ME.fz = (ME.fz || 0) + 1; try { meSave(); } catch (er) {} }
         ov.querySelector(".ibbox").innerHTML = '<h3>📮 ありがとうございます！</h3><p class="ibs">ご意見を、作者に届けました' + (gift ? '<br>🎟 ガチャ券を1枚プレゼント！' : '<br>（ガチャ券は1日1回までです）') + '</p><button type="button" class="ibgo" id="ibx">とじる</button>';
       };
-      try { window.fetch("https://docs.google.com/forms/d/e/" + IB.id + "/formResponse", { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd.toString() }).then(done, function () { e.target.disabled = false; e.target.textContent = "送信する"; say("送れませんでした　電波のよいところで、もう一度どうぞ"); }); } catch (er) { done(); }
+      try { window.fetch("https://docs.google.com/forms/d/e/" + IB.id + "/formResponse", { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd.toString() }).then(done, function () { e.target.disabled = false; e.target.textContent = "送信する"; say(/github\.io$/.test(location.hostname) || /^localhost$/.test(location.hostname) ? "送れませんでした　電波のよいところで、もう一度どうぞ" : "送れませんでした　確認用のページからは、送れないことがあります　公開ページから、もう一度どうぞ"); }); } catch (er) { done(); }
     }
   });
 }
@@ -9265,5 +9265,17 @@ body[data-dcv] .dpncard h4{color:var(--cv)!important}
 .mvpk{position:relative;max-height:13em;overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-mask-image:linear-gradient(#000 40%,transparent 100%);mask-image:linear-gradient(#000 40%,transparent 100%)}
 .mvpk .block{margin-bottom:0}
 .mvcta{display:flex;justify-content:center;margin:2px 0 14px}
+</style>
+<style id="patch-fxperf">
+/* ガチャ演出を軽くする：光の筋は画面を覆うだけの大きさに／文字の光り方は拡大縮小だけ／粒の数を減らす */
+.fxray{width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;-webkit-mask-image:radial-gradient(circle closest-side,#000 0,rgba(0,0,0,.05) 100%);mask-image:radial-gradient(circle closest-side,#000 0,rgba(0,0,0,.05) 100%);will-change:transform;backface-visibility:hidden}
+.fxray.rb2{display:none}
+.fxray.rb{opacity:.95}
+.fxbig{filter:drop-shadow(0 0 18px #fff);will-change:transform;animation:fxpop .8s cubic-bezier(.2,1.6,.4,1) both,fxglow2 1.2s ease-in-out .8s infinite alternate}
+.fxbig.g{filter:drop-shadow(0 0 14px #ffe27a)}.fxbig.b{filter:drop-shadow(0 0 10px #9fd8ff)}
+@keyframes fxglow2{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.06)}}
+.fxl{contain:strict}
+.fxp{will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.fxbig{animation:none}}
 </style>
 </body></html>
