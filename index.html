@@ -4828,6 +4828,7 @@ var gachaPass = false;
 document.addEventListener("click", function (e) {
   var t = e.target && e.target.closest ? e.target.closest("button[data-go]") : null; if (!t) return;
   if (gachaPass) { gachaPass = false; return; }
+  if (typeof SMK_PASS !== "undefined" && SMK_PASS) return; /* 暗転の押し直しでは、もう一度クリスタルを出さない */
   var isA = t.dataset.go === "A";
   try { if (!analyze(S.A) || (!isA && !analyze(S.B))) return; } catch (er) { return; }
   if (isA) { var n1 = String(S.A.sur || "").trim(), n2 = String(S.A.giv || "").trim(); if (!n1 || !n2 || /[一-龯]/.test(n1 + n2)) return; }
