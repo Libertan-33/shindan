@@ -3477,14 +3477,16 @@ function mcard(tab, key, c, k, v) {
 
 var DEEP_ON = false;
 var MV_FULL = { nmap: 1 }, MV_PART = { number: 1, jyotish: 1, aruaru: 1 }, MV_NAME = { nmap: "数秘マップ", flow: "これまでと、これから", combo: "掛け合わせ", number: "数の詳しい読み", jyotish: "月の詳しい読み", aruaru: "あるあるの続き" };
-function mvTease(key, partial) {
-  return '<div class="block" style="--c:var(--num)"><span class="lab">深淵編へ移動しました</span><h3>' + MV_NAME[key] + (partial ? "は、深淵編で全部読めます" : "は、深淵編に移りました") + '</h3><p class="txt">' + (partial ? "ここまでが、入口のまとめです⏎続きは、深淵編に置いてあります⏎" : "もっと深く読めるように、深淵編へ移しました⏎ボタンを押すと、実はすべて見られます⏎") + '</p><p class="txt"><button class="btn next" data-page="self:deep">深淵編へ ›</button></p></div>';
+function mvTease(key, hid) {
+  var t = "";
+  try { var j = hid ? hid.indexOf('<div class="block"') : -1; if (j >= 0) { var e = hid.indexOf('<div class="block"', j + 10); t = hid.slice(j, e > 0 ? e : undefined); } } catch (er) {}
+  return (t ? '<div class="mvpk" aria-hidden="true">' + t + '</div>' : '') + '<div class="mvcta"><button class="btn next" data-page="self:deep"><span>続きは、深淵編へ</span></button></div>';
 }
 function selfPage(a, key) {
   var h = selfPage0(a, key);
   if (!DEEP_ON) return h;
-  if (MV_FULL[key]) return mvTease(key, false);
-  if (MV_PART[key]) { var i = h.indexOf('<div class="block"', h.indexOf('<div class="block"') + 10); if (i > 0) h = h.slice(0, i) + mvTease(key, true); }
+  if (MV_FULL[key]) return mvTease(key, h);
+  if (MV_PART[key]) { var i = h.indexOf('<div class="block"', h.indexOf('<div class="block"') + 10); if (i > 0) h = h.slice(0, i) + mvTease(key, h.slice(i)); }
   return h;
 }
 function selfPage0(a, key) {
@@ -4507,7 +4509,7 @@ function gxCap(a) { ME.gb = ME.gb || {}; return 3 + (ME.gb[a.seed >>> 0] || 0); 
 function gxPulls(a) { ME.gp = ME.gp || {}; var k = a.seed >>> 0; if (!ME.gp[k]) ME.gp[k] = []; return ME.gp[k]; }
 function gxHTML(a) {
   try { if (!a || !a.p) return ""; GX_CUR = a; var left = gxCap(a) - gxPulls(a).length, tk = tkAvail();
-    return '<button class="gxbtn" data-gx="1">🎰 キャラ替えガチャ<br><span class="nw">（' + (left > 0 ? (left === 3 ? '3回まで引き直して、選べます' : 'あと' + left + '回') : tk > 0 ? '🎟 券を1枚つかって、まわす' : '候補から選びなおす') + '）</span></button>' + (tk > 0 ? '<p class="tkn">🎟 ガチャ券が ' + tk + ' 枚あります</p>' : ''); } catch (e) { return ""; }
+    return '<button class="gxbtn" data-gx="1">🎰 キャラ替えガチャ<br><span class="nw">（' + (left > 0 ? (left === 3 ? '無料で3回まで、引き直せます' : '無料であと' + left + '回') : tk > 0 ? '🎟 券を1枚つかって、まわす' : '候補から選びなおす') + '）</span></button>' + (tk > 0 ? '<p class="tkn">🎟 ガチャ券が ' + tk + ' 枚あります' + (left > 0 ? '<br><small>無料の回数を使いきったあと、1回につき1枚つかいます</small>' : '') + '</p>' : ''); } catch (e) { return ""; }
 }
 function gxDraw(a, ex, force, sg) {
   var g = a.p ? a.p.g : "", x = Math.random() * 100, rk = rkTier(x), pool, i;
@@ -4646,7 +4648,7 @@ function curtainShow(oldI, fin, done, isNew) {
   ov.addEventListener("click", function () { if (shown) close(); });
 }
 function gxActs(left, tk) {
-  return '<div class="gxa gxtop">' + (tkAvail() >= 10 ? '<button type="button" class="btn gxspinb gxten" data-gxten="1" style="flex:1 1 100%;font-size:15px;background:linear-gradient(90deg,#ff6a3d,#ffb300,#ff6adf);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)">🔟 10連ガチャ（🎟10枚）✨SSR以上確定</button>' : '') + (sgAvail() > 0 ? '<button type="button" class="btn gxspinb gxsg" data-gxspin="sg" style="flex:1 1 100%;background:linear-gradient(90deg,#ffe27a,#ff8fd8,#8fd8ff);color:#3a1a00">🌟 SSR以上確定ガチャ（' + sgAvail() + '枚）</button>' : '') + '<button type="button" class="btn gxspinb" data-gxspin="1"' + (left > 0 || tk > 0 ? '' : ' disabled') + '>' + (left > 0 ? '🎰 まわす（あと' + left + '回）' : tk > 0 ? '🎟 ガチャ券でまわす（' + tk + '枚）' : '🎰 まわす（券なし）') + '</button><button type="button" class="btn ghost" data-gxclose="1">とじる</button></div>';
+  return '<div class="gxa gxtop">' + (tkAvail() >= 10 ? '<button type="button" class="btn gxspinb gxten" data-gxten="1" style="flex:1 1 100%;font-size:15px;background:linear-gradient(90deg,#ff6a3d,#ffb300,#ff6adf);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)">🔟 10連ガチャ（🎟10枚）✨SSR以上確定</button>' : '') + (sgAvail() > 0 ? '<button type="button" class="btn gxspinb gxsg" data-gxspin="sg" style="flex:1 1 100%;background:linear-gradient(90deg,#ffe27a,#ff8fd8,#8fd8ff);color:#3a1a00">🌟 SSR以上確定ガチャ（' + sgAvail() + '枚）</button>' : '') + '<button type="button" class="btn gxspinb" data-gxspin="1"' + (left > 0 || tk > 0 ? '' : ' disabled') + '>' + (left > 0 ? '🎰 まわす（無料であと' + left + '回）' : tk > 0 ? '🎟 ガチャ券でまわす（' + tk + '枚）' : '🎰 まわす（券なし）') + '</button><button type="button" class="btn ghost" data-gxclose="1">とじる</button></div>';
 }
 var GX_NEW = null;
 function gxOpen(a) {
@@ -5522,9 +5524,10 @@ function ibOpen(kind, chr) {
     if (b) { kk = +b.dataset.ibk; ov.querySelectorAll("[data-ibk]").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.ibk === kk)); }); ov.querySelector("#ibc").hidden = kk !== 2; return; }
     if (e.target.id === "ibx" || e.target === ov) { ov.remove(); return; }
     if (e.target.id === "ibgo") {
-      var m = ov.querySelector("#ibm").value.trim(), c = ov.querySelector("#ibc").value.trim(); if (m.length < 3) { ov.querySelector("#ibm").focus(); return; }
+      var say = function (t) { var q = ov.querySelector(".iberr"); if (!q) { q = document.createElement("p"); q.className = "iberr"; var g = ov.querySelector("#ibgo"); g.parentNode.insertBefore(q, g); } q.textContent = t; };
+      var m = ov.querySelector("#ibm").value.trim(), c = ov.querySelector("#ibc").value.trim(); if (m.length < 3) { say("3文字以上、書いてください"); ov.querySelector("#ibm").focus(); return; }
       var tk = todayKey(), L = []; try { L = JSON.parse(window.localStorage.getItem("hkk-ib") || "[]").filter(function (x) { return x === tk; }); } catch (er) {}
-      if (L.length >= 5) { window.alert("今日は、たくさん送ってくれてありがとうございます\nまた明日、お願いします"); return; }
+      if (L.length >= 10) { say("今日は、たくさん送ってくれてありがとうございます　また明日、お願いします"); return; }
       e.target.disabled = true; e.target.textContent = "送信中…";
       var fd = new URLSearchParams(); fd.append(IB.t, IBK[kk][1]); fd.append(IB.m, m); fd.append(IB.c, (c ? "キャラ：" + c + "　" : "") + "画面" + window.innerWidth + "x" + window.innerHeight + "　" + (navigator.userAgent || "").slice(0, 90));
       var done = function () {
@@ -5532,7 +5535,7 @@ function ibOpen(kind, chr) {
         var gift = ME.ibd !== tk; if (gift) { ME.ibd = tk; ME.fz = (ME.fz || 0) + 1; try { meSave(); } catch (er) {} }
         ov.querySelector(".ibbox").innerHTML = '<h3>📮 ありがとうございます！</h3><p class="ibs">ご意見を、作者に届けました' + (gift ? '<br>🎟 ガチャ券を1枚プレゼント！' : '<br>（ガチャ券は1日1回までです）') + '</p><button type="button" class="ibgo" id="ibx">とじる</button>';
       };
-      try { window.fetch("https://docs.google.com/forms/d/e/" + IB.id + "/formResponse", { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd.toString() }).then(done, function () { e.target.disabled = false; e.target.textContent = "送信する"; window.alert("送れませんでした\n電波のよいところで、もう一度どうぞ"); }); } catch (er) { done(); }
+      try { window.fetch("https://docs.google.com/forms/d/e/" + IB.id + "/formResponse", { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd.toString() }).then(done, function () { e.target.disabled = false; e.target.textContent = "送信する"; say("送れませんでした　電波のよいところで、もう一度どうぞ"); }); } catch (er) { done(); }
     }
   });
 }
@@ -7783,5 +7786,16 @@ button:focus,button:focus-visible,[role=button]:focus{outline:none}
 .btn:active,.enter-btn:active,.gb:active,.dband:active,.dpnxb:active,.dcb:active,.fzbtn:active,.sbtn:active,.molink:active,.zkcard:active,.rmbtn:active,.myres:active,.myres2:active,.pn:active,.dpbtn:active,.topenter:active,.nextbar button:active,button.link:active{filter:none!important;opacity:.84}
 .btn.next:not([data-page="self:deep"]):active,.btn.myres:active,.btn.myres2:active,.btn.main:active,.enter-btn:active,.topenter:active,.dpnxb:active,.dband:active,.btn.next[data-page="self:deep"]:active{filter:none!important;opacity:.84}
 .btn,.enter-btn,.gb,.dband,.dpnxb,.dcb,.fzbtn,.sbtn,.molink,.zkcard,.rmbtn,.myres,.myres2,.pn,.dpbtn,.topenter,.nextbar button,button.link,.fzm{transition:transform .07s ease,opacity .07s ease,box-shadow .07s ease}
+</style>
+<style id="patch-fix4">
+.iberr{margin:6px 0;color:#c0392b;font-weight:800;font-size:13px;line-height:1.6;text-align:center}
+.tkn small{font-weight:600;font-size:11.5px;opacity:.85}
+/* 深淵編へ誘うボタン：文字を中央に、バランスよく */
+.btn.next[data-page="self:deep"]{display:inline-flex!important;align-items:center;justify-content:center;text-align:center;min-width:min(76vw,290px);padding:36px 64px!important;font-size:1.12rem;font-weight:800;letter-spacing:.14em;text-indent:.14em;line-height:1.4}
+.btn.next[data-page="self:deep"] span{display:block}
+/* 深淵編の続き：少しだけ見せて、ふわっと消す */
+.mvpk{position:relative;max-height:13em;overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-mask-image:linear-gradient(#000 40%,transparent 100%);mask-image:linear-gradient(#000 40%,transparent 100%)}
+.mvpk .block{margin-bottom:0}
+.mvcta{display:flex;justify-content:center;margin:2px 0 14px}
 </style>
 </body></html>
