@@ -5189,7 +5189,7 @@ hello = function () {
 
 var SMK_AT = 0, SMK_BUSY = false, SMK_PASS = false, SMK_OK = false;
 document.addEventListener("pointerdown", function () { SMK_OK = true; }, true);
-function smkCalm() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function smkCalm() { return !!((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || (ME && ME.dc && ME.dc.mo === "calm")); }
 function smkBuild(cls) {
   document.querySelectorAll(".smkov").forEach(function (n) { n.remove(); });
   var el = document.createElement("div"), h = "<b></b>", i, r = function (a, b) { return a + Math.random() * (b - a); };
@@ -7513,6 +7513,59 @@ document.addEventListener("click", function (e) {
     document.body.appendChild(dv);
   }
 });
+/* ===== 深淵編：自分用にととのえる(読み方・部屋・手紙・手帖) ===== */
+var DC_ROOMS = [["", "章ごとに自動"], ["carpet", "絨毯の広間"], ["hall", "ホール"], ["pool", "泉"], ["moon", "月の間"], ["sakura", "桜"], ["tree", "大樹"], ["crystal", "水晶"]];
+var DC_TRK = [["", "自動"], ["a", "曲1"], ["b", "曲2"], ["c", "曲3"], ["d", "曲4"]];
+var DC_ENV = [["", "紫"], ["red", "深紅"], ["navy", "紺"], ["green", "翠"], ["black", "漆黒"]];
+var DC_FONT = [["", "明朝"], ["brush", "筆文字"], ["gothic", "ゴシック"]];
+var DC_EMB = [["", "なし"], ["moon", "☾"], ["star", "✦"], ["crown", "♛"], ["flower", "❀"]];
+var DC_COV = [["", "金"], ["red", "深紅"], ["navy", "紺"], ["green", "翠"], ["violet", "紫"]];
+var DC_FS = [["s", "小"], ["", "ふつう"], ["l", "大"]];
+var DC_MOT = [["", "ふつう"], ["calm", "少なめ"]];
+function dcGet(k) { return (ME.dc && ME.dc[k]) || ""; }
+function dcSet(k, v) { ME.dc = ME.dc || {}; if (v) ME.dc[k] = v; else delete ME.dc[k]; meSave(); }
+function dcApply() {
+  var b = document.body, m = { fs: "dfs", en: "dce", ft: "dcf", em: "dcm", cv: "dcv" }, k;
+  for (k in m) { var v = dcGet(k); if (v) b.dataset[m[k]] = v; else delete b.dataset[m[k]]; }
+  try { window.brkRedo && window.brkRedo(); } catch (e) {}
+}
+function dcTitle() { var mx = (ME.dc && ME.dc.mx) || 0; return mx >= 8 ? "深淵の住人" : mx >= 7 ? "深淵の語り部" : mx >= 5 ? "深淵の読み手" : mx >= 3 ? "深淵の旅人" : mx >= 1 ? "深淵の見習い" : "扉の前に立つ人"; }
+function dcNoteHTML() {
+  var n = ME.dpn || 0;
+  return '<p class="dpttl">称号　<b>' + dcTitle() + '</b>' + (n ? '<small>深淵の間に入った回数　' + n + '回</small>' : '') + '</p>' +
+    '<div class="dpncard"><h4>📝 自分へのひとこと</h4><textarea class="dcmemo" maxlength="120" rows="3" placeholder="いまの自分に、ひとこと">' + esc(dcGet("memo")) + '</textarea><p class="dpnote">この端末にだけ、保存されます</p></div>' +
+    '<button type="button" class="dpbtn dcopen" data-dcopen="1">⚙ 自分用にととのえる</button>';
+}
+function dcRow(label, key, opts) {
+  return '<div class="dcrow"><b>' + label + '</b><div class="dcchips">' + opts.map(function (o) { return '<button type="button" class="dcchip' + (dcGet(key) === o[0] ? ' on' : '') + '" data-dc="' + key + ':' + o[0] + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
+}
+function dcSheet() {
+  var old = document.getElementById("dpset"); if (old) { old.remove(); return; }
+  var h = '<div class="dpmsheet dcsheet"><h4>⚙ 自分用にととのえる</h4><p class="dcnote">選ぶと、すぐ反映されます</p>' +
+    '<h5>読み方</h5>' + dcRow("文字の大きさ", "fs", DC_FS) + dcRow("動き", "mo", DC_MOT) +
+    '<h5>部屋</h5>' + dcRow("背景", "rm", DC_ROOMS) + dcRow("音楽", "tk", DC_TRK) +
+    '<h5>手紙</h5>' + dcRow("扉の色", "en", DC_ENV) + dcRow("紋章", "em", DC_EMB) + dcRow("書体", "ft", DC_FONT) +
+    '<h5>手帖</h5>' + dcRow("表紙の色", "cv", DC_COV) +
+    '<button type="button" class="dpmclose" data-dcclose="1">とじる</button></div>';
+  var d = document.createElement("div"); d.id = "dpset"; d.innerHTML = h; document.body.appendChild(d);
+}
+var dpSetRoom0 = dpSetRoom;
+dpSetRoom = function (name) { window.__dpAuto = name; dpSetRoom0(dcGet("rm") || name); };
+var roomBgm0 = roomBgm;
+roomBgm = function (src) { var t = dcGet("tk"); roomBgm0(t ? "deep/room-" + t + ".mp3" : src); };
+function dcRoomNow() { if (!document.getElementById("dproom")) return; DPR.room = ""; DPR.trk = ""; dpSetRoom(window.__dpAuto || "carpet"); }
+document.addEventListener("click", function (e) {
+  var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  if (t.closest("[data-dcopen]")) { var dm = document.getElementById("dpmenu"); if (dm) dm.remove(); dcSheet(); return; }
+  var ov = document.getElementById("dpset");
+  if (t.closest("[data-dcclose]") || (ov && t === ov)) { if (ov) ov.remove(); return; }
+  var c = t.closest("[data-dc]"); if (!c) return;
+  var kv = c.dataset.dc.split(":"), k = kv[0], v = kv[1] || "";
+  dcSet(k, v); dcApply(); if (k === "rm" || k === "tk") dcRoomNow();
+  Array.prototype.forEach.call(c.parentNode.querySelectorAll(".dcchip"), function (x) { x.classList.toggle("on", x === c); });
+});
+document.addEventListener("input", function (e) { var t = e.target; if (t && t.classList && t.classList.contains("dcmemo")) dcSet("memo", String(t.value || "").slice(0, 120)); });
+dcApply();
 /* ===== 深淵キャラを、メインページの自分のキャラとして反映 ===== */
 var charRV0 = charRV;
 charRV = function (a, own) {
@@ -7600,7 +7653,7 @@ document.addEventListener("click", function (e) {
   h += '<li><button type="button" data-dptoc="0"><b>表紙・もくじ</b></button></li>';
   chs.forEach(function (c, i) { h += '<li><button type="button" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章</b><span>' + esc(c[0]) + '</span></button></li>'; });
   h += '<li><button type="button" data-dptoc="8"><b>最後のページ</b><span>手帖・ガチャ・ご意見</span></button></li></ol>';
-  h += '<button type="button" class="dpmout" data-page="self:' + esc(pv) + '">通常編のページにもどる</button><button type="button" class="dpmclose" data-dpmenu="x">とじる</button></div>';
+  h += '<button type="button" class="dpmset" data-dcopen="1">⚙ 自分用にととのえる</button><button type="button" class="dpmout" data-page="self:' + esc(pv) + '">通常編のページにもどる</button><button type="button" class="dpmclose" data-dpmenu="x">とじる</button></div>';
   var d = document.createElement("div"); d.id = "dpmenu"; d.innerHTML = h; document.body.appendChild(d);
 });
 function dpNm(n) { return n ? (/(さん|ちゃん|くん)$/.test(n) ? n : n + "さん") : "あなた"; }
@@ -7760,12 +7813,15 @@ function dpGift(nick, date) {
   return O;
 }
 function dpImgSave(title, lines, fname, rlast) {
-  var W = 900, P = 70, fs = 40, cv = document.createElement("canvas"), c = cv.getContext("2d"), ff = "'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif", mx = 0;
+  var W = 900, P = 70, fs = 40, cv = document.createElement("canvas"), c = cv.getContext("2d"), mx = 0;
+  var dft = dcGet("ft"), ff = dft === "brush" ? "'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN',serif" : dft === "gothic" ? "'Zen Maru Gothic','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" : "'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif";
+  var bc = { red: "#a8212e", navy: "#3a5ea8", green: "#2f7a5c", black: "#3a3a44" }[dcGet("en")] || "#b8893a", em = { moon: "☾", star: "✦", crown: "♛", flower: "❀" }[dcGet("em")] || "";
   c.font = fs + "px " + ff; lines.forEach(function (t) { mx = Math.max(mx, c.measureText(t).width); });
   while (mx > W - P * 2 && fs > 20) { fs -= 2; c.font = fs + "px " + ff; mx = 0; lines.forEach(function (t) { mx = Math.max(mx, c.measureText(t).width); }); }
   var lh = Math.round(fs * 1.75), H = P * 2 + lines.length * lh + 20; cv.width = W; cv.height = H; c = cv.getContext("2d");
   var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#fbf1d8"); g.addColorStop(1, "#ecd7a4"); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  c.strokeStyle = "#b8893a"; c.lineWidth = 6; c.strokeRect(24, 24, W - 48, H - 48); c.lineWidth = 2; c.strokeRect(36, 36, W - 72, H - 72);
+  c.strokeStyle = bc; c.lineWidth = 6; c.strokeRect(24, 24, W - 48, H - 48); c.lineWidth = 2; c.strokeRect(36, 36, W - 72, H - 72);
+  if (em) { c.fillStyle = bc; c.font = "40px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(em, W / 2, 66); c.textAlign = "left"; }
   c.fillStyle = "#4a2f0c"; c.font = fs + "px " + ff; c.textBaseline = "middle";
   lines.forEach(function (t, i) { var last = rlast && i === lines.length - 1; c.textAlign = last ? "right" : "left"; c.fillText(t, last ? W - P : P, P + 30 + i * lh + lh / 2); });
   c.textAlign = "left";
@@ -7836,7 +7892,7 @@ function dpNote(a) {
   var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
   var w = DPW[dpPM(a, y, m)] || DPW[1], w2 = DPW[dpPM(a, ny, nm)] || DPW[1], lt = dpLetter(a), ltk = dpLetterK(a);
   window.__dpletter = lt; window.__dpletterK = ltk;
-  return '<div class="dpn2" data-pg="8" data-room="hall"><h3>' + dpNm(a.nm) + 'の手帖</h3><p class="dpl">深淵編を読んだ人への、おまけです</p>' +
+  return '<div class="dpn2" data-pg="8" data-room="hall"><h3>' + dpNm(a.nm) + 'の手帖</h3><p class="dpl">深淵編を読んだ人への、おまけです</p>' + dcNoteHTML() +
     '<div class="dpncard"><h4>🌙 今月の合言葉</h4><p class="dpwd">「' + esc(w[0]) + '」</p><p>' + esc(m) + '月の小さな行動<br>' + esc(w[1]) + '</p><p class="dpnote">来月1日に、新しい合言葉が出ます<br>来月は「' + esc(w2[0]) + '」</p></div>' +
     '<div class="dpncard dpltcard"><h4>💌 ' + dpNm(a.nm) + 'への手紙</h4>' + dpLetterDoor(a) + '<div class="dpltb"' + (window.__dpLtOpen ? '' : ' hidden') + '><p class="dpletter mg">' + dpLtHtml(lt) + '</p><p class="dpletter mk">' + dpLtHtml(ltk) + '</p><button type="button" class="dpbtn" data-dpn="letter">画像で保存・送る</button></div></div>' +
     '<div class="dpncard dptcw"><h4>⏳ 1年後の自分へ</h4><div class="dptcb">' + dpTcHTML() + '</div></div>' +
@@ -8590,6 +8646,7 @@ function dpGo(n) {
     var lkq = dp.classList.contains("lock") ? ":not(.lk)" : "";
     Array.prototype.forEach.call(dp.querySelectorAll('[data-pg="' + n + '"] .dpsub:not(.dpone)' + lkq + ':not(.burn):not(.bpre), [data-pg="' + n + '"] .dpone' + lkq + ' > .dpbk:not(.burn):not(.bpre)'), function (x) { x.classList.add("bpre"); });
     dp.dataset.cp = String(n); window.__dpcp = n;
+    try { ME.dc = ME.dc || {}; if ((ME.dc.mx || 0) < n) { ME.dc.mx = n; meSave(); } document.querySelectorAll(".dpttl b").forEach(function (b) { b.textContent = dcTitle(); }); } catch (er) {}
     try { window.scrollTo(0, Math.max(0, dp.getBoundingClientRect().top + window.pageYOffset - 70)); } catch (er) {}
     try { window.brkRun && window.brkRun(cur, true); } catch (er) {}
     window.setTimeout(function () { try { dpBurn(); } catch (er) {} }, 60);
@@ -9066,7 +9123,7 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 .dpltgl{position:absolute;inset:-20%;z-index:0;background:radial-gradient(circle at 50% 52%,rgba(255,236,170,.95) 0%,rgba(255,196,96,.6) 22%,rgba(130,80,210,.28) 48%,transparent 70%);opacity:0;transform:scale(.4);will-change:transform,opacity}
 .dpltpp{position:absolute;z-index:1;left:50%;top:50%;width:54%;height:60%;margin:-30% 0 0 -27%;border-radius:6px;background:linear-gradient(#fffaf0,#f1e3c2);box-shadow:0 0 34px rgba(255,214,120,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#5a3a10;opacity:0;transform:translateY(60%) scale(.8);will-change:transform,opacity}
 .dpltpp b{font-size:38px;line-height:1}.dpltpp small{font-size:13px;font-weight:800;color:#5a3a10!important}
-.dpltd{position:absolute;z-index:2;top:0;bottom:0;width:50.4%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #b8893a;box-shadow:inset 0 0 28px rgba(0,0,0,.75);background:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,transparent 2px 40px),linear-gradient(180deg,#3d2c58,#1d1232 55%,#2b1b42);will-change:transform}
+.dpltd{position:absolute;z-index:2;top:0;bottom:0;width:50.4%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #b8893a;box-shadow:inset 0 0 28px rgba(0,0,0,.75);background:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,transparent 2px 40px),linear-gradient(180deg,var(--d1,#3d2c58),var(--d2,#1d1232) 55%,var(--d3,#2b1b42));will-change:transform}
 .dpltd.l{left:0;transform-origin:0 50%;border-right-width:2px}
 .dpltd.r{right:0;transform-origin:100% 50%;border-left-width:2px}
 .dpltd::before,.dpltd::after{content:"";position:absolute;left:0;right:0;height:9%;background:linear-gradient(#ecc979,#9c7222 55%,#ecc979);box-shadow:0 3px 8px rgba(0,0,0,.65)}
@@ -9162,5 +9219,36 @@ button:focus,button:focus-visible,[role=button]:focus{outline:none}
 .btn:active,.enter-btn:active,.gb:active,.dband:active,.dpnxb:active,.dcb:active,.fzbtn:active,.sbtn:active,.molink:active,.zkcard:active,.rmbtn:active,.myres:active,.myres2:active,.pn:active,.dpbtn:active,.topenter:active,.nextbar button:active,button.link:active{filter:none!important;opacity:.84}
 .btn.next:not([data-page="self:deep"]):active,.btn.myres:active,.btn.myres2:active,.btn.main:active,.enter-btn:active,.topenter:active,.dpnxb:active,.dband:active,.btn.next[data-page="self:deep"]:active{filter:none!important;opacity:.84}
 .btn,.enter-btn,.gb,.dband,.dpnxb,.dcb,.fzbtn,.sbtn,.molink,.zkcard,.rmbtn,.myres,.myres2,.pn,.dpbtn,.topenter,.nextbar button,button.link,.fzm{transition:transform .07s ease,opacity .07s ease,box-shadow .07s ease}
+</style>
+<style id="patch-dc">
+/* ===== 自分用にととのえる ===== */
+#dpset{position:fixed;inset:0;z-index:99981;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.dcsheet h5{margin:14px 0 6px;font-size:12.5px;letter-spacing:.14em;color:#f3c969;border-bottom:1px solid rgba(243,201,105,.3);padding-bottom:3px}
+.dcnote{margin:0;text-align:center;font-size:11.5px;color:rgba(255,243,214,.7)}
+.dcrow{margin:7px 0}.dcrow>b{display:block;font-size:12px;color:#ffe29a;margin-bottom:4px}
+.dcchips{display:flex;flex-wrap:wrap;gap:6px}
+.dcchip{padding:6px 12px;border-radius:999px;border:1px solid rgba(243,201,105,.45);background:rgba(255,255,255,.07);color:#fff3d6;font:inherit;font-size:13px;cursor:pointer}
+.dcchip.on{background:linear-gradient(180deg,#f3c969,#c9972e);color:#2a1a05;border-color:#fff1c4;font-weight:800}
+.dpmset{width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid rgba(243,201,105,.55);background:rgba(243,201,105,.14);color:#ffe29a;font:inherit;font-size:14px;cursor:pointer}
+.dpttl{text-align:center;margin:8px 0 4px;font-size:13px}.dpttl b{color:#ffe29a;font-size:16px;letter-spacing:.08em}.dpttl small{display:block;margin-top:2px;font-size:11.5px;opacity:.75}
+.dcmemo{width:100%;box-sizing:border-box;resize:none;padding:8px 10px;border-radius:10px;font:inherit;font-size:14px;line-height:1.7}
+.dcopen{display:block;margin:6px auto 10px}
+/* 読み方 */
+body[data-dfs=l] .dp{zoom:1.12}body[data-dfs=s] .dp{zoom:.92}
+/* 手紙：扉の色・紋章・書体 */
+body[data-dce=red] .dplt{--d1:#6a1a26;--d2:#2e0a12;--d3:#4a121c}
+body[data-dce=navy] .dplt{--d1:#22345c;--d2:#0d1830;--d3:#182848}
+body[data-dce=green] .dplt{--d1:#1f4a3a;--d2:#0b2018;--d3:#153428}
+body[data-dce=black] .dplt{--d1:#2a2a30;--d2:#0a0a0d;--d3:#1a1a20}
+body[data-dcm]{--dcem:""}body[data-dcm=moon]{--dcem:"☾"}body[data-dcm=star]{--dcem:"✦"}body[data-dcm=crown]{--dcem:"♛"}body[data-dcm=flower]{--dcem:"❀"}
+body[data-dcm] .dpltst::after{content:var(--dcem);position:absolute;z-index:3;left:50%;top:14%;transform:translateX(-50%);font-size:36px;line-height:1;color:#ffe9b0;text-shadow:0 0 14px rgba(255,214,120,.9);pointer-events:none;transition:opacity .5s}
+.dplt.o2 .dpltst::after,.dplt.o1 .dpltst::after{opacity:0}
+body[data-dcf=brush] .dpletter,body[data-dcf=brush] .dptc{font-family:'Yuji Syuku','Shippori Mincho',serif!important}
+body[data-dcf=gothic] .dpletter,body[data-dcf=gothic] .dptc{font-family:'Zen Maru Gothic','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif!important}
+/* 手帖：表紙の色 */
+body[data-dcv=red]{--cv:#a8212e;--cvt:#ffb3b8}body[data-dcv=navy]{--cv:#3a5ea8;--cvt:#b8d0ff}body[data-dcv=green]{--cv:#2f7a5c;--cvt:#aef0d0}body[data-dcv=violet]{--cv:#7a52c8;--cvt:#d9c4ff}
+body[data-dcv] .dpn2>h3{color:var(--cvt)!important;border-bottom:2px solid var(--cv);padding-bottom:6px}
+body[data-dcv] .dpncard{border:1px solid var(--cv)!important;border-top:5px solid var(--cv)!important}
+body[data-dcv] .dpncard h4{color:var(--cv)!important}
 </style>
 </body></html>
