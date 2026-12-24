@@ -4626,7 +4626,7 @@ function gxCap(a) { ME.gb = ME.gb || {}; return 3 + (ME.gb[a.seed >>> 0] || 0); 
 function gxPulls(a) { ME.gp = ME.gp || {}; var k = a.seed >>> 0; if (!ME.gp[k]) ME.gp[k] = []; return ME.gp[k]; }
 function gxHTML(a) {
   try { if (!a || !a.p) return ""; GX_CUR = a; var left = gxCap(a) - gxPulls(a).length, tk = tkAvail();
-    return '<button class="gxbtn" data-gx="1">🎰 キャラ替えガチャ<br><span class="nw">（' + (left > 0 ? (left === 3 ? '無料で3回まで、引き直せます' : '無料であと' + left + '回') : tk > 0 ? '🎟 券を1枚つかって、まわす' : '候補から選びなおす') + '）</span></button>' + (tk > 0 ? '<p class="tkn">🎟 ガチャ券が ' + tk + ' 枚あります' + (left > 0 ? '<br><small>無料の回数を使いきったあと、1回につき1枚つかいます</small>' : '') + '</p>' : ''); } catch (e) { return ""; }
+    return '<button class="gxbtn" data-gx="1">🎰 キャラ替えガチャ<br><span class="nw">（' + (left > 0 ? (left === 3 ? '3回まで引き直して、選べます' : 'あと' + left + '回') : tk > 0 ? '🎟 券を1枚つかって、まわす' : '候補から選びなおす') + '）</span></button>' + (tk > 0 ? '<p class="tkn">🎟 ガチャ券が ' + tk + ' 枚あります' + (left > 0 ? '<br><small>あと' + left + '回をまわしたあとは、1回につき券を1枚つかいます</small>' : '') + '</p>' : ''); } catch (e) { return ""; }
 }
 function gxDraw(a, ex, force, sg) {
   var g = a.p ? a.p.g : "", x = Math.random() * 100, rk = rkTier(x), pool, i;
@@ -4765,7 +4765,7 @@ function curtainShow(oldI, fin, done, isNew) {
   ov.addEventListener("click", function () { if (shown) close(); });
 }
 function gxActs(left, tk) {
-  return '<div class="gxa gxtop">' + (tkAvail() >= 10 ? '<button type="button" class="btn gxspinb gxten" data-gxten="1" style="flex:1 1 100%;font-size:15px;background:linear-gradient(90deg,#ff6a3d,#ffb300,#ff6adf);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)">🔟 10連ガチャ（🎟10枚）✨SSR以上確定</button>' : '') + (sgAvail() > 0 ? '<button type="button" class="btn gxspinb gxsg" data-gxspin="sg" style="flex:1 1 100%;background:linear-gradient(90deg,#ffe27a,#ff8fd8,#8fd8ff);color:#3a1a00">🌟 SSR以上確定ガチャ（' + sgAvail() + '枚）</button>' : '') + '<button type="button" class="btn gxspinb" data-gxspin="1"' + (left > 0 || tk > 0 ? '' : ' disabled') + '>' + (left > 0 ? '🎰 まわす（無料であと' + left + '回）' : tk > 0 ? '🎟 ガチャ券でまわす（' + tk + '枚）' : '🎰 まわす（券なし）') + '</button><button type="button" class="btn ghost" data-gxclose="1">とじる</button></div>';
+  return '<div class="gxa gxtop">' + (tkAvail() >= 10 ? '<button type="button" class="btn gxspinb gxten" data-gxten="1" style="flex:1 1 100%;font-size:15px;background:linear-gradient(90deg,#ff6a3d,#ffb300,#ff6adf);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)">🔟 10連ガチャ（🎟10枚）✨SSR以上確定</button>' : '') + (sgAvail() > 0 ? '<button type="button" class="btn gxspinb gxsg" data-gxspin="sg" style="flex:1 1 100%;background:linear-gradient(90deg,#ffe27a,#ff8fd8,#8fd8ff);color:#3a1a00">🌟 SSR以上確定ガチャ（' + sgAvail() + '枚）</button>' : '') + '<button type="button" class="btn gxspinb" data-gxspin="1"' + (left > 0 || tk > 0 ? '' : ' disabled') + '>' + (left > 0 ? '🎰 まわす（あと' + left + '回）' : tk > 0 ? '🎟 ガチャ券でまわす（' + tk + '枚）' : '🎰 まわす（券なし）') + '</button><button type="button" class="btn ghost" data-gxclose="1">とじる</button></div>';
 }
 var GX_NEW = null;
 function gxOpen(a) {
@@ -5647,7 +5647,7 @@ function ibOpen(kind, chr) {
       var say = function (t) { var q = ov.querySelector(".iberr"); if (!q) { q = document.createElement("p"); q.className = "iberr"; var g = ov.querySelector("#ibgo"); g.parentNode.insertBefore(q, g); } q.textContent = t; };
       var m = ov.querySelector("#ibm").value.trim(), c = ov.querySelector("#ibc").value.trim(); if (m.length < 3) { say("3文字以上、書いてください"); ov.querySelector("#ibm").focus(); return; }
       var tk = todayKey(), L = []; try { L = JSON.parse(window.localStorage.getItem("hkk-ib") || "[]").filter(function (x) { return x === tk; }); } catch (er) {}
-      if (L.length >= 10) { say("今日は、たくさん送ってくれてありがとうございます　また明日、お願いします"); return; }
+      if (L.length >= 5) { say("今日は、たくさん送ってくれてありがとうございます　また明日、お願いします"); return; }
       e.target.disabled = true; e.target.textContent = "送信中…";
       var fd = new URLSearchParams(); fd.append(IB.t, IBK[kk][1]); fd.append(IB.m, m); fd.append(IB.c, (c ? "キャラ：" + c + "　" : "") + "画面" + window.innerWidth + "x" + window.innerHeight + "　" + (navigator.userAgent || "").slice(0, 90));
       var done = function () {
