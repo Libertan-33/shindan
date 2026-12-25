@@ -1459,6 +1459,9 @@ body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
     <path class="off" d="M3 3l18 18"/>
   </svg>
 </button>
+<button type="button" class="bgm dcgear" id="dcgear" data-dcopen="1" aria-label="せってい（文字の大きさなど）" title="せってい">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</button>
 
 <div class="gate" id="gate" role="dialog" aria-label="音の設定">
   <div class="gaterays" aria-hidden="true"></div>
@@ -7524,7 +7527,7 @@ var DC_ENV = [["", "紫"], ["red", "深紅"], ["navy", "紺"], ["green", "翠"],
 var DC_FONT = [["", "明朝"], ["brush", "筆文字"], ["gothic", "ゴシック"]];
 var DC_EMB = [["", "なし"], ["moon", "☾"], ["star", "✦"], ["crown", "♛"], ["flower", "❀"]];
 var DC_COV = [["", "金"], ["red", "深紅"], ["navy", "紺"], ["green", "翠"], ["violet", "紫"]];
-var DC_FS = [["s", "小"], ["", "ふつう"], ["l", "大"]];
+var DC_FS = [["s", "小"], ["", "ふつう"], ["l", "大"], ["xl", "特大"]];
 var DC_MOT = [["", "ふつう"], ["calm", "少なめ"]];
 function dcGet(k) { return (ME.dc && ME.dc[k]) || ""; }
 function dcSet(k, v) { ME.dc = ME.dc || {}; if (v) ME.dc[k] = v; else delete ME.dc[k]; meSave(); }
@@ -7545,11 +7548,12 @@ function dcRow(label, key, opts) {
 }
 function dcSheet() {
   var old = document.getElementById("dpset"); if (old) { old.remove(); return; }
+  var inDeep = !!document.querySelector("#dproom, .dp");
   var h = '<div class="dpmsheet dcsheet"><h4>⚙ 自分用にととのえる</h4><p class="dcnote">選ぶと、すぐ反映されます</p>' +
     '<h5>読み方</h5>' + dcRow("文字の大きさ", "fs", DC_FS) + dcRow("動き", "mo", DC_MOT) +
-    '<h5>部屋</h5>' + dcRow("背景", "rm", DC_ROOMS) + dcRow("音楽", "tk", DC_TRK) +
+    (inDeep ? '<h5>部屋</h5>' + dcRow("背景", "rm", DC_ROOMS) + dcRow("音楽", "tk", DC_TRK) +
     '<h5>手紙</h5>' + dcRow("扉の色", "en", DC_ENV) + dcRow("紋章", "em", DC_EMB) + dcRow("書体", "ft", DC_FONT) +
-    '<h5>手帖</h5>' + dcRow("表紙の色", "cv", DC_COV) +
+    '<h5>手帖</h5>' + dcRow("表紙の色", "cv", DC_COV) : '<p class="dcnote2">部屋・手紙・手帖の設定は、深淵編の中で変えられます</p>') +
     '<button type="button" class="dpmclose" data-dcclose="1">とじる</button></div>';
   var d = document.createElement("div"); d.id = "dpset"; d.innerHTML = h; document.body.appendChild(d);
 }
@@ -9238,7 +9242,10 @@ button:focus,button:focus-visible,[role=button]:focus{outline:none}
 .dcmemo{width:100%;box-sizing:border-box;resize:none;padding:8px 10px;border-radius:10px;font:inherit;font-size:14px;line-height:1.7}
 .dcopen{display:block;margin:6px auto 10px}
 /* 読み方 */
-body[data-dfs=l] .dp{zoom:1.12}body[data-dfs=s] .dp{zoom:.92}
+body[data-dfs=s] #app{zoom:.92}body[data-dfs=l] #app{zoom:1.12}body[data-dfs=xl] #app{zoom:1.26}
+#app .dp{zoom:1!important}
+.wrap{padding-block-start:56px!important}.dcgear{right:58px!important}.dcgear svg{width:19px!important;height:19px!important}
+#dpset .dcnote2{margin:12px 4px 4px;font-size:12px;line-height:1.7;color:#cdb8ee;text-align:center}
 /* 手紙：扉の色・紋章・書体 */
 body[data-dce=red] .dplt{--d1:#6a1a26;--d2:#2e0a12;--d3:#4a121c}
 body[data-dce=navy] .dplt{--d1:#22345c;--d2:#0d1830;--d3:#182848}
