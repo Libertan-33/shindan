@@ -1512,7 +1512,7 @@ body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
     </ul>
     <p class="annot">※本診断は、各体系の分類と組み合わせの総数を数理的に集計して構成しています<br>診断には自信がありますが、がっかりする結果が出ても大丈夫です<br>運命を切り開くのは、最後は自分自身です<br>法則そのものは変えられなくても、どう活かすかは選べます<br>科学的に検証された予測ではないので、エンタメとしてお楽しみください</p>
     <div id="intropromo"></div>
-    <button type="button" class="enter-btn go" data-stage="form">診断をはじめる ▶</button>
+    <button type="button" class="enter-btn go" data-stage="form">診断をはじめる</button>
   </section>
 
   <div id="formstage">
@@ -3568,10 +3568,10 @@ function jyoHighlights(a) {
 var NB = { self: "", duo: "" };
 function nbBuild(tab, pages, cur) {
   var i = pages.map(function (p) { return p[0]; }).indexOf(cur), n = i + 1, tot = pages.length, btn;
-  if (i < tot - 1) btn = '<button type="button" class="btn next" data-page="' + tab + ':' + pages[i + 1][0] + '">次へ：' + pages[i + 1][1] + ' →<small>' + (PG_DESC[pages[i + 1][0]] || "") + '</small></button>';
-  else btn = tab === "self" ? '<button type="button" class="btn next gold" data-goto="duo">相性診断へ進む →<small>気になる人との相性を見てみましょう</small></button>' : '<button type="button" class="btn next gold" data-goto="self">自分の結果にもどる →<small>見のがしたところを見てみましょう</small></button>';
+  if (i < tot - 1) btn = '<button type="button" class="btn next" data-page="' + tab + ':' + pages[i + 1][0] + '">次へ：' + pages[i + 1][1] + '<small>' + (PG_DESC[pages[i + 1][0]] || "") + '</small></button>';
+  else btn = tab === "self" ? '<button type="button" class="btn next gold" data-goto="duo">相性診断へ進む<small>気になる人との相性を見てみましょう</small></button>' : '<button type="button" class="btn next gold" data-goto="self">自分の結果にもどる<small>見のがしたところを見てみましょう</small></button>';
   if (tab === "self" && cur === "deep" && i > 0) { NB[tab] = '<button type="button" class="nbp nbback dpmenub" data-dpmenu="' + pages[i - 1][0] + '" aria-label="深淵編の章をえらぶ"><b>📖 章を<br>えらぶ</b><small>' + n + ' / ' + tot + '</small></button>' + btn; return; }
-  NB[tab] = (i > 0 ? '<button type="button" class="nbp nbback" data-page="' + tab + ':' + pages[i - 1][0] + '" aria-label="前のページへもどる"><b>← 前へ</b><small>' + n + ' / ' + tot + '</small></button>' : '<span class="nbp">' + n + ' / ' + tot + '</span>') + btn;
+  NB[tab] = (i > 0 ? '<button type="button" class="nbp nbback" data-page="' + tab + ':' + pages[i - 1][0] + '" aria-label="前のページへもどる"><b>前へ</b><small>' + n + ' / ' + tot + '</small></button>' : '<span class="nbp">' + n + ' / ' + tot + '</span>') + btn;
 }
 function showNB(tab) {
   var h = $("nextbar"); if (!h) return;
@@ -3580,9 +3580,9 @@ function showNB(tab) {
 }
 function pageFoot(tab, pages, cur) {
   var i = pages.map(function (p) { return p[0]; }).indexOf(cur), h = '<div class="pfoot">';
-  if (i > 0) h += '<button type="button" class="btn ghost" data-page="' + tab + ':' + pages[i - 1][0] + '">← ' + pages[i - 1][1] + '</button>';
-  if (i < pages.length - 1) h += '<button type="button" class="btn next" data-page="' + tab + ':' + pages[i + 1][0] + '">次へ：' + pages[i + 1][1] + ' →<small>' + (PG_DESC[pages[i + 1][0]] || '') + '</small></button>';
-  else h += '<button type="button" class="btn next" data-goto="' + (tab === 'self' ? 'duo' : 'self') + '">' + (tab === 'self' ? '相性診断へ進む →<small>気になる人との相性を見てみましょう</small>' : '自分の診断にもどる →<small>見のがしたページがないか確認しましょう</small>') + '</button>';
+  if (i > 0) h += '<button type="button" class="btn ghost" data-page="' + tab + ':' + pages[i - 1][0] + '">' + pages[i - 1][1] + '</button>';
+  if (i < pages.length - 1) h += '<button type="button" class="btn next" data-page="' + tab + ':' + pages[i + 1][0] + '">次へ：' + pages[i + 1][1] + '<small>' + (PG_DESC[pages[i + 1][0]] || '') + '</small></button>';
+  else h += '<button type="button" class="btn next" data-goto="' + (tab === 'self' ? 'duo' : 'self') + '">' + (tab === 'self' ? '相性診断へ進む<small>気になる人との相性を見てみましょう</small>' : '自分の診断にもどる<small>見のがしたページがないか確認しましょう</small>') + '</button>';
   var endc = (i === pages.length - 1) ? supCard() + (REPEAT2 ? "" : tmrHTML(false)) + shareHTML() : "";
   return h + '</div>' + endc + '<div class="actions"><button type="button" class="btn ghost" data-goinput="' + tab + '">入力にもどる</button></div>';
 }
@@ -5783,7 +5783,7 @@ function tkCard() {
   for (i = 0; i < 7; i++) pips += '<i class="' + (i < r || (r === 0 && n > 0 && tk > 0 && i < 7) ? "on" : "") + '"></i>';
   var sg = sgAvail(), main = (tk > 0 ? "🎟 ガチャ券が " + tk + " 枚あります！" : "🎟 あそびに来るたび、ガチャ券を1枚") + (sg > 0 ? "<br>🌟 SSR以上確定券も " + sg + " 枚！" : "");
   var sub = (tk > 0 ? "「キャラ替えガチャ」でつかえます<br>" : "") + "毎日ログインでガチャ券 1 枚　ダブりを融合してもう1枚<br>7日そろうと「SSR以上確定券」　いまは " + r + " / 7 日";
-  return '<div class="tkcard' + (tk > 0 ? " has" : "") + '" data-gx="1" role="button" tabindex="0" style="cursor:pointer"><div class="lbhead">🎁 ログインボーナス</div><b>' + main + '</b><div class="tkp">' + pips + '</div><small>' + sub + '</small><div class="tkpt"><i style="width:' + (((ME.pt || 0) % 1000) / 10) + '%"></i></div><small>✨ 画面を横切るレアキャラをタップで100ポイント　' + ((ME.pt || 0) % 1000) + ' / 1,000</small><span class="tkgo">🎰 タップして、キャラガチャ画面へ ▶</span></div>';
+  return '<div class="tkcard' + (tk > 0 ? " has" : "") + '" data-gx="1" role="button" tabindex="0" style="cursor:pointer"><div class="lbhead">🎁 ログインボーナス</div><b>' + main + '</b><div class="tkp">' + pips + '</div><small>' + sub + '</small><div class="tkpt"><i style="width:' + (((ME.pt || 0) % 1000) / 10) + '%"></i></div><small>✨ 画面を横切るレアキャラをタップで100ポイント　' + ((ME.pt || 0) % 1000) + ' / 1,000</small><span class="tkgo">🎰 タップして、キャラガチャ画面へ</span></div>';
 }
 function tkCelebrate() {
   try {
@@ -6278,7 +6278,7 @@ function fzRender() {
     var nmx = ""; try { nmx = String((ME.A && (ME.A.nick || ME.A.giv || ME.A.sur)) || "").trim(); } catch (e2) {}
     host.innerHTML = (D.mine ? '<p class="fzttl">' + (nmx ? esc(fnm(nmx)).replace("\u00A0", "") + 'の' : 'あなたの') + '<br>今日の運勢</p>' : '') + '<div class="fz"><div class="fzh"><b>🔮 今日の運勢' + (D.mine ? '' : ' <em style="font-style:normal;font-size:11px;background:#7c3be2;color:#fff;border-radius:99px;padding:1px 9px;vertical-align:2px">サンプル</em>') + '</b><span>' + (D.d.getMonth() + 1) + "/" + D.d.getDate() + "（" + W[D.d.getDay()] + "）</span></div>" +
       '<div class="fzb"><div class="fzc"><img src="' + c.s + '" alt="" draggable="false"><small><span class="ur">UR</span>' + esc(c.n) + '</small></div>' +
-      '<div class="fzm" data-fzn="1" role="button" tabindex="0" aria-label="タップで次の吹き出し"><div class="fzp" id="fzp">' + fzPage(D, p) + '</div><span class="fzn">タップで次 ▶</span></div></div>' +
+      '<div class="fzm" data-fzn="1" role="button" tabindex="0" aria-label="タップで次の吹き出し"><div class="fzp" id="fzp">' + fzPage(D, p) + '</div><span class="fzn">タップで次</span></div></div>' +
       '<div class="fzd" id="fzd"><i class="' + (p === 0 ? "on" : "") + '"></i><i class="' + (p === 1 ? "on" : "") + '"></i><i class="' + (p === 2 ? "on" : "") + '"></i></div>' +
       '<p class="fzf">' + (D.mine ? (n > 1 ? "🔥 いま <b>" + n + "日目</b>　" : "") + "<span class=\"nw\">運勢は毎朝かわります</span><br><span class=\"nw fzem\">今月の運勢グラフは</span><br><span class=\"nw\">ENTERを押したら見られるよ</span>" : "<span class=\"nw\">これは見本（サンプル）です</span><br><span class=\"nw\">診断が終わると、次の日からは</span><br><span class=\"nw\">あなた専用の運勢が、ここに</span><br><span class=\"nw\">毎朝URキャラから届きます</span>") + "</p>" +
       (D.mine ? "" : '<button type="button" class="fzbtn" data-stage="intro">✨ あなた専用の運勢を診る（無料）</button>') + "</div>";
@@ -6414,8 +6414,8 @@ var DP4JK = {"J": ["距離ができたとき、けじめを急ぐ人は、整理
 var DP6RK = {"E": ["職場：⏎気軽に話しかけて、距離を縮める⏎話しかけやすいのは強みですが、話したいのは、いつも、あなたの話です⏎相手が考え込んでいるときに割り込む癖を、一度、数えてください⏎", "恋人：⏎会う頻度を、早めにすり合わせる⏎会いたい気持ちを、相手の都合より先に、通していませんか⏎ひとりになりたがる人を、冷たい人だと決めつけないでください⏎", "友だち：⏎誘う側に回りやすいので、誘われる側にもなってみる⏎断られて傷つくのは、相手の事情を、聞いていないからです⏎断られた理由を、一度、聞いてください⏎", "家族：⏎話す量が多いと、相手が疲れることがあります⏎家族は、疲れても、黙っています。それを了承と取り違えないでください⏎一日、聞くだけの日を、つくってください⏎"], "I": ["職場：⏎雑談が少なくても、報告は早めにする⏎報告が遅いのは、慎重さではなく、周りへの負担です⏎一言の共有を、今日から、先に出してください⏎", "恋人：⏎ひとりの時間が必要なことを、先に伝える⏎伝えないまま黙る人は、相手に、不安を与え続けています⏎「嫌いじゃない、ひとりが必要」を、今日、一言で伝えてください⏎", "友だち：⏎少人数で、深く話せる関係が合います⏎少人数に絞ることで、断る練習を、避けていませんか⏎大人数の誘いを、ひとつだけ、受けてください⏎", "家族：⏎近い関係ほど、言わなくても通じると思いがちです⏎通じていないから、ケンカになります⏎大事なことを、今夜、言葉にしてください⏎"]};
 function dpNx(n) {
   var c = window.__dpchs || [], nt = c[n], pv = n > 1 ? c[n - 2] : null;
-  return '<div class="dpnx"><button type="button" class="dpnxb" data-dptoc="' + (nt ? n + 1 : 8) + '"><span class="nxa">' + (nt ? '次の章へ　→' : '最後のページへ　→') + '</span><span class="nxt">' + (nt ? '第' + (n + 1) + '章　' + nt[0] : 'ガチャと、お気持ち') + '</span></button>' +
-    '<button type="button" class="dpprev" data-dptoc="' + (n - 1) + '">← ' + (pv ? '前の章へ（第' + (n - 1) + '章）' : '表紙・もくじへ') + '</button><small>いま　第' + n + '章 ／ 全' + c.length + '章</small></div>';
+  return '<div class="dpnx"><button type="button" class="dpnxb" data-dptoc="' + (nt ? n + 1 : 8) + '"><span class="nxa">' + (nt ? '次の章へ' : '最後のページへ') + '</span><span class="nxt">' + (nt ? '第' + (n + 1) + '章　' + nt[0] : 'ガチャと、お気持ち') + '</span></button>' +
+    '<button type="button" class="dpprev" data-dptoc="' + (n - 1) + '">' + (pv ? '前の章へ（第' + (n - 1) + '章）' : '表紙・もくじへ') + '</button><small>いま　第' + n + '章 ／ 全' + c.length + '章</small></div>';
 }
 var DPWARN = '<div class="dpwarn mk"><b>⚠ 辛口モードに入りました</b><p>ここから先は、遠慮なく、はっきり言います⏎耳が痛いことも、あえて書いてあります⏎どれも「傾向」の話で、あなたの価値を決めるものではありません⏎つらい日は、🍯甘口にもどしてください⏎</p></div>';
 function dpModeSw() {
@@ -7239,7 +7239,7 @@ function dpC5(a) {
   }
   s += '<div class="dpsub lk dpsec"><h4>⑤ 診た相手との、⏎ふたり専用の読み</h4></div>' + '<div class="dppw">' + dpPartHTML(a) + '</div>';
   s += '<div class="dpsub lk dpsec"><h4>この章を読んだ⏎' + (n ? esc(n) + 'さん' : 'あなた') + 'へ</h4>' + dpmm(function (k) { return dpxP(k ? "①〜④は、あなた側だけから見た目安です⏎相手の生年月日とMBTIを入れるまでは、相手を、決めつけないでください⏎相性が悪くても続く関係はあり、良くても、放っておけば壊れます⏎" : "①〜④は、相手の名前も生年月日もない、あなた側だけから見た目安です⏎ふたりの本当の相性は、相手の生年月日とMBTIを入れると、二人だけの話になります⏎相性が悪くても、うまくいく関係はたくさんあります⏎"); }) + '</div>';
-  var cta = '<div class="dpcta lk"><p>身近な人の生年月日とMBTIを入れると、<br>この章の話が、二人だけの話になります</p><button type="button" class="dpbtn" data-goto="duo">ふたりの相性を診る →</button></div>';
+  var cta = '<div class="dpcta lk"><p>身近な人の生年月日とMBTIを入れると、<br>この章の話が、二人だけの話になります</p><button type="button" class="dpbtn" data-goto="duo">ふたりの相性を診る</button></div>';
   return dpCh(6, "ふたりの深層<br>（相性編）", "数秘・星座・性格タイプから見た、あなたの相手", s, cta);
 }
 /* 第6章 */
@@ -7586,7 +7586,7 @@ charRV = function (a, own) {
   return charRV0(a, own);
 };
 function dpGachaHTML() {
-  var K = ME.dk || { p: [], s: null }, n = K.p.length, h = '<div class="dpnx" data-pg="8"><button type="button" class="dpprev" data-dptoc="7">← 前の章へ（第7章）</button></div><div class="dpgacha lk" data-pg="8" data-room="hall">' + dpMas("jump", "ga") + '<span class="dpn">特典</span><h3>深淵限定キャラ ガチャ</h3>';
+  var K = ME.dk || { p: [], s: null }, n = K.p.length, h = '<div class="dpnx" data-pg="8"><button type="button" class="dpprev" data-dptoc="7">前の章へ（第7章）</button></div><div class="dpgacha lk" data-pg="8" data-room="hall">' + dpMas("jump", "ga") + '<span class="dpn">特典</span><h3>深淵限定キャラ ガチャ</h3>';
   if (K.s != null) {
     h += '<p class="dpl">あなたの深淵キャラが決まりました</p><div class="dpown">' + dpImg(K.s, "dpbig") + '<b>' + esc(DK[K.s][1]) + '</b><small>' + esc(DK[K.s][2]) + '</small></div>';
     h += '<div class="dprow">' + K.p.map(function (i) { return '<span class="dpthumb' + (i === K.s ? ' me' : '') + '">' + dpImg(i) + '</span>'; }).join("") + '</div><p class="dpnote">ひいた5体のうち、1体を選びました</p><p class="dpnote">この子は、診断結果の「分身キャラ」としても表示されています</p><button type="button" class="dpbtn dpdkt" data-dpdk="1">' + (ME.dkoff ? 'この子を、分身キャラに表示する' : 'もとの分身キャラにもどす') + '</button>';
@@ -7935,7 +7935,7 @@ function dpPage(a) {
     '<div class="dpsil" aria-hidden="true">' + DK.map(function (x, i) { return dpImg(i); }).join("") + '</div><small class="dpnote">全16体　誰が出るかは、お楽しみ</small></div>';
   h += '<div class="dptoc" data-pg="0" data-room="carpet"><h3>もくじ</h3><ol>' + chs.map(function (c, i) { return '<li><a href="#dpc' + (i + 1) + '" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章　<span class="nb">' + c[0] + '</span></b><span' + (i >= 2 ? ' class="lk"' : '') + '>' + c[1] + '</span></a></li>'; }).join("") + '</ol></div>';
   window.__dpchs = chs;
-  h += '<div class="dpnx" data-pg="0"><button type="button" class="dpnxb" data-dptoc="1"><span class="nxa">読みはじめる　→</span><span class="nxt">第1章　' + chs[0][0] + '</span></button></div>';
+  h += '<div class="dpnx" data-pg="0"><button type="button" class="dpnxb" data-dptoc="1"><span class="nxa">読みはじめる</span><span class="nxt">第1章　' + chs[0][0] + '</span></button></div>';
   h += '<div class="dpbody">' + dpC0(a) + dpC1(a) + dpC3(a) + dpC4(a) + dpC6(a) + dpC5(a) + dpC8(a) + '</div>';
   h += dpGachaHTML() + dpNote(a) + DP_FB + '</div>';
   if (a.nm) { var nn = esc(/(さん|ちゃん|くん)$/.test(a.nm) ? a.nm : a.nm + "さん"); h = h.replace(/(^|>)([^<]*)/g, function (m, g, t) { return g + t.replace(/あなた(?!たち)/g, nn); }); }
@@ -8392,7 +8392,7 @@ function dpDoor() {
   var start = function () {
     if (ready) return; ready = 1; d.classList.remove("pre"); d.classList.add("go");
     var calm = smkCalm();
-    window.setTimeout(function () { canSkip = 1; }, calm ? 800 : 5500);
+    window.setTimeout(function () { canSkip = 1; }, calm ? 800 : 1100);
     window.setTimeout(fin, calm ? 3500 : 11500);
     window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { try { dpBlkOut(document.querySelector(".dpblk")); } catch (e) {} }); });
     /* 「深淵の間」の文字が見えはじめる瞬間(アニメーション開始から約0.8秒後)に、音の出だしを合わせる */
@@ -8821,7 +8821,7 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 .dpdoor>div{animation:none!important}
 .dpdoor .dpmas.dr{width:150px!important;animation:dpdin 1.8s ease 1.1s both!important}
 .dpdoor small{animation:dpdin 1.6s ease 2.4s both}.dpdoor .ttl{animation:dpdin 1.6s ease 3s both}.dpdoor p{animation:dpdin 1.6s ease 3.6s both}
-.dpdoor .dpskip{position:absolute;bottom:26px;left:0;right:0;font-style:normal;font-size:11px;letter-spacing:.2em;color:rgba(255,243,214,.55);animation:dpdin 1.2s ease 3.8s both}
+.dpdoor .dpskip{position:absolute;bottom:26px;left:0;right:0;width:max-content;margin:0 auto;padding:8px 18px;border:1px solid rgba(255,243,214,.38);border-radius:999px;background:rgba(10,6,24,.38);font-style:normal;font-size:12px;letter-spacing:.2em;color:rgba(255,243,214,.82);animation:dpdin .9s ease 1.2s both}
 .smkov.dps{position:absolute;inset:0;z-index:0;contain:none;overflow:hidden;pointer-events:none}
 .smkov.dps i{opacity:0;animation:dpsm 5.4s ease-in-out var(--dl) both;mix-blend-mode:normal}
 @keyframes dpsm{0%{opacity:0;transform:translate(0,60px) scale(.5) rotate(0deg)}16%{opacity:.78}80%{opacity:.62}100%{opacity:0;transform:translate(var(--dx),-100px) scale(1.5) rotate(var(--rt))}}
@@ -9058,7 +9058,7 @@ body.dpon:has(.dp[data-mode="k"])::after{content:"";position:fixed;inset:0;point
 .dpdoor.go .ttl{opacity:0;animation:dpsmkt 4s cubic-bezier(.22,.6,.3,1) 2.3s both!important}
 .dpdoor.go small{opacity:0;animation:dpdin 1.8s ease 4.2s both!important}
 .dpdoor.go p{opacity:0;animation:dpdin 2s ease 5.2s both!important}
-.dpdoor.go .dpskip{opacity:0;animation:dpdin 1.4s ease 5.6s both!important}
+.dpdoor.go .dpskip{opacity:0;animation:dpdin .9s ease 1.2s both!important}
 .dpdoor.go .smkov.dps i{animation:dpsm 7s ease-in-out var(--dl) both!important}
 .dpmist{position:absolute;left:50%;width:120vmin;height:84vmin;z-index:3;pointer-events:none;opacity:0;border-radius:50%;
  background:radial-gradient(ellipse at center,rgba(228,208,255,.62) 0%,rgba(165,125,240,.36) 36%,rgba(80,50,160,0) 70%)}
