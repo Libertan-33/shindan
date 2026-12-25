@@ -1454,7 +1454,7 @@ body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
     </ul>
     <p class="annot">※本診断は、各体系の分類と組み合わせの総数を数理的に集計して構成しています<br>診断には自信がありますが、がっかりする結果が出ても大丈夫です<br>運命を切り開くのは、最後は自分自身です<br>法則そのものは変えられなくても、どう活かすかは選べます<br>科学的に検証された予測ではないので、エンタメとしてお楽しみください</p>
     <div id="intropromo"></div>
-    <button type="button" class="enter-btn go" data-stage="form">診断をはじめる ▶</button>
+    <button type="button" class="enter-btn go" data-stage="form">診断をはじめる</button>
   </section>
 
   <div id="formstage">
@@ -3446,9 +3446,9 @@ function jyoHighlights(a) {
 var NB = { self: "", duo: "" };
 function nbBuild(tab, pages, cur) {
   var i = pages.map(function (p) { return p[0]; }).indexOf(cur), n = i + 1, tot = pages.length, btn;
-  if (i < tot - 1) btn = '<button type="button" class="btn next" data-page="' + tab + ':' + pages[i + 1][0] + '">次へ：' + pages[i + 1][1] + ' →<small>' + (PG_DESC[pages[i + 1][0]] || "") + '</small></button>';
-  else btn = tab === "self" ? '<button type="button" class="btn next gold" data-goto="duo">相性診断へ進む →<small>気になる人との相性を見てみましょう</small></button>' : '<button type="button" class="btn next gold" data-goto="self">自分の結果にもどる →<small>見のがしたところを見てみましょう</small></button>';
-  NB[tab] = (i > 0 ? '<button type="button" class="nbp nbback" data-page="' + tab + ':' + pages[i - 1][0] + '" aria-label="前のページへもどる"><b>← 前へ</b><small>' + n + ' / ' + tot + '</small></button>' : '<span class="nbp">' + n + ' / ' + tot + '</span>') + btn;
+  if (i < tot - 1) btn = '<button type="button" class="btn next" data-page="' + tab + ':' + pages[i + 1][0] + '">次へ：' + pages[i + 1][1] + '<small>' + (PG_DESC[pages[i + 1][0]] || "") + '</small></button>';
+  else btn = tab === "self" ? '<button type="button" class="btn next gold" data-goto="duo">相性診断へ進む<small>気になる人との相性を見てみましょう</small></button>' : '<button type="button" class="btn next gold" data-goto="self">自分の結果にもどる<small>見のがしたところを見てみましょう</small></button>';
+  NB[tab] = (i > 0 ? '<button type="button" class="nbp nbback" data-page="' + tab + ':' + pages[i - 1][0] + '" aria-label="前のページへもどる"><b>前へ</b><small>' + n + ' / ' + tot + '</small></button>' : '<span class="nbp">' + n + ' / ' + tot + '</span>') + btn;
 }
 function showNB(tab) {
   var h = $("nextbar"); if (!h) return;
@@ -3457,9 +3457,9 @@ function showNB(tab) {
 }
 function pageFoot(tab, pages, cur) {
   var i = pages.map(function (p) { return p[0]; }).indexOf(cur), h = '<div class="pfoot">';
-  if (i > 0) h += '<button type="button" class="btn ghost" data-page="' + tab + ':' + pages[i - 1][0] + '">← ' + pages[i - 1][1] + '</button>';
-  if (i < pages.length - 1) h += '<button type="button" class="btn next" data-page="' + tab + ':' + pages[i + 1][0] + '">次へ：' + pages[i + 1][1] + ' →<small>' + (PG_DESC[pages[i + 1][0]] || '') + '</small></button>';
-  else h += '<button type="button" class="btn next" data-goto="' + (tab === 'self' ? 'duo' : 'self') + '">' + (tab === 'self' ? '相性診断へ進む →<small>気になる人との相性を見てみましょう</small>' : '自分の診断にもどる →<small>見のがしたページがないか確認しましょう</small>') + '</button>';
+  if (i > 0) h += '<button type="button" class="btn ghost" data-page="' + tab + ':' + pages[i - 1][0] + '">' + pages[i - 1][1] + '</button>';
+  if (i < pages.length - 1) h += '<button type="button" class="btn next" data-page="' + tab + ':' + pages[i + 1][0] + '">次へ：' + pages[i + 1][1] + '<small>' + (PG_DESC[pages[i + 1][0]] || '') + '</small></button>';
+  else h += '<button type="button" class="btn next" data-goto="' + (tab === 'self' ? 'duo' : 'self') + '">' + (tab === 'self' ? '相性診断へ進む<small>気になる人との相性を見てみましょう</small>' : '自分の診断にもどる<small>見のがしたページがないか確認しましょう</small>') + '</button>';
   var endc = (i === pages.length - 1) ? supCard() + (REPEAT2 ? "" : tmrHTML(false)) + shareHTML() : "";
   return h + '</div>' + endc + '<div class="actions"><button type="button" class="btn ghost" data-goinput="' + tab + '">入力にもどる</button></div>';
 }
@@ -5660,7 +5660,7 @@ function tkCard() {
   for (i = 0; i < 7; i++) pips += '<i class="' + (i < r || (r === 0 && n > 0 && tk > 0 && i < 7) ? "on" : "") + '"></i>';
   var sg = sgAvail(), main = (tk > 0 ? "🎟 ガチャ券が " + tk + " 枚あります！" : "🎟 あそびに来るたび、ガチャ券を1枚") + (sg > 0 ? "<br>🌟 SSR以上確定券も " + sg + " 枚！" : "");
   var sub = (tk > 0 ? "「キャラ替えガチャ」でつかえます<br>" : "") + "毎日ログインでガチャ券 1 枚　ダブりを融合してもう1枚<br>7日そろうと「SSR以上確定券」　いまは " + r + " / 7 日";
-  return '<div class="tkcard' + (tk > 0 ? " has" : "") + '" data-gx="1" role="button" tabindex="0" style="cursor:pointer"><div class="lbhead">🎁 ログインボーナス</div><b>' + main + '</b><div class="tkp">' + pips + '</div><small>' + sub + '</small><div class="tkpt"><i style="width:' + (((ME.pt || 0) % 1000) / 10) + '%"></i></div><small>✨ 画面を横切るレアキャラをタップで100ポイント　' + ((ME.pt || 0) % 1000) + ' / 1,000</small><span class="tkgo">🎰 タップして、キャラガチャ画面へ ▶</span></div>';
+  return '<div class="tkcard' + (tk > 0 ? " has" : "") + '" data-gx="1" role="button" tabindex="0" style="cursor:pointer"><div class="lbhead">🎁 ログインボーナス</div><b>' + main + '</b><div class="tkp">' + pips + '</div><small>' + sub + '</small><div class="tkpt"><i style="width:' + (((ME.pt || 0) % 1000) / 10) + '%"></i></div><small>✨ 画面を横切るレアキャラをタップで100ポイント　' + ((ME.pt || 0) % 1000) + ' / 1,000</small><span class="tkgo">🎰 タップして、キャラガチャ画面へ</span></div>';
 }
 function tkCelebrate() {
   try {
@@ -6155,7 +6155,7 @@ function fzRender() {
     var nmx = ""; try { nmx = String((ME.A && (ME.A.nick || ME.A.giv || ME.A.sur)) || "").trim(); } catch (e2) {}
     host.innerHTML = (D.mine ? '<p class="fzttl">' + (nmx ? esc(fnm(nmx)).replace("\u00A0", "") + 'の' : 'あなたの') + '<br>今日の運勢</p>' : '') + '<div class="fz"><div class="fzh"><b>🔮 今日の運勢' + (D.mine ? '' : ' <em style="font-style:normal;font-size:11px;background:#7c3be2;color:#fff;border-radius:99px;padding:1px 9px;vertical-align:2px">サンプル</em>') + '</b><span>' + (D.d.getMonth() + 1) + "/" + D.d.getDate() + "（" + W[D.d.getDay()] + "）</span></div>" +
       '<div class="fzb"><div class="fzc"><img src="' + c.s + '" alt="" draggable="false"><small><span class="ur">UR</span>' + esc(c.n) + '</small></div>' +
-      '<div class="fzm" data-fzn="1" role="button" tabindex="0" aria-label="タップで次の吹き出し"><div class="fzp" id="fzp">' + fzPage(D, p) + '</div><span class="fzn">タップで次 ▶</span></div></div>' +
+      '<div class="fzm" data-fzn="1" role="button" tabindex="0" aria-label="タップで次の吹き出し"><div class="fzp" id="fzp">' + fzPage(D, p) + '</div><span class="fzn">タップで次</span></div></div>' +
       '<div class="fzd" id="fzd"><i class="' + (p === 0 ? "on" : "") + '"></i><i class="' + (p === 1 ? "on" : "") + '"></i><i class="' + (p === 2 ? "on" : "") + '"></i></div>' +
       '<p class="fzf">' + (D.mine ? (n > 1 ? "🔥 いま <b>" + n + "日目</b>　" : "") + "<span class=\"nw\">運勢は毎朝かわります</span><br><span class=\"nw fzem\">今月の運勢グラフは</span><br><span class=\"nw\">ENTERを押したら見られるよ</span>" : "<span class=\"nw\">これは見本（サンプル）です</span><br><span class=\"nw\">診断が終わると、次の日からは</span><br><span class=\"nw\">あなた専用の運勢が、ここに</span><br><span class=\"nw\">毎朝URキャラから届きます</span>") + "</p>" +
       (D.mine ? "" : '<button type="button" class="fzbtn" data-stage="intro">✨ あなた専用の運勢を診る（無料）</button>') + "</div>";
