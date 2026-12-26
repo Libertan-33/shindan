@@ -1950,6 +1950,7 @@ function analyze(p) {
   try { if (typeof ME === "object" && ME && R0.seedL !== R0.seed) { ["bc", "gx", "gp", "gb", "rl", "gu"].forEach(function (mk) { var M = ME[mk]; if (M && M[R0.seedL >>> 0] != null && M[R0.seed >>> 0] == null) { M[R0.seed >>> 0] = M[R0.seedL >>> 0]; } }); } } catch (e) {}
   return R0;
 }
+function jpBig(n) { if (n >= 1e8) return (Math.round(n / 1e7) / 10) + "億"; if (n >= 1e4) return num(Math.round(n / 1e4)) + "万"; return num(n); }
 function comboNo(a) {
   var mbi = Object.keys(MB).indexOf(a.type), lpi = LPS.indexOf(a.lp);
   var idx = (((mbi * 12 + a.si) * 12 + lpi) * 9 + (a.kab - 1)) * 108 + (a.nak * 4 + a.pada - 1);
@@ -3162,6 +3163,7 @@ function overviewPage(a, st) {
     mcard("self", "flow", "--star", "過去・現在・未来", cd ? "いまは" + PL[cd.k][0] + "期" : "周期をみる") + '</div></div>';
   h += '<div class="block" style="--c:var(--fg)"><p class="no">キャラは、まずレア度が決まり⏎その中から、診断結果に近い一人が選ばれます⏎<br>全部で ' + CHR.length + ' 人のキャラがいます⏎</p>' +
     (a.unk ? '<p class="no">出生時刻が不明のため、ラグナは含めずに計算しています⏎</p>' : '') + '</div>';
+  h += '<div class="block" style="--c:var(--fg)"><span class="lab">あなたの組み合わせ</span><p class="no">MBTI・星座・数秘・月の星を、ぜんぶ組み合わせると⏎全部で、約' + jpBig(cn[1]) + '通りあります⏎計算上は、約' + jpBig(cn[1]) + '人に1人の組み合わせです⏎<br>あなたの組み合わせNo.　' + num(cn[0]) + '⏎</p><p class="no">どの組み合わせも、同じ数だけいると考えた、計算上の数字です⏎実際の人数では、ありません⏎' + (a.unk ? '出生時刻が不明のため、時刻でわかる星座は入れていません⏎' : '生まれた時刻でわかる星座も、入れています⏎') + '</p></div>';
   h += '<div class="actions"><button type="button" class="btn" data-copy="self">結果をコピー</button><button type="button" class="btn ghost" data-goto="duo">この結果で相性を診る</button></div><div id="copyarea-self"></div>';
   return h;
 }
@@ -3618,6 +3620,56 @@ function selfPage(a, key) {
   if (MV_PART[key]) { var i = h.indexOf('<div class="block"', h.indexOf('<div class="block"') + 10); if (i > 0) h = h.slice(0, i) + mvTease(key, h.slice(i)); }
   return h;
 }
+/* ===== ワタス辞典：わからない言葉を、いつでも調べられる ===== */
+var DICT = [
+  ["MBTI", [
+    ["MBTI（4つの文字）", "ものの考え方のくせを、4つの文字で表す見方です⏎外向（E）か内向（I）⏎現実（S）か直感（N）⏎思考（T）か感情（F）⏎計画（J）か柔軟（P）⏎この4つの組み合わせで、全部で16タイプです⏎"]
+  ]],
+  ["数秘", [
+    ["数秘術", "生年月日や名前を、数字に置きかえて読む、数の占いです⏎"],
+    ["運命数", "生年月日の数字を、ぜんぶ足して、一桁になるまで足し続けた数です⏎例：1990年4月12日なら　1+9+9+0+0+4+1+2＝26　2+6＝8⏎"],
+    ["ピュタゴリアン式", "生年月日の数字を足して、数を出す方法です⏎このサイトの「運命数」は、この方法で出しています⏎"],
+    ["カバラ式（カルディアン式）", "名前のローマ字を、文字ごとに数字に置きかえて、足して出す方法です⏎名前が使えないときは、生まれた日の数字で出します⏎"],
+    ["マスターナンバー", "足していく途中で、11・22・33になったとき、特別な数として読みます⏎"],
+    ["数秘マップ", "数秘術の数を、運命・使命・内面など、いくつかのマスに分けて、並べた図です⏎ピュタゴリアン式と、カバラ式の、2つの図があります⏎"]
+  ]],
+  ["星座・月", [
+    ["太陽星座", "生まれた日に、太陽がいた星座です⏎いわゆる「星座占いの星座」です⏎"],
+    ["月の星（ナクシャトラ）", "インド占星術で、月が通る空を、27に分けた一つひとつです⏎生まれたとき、月がどの星にいたかを見ます⏎"],
+    ["インドの月の星座", "インド占星術は、星座を、実際の星の並びに合わせて数えます⏎そのため、西洋の星座と、ずれることがあります⏎"],
+    ["ラグナ（上昇宮）", "生まれたとき、東の地平線にのぼってきていた星座です⏎生まれた時刻が必要で、わからないときは出しません⏎"],
+    ["ダシャー（周期）", "月の星から決まる、人生を長い期間に区切る見方です⏎いまがどの星の担当の時期かを、読みます⏎"],
+    ["火・地・風・水", "12星座を、4つの性質に分けたものです⏎火：勢い・行動⏎地：現実・安定⏎風：知性・つながり⏎水：感情・共感⏎"]
+  ]],
+  ["そのほか", [
+    ["バイオリズム", "体調・気持ち・頭の働きが、一定の周期で、波のように上下する、という考え方です⏎"],
+    ["組み合わせNo.", "MBTI・星座・数秘・月の星を、ぜんぶ組み合わせて、順に番号をつけたものです⏎"]
+  ]]
+];
+function dictOpen() {
+  var old = document.getElementById("dictov"); if (old) { old.remove(); return; }
+  var h = '<div class="dictsh"><h4>ワタス辞典</h4><p class="dn">わからない言葉を、やさしく説明します</p>';
+  DICT.forEach(function (sec) {
+    h += '<div class="dsec">' + sec[0] + '</div><dl>';
+    sec[1].forEach(function (e) { h += '<dt>' + e[0] + '</dt><dd>' + e[1] + '</dd>'; });
+    h += '</dl>';
+  });
+  h += '<button type="button" class="btn ghost dictcl" data-dictclose="1">とじる</button></div>';
+  var d = document.createElement("div"); d.id = "dictov"; d.innerHTML = fin(h); document.body.appendChild(d);
+}
+document.addEventListener("click", function (e) {
+  var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  if (t.closest("[data-dict]")) { dictOpen(); return; }
+  var ov = document.getElementById("dictov");
+  if (ov && (t.closest("[data-dictclose]") || t === ov)) ov.remove();
+});
+var DICT_KEYS = ["overview", "mind", "number", "nmap", "star", "jyotish", "flow"];
+var selfPage1 = selfPage;
+selfPage = function (a, key) {
+  var h = selfPage1(a, key);
+  if (DICT_KEYS.indexOf(key) >= 0) h += '<div class="actions"><button type="button" class="btn ghost" data-dict="1">わからない言葉を、調べる</button></div>';
+  return h;
+};
 function selfPage0(a, key) {
   var bal = balance(a), cn = comboNo(a), lord = PL[a.lord], tg = a.tg, dom = bal.dom, who = a.nm ? fnm(a.nm) : "あなた", h = "", st = story(a);
   if (key === "overview") {
@@ -9303,4 +9355,13 @@ body[data-dcv] .dpncard h4{color:var(--cv)!important}
 </style>
 <style id="patch-paper">body.dpon .dpsub::before{background:linear-gradient(rgba(255,243,212,.30),rgba(255,243,212,.30)),url(deep/paper.webp) 0 0/384px 384px,linear-gradient(135deg,#f6e9c8,#dfc794);box-shadow:inset 0 0 34px rgba(90,48,10,.42),inset 0 0 7px rgba(60,30,6,.5)}</style>
 <style id="patch-dpem">.dpop b.dpem{color:#ffe29a;font-weight:700;text-shadow:0 0 12px rgba(255,214,120,.55);letter-spacing:.04em}</style>
+<style id="patch-dict">#dictov{position:fixed;inset:0;z-index:99990;background:rgba(30,22,40,.55);display:flex;align-items:flex-end;justify-content:center}
+.dictsh{width:100%;max-width:520px;max-height:84vh;overflow:auto;box-sizing:border-box;padding:18px 18px 24px;border-radius:20px 20px 0 0;background:#fbf7f1;color:#3B2F29;border:1px solid #CDAE6E;-webkit-overflow-scrolling:touch}
+.dictsh h4{margin:0 0 4px;font-size:17px;text-align:center}
+.dictsh .dn{margin:0 0 6px;font-size:12px;color:#6F6259;text-align:center}
+.dictsh .dsec{margin-top:20px;padding-top:12px;border-top:1px solid rgba(110,90,70,.25);font-size:11px;letter-spacing:.2em;color:#6F6259;font-weight:700}
+.dictsh dl{margin:0}.dictsh dt{margin-top:14px;font-size:14px;font-weight:700}
+.dictsh dd{margin:4px 0 0;font-size:13.5px;line-height:1.85;text-wrap:pretty}
+.dictsh .dictcl{display:block;margin:20px auto 0}
+body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-dfs=xl] .dictsh{zoom:1.26}</style>
 </body></html>
