@@ -3955,18 +3955,26 @@ function laughBind() {
     if (!unlocked && LX) { try { var bf = LX.createBuffer(1, 1, 22050), sc = LX.createBufferSource(); sc.buffer = bf; sc.connect(LX.destination); sc.start(0); unlocked = true; } catch (e) {} }
   }
   ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(function (ev) { document.addEventListener(ev, unlock, true); });
+  /* キャラの笑い声は「押して、離したとき」に鳴らす：触れただけ・スクロールや長押しのはじまりでは鳴らさない */
+  var TAPST = null;
   document.addEventListener("pointerdown", function (e) {
     var t = e.target;
     var mdx = t && t.closest ? (t.closest(".madame") || t.closest(".cview .rv")) : null;
-    if (mdx) {
-      laughUnlock();
-      if (mdx.classList.contains("madame")) {
-        if (!madameHit(e, mdx)) return;
-        TAPN++; if (TAPN > 10) TAPN = 1; var kd = TAPN === 3 ? 1 : TAPN === 6 ? 2 : TAPN === 10 ? 3 : 0;
-        laugh(true, mdx, kd); return;
-      }
-      laugh(true, mdx);
+    if (mdx) { laughUnlock(); TAPST = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), el: mdx }; } else TAPST = null;
+  }, true);
+  document.addEventListener("pointercancel", function () { TAPST = null; }, true);
+  document.addEventListener("pointerup", function (e) {
+    var st = TAPST; TAPST = null; if (!st || st.id !== e.pointerId) return;
+    var dx = e.clientX - st.x, dy = e.clientY - st.y, mdx = st.el;
+    if (dx * dx + dy * dy > 144 || Date.now() - st.t > 800) return;
+    var t = e.target; if (!(t && t.closest && t.closest(".madame, .cview .rv") === mdx)) return;
+    laughUnlock();
+    if (mdx.classList.contains("madame")) {
+      if (!madameHit(e, mdx)) return;
+      TAPN++; if (TAPN > 10) TAPN = 1; var kd = TAPN === 3 ? 1 : TAPN === 6 ? 2 : TAPN === 10 ? 3 : 0;
+      laugh(true, mdx, kd); return;
     }
+    laugh(true, mdx);
   }, true);
 }
 /* 再診断：以前の診断があるときは、キャラ・ガチャ回数・演出済みの記録を新しい診断に引きつぐ（初回扱いにしない） */
