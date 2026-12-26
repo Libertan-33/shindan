@@ -3415,13 +3415,17 @@ function nmHighlights(a, p, c) {
   items.slice(0, 4).forEach(function (it) { h += '<div class="sub2"><h4>' + it[0] + '</h4><p>' + esc(it[1]) + '</p></div>'; });
   return h + '</div>';
 }
-function nmapPage(a) {
+function nmapPage(a, pv) {
   var p = numMap(a, "py"), c = numMap(a, "ch"), h = "";
   h += '<div class="block" style="--c:var(--num)"><span class="lab">数秘マップ</span><h3>数の9マスで、あなたを読む</h3>' +
     '<p class="txt">生年月日と名前から、9つの数を出しました⏎ピュタゴリアン式と、カルディアン式（カバラ）の両方で数えています⏎二つが一致するところは、とくに確かな特徴です⏎</p>' + (a.roma ? "" : '<p class="hint">名前が空欄なので、名前から出す数は表示されません⏎入力に戻って、名前を入れてみてください⏎</p>') + '</div>';
-  h += nmHighlights(a, p, c);
-  h += '<div class="block" style="--c:var(--num)">' + nmGrid(p, "ピュタゴリアン式") + nmGrid(c, "カルディアン式（カバラ）") + '</div>';
-  NM_CELLS.forEach(function (cl) {
+  if (pv) h += '<div class="block" style="--c:var(--num)">' + nmGrid(p, "ピュタゴリアン式") + '</div>';
+  else {
+    h += nmHighlights(a, p, c);
+    h += '<div class="block" style="--c:var(--num)">' + nmGrid(p, "ピュタゴリアン式") + nmGrid(c, "カルディアン式（カバラ）") + '</div>';
+  }
+  NM_CELLS.forEach(function (cl, ci) {
+    if (pv && ci > 0) return;
     h += '<div class="block" style="--c:var(--num)"><span class="lab">' + cl[1] + '　' + cl[2] + '</span><div class="nmpr"><div><small>ピュタゴリアン</small><b>' + esc(nmShow(p[cl[0]])) + '</b></div><div><small>カバラ</small><b>' + esc(nmShow(c[cl[0]])) + '</b></div></div><p class="txt">' + esc(nmCell(cl[0], p[cl[0]], c[cl[0]])) + '</p></div>';
   });
   return h;
@@ -3606,6 +3610,10 @@ function mvTease(key, hid) {
 }
 function selfPage(a, key) {
   var h = selfPage0(a, key);
+  if (key === "nmap" && MV_FULL[key]) {
+    var pvh = nmapPage(a, 1), pc = '<div class="block" style="--c:var(--num)"><span class="lab">つづきの読み</span><h3>残りの8マスの読み方</h3><p class="txt">運命・使命・内面・外面など、残りのマスの読みは、深淵編で読めます⏎二つの式が重なる数も、そこで出ます⏎</p></div>';
+    return pvh + mvTease(key, pc);
+  }
   if (MV_FULL[key]) return mvTease(key, h);
   if (MV_PART[key]) { var i = h.indexOf('<div class="block"', h.indexOf('<div class="block"') + 10); if (i > 0) h = h.slice(0, i) + mvTease(key, h.slice(i)); }
   return h;
