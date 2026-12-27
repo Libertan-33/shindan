@@ -2404,7 +2404,7 @@ var CHR = [
 ];
 var RKN = ["N", "R", "SR", "SSR", "UR"], RKWD = ["ふつう", "めずらしい", "かなりレア", "超レア", "伝説級"];
 function tw(ax, rk) { var r = rk.indexOf(ax); return r === 0 ? 4 : r === 1 ? 2.5 : r === 2 ? 1.5 : 0; }
-/* レア度：生年月日などの種から先にランクを決め（UR3% / SSR7% / SR15% / R30% / N45%）、そのランクの中でいちばん性格が近い子を選ぶ */
+/* レア度：先にくじでランクを決め（UR9% / SSR15% / SR30% / R28% / N18%）、そのランクの中から一人を選ぶ。決まったら ME.bc に保存する */
 function rkRoll() { return rkTier(Math.random() * 100); }
 function rkTier(v) { return v < 9 ? 4 : v < 24 ? 3 : v < 54 ? 2 : v < 82 ? 1 : 0; }
 function pickChar0(a) {
@@ -2439,8 +2439,9 @@ function nickBase(a) {
   if (w === "HERO") return g === "m" ? "ヒーロー" : g === "f" ? "ヒロイン" : "勇者";
   return v[1] ? w + (g === "f" ? "ちゃん" : "さん") : w;
 }
-function charName(a) { return SUNADJ[a.si] + nickBase(a); }
-function nameWhy(a) { return esc(a.sg[1]) + 'の「' + SUNADJ[a.si].replace(/な$/, "") + '」さと、いちばん強い「' + AXN[story(a).t1] + '」から決まりました'; }
+/* キャラの愛称は、見出し（総合ページ）の言葉とそろえる：見出しの最後の言葉 ＋ いちばん強い成分の呼び名 */
+function charName(a) { var v1 = trioV(a, story(a).T)[1], nb = nickBase(a); if (nb === "気ままな旅人" && /な$/.test(v1)) nb = "旅人"; return v1 + nb; }
+function nameWhy(a) { var st = story(a); return 'いちばん強い「' + AXN[st.t1] + '」の呼び名に、見出しの言葉「' + esc(trioV(a, st.T)[1].replace(/[なの]$/, "")) + '」を合わせました'; }
 function charSVG(a, opt) {
   var small = opt && opt.small, c = CHR[pickChar(a)];
   return '<img class="char' + (small ? ' mini' : '') + '" decoding="async" src="' + c.s + '" alt=""' + (small ? ' aria-hidden="true"' : '') + ' draggable="false">';
@@ -3012,8 +3013,12 @@ var TRIO = {
   "plan+free+loyal": [["コツコツ型で","芯の強い"], ["堅実で","信念のある"]],
   "soc+free+loyal": [["人なつこくて","自分を曲げない"], ["明るくて","筋の通った"]]
 };
+function trioV(a, T) {
+  var L, h, ks = T.rank.slice(0, 3).sort(function (x, y) { return AXK.indexOf(x) - AXK.indexOf(y); }), L = TRIO[ks.join("+")], h = hashStr(a.seed + "trio") % 4;
+  return h < 2 ? L[h] : h === 2 ? [L[0][0], L[1][1]] : [L[1][0], L[0][1]];
+}
 function trioTitle(a, T) {
-  var L, h, ks = T.rank.slice(0, 3).sort(function (x, y) { return AXK.indexOf(x) - AXK.indexOf(y); }), L = TRIO[ks.join("+")], h = hashStr(a.seed + "trio") % 4, v = h < 2 ? L[h] : h === 2 ? [L[0][0], L[1][1]] : [L[1][0], L[0][1]];
+  var v = trioV(a, T);
   window.__tsp = v[0].length;
   return v[0] + v[1];
 }
@@ -3102,7 +3107,7 @@ function overviewPage(a, st) {
     mcard("self", "mind", "--mind", "思考", a.type + "　" + esc(a.mb[0])) + mcard("self", "number", "--num", "運命の数", "運命数" + a.lp + "　カバラ数" + a.kab) +
     mcard("self", "star", "--star", "太陽星座", esc(a.sg[1])) + mcard("self", "jyotish", "--star", "インドの月", esc(a.mrs[1]) + "・" + esc(a.nk[0])) +
     mcard("self", "flow", "--star", "過去・現在・未来", cd ? "いまは" + PL[cd.k][0] + "期" : "周期をみる") + '</div></div>';
-  h += '<div class="block" style="--c:var(--fg)"><p class="no">キャラは、まずレア度が決まり⏎その中から、診断結果に近い一人が選ばれます⏎<br>全部で ' + CHR.length + ' 人のキャラがいます⏎</p>' +
+  h += '<div class="block" style="--c:var(--fg)"><p class="no">最初のキャラは、くじ引きで決まります⏎① まず、めずらしさ（N・R・SR・SSR・UR）が決まります⏎② つぎに、そのめずらしさの中から、一人が選ばれます⏎<br>URは約9％、SSRは約15％、SRは約30％、Rは約28％、Nは約18％です⏎一度決まると、この端末では、同じ診断結果のあいだ、同じキャラです⏎<br>全部で ' + CHR.length + ' 人のキャラがいます⏎</p>' +
     (a.unk ? '<p class="no">出生時刻が不明のため、時刻でわかる星座は入れずに計算しています⏎</p>' : '') + '</div>';
   h += '<div class="actions"><button type="button" class="btn" data-copy="self">結果をコピー</button><button type="button" class="btn ghost" data-goto="duo">この結果で相性を診る</button></div><div id="copyarea-self"></div>';
   return h;
