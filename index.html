@@ -2439,9 +2439,9 @@ function nickBase(a) {
   if (w === "HERO") return g === "m" ? "ヒーロー" : g === "f" ? "ヒロイン" : "勇者";
   return v[1] ? w + (g === "f" ? "ちゃん" : "さん") : w;
 }
-/* キャラの愛称は、見出し（総合ページ）の言葉とそろえる：見出しの最後の言葉 ＋ いちばん強い成分の呼び名 */
-function charName(a) { var v1 = trioV(a, story(a).T)[1], nb = nickBase(a); if (nb === "気ままな旅人" && /な$/.test(v1)) nb = "旅人"; return v1 + nb; }
-function nameWhy(a) { var st = story(a); return 'いちばん強い「' + AXN[st.t1] + '」の呼び名に、見出しの言葉「' + esc(trioV(a, st.T)[1].replace(/[なの]$/, "")) + '」を合わせました'; }
+/* キャラの名前は、総合ページの見出しと同じ言葉にする */
+function charName(a) { return story(a).title; }
+function nameWhy(a) { return '総合ページの見出しと、同じ名前です'; }
 function charSVG(a, opt) {
   var small = opt && opt.small, c = CHR[pickChar(a)];
   return '<img class="char' + (small ? ' mini' : '') + '" decoding="async" src="' + c.s + '" alt=""' + (small ? ' aria-hidden="true"' : '') + ' draggable="false">';
