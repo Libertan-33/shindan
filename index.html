@@ -3083,7 +3083,8 @@ function xtrm(T, k) {
 }
 function overviewPage(a, st) {
   var T = st.T, who = a.nm ? fnm(a.nm) : "あなた", cn = comboNo(a), cd = curDash(a), h = "";
-  h += '<div class="hero">' + (REPEAT2 ? charRV(a) : '<div class="mys" aria-hidden="true"><span>？</span></div>') + '<p class="eyebrow">' + esc(who) + (REPEAT2 ? 'の分身キャラ' : 'の分身キャラは、最後のお楽しみ') + '</p>' + (REPEAT2 ? gxHTML(a) : '') + '<h2>' + esc(st.title) + '</h2>' +
+  h += '<div class="hero">' + (REPEAT2 ? charRV(a) : '<div class="mys" aria-hidden="true"><span>？</span></div>') + '<p class="eyebrow">' + esc(who) + (REPEAT2 ? 'の分身キャラ' : 'の分身キャラは、最後のお楽しみ') + '</p>' + (REPEAT2 ? gxHTML(a) : '') + '<h2 class="hbig"><span class="tp">' + esc(st.title.slice(0, st.tsp)) + '</span><span class="tp">' + esc(st.title.slice(st.tsp)) + '</span></h2>' +
+    '<p class="rare">あなたの組み合わせレア度　<b>約' + jpBig(cn[1]) + '人に1人</b></p><p class="rare2">MBTI・星座・数秘・月の星の組み合わせ　No.' + num(cn[0]) + '⏎計算上の数字です（実際の人数では、ありません）' + (a.unk ? '⏎出生時刻が不明のため、時刻でわかる星座は入れていません' : '') + '⏎</p>' +
     '<p class="lede txt">' + '太陽は「' + esc(a.sg[4]) + '」 × 運命数' + a.lp + '（' + esc(a.num[0]) + '）× 「' + esc(a.nk[1]) + '」の月</p>' + heroChips(a) + hitokoto(a) + '</div>';
   h += '<div class="block" style="--c:var(--fg)"><span class="lab" style="color:var(--muted)">総じて、こんな人です</span>' +
     '<p class="sumline txt">あなたは総じて<br><b class="sumbig"><span class="tp">' + esc(st.title.slice(0, st.tsp)) + '</span><span class="tp">' + esc(st.title.slice(st.tsp)) + '<span style="font-size:1.15rem;font-weight:700">です</span></span></b></p>' +
@@ -3102,8 +3103,7 @@ function overviewPage(a, st) {
     mcard("self", "star", "--star", "太陽星座", esc(a.sg[1])) + mcard("self", "jyotish", "--star", "インドの月", esc(a.mrs[1]) + "・" + esc(a.nk[0])) +
     mcard("self", "flow", "--star", "過去・現在・未来", cd ? "いまは" + PL[cd.k][0] + "期" : "周期をみる") + '</div></div>';
   h += '<div class="block" style="--c:var(--fg)"><p class="no">キャラは、まずレア度が決まり⏎その中から、診断結果に近い一人が選ばれます⏎<br>全部で ' + CHR.length + ' 人のキャラがいます⏎</p>' +
-    (a.unk ? '<p class="no">出生時刻が不明のため、ラグナは含めずに計算しています⏎</p>' : '') + '</div>';
-  h += '<div class="block" style="--c:var(--fg)"><span class="lab">あなたの組み合わせ</span><p class="no">MBTI・星座・数秘・月の星を、ぜんぶ組み合わせると⏎全部で、約' + jpBig(cn[1]) + '通りあります⏎計算上は、約' + jpBig(cn[1]) + '人に1人の組み合わせです⏎<br>あなたの組み合わせNo.　' + num(cn[0]) + '⏎</p><p class="no">どの組み合わせも、同じ数だけいると考えた、計算上の数字です⏎実際の人数では、ありません⏎' + (a.unk ? '出生時刻が不明のため、時刻でわかる星座は入れていません⏎' : '生まれた時刻でわかる星座も、入れています⏎') + '</p></div>';
+    (a.unk ? '<p class="no">出生時刻が不明のため、時刻でわかる星座は入れずに計算しています⏎</p>' : '') + '</div>';
   h += '<div class="actions"><button type="button" class="btn" data-copy="self">結果をコピー</button><button type="button" class="btn ghost" data-goto="duo">この結果で相性を診る</button></div><div id="copyarea-self"></div>';
   return h;
 }
@@ -7880,4 +7880,9 @@ button:focus,button:focus-visible,[role=button]:focus{outline:none}
 .dictsh dd{margin:4px 0 0;font-size:13.5px;line-height:1.85;text-wrap:pretty}
 .dictsh .dictcl{display:block;margin:20px auto 0}
 body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-dfs=xl] .dictsh{zoom:1.26}</style>
+<style id="patch-hbig">.hero h2.hbig{font-size:clamp(30px,9.6vw,46px);font-weight:900;line-height:1.32;letter-spacing:.02em;margin:10px 0 6px;color:var(--fg);text-shadow:0 0 22px rgba(205,174,110,.7),0 0 6px rgba(205,174,110,.55),0 2px 0 rgba(0,0,0,.18);text-wrap:balance}
+.hero h2.hbig .tp{display:inline-block}
+.hero p.rare{margin:2px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.hero p.rare b{font-size:13.5px;color:var(--fg)}
+.hero p.rare2{margin:3px 0 10px;font-size:10.5px;line-height:1.7;color:var(--muted);opacity:.85}</style>
 </body></html>
