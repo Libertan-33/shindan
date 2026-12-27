@@ -1483,7 +1483,7 @@ body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
     <div class="madame" id="madame"><img src="top.webp" width="720" height="720" fetchpriority="high" alt="占い師の姿をしたりばたん" draggable="false"><video class="mvid" src="top.mp4" poster="top.webp" muted loop autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video><span class="dont">ワイをタップしちゃダメだからね…</span></div>
     <div class="ttlwrap"><span class="bub">テキトー占い師!?</span><h1 class="pt" aria-label="マダガスカル𖤐りばの　フルコンプ!?　ワタス解体新書"><span class="l1" aria-hidden="true"><span class="pc" data-t="マ" style="animation-delay:0.00s">マ</span><span class="pc" data-t="ダ" style="animation-delay:0.10s">ダ</span><span class="pc" data-t="ガ" style="animation-delay:0.20s">ガ</span><span class="pc" data-t="ス" style="animation-delay:0.30s">ス</span><span class="pc" data-t="カ" style="animation-delay:0.40s">カ</span><span class="pc" data-t="ル" style="animation-delay:0.50s">ル</span><span class="pc" data-t="𖤐" style="animation-delay:0.60s">𖤐</span><span class="pc" data-t="り" style="animation-delay:0.70s">り</span><span class="pc" data-t="ば" style="animation-delay:0.80s">ば</span><span class="pc" data-t="の" style="animation-delay:0.90s">の</span></span><span class="l1b" aria-hidden="true">フルコンプ!?</span><span class="l2" aria-hidden="true"><span class="pc" data-t="ワ" style="animation-delay:0.50s">ワ</span><span class="pc" data-t="タ" style="animation-delay:0.60s">タ</span><span class="pc" data-t="ス" style="animation-delay:0.70s">ス</span><span class="pc" data-t="解" style="animation-delay:0.80s">解</span><span class="pc" data-t="体" style="animation-delay:0.90s">体</span><span class="pc" data-t="新" style="animation-delay:1.00s">新</span><span class="pc" data-t="書" style="animation-delay:1.10s">書</span></span></h1></div>
     <p class="credit">くりえいてぃっど ばぁい りばたん</p>
-    <section class="kyc" id="kyc" aria-label="開運日カレンダー"></section>
+    <section class="kyc open" id="kyc" aria-label="開運日カレンダー"></section>
     <p class="catch"><span class="kw">「なんで私こうなの？」</span>の答えが、<br>全ての診断を通して、<span class="em">自分の輪郭</span>が<br>はっきりしていく</p>
     <div id="fortune"></div>
     <div class="topenterw"><span class="entbtn"><img class="entmas" src="deep/mas/laugh.webp" alt="" aria-hidden="true" draggable="false"><button type="button" class="btn main topenter" data-topenter="1">ENTER</button></span></div>
@@ -1513,6 +1513,7 @@ body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
     </ul>
     <p class="annot">※本診断は、各体系の分類と組み合わせの総数を数理的に集計して構成しています<br>診断には自信がありますが、がっかりする結果が出ても大丈夫です<br>運命を切り開くのは、最後は自分自身です<br>法則そのものは変えられなくても、どう活かすかは選べます<br>科学的に検証された予測ではないので、エンタメとしてお楽しみください</p>
     <div id="intropromo"></div>
+    <section class="kyc" id="kyc2" aria-label="開運日カレンダー"></section>
     <button type="button" class="enter-btn go" data-stage="form">診断をはじめる</button>
   </section>
 
@@ -9496,20 +9497,21 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
     return out;
   }
   window.KY = { marks: marks, lunar: lunar, kanshi: kanshi };
-  var host = null, vy, vm, sel = null, now = new Date(), ty = now.getFullYear(), tm = now.getMonth() + 1, td = now.getDate();
+  var host = null, hosts = [], vy, vm, sel = null, now = new Date(), ty = now.getFullYear(), tm = now.getMonth() + 1, td = now.getDate();
   function key(y, m, d) { return y + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d; }
   function chip(t) { return '<i class="kc ' + (CLS[t] || "w") + '">' + t + "</i>"; }
   function inRange(y, m) { return y > Y0 || (y === Y0 && m >= 1) ? (y < Y1 || (y === Y1 && m <= 12)) : false; }
   function bar() {
     var mk = [], o = host.classList.contains("open");
     try { if (inRange(ty, tm)) mk = marks(ty, tm, td); } catch (er) {}
-    return '<button type="button" class="kyo" data-kyc="toggle" aria-expanded="' + o + '" aria-controls="kybox"><span class="kyot">開運日カレンダー</span><span class="kyop">' + (o ? "とじる" : "ひらく") + '</span><span class="kyoc">今日　' + (mk.length ? mk.slice(0, 3).map(chip).join("") : "とくに決まりのない日") + "</span></button>";
+    return '<button type="button" class="kyo" data-kyc="toggle" aria-expanded="' + o + '"><span class="kyot">開運日カレンダー</span><span class="kyop">' + (o ? "とじる" : "ひらく") + '</span><span class="kyoc">今日　' + (mk.length ? mk.slice(0, 3).map(chip).join("") : "とくに決まりのない日") + "</span></button>";
   }
-  function render() {
+  function render() { hosts.forEach(function (x) { host = x; renderOne(); }); fit(); }
+  function renderOne() {
     if (!host) return;
     var first = new Date(vy, vm - 1, 1).getDay(), dim = new Date(vy, vm, 0).getDate(), rows = Math.ceil((first + dim) / 7), i, h = "", c, dd, yy, mm, ds, mk, cls, num, lbl;
     var wa = vy >= 2019 ? "令和" + (vy - 2018) + "年" : "";
-    h += bar() + '<div class="kybox" id="kybox"><div class="kyin">';
+    h += bar() + '<div class="kybox"><div class="kyin">';
     h += '<div class="kyh"><button type="button" class="kyb" data-kyc="prev" aria-label="前の月"' + (vy === Y0 && vm === 1 ? " disabled" : "") + '>‹</button><div class="kym"><span class="kyy">' + vy + '年</span><b>' + vm + '月</b><span class="kyw">' + WAFU[vm - 1] + "　" + wa + '</span></div><button type="button" class="kyb" data-kyc="next" aria-label="次の月"' + (vy === Y1 && vm === 12 ? " disabled" : "") + ">›</button></div>";
     h += '<div class="kyg kywk"><span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span></div><div class="kyg kybd">';
     for (i = 0; i < rows * 7; i++) {
@@ -9522,21 +9524,23 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
       h += '<button type="button" class="' + cls + '" data-kyday="' + ds + '" aria-label="' + lbl + '"><span class="kn">' + dd + "</span>" + mk.map(chip).join("") + "</button>";
     }
     h += "</div>";
-    h += '<div class="kyd" id="kyd">' + detail(sel) + "</div>";
+    h += '<div class="kyd">' + detail(sel) + "</div>";
     h += '<div class="kyf"><button type="button" class="btn ghost kytd" data-kyc="today">今日にもどる</button></div>';
     h += '<details class="kyl"><summary>色と、日の意味を見る</summary><div class="kyk"><p class="kyn"><i class="kc g">金</i>天赦日　<i class="kc g2">金</i>一粒万倍日　<i class="kc r">赤</i>寅の日・巳の日・己巳の日・神吉日　<i class="kc w">白</i>そのほかの吉日　<i class="kc x">灰</i>不成就日</p><dl>';
     ["天赦日", "一粒万倍日", "寅の日", "巳の日", "己巳の日", "神吉日", "大安", "友引", "先勝", "甲子の日", "天一天上", "大明日", "天恩日", "母倉日", "鬼宿日", "月徳日", "不成就日"].forEach(function (t) { h += "<dt>" + chip(t) + "</dt><dd>" + DESC[t] + "</dd>"; });
     h += "</dl></div></details></div></div>";
     host.innerHTML = h;
-    fit();
   }
   /* 画面の横幅いっぱい（最大560px）に広げ、画面の中央にそろえる */
   function fit() {
-    if (!host || !host.parentNode) return;
-    var cw = document.documentElement.clientWidth, w = Math.min(cw, 560), r;
-    host.style.width = w + "px"; host.style.transform = "none";
-    r = host.getBoundingClientRect();
-    host.style.transform = "translateX(" + (Math.round(((cw - w) / 2 - r.left) * 10) / 10) + "px)";
+    var cw = document.documentElement.clientWidth, w = Math.min(cw, 560);
+    hosts.forEach(function (x) {
+      var r;
+      if (!x.parentNode || !x.offsetParent) return;
+      x.style.width = w + "px"; x.style.transform = "none";
+      r = x.getBoundingClientRect();
+      x.style.transform = "translateX(" + (Math.round(((cw - w) / 2 - r.left) * 10) / 10) + "px)";
+    });
   }
   function detail(ds) {
     if (!ds) return "";
@@ -9549,15 +9553,21 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
   }
   function setView(y, m) { vy = y; vm = m; render(); }
   function init() {
-    host = document.getElementById("kyc"); if (!host) return;
+    hosts = [].slice.call(document.querySelectorAll(".kyc")); if (!hosts.length) return;
     vy = ty; vm = tm; if (vy < Y0) { vy = Y0; vm = 1; } else if (vy > Y1) { vy = Y1; vm = 12; }
     sel = key(ty, tm, td); if (ty < Y0 || ty > Y1) sel = key(vy, vm, 1);
     render();
+    var app = document.getElementById("app");
+    if (app && window.MutationObserver) {
+      new MutationObserver(function () { fit(); setTimeout(fit, 150); setTimeout(fit, 800); }).observe(app, { attributes: true, attributeFilter: ["data-stage"] });
+    }
   }
   document.addEventListener("click", function (e) {
-    var t = e.target && e.target.closest ? e.target : null, b; if (!t || !host) return;
+    var t = e.target && e.target.closest ? e.target : null, b, hh; if (!t) return;
+    hh = t.closest(".kyc"); if (!hh || hosts.indexOf(hh) < 0) return;
+    host = hh;
     b = t.closest("[data-kyc]");
-    if (b && host.contains(b)) {
+    if (b) {
       var a = b.getAttribute("data-kyc");
       if (a === "toggle") { var op = host.classList.toggle("open"); b.setAttribute("aria-expanded", op ? "true" : "false"); var pl = b.querySelector(".kyop"); if (pl) pl.textContent = op ? "とじる" : "ひらく"; }
       else if (a === "prev") { if (vm === 1) { if (vy > Y0) setView(vy - 1, 12); } else setView(vy, vm - 1); }
@@ -9566,14 +9576,12 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
       return;
     }
     b = t.closest("[data-kyday]");
-    if (b && host.contains(b)) {
+    if (b) {
       sel = b.getAttribute("data-kyday");
-      var p = sel.split("-"), y = +p[0], m = +p[1];
-      if (y !== vy || m !== vm) setView(y, m);
-      else { var o = host.querySelector(".kcell.sel"); if (o) o.classList.remove("sel"); b.classList.add("sel"); var dv = document.getElementById("kyd"); if (dv) dv.innerHTML = detail(sel); }
+      var p = sel.split("-"); setView(+p[0], +p[1]);
     }
   });
-  window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit); window.addEventListener("pageshow", fit);
+  window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit); window.addEventListener("pageshow", fit); window.addEventListener("load", fit);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
