@@ -7958,6 +7958,7 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
 .kyc .today .kc.g::after,.kyc .today .kc.g2::after,.kyc .kyoc .kc.g::after,.kyc .kyoc .kc.g2::after{content:"";position:absolute;top:0;left:0;width:38%;height:100%;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));animation:kyshine 2.2s ease-in-out infinite}
 .kyc .today .kc.g::before,.kyc .today .kc.g2::before,.kyc .kyoc .kc.g::before,.kyc .kyoc .kc.g2::before{content:"✦";position:absolute;left:3px;top:-1px;font-size:9px;line-height:1.35;color:#fff;text-shadow:0 0 4px #fff,0 0 8px #ffe08a;pointer-events:none;animation:kytwk 1.5s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.kyc .today .kc.g,.kyc .today .kc.g2,.kyc .kyoc .kc.g,.kyc .kyoc .kc.g2,.kyc .today .kc.g::after,.kyc .today .kc.g2::after,.kyc .kyoc .kc.g::after,.kyc .kyoc .kc.g2::after,.kyc .today .kc.g::before,.kyc .today .kc.g2::before,.kyc .kyoc .kc.g::before,.kyc .kyoc .kc.g2::before{animation:none}}
+.kyc .ph{display:inline-block}
 </style>
 <script id="kyc-js">
 /* ===== 開運日カレンダー：吉日と不成就日を、ひと目で見られる（2025〜2032年） ===== */
@@ -7977,13 +7978,25 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
   var TENSHA = { 1: "戊寅", 2: "戊寅", 3: "戊寅", 4: "甲午", 5: "甲午", 6: "甲午", 7: "戊申", 8: "戊申", 9: "戊申", 10: "甲子", 11: "甲子", 12: "甲子" };
   var KI_REF = 20791; /* 2026-12-04 の通し日数。ここから28日ごとが鬼宿日 */
   var DESC = {
-    "大安": "万事に吉とされる日", "友引": "祝い事に吉、正午は凶", "先勝": "急事や勝負事は午前が吉、午後は凶",
-    "甲子の日": "物事の始まりに良い日", "寅の日": "金運に縁のある吉日", "巳の日": "金運に縁のある吉日", "己巳の日": "金運に特に縁のある吉日",
-    "一粒万倍日": "物事の始まりに良い日", "天一天上": "移動や掃除に良いとされる期間", "天赦日": "万事に吉とされる日",
-    "神吉日": "神事や祭礼に吉とされる日", "大明日": "万事に吉とされる日", "天恩日": "祝い事に吉とされる日",
-    "母倉日": "婚姻などに吉とされる日", "鬼宿日": "婚礼以外は吉とされる日", "月徳日": "土に関することに吉",
-    "不成就日": "何事も成就しないとされる日。新しく始めることは、避けたほうがよいとされます"
+    "大安": "一日じゅう運がよく、|何をするにも向く日とされます",
+    "友引": "お祝いごとに向く日。|ただし、正午ごろは|避けたい時間です",
+    "先勝": "急ぎごとや勝負ごとは|午前が吉。|午後はひかえめにしたい日",
+    "甲子の日": "六十日に一度、|干支のいちばん最初にくる日。|新しいスタートに向くとされます",
+    "寅の日": "出ていったお金が、|また戻ってくるとされる日。|金運に縁があります",
+    "巳の日": "財運の神さま・弁財天に|ゆかりの日。|金運や、学びごとに|縁があるとされます",
+    "己巳の日": "巳の日のなかでも、|六十日に一度だけの特別な日。|金運にいちばん|縁があるとされます",
+    "一粒万倍日": "ひと粒のもみが、|万倍に実るという日。|始めたことが、|大きく育つとされます",
+    "天一天上": "方角を気にせず、|出かけたり掃除したり|できるとされる、|約十六日間の期間です",
+    "天赦日": "天がすべてをゆるす、|年に数回だけの最上の吉日。|何を始めても|吉とされます",
+    "神吉日": "神さまごとや、|お祭り、お参りに|向く日とされます",
+    "大明日": "太陽の光が、|あまねく照らす日。|旅立ちや引っ越し、|建築に向くとされます",
+    "天恩日": "天の恵みが降りそそぐ日。|お祝いごとや、|人への親切に向くとされます",
+    "母倉日": "母が子を育てるように、|天が見守る日。|結婚や、家に関することに|向くとされます",
+    "鬼宿日": "結婚だけは避けたいけれど、|ほかのことには|吉とされる日です",
+    "月徳日": "月の徳が満ちる日。|庭いじりや、|家の工事など、|土に関わることに|向くとされます",
+    "不成就日": "何事も成就しないとされる日。|新しく始めることは、|避けたほうがよいとされます"
   };
+  function dsc(t) { return String(DESC[t] || "").split("|").map(function (x) { return '<span class="ph">' + x + "</span>"; }).join(""); }
   var CLS = { "天赦日": "g", "一粒万倍日": "g2", "寅の日": "r", "巳の日": "r", "神吉日": "r", "己巳の日": "r", "不成就日": "x" };
   var WAFU = ["睦月", "如月", "弥生", "卯月", "皐月", "水無月", "文月", "葉月", "長月", "神無月", "霜月", "師走"];
   function dn(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / 864e5); }
@@ -8053,7 +8066,7 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
     h += '<div class="kyd">' + detail(sel) + "</div>";
     h += '<div class="kyf"><button type="button" class="btn ghost kytd" data-kyc="today">今日にもどる</button></div>';
     h += '<details class="kyl"><summary>色と、日の意味を見る</summary><div class="kyk"><p class="kyn"><i class="kc g">金</i>天赦日　<i class="kc g2">金</i>一粒万倍日　<i class="kc r">赤</i>寅の日・巳の日・己巳の日・神吉日　<i class="kc w">白</i>そのほかの吉日　<i class="kc x">灰</i>不成就日</p><dl>';
-    ["天赦日", "一粒万倍日", "寅の日", "巳の日", "己巳の日", "神吉日", "大安", "友引", "先勝", "甲子の日", "天一天上", "大明日", "天恩日", "母倉日", "鬼宿日", "月徳日", "不成就日"].forEach(function (t) { h += "<dt>" + chip(t) + "</dt><dd>" + DESC[t] + "</dd>"; });
+    ["天赦日", "一粒万倍日", "寅の日", "巳の日", "己巳の日", "神吉日", "大安", "友引", "先勝", "甲子の日", "天一天上", "大明日", "天恩日", "母倉日", "鬼宿日", "月徳日", "不成就日"].forEach(function (t) { h += "<dt>" + chip(t) + "</dt><dd>" + dsc(t) + "</dd>"; });
     h += "</dl></div></details></div></div>";
     host.innerHTML = h;
   }
@@ -8074,7 +8087,7 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
     h = "<b>" + m + "月" + d + "日（" + w + "）</b><span class=\"kys\">" + (lu ? "旧暦" + (lu.leap ? "閏" : "") + lu.m + "月" + lu.d + "日　" : "") + k.s + k.b + "の日</span>";
     if (!mk.length) return h + '<p class="kyz">この日は、とくに決まりのない日です</p>';
     h += "<ul>";
-    mk.forEach(function (t) { h += "<li>" + chip(t) + "<span>" + DESC[t] + "</span></li>"; });
+    mk.forEach(function (t) { h += "<li>" + chip(t) + "<span>" + dsc(t) + "</span></li>"; });
     return h + "</ul>";
   }
   function setView(y, m) { vy = y; vm = m; render(); }
