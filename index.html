@@ -8103,11 +8103,29 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
     return h + "</ul>";
   }
   function setView(y, m) { vy = y; vm = m; render(); }
+  function setOpen(h, on) {
+    var bt = h.querySelector(".kyo"), pl = h.querySelector(".kyop");
+    if (on) h.classList.add("open"); else h.classList.remove("open");
+    if (bt) bt.setAttribute("aria-expanded", on ? "true" : "false");
+    if (pl) pl.textContent = on ? "とじる" : "ひらく";
+  }
+  /* トップページ：ENTERの前は開いた状態、ENTERを押したあと（ごあいさつの画面）は閉じた状態から始める */
+  var lastTv = null;
+  function tvSync() {
+    var tt = document.getElementById("title"), k = document.getElementById("kyc"), m;
+    if (!tt || !k) return;
+    m = tt.getAttribute("data-tv") || "";
+    if (m === lastTv) return;
+    lastTv = m; stageAt = Date.now();
+    setOpen(k, m !== "b");
+  }
   function init() {
     hosts = [].slice.call(document.querySelectorAll(".kyc")); if (!hosts.length) return;
     vy = ty; vm = tm; if (vy < Y0) { vy = Y0; vm = 1; } else if (vy > Y1) { vy = Y1; vm = 12; }
     sel = key(ty, tm, td); if (ty < Y0 || ty > Y1) sel = key(vy, vm, 1);
     render();
+    tvSync();
+    try { var tt0 = document.getElementById("title"); if (tt0 && window.MutationObserver) new MutationObserver(tvSync).observe(tt0, { attributes: true, attributeFilter: ["data-tv"] }); } catch (er) {}
     var app = document.getElementById("app");
     if (app && window.MutationObserver) {
       new MutationObserver(function () {
