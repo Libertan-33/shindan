@@ -8036,7 +8036,7 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
     return out;
   }
   window.KY = { marks: marks, lunar: lunar, kanshi: kanshi };
-  var host = null, hosts = [], vy, vm, sel = null, now = new Date(), ty = now.getFullYear(), tm = now.getMonth() + 1, td = now.getDate();
+  var stageAt = 0, host = null, hosts = [], vy, vm, sel = null, now = new Date(), ty = now.getFullYear(), tm = now.getMonth() + 1, td = now.getDate();
   function key(y, m, d) { return y + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d; }
   function chip(t) { return '<i class="kc ' + (CLS[t] || "w") + '">' + t + "</i>"; }
   function inRange(y, m) { return y > Y0 || (y === Y0 && m >= 1) ? (y < Y1 || (y === Y1 && m <= 12)) : false; }
@@ -8098,7 +8098,14 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
     render();
     var app = document.getElementById("app");
     if (app && window.MutationObserver) {
-      new MutationObserver(function () { fit(); setTimeout(fit, 150); setTimeout(fit, 800); }).observe(app, { attributes: true, attributeFilter: ["data-stage"] });
+      new MutationObserver(function () {
+        stageAt = Date.now(); fit(); setTimeout(fit, 150); setTimeout(fit, 800);
+        /* ENTERのあとのページに来たときは、いつも閉じた状態から始める */
+        if (app.getAttribute("data-stage") === "intro") {
+          var c2 = document.getElementById("kyc2");
+          if (c2 && c2.classList.contains("open")) { c2.classList.remove("open"); var bt = c2.querySelector(".kyo"), pl2 = c2.querySelector(".kyop"); if (bt) bt.setAttribute("aria-expanded", "false"); if (pl2) pl2.textContent = "ひらく"; }
+        }
+      }).observe(app, { attributes: true, attributeFilter: ["data-stage"] });
     }
   }
   document.addEventListener("click", function (e) {
@@ -8108,7 +8115,7 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
     b = t.closest("[data-kyc]");
     if (b) {
       var a = b.getAttribute("data-kyc");
-      if (a === "toggle") { var op = host.classList.toggle("open"); b.setAttribute("aria-expanded", op ? "true" : "false"); var pl = b.querySelector(".kyop"); if (pl) pl.textContent = op ? "とじる" : "ひらく"; }
+      if (a === "toggle") { if (Date.now() - stageAt < 700) return; var op = host.classList.toggle("open"); b.setAttribute("aria-expanded", op ? "true" : "false"); var pl = b.querySelector(".kyop"); if (pl) pl.textContent = op ? "とじる" : "ひらく"; }
       else if (a === "prev") { if (vm === 1) { if (vy > Y0) setView(vy - 1, 12); } else setView(vy, vm - 1); }
       else if (a === "next") { if (vm === 12) { if (vy < Y1) setView(vy + 1, 1); } else setView(vy, vm + 1); }
       else if (a === "today") { sel = key(ty, tm, td); setView(Math.min(Math.max(ty, Y0), Y1), ty < Y0 ? 1 : ty > Y1 ? 12 : tm); }
