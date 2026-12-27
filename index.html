@@ -1425,6 +1425,7 @@ body.dpon .dpop{margin:0 0 16px;padding:18px 12px;border-radius:20px}
     <div class="madame" id="madame"><img src="top.webp" width="720" height="720" fetchpriority="high" alt="占い師の姿をしたりばたん" draggable="false"><video class="mvid" src="top.mp4" poster="top.webp" muted loop autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video><span class="dont">ワイをタップしちゃダメだからね…</span></div>
     <div class="ttlwrap"><span class="bub">テキトー占い師!?</span><h1 class="pt" aria-label="マダガスカル𖤐りばの　フルコンプ!?　ワタス解体新書"><span class="l1" aria-hidden="true"><span class="pc" data-t="マ" style="animation-delay:0.00s">マ</span><span class="pc" data-t="ダ" style="animation-delay:0.10s">ダ</span><span class="pc" data-t="ガ" style="animation-delay:0.20s">ガ</span><span class="pc" data-t="ス" style="animation-delay:0.30s">ス</span><span class="pc" data-t="カ" style="animation-delay:0.40s">カ</span><span class="pc" data-t="ル" style="animation-delay:0.50s">ル</span><span class="pc" data-t="𖤐" style="animation-delay:0.60s">𖤐</span><span class="pc" data-t="り" style="animation-delay:0.70s">り</span><span class="pc" data-t="ば" style="animation-delay:0.80s">ば</span><span class="pc" data-t="の" style="animation-delay:0.90s">の</span></span><span class="l1b" aria-hidden="true">フルコンプ!?</span><span class="l2" aria-hidden="true"><span class="pc" data-t="ワ" style="animation-delay:0.50s">ワ</span><span class="pc" data-t="タ" style="animation-delay:0.60s">タ</span><span class="pc" data-t="ス" style="animation-delay:0.70s">ス</span><span class="pc" data-t="解" style="animation-delay:0.80s">解</span><span class="pc" data-t="体" style="animation-delay:0.90s">体</span><span class="pc" data-t="新" style="animation-delay:1.00s">新</span><span class="pc" data-t="書" style="animation-delay:1.10s">書</span></span></h1></div>
     <p class="credit">くりえいてぃっど ばぁい りばたん</p>
+    <section class="kyc" id="kyc" aria-label="開運日カレンダー"></section>
     <p class="catch"><span class="kw">「なんで私こうなの？」</span>の答えが、<br>全ての診断を通して、<span class="em">自分の輪郭</span>が<br>はっきりしていく</p>
     <div id="fortune"></div>
     <div class="topenterw"><span class="entbtn"><img class="entmas" src="deep/mas/laugh.webp" alt="" aria-hidden="true" draggable="false"><button type="button" class="btn main topenter" data-topenter="1">ENTER</button></span></div>
@@ -7890,4 +7891,188 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
 .hero p.rare{margin:2px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
 .hero p.rare b{font-size:13.5px;color:var(--fg)}
 .hero p.rare2{margin:3px 0 10px;font-size:10.5px;line-height:1.7;color:var(--muted);opacity:.85}</style>
+<style id="kyc-css">
+.kyc{box-sizing:border-box;width:min(100vw,560px);margin:14px 0 6px;padding:12px 0 10px;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--fg);text-align:center}
+.kyc .kyt{margin:0;font-size:17px;letter-spacing:.08em;color:var(--fg)}
+.kyc .kysub{margin:3px 12px 8px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.kyc .kyh{display:flex;align-items:center;justify-content:space-between;padding:0 8px 6px}
+.kyc .kyb{appearance:none;border:1px solid var(--line);background:transparent;color:var(--fg);width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.kyc .kyb:disabled{opacity:.3;cursor:default}
+.kyc .kym{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.kyc .kym b{font-size:26px;letter-spacing:.04em}
+.kyc .kyy,.kyc .kyw{font-size:11.5px;color:var(--muted)}
+.kyc .kyg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.kyc .kywk span{font-size:11px;padding:3px 0;color:var(--muted);border-bottom:1px solid var(--line)}
+.kyc .kywk .sun,.kyc .kyg .sun .kn{color:#C0392B}
+.kyc .kywk .sat,.kyc .kyg .sat .kn{color:#2F5DA8}
+.kyc .kcell{appearance:none;display:block;box-sizing:border-box;min-width:0;min-height:62px;margin:0;padding:2px 0 3px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kyc .kcell.sun{background:rgba(214,84,96,.07)}
+.kyc .kcell.sat{background:rgba(80,104,214,.07)}
+.kyc .kcell.off{opacity:.4}
+.kyc .kcell.sel{box-shadow:inset 0 0 0 2px var(--gold)}
+.kyc .kn{display:block;text-align:left;padding:1px 4px 2px;font-size:12px;line-height:1.2}
+.kyc .today .kn{display:block;box-sizing:border-box;width:20px;height:20px;margin:1px 0 2px 3px;padding:2px 0;border-radius:50%;background:#E0242B;color:#fff !important;text-align:center;font-weight:700}
+.kyc .kc{display:block;box-sizing:border-box;margin:1px 1px 0;padding:1px 0;border-radius:3px;font-style:normal;font-weight:700;font-size:min(2.55vw,12px);letter-spacing:-.02em;line-height:1.35;white-space:nowrap;overflow:hidden;text-align:center}
+.kyc .kc.g{background:linear-gradient(#F6D55C,#DDA81A);color:#5A2A98}
+.kyc .kc.s{background:linear-gradient(#E4E8ED,#B7BEC9);color:#0A7A36}
+.kyc .kc.r{background:#D9565F;color:#fff}
+.kyc .kc.w{background:#fff;color:#222;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.kyc .kc.x{background:#7A7A7A;color:#fff}
+.kyc .kyd{margin:10px 14px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-align:left}
+.kyc .kyd b{font-size:15px}
+.kyc .kyd .kys{margin-left:8px;font-size:11.5px;color:var(--muted)}
+.kyc .kyd ul{margin:8px 0 0;padding:0;list-style:none}
+.kyc .kyd li{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12.5px;line-height:1.5}
+.kyc .kyd li .kc{flex:0 0 5.6em;font-size:12px;margin:0;padding:2px 0}
+.kyc .kyz{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.kyc .kyf{margin-top:10px}
+.kyc .kytd{font-size:13px;padding:8px 16px}
+.kyc .kyl{margin:10px 14px 0;text-align:left;font-size:12.5px}
+.kyc .kyl summary{cursor:pointer;text-align:center;color:var(--muted)}
+.kyc .kyn{margin:10px 0;line-height:2;font-size:11.5px;color:var(--muted)}
+.kyc .kyn .kc{display:inline-block;width:2.4em;margin:0 3px 0 0;font-size:11px}
+.kyc .kyk dl{margin:0}
+.kyc .kyk dt{margin-top:7px}
+.kyc .kyk dt .kc{display:inline-block;width:6em}
+.kyc .kyk dd{margin:2px 0 0;line-height:1.6;color:var(--fg)}
+</style>
+<script id="kyc-js">
+/* ===== 開運日カレンダー：吉日と不成就日を、ひと目で見られる（2025〜2032年） ===== */
+(function () {
+  var SK = {"2025":"010502030305040405050605070708070907100811071207","2026":"010502040305040505050606070708070907100811071207","2027":"010502040306040505060606070708080908100811081207","2028":"010602040305040405050605070608070907100811071206","2029":"010502030305040405050605070708070907100811071207","2030":"010502040305040505050605070708070907100811071207","2031":"010502040306040505060606070708080908100811081207","2032":"010602040305040405050605070608070907100811071206"};
+  var LMS = ["241101:10","241201:11","241231:12","250129:1","250228:2","250329:3","250428:4","250527:5","250625:6","250725:6L","250823:7","250922:8","251021:9","251120:10","251220:11","260119:12","260217:1","260319:2","260417:3","260517:4","260615:5","260714:6","260813:7","260911:8","261011:9","261109:10","261209:11","270108:12","270207:1","270308:2","270407:3","270506:4","270605:5","270704:6","270802:7","270901:8","270930:9","271029:10","271128:11","271228:12","280127:1","280225:2","280326:3","280425:4","280524:5","280623:5L","280722:6","280820:7","280919:8","281018:9","281116:10","281216:11","290115:12","290213:1","290315:2","290414:3","290513:4","290612:5","290712:6","290810:7","290908:8","291008:9","291106:10","291205:11","300104:12","300203:1","300304:2","300403:3","300502:4","300601:5","300701:6","300730:7","300829:8","300927:9","301027:10","301125:11","301225:12","310123:1","310222:2","310323:3","310422:3L","310521:4","310620:5","310719:6","310818:7","310917:8","311016:9","311115:10","311214:11","320113:12","320211:1","320312:2","320410:3","320509:4","320608:5","320707:6","320806:7","320905:8","321004:9","321103:10","321203:11","330101:12","330131:1"];
+  var ST = "甲乙丙丁戊己庚辛壬癸", BR = "子丑寅卯辰巳午未申酉戌亥", WD = "日月火水木金土";
+  var Y0 = 2025, Y1 = 2032;
+  var ROKU = ["先勝", "友引", "先負", "仏滅", "大安", "赤口"];
+  var ICHI = { 1: "丑午", 2: "酉寅", 3: "子卯", 4: "卯辰", 5: "巳午", 6: "酉午", 7: "子未", 8: "卯申", 9: "酉午", 10: "酉戌", 11: "亥子", 12: "卯子" };
+  var BOSO = { 1: "子亥", 2: "子亥", 3: "巳午", 6: "巳午", 9: "巳午", 12: "巳午", 4: "寅卯", 5: "寅卯", 7: "丑辰未戌", 8: "丑辰未戌", 10: "申酉", 11: "申酉" };
+  var GETTOKU = { 1: "丙", 5: "丙", 9: "丙", 2: "甲", 6: "甲", 10: "甲", 3: "壬", 7: "壬", 11: "壬", 4: "庚", 8: "庚", 12: "庚" };
+  var FUJO = { 1: [3, 11, 19, 27], 7: [3, 11, 19, 27], 2: [2, 10, 18, 26], 8: [2, 10, 18, 26], 3: [1, 9, 17, 25], 9: [1, 9, 17, 25], 4: [4, 12, 20, 28], 10: [4, 12, 20, 28], 5: [5, 13, 21, 29], 11: [5, 13, 21, 29], 6: [6, 14, 22, 30], 12: [6, 14, 22, 30] };
+  var DAIMYO = "戊午 己巳 庚午 辛未 壬申 癸酉 丁丑 己卯 壬午 甲申 丁亥 壬辰 乙未 壬寅 甲辰 乙巳 丙午 丁未 己酉 庚戌 辛亥 丙辰 己未 庚申 辛酉".split(" ");
+  var KAMI = "乙丑 丁卯 己巳 庚午 壬申 癸酉 丁丑 己卯 壬午 甲申 乙酉 戊子 辛卯 甲午 丙申 丁酉 己亥 庚子 辛丑 癸卯 乙巳 丙午 丁未 戊申 己酉 辛亥 壬子 乙卯 戊午 己未 庚申 辛酉 癸亥".split(" ");
+  var TENON = "甲子 乙丑 丙寅 丁卯 戊辰 己卯 庚辰 辛巳 壬午 癸未 己酉 庚戌 辛亥 壬子 癸丑".split(" ");
+  var TENSHA = { 1: "戊寅", 2: "戊寅", 3: "戊寅", 4: "甲午", 5: "甲午", 6: "甲午", 7: "戊申", 8: "戊申", 9: "戊申", 10: "甲子", 11: "甲子", 12: "甲子" };
+  var KI_REF = 20791; /* 2026-12-04 の通し日数。ここから28日ごとが鬼宿日 */
+  var DESC = {
+    "大安": "万事に吉とされる日", "友引": "祝い事に吉、正午は凶", "先勝": "急事や勝負事は午前が吉、午後は凶",
+    "甲子の日": "物事の始まりに良い日", "寅の日": "金運に縁のある吉日", "巳の日": "金運に縁のある吉日", "己巳の日": "金運に特に縁のある吉日",
+    "一粒万倍日": "物事の始まりに良い日", "天一天上": "移動や掃除に良いとされる期間", "天赦日": "万事に吉とされる日",
+    "神吉日": "神事や祭礼に吉とされる日", "大明日": "万事に吉とされる日", "天恩日": "祝い事に吉とされる日",
+    "母倉日": "婚姻などに吉とされる日", "鬼宿日": "婚礼以外は吉とされる日", "月徳日": "土に関することに吉",
+    "不成就日": "何事も成就しないとされる日。新しく始めることは、避けたほうがよいとされます"
+  };
+  var CLS = { "天赦日": "g", "一粒万倍日": "s", "寅の日": "r", "巳の日": "r", "神吉日": "r", "己巳の日": "r", "不成就日": "x" };
+  var WAFU = ["睦月", "如月", "弥生", "卯月", "皐月", "水無月", "文月", "葉月", "長月", "神無月", "霜月", "師走"];
+  function dn(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / 864e5); }
+  var LM = LMS.map(function (s) { var p = s.split(":"); return { n: dn(2000 + +p[0].slice(0, 2), +p[0].slice(2, 4), +p[0].slice(4, 6)), m: parseInt(p[1], 10), leap: /L$/.test(p[1]) }; });
+  function lunar(n) {
+    var i, r = null;
+    for (i = 0; i < LM.length; i++) { if (LM[i].n <= n) r = LM[i]; else break; }
+    if (!r || n - r.n > 30) return null;
+    return { m: r.m, d: n - r.n + 1, leap: r.leap };
+  }
+  var BD = ["12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+  function sekki(y, n) {
+    var s = SK[y], i, mo = 11;
+    if (!s) return 0;
+    for (i = 0; i < 12; i++) { if (dn(y, +s.slice(i * 4, i * 4 + 2), +s.slice(i * 4 + 2, i * 4 + 4)) <= n) mo = +BD[i]; }
+    return mo;
+  }
+  function kanshi(n) { var i = ((n + 2440588 - 11) % 60 + 60) % 60; return { i: i, s: ST.charAt(i % 10), b: BR.charAt(i % 12) }; }
+  function marks(y, m, d) {
+    var n = dn(y, m, d), out = [], k, sm, lu, g, r;
+    if (y < Y0 || y > Y1) return out;
+    k = kanshi(n); g = k.s + k.b; sm = sekki(y, n); lu = lunar(n);
+    if (lu) { r = ROKU[((lu.m + lu.d - 2) % 6 + 6) % 6]; if (r === "大安" || r === "友引" || r === "先勝") out.push(r); }
+    if (k.i >= 29 && k.i <= 44) out.push("天一天上");
+    if (g === "甲子") out.push("甲子の日");
+    if (k.b === "寅") out.push("寅の日");
+    if (g === "己巳") out.push("己巳の日"); else if (k.b === "巳") out.push("巳の日");
+    if (ICHI[sm].indexOf(k.b) >= 0) out.push("一粒万倍日");
+    if (g === TENSHA[sm]) out.push("天赦日");
+    if (KAMI.indexOf(g) >= 0) out.push("神吉日");
+    if (DAIMYO.indexOf(g) >= 0) out.push("大明日");
+    if (TENON.indexOf(g) >= 0) out.push("天恩日");
+    if (BOSO[sm].indexOf(k.b) >= 0) out.push("母倉日");
+    if (k.s === GETTOKU[sm]) out.push("月徳日");
+    if (((n - KI_REF) % 28 + 28) % 28 === 0) out.push("鬼宿日");
+    if (lu && FUJO[lu.m].indexOf(lu.d) >= 0) out.push("不成就日");
+    return out;
+  }
+  window.KY = { marks: marks, lunar: lunar, kanshi: kanshi };
+  var host = null, vy, vm, sel = null, now = new Date(), ty = now.getFullYear(), tm = now.getMonth() + 1, td = now.getDate();
+  function key(y, m, d) { return y + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d; }
+  function chip(t) { return '<i class="kc ' + (CLS[t] || "w") + '">' + t + "</i>"; }
+  function inRange(y, m) { return y > Y0 || (y === Y0 && m >= 1) ? (y < Y1 || (y === Y1 && m <= 12)) : false; }
+  function render() {
+    if (!host) return;
+    var first = new Date(vy, vm - 1, 1).getDay(), dim = new Date(vy, vm, 0).getDate(), rows = Math.ceil((first + dim) / 7), i, h = "", c, dd, yy, mm, ds, mk, cls, num, lbl;
+    var wa = vy >= 2019 ? "令和" + (vy - 2018) + "年" : "";
+    h += '<h3 class="kyt">開運日カレンダー</h3><p class="kysub">運のいい日と、気をつけたい日が、ひと目でわかります</p>';
+    h += '<div class="kyh"><button type="button" class="kyb" data-kyc="prev" aria-label="前の月"' + (vy === Y0 && vm === 1 ? " disabled" : "") + '>‹</button><div class="kym"><span class="kyy">' + vy + '年</span><b>' + vm + '月</b><span class="kyw">' + WAFU[vm - 1] + "　" + wa + '</span></div><button type="button" class="kyb" data-kyc="next" aria-label="次の月"' + (vy === Y1 && vm === 12 ? " disabled" : "") + ">›</button></div>";
+    h += '<div class="kyg kywk"><span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span></div><div class="kyg kybd">';
+    for (i = 0; i < rows * 7; i++) {
+      dd = i - first + 1; yy = vy; mm = vm;
+      if (dd < 1) { mm = vm - 1; if (mm < 1) { mm = 12; yy = vy - 1; } dd = new Date(yy, mm, 0).getDate() + dd; }
+      else if (dd > dim) { dd = dd - dim; mm = vm + 1; if (mm > 12) { mm = 1; yy = vy + 1; } }
+      ds = key(yy, mm, dd); mk = marks(yy, mm, dd);
+      cls = "kcell" + (i % 7 === 0 ? " sun" : i % 7 === 6 ? " sat" : "") + (mm !== vm ? " off" : "") + (ds === sel ? " sel" : "") + (yy === ty && mm === tm && dd === td ? " today" : "");
+      lbl = mm + "月" + dd + "日" + (mk.length ? "　" + mk.join("、") : "");
+      h += '<button type="button" class="' + cls + '" data-kyday="' + ds + '" aria-label="' + lbl + '"><span class="kn">' + dd + "</span>" + mk.map(chip).join("") + "</button>";
+    }
+    h += "</div>";
+    h += '<div class="kyd" id="kyd">' + detail(sel) + "</div>";
+    h += '<div class="kyf"><button type="button" class="btn ghost kytd" data-kyc="today">今日にもどる</button></div>';
+    h += '<details class="kyl"><summary>色と、日の意味を見る</summary><div class="kyk"><p class="kyn"><i class="kc g">金</i>天赦日　<i class="kc s">銀</i>一粒万倍日　<i class="kc r">赤</i>寅の日・巳の日・己巳の日・神吉日　<i class="kc w">白</i>そのほかの吉日　<i class="kc x">灰</i>不成就日</p><dl>';
+    ["天赦日", "一粒万倍日", "寅の日", "巳の日", "己巳の日", "神吉日", "大安", "友引", "先勝", "甲子の日", "天一天上", "大明日", "天恩日", "母倉日", "鬼宿日", "月徳日", "不成就日"].forEach(function (t) { h += "<dt>" + chip(t) + "</dt><dd>" + DESC[t] + "</dd>"; });
+    h += "</dl></div></details>";
+    host.innerHTML = h;
+    fit();
+  }
+  /* 画面の横幅いっぱい（最大560px）に広げ、画面の中央にそろえる */
+  function fit() {
+    if (!host || !host.parentNode) return;
+    var cw = document.documentElement.clientWidth, w = Math.min(cw, 560), r;
+    host.style.width = w + "px"; host.style.transform = "none";
+    r = host.getBoundingClientRect();
+    host.style.transform = "translateX(" + (Math.round(((cw - w) / 2 - r.left) * 10) / 10) + "px)";
+  }
+  function detail(ds) {
+    if (!ds) return "";
+    var p = ds.split("-"), y = +p[0], m = +p[1], d = +p[2], n = dn(y, m, d), w = WD.charAt(new Date(y, m - 1, d).getDay()), mk = marks(y, m, d), lu = lunar(n), k = kanshi(n), h;
+    h = "<b>" + m + "月" + d + "日（" + w + "）</b><span class=\"kys\">" + (lu ? "旧暦" + (lu.leap ? "閏" : "") + lu.m + "月" + lu.d + "日　" : "") + k.s + k.b + "の日</span>";
+    if (!mk.length) return h + '<p class="kyz">この日は、とくに決まりのない日です</p>';
+    h += "<ul>";
+    mk.forEach(function (t) { h += "<li>" + chip(t) + "<span>" + DESC[t] + "</span></li>"; });
+    return h + "</ul>";
+  }
+  function setView(y, m) { vy = y; vm = m; render(); }
+  function init() {
+    host = document.getElementById("kyc"); if (!host) return;
+    vy = ty; vm = tm; if (vy < Y0) { vy = Y0; vm = 1; } else if (vy > Y1) { vy = Y1; vm = 12; }
+    sel = key(ty, tm, td); if (ty < Y0 || ty > Y1) sel = key(vy, vm, 1);
+    render();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null, b; if (!t || !host) return;
+    b = t.closest("[data-kyc]");
+    if (b && host.contains(b)) {
+      var a = b.getAttribute("data-kyc");
+      if (a === "prev") { if (vm === 1) { if (vy > Y0) setView(vy - 1, 12); } else setView(vy, vm - 1); }
+      else if (a === "next") { if (vm === 12) { if (vy < Y1) setView(vy + 1, 1); } else setView(vy, vm + 1); }
+      else if (a === "today") { sel = key(ty, tm, td); setView(Math.min(Math.max(ty, Y0), Y1), ty < Y0 ? 1 : ty > Y1 ? 12 : tm); }
+      return;
+    }
+    b = t.closest("[data-kyday]");
+    if (b && host.contains(b)) {
+      sel = b.getAttribute("data-kyday");
+      var p = sel.split("-"), y = +p[0], m = +p[1];
+      if (y !== vy || m !== vm) setView(y, m);
+      else { var o = host.querySelector(".kcell.sel"); if (o) o.classList.remove("sel"); b.classList.add("sel"); var dv = document.getElementById("kyd"); if (dv) dv.innerHTML = detail(sel); }
+    }
+  });
+  window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit); window.addEventListener("pageshow", fit);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
 </body></html>
