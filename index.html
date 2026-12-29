@@ -7616,10 +7616,50 @@ function dcApply() {
   try { window.brkRedo && window.brkRedo(); } catch (e) {}
 }
 function dcTitle() { var mx = (ME.dc && ME.dc.mx) || 0; var FNx = window.__dpchs ? window.__dpchs.length + 1 : 8; return mx >= FNx ? "深淵の住人" : mx >= FNx - 1 ? "深淵の語り部" : mx >= 5 ? "深淵の読み手" : mx >= 3 ? "深淵の旅人" : mx >= 1 ? "深淵の見習い" : "扉の前に立つ人"; }
+/* ===== 手帖：自分へのひとこと（しおり箱） ===== */
+var DCM_PH = [
+  "例）今週は、ひとつだけ頑張る\n例）疲れたら、先に休む\n例）あの人に、ありがとうを言う",
+  "例）最近、うれしかったこと\n例）いま、いちばん気になっていること\n例）やめたいこと、はじめたいこと",
+  "例）3か月後の自分へ。ちゃんと食べてる？\n例）今日は、よくやった\n例）怖いけど、やってみる",
+  "例）いまの気分は、晴れ\n例）今日の小さな勝ち\n例）明日の自分に、頼みたいこと"
+];
+var DCM_CH = [["うれしかったこと", "最近、うれしかったこと："], ["気になること", "いま、気になっていること："], ["明日の自分へ", "明日の自分へ："], ["はじめたいこと", "はじめたいこと："], ["やめたいこと", "やめたいこと："]];
+function dcmAgo(at) { var dd = Math.floor((Date.now() - at) / 864e5); return dd < 1 ? "さっき" : dd + "日前"; }
+function dcmPast() {
+  var L = ME.dcl || [], now = Date.now(), c = L.filter(function (x) { return now - x.at > 12 * 36e5; }); if (!c.length) return null;
+  var k = new Date(); return c[(k.getFullYear() * 372 + k.getMonth() * 31 + k.getDate()) % c.length];
+}
+function dcMemoCard() {
+  var L = (ME.dcl || []).slice().reverse(), p = dcmPast(), k = new Date(), ph = DCM_PH[(k.getMonth() * 31 + k.getDate()) % DCM_PH.length], msg = window.__dcmMsg || ""; window.__dcmMsg = "";
+  var h = '<div class="dpncard dcmcard"><h4>📝 自分へのひとこと</h4>' +
+    '<p class="dcmwhy">いまの気持ちを、<br>ひとこと残す場所です<br>書いて「しおりにはさむ」を押すと、<br>しおり箱にたまります<br>ときどき、昔のしおりが<br>ここに戻ってきます<br>読み返すと、自分の変化に気づけます</p>';
+  if (p) h += '<div class="dcmpast"><small>🔖 ' + dcmAgo(p.at) + 'のあなたより</small><p>「' + esc(p.t).replace(/\n/g, "<br>") + '」</p></div>';
+  h += '<p class="dcmq">書き出しに迷ったら、えらんでください</p><div class="dcmchips">' + DCM_CH.map(function (c) { return '<button type="button" data-dcm="chip:' + c[1] + '">' + c[0] + '</button>'; }).join("") + '</div>' +
+    '<textarea class="dcmemo" maxlength="120" rows="4" placeholder="' + esc(ph) + '">' + esc(dcGet("memo")) + '</textarea>' +
+    '<button type="button" class="dpbtn big" data-dcm="save">しおりにはさむ 🔖</button>' +
+    '<p class="dcmok" aria-live="polite">' + esc(msg) + '</p>';
+  if (L.length) {
+    h += '<div class="dcbox"><h5>しおり箱（' + L.length + '枚）</h5><ul>' + L.map(function (x) { var d = new Date(x.at); return '<li><small>' + (d.getMonth() + 1) + '/' + d.getDate() + '</small><span>' + esc(x.t).replace(/\n/g, "<br>") + '</span><button type="button" class="dcdel" data-dcm="del:' + x.at + '" aria-label="このしおりを消す">×</button></li>'; }).join("") + '</ul>' +
+      (L.length > 3 ? '<button type="button" class="dcmore" data-dcm="more">ぜんぶ見る（' + L.length + '枚）</button>' : '') + '</div>';
+  }
+  return h + '<p class="dpnote">この端末にだけ、保存されます</p></div>';
+}
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest ? e.target.closest("[data-dcm]") : null; if (!b) return;
+  var arg = String(b.dataset.dcm).split(":"), k = arg[0], card = b.closest(".dcmcard"), ta = card && card.querySelector(".dcmemo");
+  if (!card) return;
+  if (k === "chip") { if (ta) { ta.value = ((ta.value && !/\n$/.test(ta.value)) ? ta.value + "\n" : ta.value) + arg.slice(1).join(":"); ta.value = ta.value.slice(0, 120); dcSet("memo", ta.value); try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (er) {} } return; }
+  if (k === "save") {
+    var v = ta ? String(ta.value || "").trim().slice(0, 120) : ""; if (!v) { if (ta) ta.focus(); var ok0 = card.querySelector(".dcmok"); if (ok0) ok0.textContent = "ひとこと書いてから、はさんでください"; return; }
+    ME.dcl = ME.dcl || []; ME.dcl.push({ t: v, at: Date.now() }); if (ME.dcl.length > 30) ME.dcl.shift();
+    dcSet("memo", ""); window.__dcmMsg = "🔖 しおりにはさみました（" + ME.dcl.length + "枚目）"; card.outerHTML = dcMemoCard(); return;
+  }
+  if (k === "more") { card.classList.toggle("all"); b.textContent = card.classList.contains("all") ? "たたむ" : "ぜんぶ見る（" + (ME.dcl || []).length + "枚）"; return; }
+  if (k === "del") { var at = +arg[1]; ME.dcl = (ME.dcl || []).filter(function (x) { return x.at !== at; }); try { meSave(); } catch (er) {} card.outerHTML = dcMemoCard(); return; }
+});
 function dcNoteHTML() {
   var n = ME.dpn || 0;
-  return '<p class="dpttl">称号　<b>' + dcTitle() + '</b>' + (n ? '<small>深淵の間に入った回数　' + n + '回</small>' : '') + '</p>' +
-    '<div class="dpncard"><h4>📝 自分へのひとこと</h4><textarea class="dcmemo" maxlength="120" rows="3" placeholder="いまの自分に、ひとこと">' + esc(dcGet("memo")) + '</textarea><p class="dpnote">この端末にだけ、保存されます</p></div>' +
+  return '<p class="dpttl">称号　<b>' + dcTitle() + '</b>' + (n ? '<small>深淵の間に入った回数　' + n + '回</small>' : '') + '</p>' + dcMemoCard() +
     '<button type="button" class="dpbtn dcopen" data-dcopen="1">⚙ 自分用にととのえる</button>';
 }
 function dcRow(label, key, opts) {
@@ -7919,10 +7959,17 @@ function dpImgSave(title, lines, fname, rlast) {
   }, "image/png");
 }
 function dpTcHTML() {
-  var t = ME.tc, now = Date.now(), open = t && now >= t.at + 365 * 864e5, d = function (ms) { var x = new Date(ms); return x.getFullYear() + "年" + (x.getMonth() + 1) + "月" + x.getDate() + "日"; };
+  var t = ME.tc, now = Date.now(), G = 24 * 36e5, open = t && now >= t.at + 365 * 864e5, d = function (ms) { var x = new Date(ms); return x.getFullYear() + "年" + (x.getMonth() + 1) + "月" + x.getDate() + "日"; };
+  var warn = '<p class="dptcw2">⚠ 封をすると、1年後まで<br>自分でも開けられません<br>書き直せるのは、封をしてから24時間だけです</p>';
   if (t && open) return '<p class="dpl">1年前の' + esc(d(t.at)) + 'に、<br>あなたが書いた言葉です</p><p class="dptc">' + esc(t.t).replace(/\n/g, "<br>") + '</p><button type="button" class="dpbtn" data-dpn="tcnew">もう一度、1年後の自分へ書く</button>';
-  if (t) return '<p class="dpl">封をしました<br>' + esc(d(t.at + 365 * 864e5)) + ' 以降に、<br>ここで開けられます</p><p class="dpnote">あと ' + Math.ceil((t.at + 365 * 864e5 - now) / 864e5) + ' 日</p>';
-  return '<p class="dpl">今の悩みや、願いを書いて<br>封をしてください<br>1年後に、ここで開けられます</p><textarea class="dptcin" maxlength="200" placeholder="いま気になっていること、1年後の自分に聞きたいこと"></textarea><button type="button" class="dpbtn big" data-dpn="tcseal">封をする 💌</button>';
+  if (t) {
+    var left = t.at + G - now, hr = Math.floor(left / 36e5), lab = hr >= 1 ? "あと約" + hr + "時間" : "あと約" + Math.max(1, Math.ceil(left / 6e4)) + "分";
+    return '<p class="dpl">封をしました<br>' + esc(d(t.at + 365 * 864e5)) + ' 以降に、<br>ここで開けられます</p><p class="dpnote">あと ' + Math.ceil((t.at + 365 * 864e5 - now) / 864e5) + ' 日</p>' +
+      (left > 0 ? '<div class="dptcg"><p>🕊 封をしてから24時間は、<br>取り出して書き直せます<br>' + lab + '</p><button type="button" class="dpbtn" data-dpn="tcundo">取り出して、書き直す</button></div>' : '<p class="dpnote">書き直せる24時間は、すぎました<br>開けられる日まで、そっと置いておきます</p>');
+  }
+  if (window.__tcStage === "confirm") return '<p class="dpl">この言葉で、封をします</p><p class="dptc">' + esc(window.__tcDraft || "").replace(/\n/g, "<br>") + '</p>' + warn + '<button type="button" class="dpbtn" data-dpn="tcback">もどって、書き直す</button><button type="button" class="dpbtn big" data-dpn="tcgo">この言葉で、封をする 💌</button>';
+  return '<p class="dpl">1年後の自分に、手紙を書きます<br>いまの悩み・願い・好きなことなど、何でも大丈夫です<br>1年後に読み返すと、自分の変化が分かります</p>' +
+    '<textarea class="dptcin" maxlength="200" rows="4" placeholder="例）1年後の自分へ。いま悩んでいることは、もう解決していますか？\n例）転職するか迷っている。結局どうなった？\n例）いま好きなもの、まだ好きですか？">' + esc(window.__tcDraft || "") + '</textarea>' + warn + '<button type="button" class="dpbtn big" data-dpn="tcseal">封をする前に、読み返す 💌</button>';
 }
 function dpBdSel() {
   var cy = new Date().getFullYear(), o = function (lab, from, to, unit, desc) { var h = '<option value="">' + lab + '</option>', k; for (k = from; desc ? k >= to : k <= to; k += desc ? -1 : 1) h += '<option value="' + k + '">' + k + unit + '</option>'; return h; };
@@ -7991,8 +8038,11 @@ document.addEventListener("click", function (e) {
   var b = e.target.closest ? e.target.closest("[data-dpn]") : null; if (!b) return; var k = b.dataset.dpn, root = b.closest(".dpn2") || document;
   if (k === "ltopen") { dpLetterOpen(b); return; }
   if (k === "letter") { var dq = b.closest(".dp"), isK = !!dq && dq.dataset.mode === "k"; dpImgSave("手紙", (isK ? window.__dpletterK : window.__dpletter) || [], isK ? "tegami-k" : "tegami", true); return; }
-  if (k === "tcseal") { var v = (root.querySelector(".dptcin") || {}).value || ""; v = v.trim(); if (!v) return; ME.tc = { t: v, at: Date.now() }; meSave(); var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
-  if (k === "tcnew") { ME.tc = null; meSave(); var w2 = root.querySelector(".dptcb"); if (w2) w2.innerHTML = dpTcHTML(); return; }
+  if (k === "tcseal") { var v = ((root.querySelector(".dptcin") || {}).value || "").trim(); if (!v) return; window.__tcDraft = v; window.__tcStage = "confirm"; var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
+  if (k === "tcback") { window.__tcStage = "edit"; var wb = root.querySelector(".dptcb"); if (wb) wb.innerHTML = dpTcHTML(); return; }
+  if (k === "tcgo") { var dv = String(window.__tcDraft || "").trim(); if (!dv) return; ME.tc = { t: dv, at: Date.now() }; window.__tcDraft = ""; window.__tcStage = "edit"; meSave(); var wg = root.querySelector(".dptcb"); if (wg) wg.innerHTML = dpTcHTML(); return; }
+  if (k === "tcundo") { if (ME.tc && Date.now() < ME.tc.at + 24 * 36e5) { window.__tcDraft = ME.tc.t; window.__tcStage = "edit"; ME.tc = null; meSave(); } var wu = root.querySelector(".dptcb"); if (wu) wu.innerHTML = dpTcHTML(); return; }
+  if (k === "tcnew") { ME.tc = null; window.__tcDraft = ""; window.__tcStage = "edit"; meSave(); var w2 = root.querySelector(".dptcb"); if (w2) w2.innerHTML = dpTcHTML(); return; }
   if (k === "gift") {
     var nk = (root.querySelector(".dpgn").value || "").trim(), dt = dpBdVal(root), box = root.querySelector(".dpgr"), L = dt && dpGift(nk, dt);
     if (!nk || !L) { box.hidden = false; box.innerHTML = '<p class="dpnote">ニックネームと、西暦・月・日を選んでください</p>'; return; }
@@ -9280,6 +9330,36 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 .dpwps .dpwp{display:none}
 .dpch[data-wsel="love"] .dpwp[data-w="love"],.dpch[data-wsel="work"] .dpwp[data-w="work"],.dpch[data-wsel="money"] .dpwp[data-w="money"],.dpch[data-wsel="people"] .dpwp[data-w="people"],.dpch[data-wsel="self"] .dpwp[data-w="self"],.dpch[data-wsel="turn"] .dpwp[data-w="turn"]{display:block}
 </style>
+<style id="patch-memo">
+.dcmwhy{font-size:13px!important;line-height:1.9;margin:4px 0 10px!important}
+.dcmpast{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:rgba(214,170,80,.16);border:1px dashed #b8893a}
+.dcmpast small{display:block;font-size:12px;font-weight:700;color:#8a4b00}
+.dcmpast p{margin:4px 0 0!important;font-size:14px!important}
+.dpncard .dcmq{font-size:12.5px!important;margin:8px 0 6px!important;opacity:.85}
+.dcmchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}
+.dcmchips button{padding:6px 11px;border-radius:999px;border:1px solid #b8893a;background:rgba(255,253,246,.9);color:#6a3b00;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.dcmcard textarea::placeholder,.dptcin::placeholder{color:#3b2610!important;-webkit-text-fill-color:#3b2610!important;opacity:.38;line-height:1.7}
+.dcmcard .dcmemo{min-height:96px;margin-bottom:8px}
+.dpncard .dcmok{min-height:1.4em;margin:6px 0 0!important;font-size:13px!important;font-weight:700;color:#8a4b00}
+.dcbox{margin:8px 0 4px;padding:10px 10px 6px;border-radius:12px;background:rgba(255,253,246,.7);border:1px solid rgba(184,137,58,.5);text-align:left}
+.dcbox h5{margin:0 0 4px;font-size:13px;text-align:center;color:#6a3b00}
+.dcbox ul{list-style:none;margin:0;padding:0}
+.dcbox li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed rgba(184,137,58,.45);font-size:13px;line-height:1.7}
+.dcbox li:first-child{border-top:0}
+.dcbox li:nth-child(n+4){display:none}
+.dcmcard.all .dcbox li:nth-child(n+4){display:flex}
+.dcbox li small{flex:0 0 auto;min-width:34px;color:#8a4b00;font-weight:700}
+.dcbox li span{flex:1 1 auto;word-break:break-word}
+.dcdel{flex:0 0 auto;border:0;background:none;color:#8a6a40;font-size:18px;line-height:1;padding:0 4px;cursor:pointer}
+.dcmore{display:block;margin:4px auto 2px;border:0;background:none;color:#6a3b00;text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer}
+.dptcw2{margin:10px 0!important;padding:8px 10px;border-radius:10px;background:rgba(190,60,40,.1);border:1px solid rgba(190,60,40,.5);color:#8a2a18;font-size:13px!important;font-weight:700;line-height:1.8}
+.dptcg{margin:10px 0 2px;padding:10px;border-radius:12px;background:rgba(214,170,80,.16);border:1px dashed #b8893a}
+.dptcg p{margin:0 0 8px!important;font-size:13px!important}
+.dcmcard .dpbtn,.dptcw .dpbtn{color:#5b2a00!important;-webkit-text-fill-color:#5b2a00!important;border:1.5px solid #8a5a10!important;background:rgba(255,253,246,.92)!important;font-weight:800;opacity:1!important;filter:none!important}
+.dcmcard .dpbtn.big,.dptcw .dpbtn.big{background:linear-gradient(#f6dc96,#d9a84c)!important;color:#3b2000!important;-webkit-text-fill-color:#3b2000!important}
+.dptcw .dpbtn{display:block;margin:8px auto 0;max-width:100%}
+</style>
+
 
 <style id="patch-dp-struct">
 body.dpon .dpbk.bpre p,body.dpon .dpbk.bpre li,body.dpon .dpbk.bpre .dpscn,body.dpon .dpbk.bpre h4{opacity:0}
