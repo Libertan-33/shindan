@@ -8060,8 +8060,25 @@ var DPD1_C = {
   rigid: ["いつもと違うやり方を、ひとつ試す日にしましょう⏎", "譲れないことが多いほど、吉日の流れに乗れません⏎ひとつだけ、相手のやり方に任せてください⏎"],
   rash: ["勢いで決める前に、一晩置く日にしましょう⏎吉日の翌日に決めても、遅くはありません⏎", "「今日しかない」は、たいてい思い込みです⏎大きな決断は、一晩置いてください⏎"]
 };
+var DPD_VC = {};
+var DPD_REL = {
+  "支え": ["人の助けが入りやすい日", "教わることが多い日", "頼ると、うまく回る日", "よい出会いや学びがある日", "支えてくれる人が現れやすい日", "素直に聞くと、得をする日"],
+  "仲間": ["いつもの自分で動ける日", "自分のペースを守れる日", "気負わずに力を出せる日", "自分らしさを出して大丈夫な日", "肩の力を抜いて進める日", "好きなやり方が通りやすい日"],
+  "表現": ["書く・話す・作るが進む日", "考えを外に出すと伝わる日", "発信や提案が通りやすい日", "言葉がすっと出る日", "アイデアを形にしやすい日", "人前で話すのに向く日"],
+  "実り": ["やってきたことが形になる日", "先送りしたことを片づけやすい日", "実行すると結果が出やすい日", "積み重ねが目に見える日", "決めたことを進めやすい日", "手を動かすほど報われる日"],
+  "責任": ["重い役を任されやすい日", "余裕を残して動きたい日", "背負いすぎに気をつける日", "ひとりで抱え込みやすい日", "気を張りやすい日", "予定を詰めすぎないほうがいい日"],
+  "冲": ["予定が動きやすい（冲）", "急な変更に注意（冲）", "時間に余裕がほしい日（冲）"],
+  "合": ["ご縁がつながりやすい（合）", "人との縁が結ばれやすい（合）", "出会いや紹介に向く（合）"]
+};
+function dpdPick(k) { var v = DPD_REL[k]; if (!v) return ""; var i = DPD_VC[k] || 0; DPD_VC[k] = i + 1; return v[i % v.length]; }
+function dpdNote(sd) {
+  if (!sd) return "";
+  var t = dpdPick(sd.rel), e = sd.ex ? dpdPick(sd.ex) : "";
+  return '<br>' + esc(t) + (e ? '<br>' + esc(e) : "");
+}
 function dpD1(a) {
   var s = "", T = dpdTop(a), now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), items = [], nx = {}, i, dt, mk;
+  DPD_VC = {};
   try { items = dpdScan(a, 90); } catch (e) { items = []; }
   try {
     for (i = 0; i < 420 && !(nx.t && nx.i); i++) {
@@ -8074,7 +8091,7 @@ function dpD1(a) {
   try { tm = KY.marks(y, m + 1, d).filter(function (x) { return DPD_CLS[x]; }); } catch (e) {}
   try { tsd = shiDay(a, y, m, d); } catch (e) {}
   var li = function (arr) {
-    return '<ul class="dpev">' + arr.map(function (x) { return '<li><b>' + dpdDate(x.dt) + '</b><span>' + x.sp.map(dpdChip).join("") + (x.fu ? dpdChip("不成就日") : "") + (x.sd ? '<br>' + esc(x.sd.txt).replace(/　/g, '<br>') : "") + '</span></li>'; }).join("") + '</ul>';
+    return '<ul class="dpev">' + arr.map(function (x) { return '<li><b>' + dpdDate(x.dt) + '</b><span>' + x.sp.map(dpdChip).join("") + (x.fu ? dpdChip("不成就日") : "") + dpdNote(x.sd) + '</span></li>'; }).join("") + '</ul>';
   };
   var none = '<p>この90日のあいだに、あてはまる日は、ありません</p>';
   s += dpHero(["吉日は、みんなに同じ日に来ます", "そのなかで、あなたに合う日だけを選びます"], ["吉日なら何でもいい、とはなりません", "合わない日に動いて、空振りするのは、もったいないです"]);
