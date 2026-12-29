@@ -6489,7 +6489,7 @@ var DP4JK = {"J": ["距離ができたとき、けじめを急ぐ人は、整理
 var DP6RK = {"E": ["職場：⏎気軽に話しかけて、距離を縮める⏎話しかけやすいのは強みですが、話したいのは、いつも、あなたの話です⏎相手が考え込んでいるときに割り込む癖を、一度、数えてください⏎", "恋人：⏎会う頻度を、早めにすり合わせる⏎会いたい気持ちを、相手の都合より先に、通していませんか⏎ひとりになりたがる人を、冷たい人だと決めつけないでください⏎", "友だち：⏎誘う側に回りやすいので、誘われる側にもなってみる⏎断られて傷つくのは、相手の事情を、聞いていないからです⏎断られた理由を、一度、聞いてください⏎", "家族：⏎話す量が多いと、相手が疲れることがあります⏎家族は、疲れても、黙っています。それを了承と取り違えないでください⏎一日、聞くだけの日を、つくってください⏎"], "I": ["職場：⏎雑談が少なくても、報告は早めにする⏎報告が遅いのは、慎重さではなく、周りへの負担です⏎一言の共有を、今日から、先に出してください⏎", "恋人：⏎ひとりの時間が必要なことを、先に伝える⏎伝えないまま黙る人は、相手に、不安を与え続けています⏎「嫌いじゃない、ひとりが必要」を、今日、一言で伝えてください⏎", "友だち：⏎少人数で、深く話せる関係が合います⏎少人数に絞ることで、断る練習を、避けていませんか⏎大人数の誘いを、ひとつだけ、受けてください⏎", "家族：⏎近い関係ほど、言わなくても通じると思いがちです⏎通じていないから、ケンカになります⏎大事なことを、今夜、言葉にしてください⏎"]};
 function dpNx(n) {
   var c = window.__dpchs || [], nt = c[n], pv = n > 1 ? c[n - 2] : null;
-  return '<div class="dpnx"><button type="button" class="dpnxb" data-dptoc="' + (nt ? n + 1 : 8) + '"><span class="nxa">' + (nt ? '次の章へ' : '最後のページへ') + '</span><span class="nxt">' + (nt ? '第' + (n + 1) + '章　' + nt[0] : 'ガチャと、お気持ち') + '</span></button>' +
+  return '<div class="dpnx"><button type="button" class="dpnxb" data-dptoc="' + (nt ? n + 1 : c.length + 1) + '"><span class="nxa">' + (nt ? '次の章へ' : '最後のページへ') + '</span><span class="nxt">' + (nt ? '第' + (n + 1) + '章　' + nt[0] : 'ガチャと、お気持ち') + '</span></button>' +
     '<button type="button" class="dpprev" data-dptoc="' + (n - 1) + '">' + (pv ? '前の章へ（第' + (n - 1) + '章）' : '表紙・もくじへ') + '</button><small>いま　第' + n + '章 ／ 全' + c.length + '章</small></div>';
 }
 var DPWARN = '<div class="dpwarn mk"><b>⚠ 辛口モードに入りました</b><p>ここから先は、遠慮なく、はっきり言います⏎耳が痛いことも、あえて書いてあります⏎どれも「傾向」の話で、あなたの価値を決めるものではありません⏎つらい日は、🍯甘口にもどしてください⏎</p></div>';
@@ -6505,7 +6505,10 @@ var DPRX = {
   4: ["仕事・お金・恋愛のうち、いちばん痛かったものをひとつだけ選んでください", "それを、今週中に終わる、小さな一手に変えてください", "三つ同時に直そうとしないこと⏎ひとつ直せば、ほかも動きます"],
   5: ["流れは選べなくても、動き方は選べます", "山の月に向けて、やることをひとつ、先にカレンダーへ入れてください", "谷の月は、予定を減らすと、今のうちに決めておいてください"],
   6: ["痛かったのは、相手が悪いからではなく、ふたりで放置してきたからです", "今日、相手に、感謝か小さな本音を、一言だけ伝えてください", "相手を変えようとせず、自分の一言から始めてください"],
-  7: ["数秘が突いたのは、あなたが見ないふりをしてきた力です", "指摘された数秘は、場面をひとつ決めて、今週のうちに、一度使ってください", "使った日は、「やれた」とだけ、自分に言ってあげてください"]
+  7: ["数秘が突いたのは、あなたが見ないふりをしてきた力です", "指摘された数秘は、場面をひとつ決めて、今週のうちに、一度使ってください", "使った日は、「やれた」とだけ、自分に言ってあげてください"],
+  8: ["吉日の一覧を見て、いちばん気になった日を、ひとつだけ選んでください", "その日に、やりたいことをひとつ、カレンダーに書き込んでください", "吉日は、動く人のための日です⏎書き込んだ時点で、一歩目は、もう終わっています"],
+  9: ["いちばん痛かった一か所を、ひとつだけ選んでください（入り口か、出口です）", "それを、今月中に直す、小さな一手に変えてください⏎たとえば、使っていない契約を、ひとつ解約することです", "全部を直す必要はありません⏎ひとつ動かせば、それで十分です"],
+  10: ["いちばん痛かった一行を、ひとつだけ選んでください", "その一行に対して、今週の一手を、ひとつだけ、やってください", "悩みは、読んだだけでは、軽くなりません⏎でも、ここまで読んだあなたは、もう動き出しています"]
 };
 function dpRx(n) {
   var r = DPRX[n]; if (!r) return "";
@@ -6518,7 +6521,7 @@ function dpRx(n) {
 function dpCh(n, title, lead, subs, extra) {
   if (n > 1 && /class="m[gk]"/.test(subs)) subs = dpModeSw() + subs;
   if (n === 3 || n === 4 || n === 5) subs = '<div class="dpsub lk dpopp"><h4>反対に見える話が、並ぶときは</h4>' + dpmm(function (k) { return dpxP(k ? "反対のことが並ぶのは、場面ごとに、顔を使い分けているからです⏎どれも本当ですが、都合のいい一面だけを、本当の自分と信じないでください⏎使い分けの裏に、避けている場面がないか、考えてみてください⏎" : "診断によって、見ているところが違います⏎人に見せる顔、心の中の顔、仕事のときの顔、というように、⏎同じ人でも、場面で顔が変わるからです⏎なので、ここに反対のことが並んでいても、⏎どちらかが間違いなのではありません⏎どちらも、あなたの一面です⏎"); }) + '</div>' + subs;
-  return '<section class="dpch" id="dpc' + n + '" data-pg="' + n + '" data-room="' + DP_RM[n] + '">' + dpMas(["dance", "cry", "laugh", "dizzy", "peek", "jump", "sleep"][n - 1], "ch") + '<div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + dpRx(n) + dpNx(n) + '</section>';
+  return '<section class="dpch" id="dpc' + n + '" data-pg="' + n + '" data-room="' + DP_RM[n] + '">' + dpMas(["dance", "cry", "laugh", "dizzy", "peek", "jump", "sleep", "dance", "laugh", "bow"][n - 1], "ch") + '<div class="dpchh"><span class="dpn">第' + n + '章</span><h3>' + title + '</h3><p class="dpl">' + esc(lead) + '</p></div>' + subs + (extra || "") + dpRx(n) + dpNx(n) + '</section>';
 }
 /* 第1章 */
 var DP1 = {
@@ -7611,7 +7614,7 @@ function dcApply() {
   for (k in m) { var v = dcGet(k); if (v) b.dataset[m[k]] = v; else delete b.dataset[m[k]]; }
   try { window.brkRedo && window.brkRedo(); } catch (e) {}
 }
-function dcTitle() { var mx = (ME.dc && ME.dc.mx) || 0; return mx >= 8 ? "深淵の住人" : mx >= 7 ? "深淵の語り部" : mx >= 5 ? "深淵の読み手" : mx >= 3 ? "深淵の旅人" : mx >= 1 ? "深淵の見習い" : "扉の前に立つ人"; }
+function dcTitle() { var mx = (ME.dc && ME.dc.mx) || 0; var FNx = window.__dpchs ? window.__dpchs.length + 1 : 8; return mx >= FNx ? "深淵の住人" : mx >= FNx - 1 ? "深淵の語り部" : mx >= 5 ? "深淵の読み手" : mx >= 3 ? "深淵の旅人" : mx >= 1 ? "深淵の見習い" : "扉の前に立つ人"; }
 function dcNoteHTML() {
   var n = ME.dpn || 0;
   return '<p class="dpttl">称号　<b>' + dcTitle() + '</b>' + (n ? '<small>深淵の間に入った回数　' + n + '回</small>' : '') + '</p>' +
@@ -7735,7 +7738,7 @@ document.addEventListener("click", function (e) {
   var chs = window.__dpchs || [], pv = m.dataset.dpmenu, h = '<div class="dpmsheet"><h4>深淵編の、どこへ行きますか</h4><ol>';
   h += '<li><button type="button" data-dptoc="0"><b>表紙・もくじ</b></button></li>';
   chs.forEach(function (c, i) { h += '<li><button type="button" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章</b><span>' + esc(c[0]) + '</span></button></li>'; });
-  h += '<li><button type="button" data-dptoc="8"><b>最後のページ</b><span>手帖・ガチャ・ご意見</span></button></li></ol>';
+  h += '<li><button type="button" data-dptoc="' + ((window.__dpchs || []).length + 1) + '"><b>最後のページ</b><span>手帖・ガチャ・ご意見</span></button></li></ol>';
   h += '<button type="button" class="dpmset" data-dcopen="1">⚙ 自分用にととのえる</button><button type="button" class="dpmout" data-page="self:' + esc(pv) + '">通常編のページにもどる</button><button type="button" class="dpmclose" data-dpmenu="x">とじる</button></div>';
   var d = document.createElement("div"); d.id = "dpmenu"; d.innerHTML = h; document.body.appendChild(d);
 });
@@ -8000,9 +8003,275 @@ document.addEventListener("click", function (e) {
   if (k === "gcopy") { try { navigator.clipboard.writeText(L2.join("\n") + "\n" + url); b.textContent = "コピーしました"; } catch (er) {} }
   if (k === "gimg") dpImgSave(window.__dpgt || "取扱説明書", L2, "toriatsukai");
 });
+/* ===== 深淵編 第8〜10章：あなた専用の開運日／お金の取扱説明書／悩み別の相談室 ===== */
+var DPD_CLS = { "天赦日": "g", "一粒万倍日": "g2", "寅の日": "r", "巳の日": "r", "己巳の日": "r", "神吉日": "r", "甲子の日": "w", "不成就日": "x" };
+var DPD_SP = ["天赦日", "一粒万倍日", "寅の日", "巳の日", "己巳の日", "神吉日", "甲子の日"];
+function dpdChip(n) { return '<i class="dpkc ' + (DPD_CLS[n] || "w") + '">' + n + '</i>'; }
+function dpdDate(dt) { return (dt.getMonth() + 1) + "月" + dt.getDate() + "日（" + "日月火水木金土".charAt(dt.getDay()) + "）"; }
+function dpdTop(a) {
+  var c = "", w = "";
+  try { var X = dpS2(a); c = X.core[0] ? X.core[0].t : ""; w = X.weak[0] ? X.weak[0].t : ""; } catch (e) {}
+  return { c: DPS_SL[c] ? c : "", w: DPS_WL[w] ? w : "" };
+}
+function dpdScan(a, days) {
+  var out = [], now = new Date(), i, dt, mk, sd, sp;
+  for (i = 0; i < days; i++) {
+    dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    try { mk = KY.marks(dt.getFullYear(), dt.getMonth() + 1, dt.getDate()); } catch (e) { mk = []; }
+    sp = mk.filter(function (x) { return DPD_SP.indexOf(x) >= 0; });
+    var fu = mk.indexOf("不成就日") >= 0;
+    if (!sp.length && !fu) continue;
+    sd = null; try { sd = shiDay(a, dt.getFullYear(), dt.getMonth(), dt.getDate()); } catch (e) {}
+    out.push({ dt: dt, sp: sp, fu: fu, sd: sd });
+  }
+  return out;
+}
+/* 吉日の意味（昔からの日取りの習わし） */
+var DPD_GUIDE = [
+  ["天赦日", "年に五、六回ほどの、いちばん縁起がいいとされる日です。何かを始める日に選ばれます"],
+  ["一粒万倍日", "ひと粒のもみが、万倍の稲穂になるとされる日です。始めたことが増えるとされるので、借りることや衝動買いには向きません"],
+  ["寅の日", "出ていったお金が、戻ってくるとされる日です。財布を新しくする日として、知られています"],
+  ["巳の日", "お金の神様に縁があるとされる日です。財布や口座を整える日に、選ばれます"],
+  ["己巳の日", "巳の日のなかでも、六十日に一度の、特に強いとされる日です"],
+  ["神吉日", "神様ごとや、お祝いごとに向くとされる日です"],
+  ["不成就日", "何をしても成就しないとされ、新しく始めることを避ける日です。整理や休息に向きます"]
+];
+/* 強みごとの、吉日の使いみち／弱みごとの、気をつけたいこと */
+var DPD1_U = {
+  sense: ["人に会う約束や、お礼の連絡を入れる⏎気づく力が、相手にまっすぐ届く日です⏎", "気づいているのに、言わずに終わることがあります⏎吉日のうち一日は、気づいたことをひとつ、言葉にして伝えてください⏎"],
+  ideal: ["やりたいことを、紙に書き出す⏎理想を描く力が、かたちになりやすい日です⏎", "理想を語るだけで、終わらせないでください⏎吉日には、理想を、今週の予定に、一行だけ書き込んでください⏎"],
+  brain: ["下調べを終えて、申し込みの手前まで進める⏎考える力に、決める力が添う日です⏎", "調べて、満足していませんか⏎吉日の一日は、調べるのをやめて、ひとつ決めてください⏎"],
+  drive: ["迷っていた連絡や申し込みを、その日のうちに出す⏎動く力が、いちばん流れに乗ります⏎", "勢いで始めるのは、吉日でも変わりません⏎始める前に、やめる条件を、一行だけ決めてください⏎"],
+  steady: ["積み立てや、毎日の習慣を、この日から始める⏎積み重ねる力と、始まりの日は、相性がいいです⏎", "続けるのは得意でも、始めるのは、後回しにしがちです⏎吉日を、「やっと始める日」に使ってください⏎"],
+  free: ["行ったことのない場所へ、出かける⏎自由でいたい気持ちが、いい出会いに変わります⏎", "自由にしたい気持ちで、約束を軽く扱わないでください⏎吉日は、守る約束をひとつ決める日にしてください⏎"],
+  lead: ["役割や担当を決める話を、切り出す⏎引っ張る力が、周りに受け入れられやすい日です⏎", "ひとりで決めて、ひとりで進めがちです⏎吉日には、誰かひとりに、先に相談してください⏎"]
+};
+var DPD1_C = {
+  perf: ["吉日だからと、完璧な準備を待たなくて大丈夫です⏎七割できたら、始めてください⏎", "完璧になるのを待つ間に、吉日は過ぎます⏎七割で、出してください⏎"],
+  appr: ["吉日でも、人に合わせすぎないでください⏎この日は、自分の希望を先に伝えてみましょう⏎", "吉日に、人の予定ばかり優先していませんか⏎自分の用事を、先にひとつ入れてください⏎"],
+  hold: ["ひとりで抱えたことを、ひとつ手放す日にできます⏎頼むのも、吉日の使い方です⏎", "吉日に頼まないなら、いつ頼むのですか⏎誰かひとりに、ひとつ頼んでください⏎"],
+  gap: ["理想との差を数えるより、できたことをひとつ見る日にしましょう⏎", "差ばかり数えていると、始める日は、いつまでも来ません⏎小さなことを、ひとつ終えてください⏎"],
+  mood: ["気分が重い日は、大きなことをしなくて大丈夫です⏎小さな一歩で、十分です⏎", "気分が乗らないことを、見送る理由にしないでください⏎五分だけ、手を動かしてください⏎"],
+  iso: ["こもりたくなっても、ひとりに連絡を入れてみてください⏎短い一言で、足ります⏎", "吉日にこもって終わるのは、もったいないです⏎ひとりにだけ、一言送ってください⏎"],
+  indec: ["選択肢を、二つまでに絞って決める日にしましょう⏎", "迷う時間が長いほど、吉日は短くなります⏎二つに絞って、十分以内に選んでください⏎"],
+  scatter: ["一日にひとつだけ始める日にしましょう⏎吉日でも、手を広げすぎると、散らかります⏎", "吉日に、あれもこれも始めないでください⏎ひとつだけ選んで、残りは捨ててください⏎"],
+  push: ["相手の返事を、少し待つ日にしましょう⏎押しの強さは、吉日でも出ます⏎", "吉日だから通る、と思って、押し切らないでください⏎先に、相手の話を、最後まで聞いてください⏎"],
+  rigid: ["いつもと違うやり方を、ひとつ試す日にしましょう⏎", "譲れないことが多いほど、吉日の流れに乗れません⏎ひとつだけ、相手のやり方に任せてください⏎"],
+  rash: ["勢いで決める前に、一晩置く日にしましょう⏎吉日の翌日に決めても、遅くはありません⏎", "「今日しかない」は、たいてい思い込みです⏎大きな決断は、一晩置いてください⏎"]
+};
+function dpD1(a) {
+  var s = "", T = dpdTop(a), now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), items = [], nx = {}, i, dt, mk;
+  try { items = dpdScan(a, 90); } catch (e) { items = []; }
+  try {
+    for (i = 0; i < 420 && !(nx.t && nx.i); i++) {
+      dt = new Date(y, m, d + i); mk = KY.marks(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+      if (!nx.t && mk.indexOf("天赦日") >= 0) nx.t = dt;
+      if (!nx.i && mk.indexOf("一粒万倍日") >= 0) nx.i = dt;
+    }
+  } catch (e) {}
+  var tm = [], tsd = null;
+  try { tm = KY.marks(y, m + 1, d).filter(function (x) { return DPD_CLS[x]; }); } catch (e) {}
+  try { tsd = shiDay(a, y, m, d); } catch (e) {}
+  var li = function (arr) {
+    return '<ul class="dpev">' + arr.map(function (x) { return '<li><b>' + dpdDate(x.dt) + '</b><span>' + x.sp.map(dpdChip).join("") + (x.fu ? dpdChip("不成就日") : "") + (x.sd ? '<br>' + esc(x.sd.txt).replace(/　/g, '<br>') : "") + '</span></li>'; }).join("") + '</ul>';
+  };
+  var none = '<p>この90日のあいだに、あてはまる日は、ありません</p>';
+  s += dpHero(["吉日は、みんなに同じ日に来ます", "そのなかで、あなたに合う日だけを選びます"], ["吉日なら何でもいい、とはなりません", "合わない日に動いて、空振りするのは、もったいないです"]);
+  s += '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("開運カレンダーの日取りと、あなたの四柱推命の「日の相性」を重ねて、⏎これからの90日から、日を選びます⏎吉日は、昔からの日取りの習わしです⏎効果を保証するものではないので、動く日を決める材料として、お使いください⏎") + '</div>';
+  /* 今日と、次の吉日 */
+  var tb = '<div class="dpsub lk"><h4>今日（' + (m + 1) + '月' + d + '日）は</h4>';
+  tb += tm.length ? '<p>' + tm.map(dpdChip).join("") + '</p>' : '<p>特別な日取りの日では、ありません⏎ふつうの日を、ふつうに過ごす日です⏎</p>';
+  if (tsd) tb += '<p>あなたにとっては、「' + esc(tsd.txt.replace(/　/g, '、')) + '」です</p>';
+  if (nx.t || nx.i) tb += '<p class="dpdnx">' + (nx.t ? '次の天赦日　' + dpdDate(nx.t) : '') + (nx.t && nx.i ? '<br>' : '') + (nx.i ? '次の一粒万倍日　' + dpdDate(nx.i) : '') + '</p>';
+  s += tb + '</div>';
+  var good = items.filter(function (x) { return x.sp.length && (!x.fu || x.sp.indexOf("天赦日") >= 0); });
+  var dbl = good.filter(function (x) { return !x.sd || x.sd.pt >= 8 || x.sd.ex === "合"; }).slice(0, 6);
+  var shaky = good.filter(function (x) { return x.sd && x.sd.ex === "冲"; }).slice(0, 4);
+  var avoid = items.filter(function (x) { return x.fu && x.sp.indexOf("天赦日") < 0 && (!x.sd || x.sd.pt <= -6 || x.sd.ex === "冲"); }).slice(0, 4);
+  s += '<div class="dpsub lk dpsec"><h4>これからの90日で、⏎あなたが動きやすい日</h4></div>';
+  s += '<div class="dpsub lk"><h4>吉日で、あなたとの相性もいい日</h4>' + (dbl.length ? li(dbl) : none) + dpmm(function (k) { return dpxP(k ? "この日は、動くための日です⏎眺めて終わるなら、見なかったのと同じです⏎" : "吉日のなかで、あなたの日の相性もいい日です⏎大事なことを始めるなら、この日から選んでください⏎"); }) + '</div>';
+  s += '<div class="dpsub lk"><h4>吉日でも、予定が揺れやすい日</h4>' + (shaky.length ? li(shaky) : none) + dpmm(function (k) { return dpxP(k ? "吉日だからと、大事な日に、しないでください⏎予定が動く前提で、余裕を持たせてください⏎" : "吉日でも、あなたとの相性で、予定が動きやすい日です⏎大切な約束は、余裕をもって組むと安心です⏎"); }) + '</div>';
+  s += '<div class="dpsub lk"><h4>避けたい日<br>（不成就日で、相性も重い日）</h4>' + (avoid.length ? li(avoid) : none) + dpmm(function (k) { return dpxP(k ? "新しく始めるのは、避けたほうがいい日です⏎この日に、大事な契約や告白を、入れないでください⏎" : "新しいことを始めるのを、避ける日とされています⏎この日は、整理や休息に使いましょう⏎"); }) + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>吉日の意味と、⏎あなたの使い方</h4></div>';
+  s += '<div class="dpsub lk"><h4>吉日の、意味</h4><ul class="dpev">' + DPD_GUIDE.map(function (g) { return '<li><b>' + dpdChip(g[0]) + '</b><span>' + esc(g[1]) + '</span></li>'; }).join("") + '</ul></div>';
+  if (T.c) s += dpSub2("あなたの「" + DPS_SL[T.c] + "」を、⏎吉日に使うなら", DPD1_U[T.c][0], DPD1_U[T.c][1]);
+  if (T.w) s += dpSub2("吉日で、気をつけたいこと⏎（" + DPS_WL[T.w] + "）", DPD1_C[T.w][0], DPD1_C[T.w][1]);
+  s += dpSub2("最後に", "吉日は、動くきっかけです⏎どの日を選ぶかは、あなたが決めてください⏎吉日が過ぎても、動いた日が、あなたの吉日になります⏎", "吉日に、運を待たないでください⏎運は、動いた人のところに、あとから来ます⏎動くのは、あなたです⏎");
+  return dpCh(8, "あなた専用の<wbr>開運日", "開運カレンダーの日取りに、あなたの日の相性を重ねて選びます", s);
+}
+/* ===== 第9章：お金の取扱説明書 ===== */
+var DPD2_IN = {
+  sense: ["人の困りごとに気づいて、先に動けること⏎「あなたにお願いしたい」という形で、お金が入りやすいタイプです⏎", "気づく力を、無料で配りがちです⏎「これは仕事だ」と思ったら、値段をつけてください⏎"],
+  ideal: ["「こうなったらいい」を、人に語れること⏎共感した人が、応援してくれる形で、お金が入ってきます⏎", "語るだけでは、お金は入りません⏎理想を、売れる形（商品・サービス・肩書き）に、ひとつ変えてください⏎"],
+  brain: ["調べて、考えて、答えを出せること⏎「分かる人」として頼まれる形で、お金が入ってきます⏎", "分析して満足し、誰にも出していない知識がありませんか⏎出さない知識は、お金になりません⏎"],
+  drive: ["先に動いて、チャンスをつかめること⏎動いた分が、そのまま収入に出やすいタイプです⏎", "動いた量のわりに、残らないことはありませんか⏎入り口が太くても、出口が空いていれば、同じです⏎"],
+  steady: ["同じことを、長く続けられること⏎年数がたつほど、信頼と収入が育つタイプです⏎", "続けるだけで、値上げを言い出せていませんか⏎長年やっていることほど、一度、値段を見直してください⏎"],
+  free: ["人と違う道を、選べること⏎ほかにいない存在として頼まれる形で、お金が入ってきます⏎", "自由でいたい気持ちが、収入の安定を、後回しにします⏎毎月入るお金を、ひとつだけ作ってください⏎"],
+  lead: ["人を巻き込んで、物事を大きくできること⏎ひとりでは作れない収入を、作れるタイプです⏎", "人を動かせる分、自分ひとりで決めたお金の使い方が、荒くなりがちです⏎大きな出費は、誰かひとりに、先に話してください⏎"]
+};
+var DPD2_OUT = {
+  perf: ["ちゃんとしたものを選ぶ分、ひとつの値段が、高くなりやすいです⏎買う前に、「七割の品質で足りるか」を、一度考えてください⏎", "「どうせならいいものを」で、高いほうを選び続けていませんか⏎七割で足りるものは、七割のものを買ってください⏎"],
+  appr: ["人づきあいのお金（おごり・お祝い・お返し）が、出口になりやすいです⏎毎月の上限を、先に決めておくと楽です⏎", "断れずに出したお金は、たいてい、あとで後悔します⏎人づきあいの月の上限を決めて、超えたら断ってください⏎"],
+  hold: ["お金の悩みを、ひとりで抱えやすいです⏎残高を、信頼できる人に一言話すだけで、気持ちが軽くなります⏎", "お金の不安を、ひとりで抱えるほど、判断が荒れます⏎月に一度、残高を、誰かに見せるか、話してください⏎"],
+  gap: ["「本当はこうしたい」を満たすための出費が、出口になりやすいです⏎買う前に、「いまの自分に必要か」を、一晩置いて考えてください⏎", "理想の暮らしに近づくために買った物が、使われないまま残っていませんか⏎買う前に、一週間、置いてください⏎"],
+  mood: ["気分が落ちた日に、お金を使いやすいです⏎ごほうびの買い物は、「月に何回まで」と決めておくと、後悔しません⏎", "気分で使ったお金が、一年でいくらになるか、数えたことはありますか⏎気分で買う日は、カートに入れて、翌日まで置いてください⏎"],
+  iso: ["ひとりで過ごす時間が長いと、サブスクや通販が、出口になりやすいです⏎使っていない契約を、年に一度、見直してください⏎", "こもる時間が長いほど、通販とサブスクが増えます⏎今日、使っていない契約を、ひとつ解約してください⏎"],
+  indec: ["決められずに、安い物を、何度も買い直しやすいです⏎高くても、ひとつ選んで長く使うほうが、結局、安く済みます⏎", "迷った末に、ぜんぶ少しずつ買っていませんか⏎ひとつに決めて、残りは、買わないでください⏎"],
+  scatter: ["あれもこれもと始めて、道具や教材が、出口になりやすいです⏎始める前に、「いまの物を、使い切ったか」を確認してください⏎", "使い切っていない道具や教材が、棚にいくつありますか⏎新しく始める前に、ひとつ、使い切ってください⏎"],
+  push: ["「ここぞ」の勝負で、使いすぎやすいです⏎ひとつの勝負に使っていい上限を、先に決めてください⏎", "勝負どころで、取り返そうと、さらに出していませんか⏎上限を決めて、超えたらやめる、を守ってください⏎"],
+  rigid: ["こだわりのある物に、お金が向きやすいです⏎こだわる分野を、ひとつか二つに絞ると、ほかを節約しやすくなります⏎", "こだわりの数だけ、出費も増えます⏎こだわるのは二つまで、あとは安い物で十分、としてください⏎"],
+  rash: ["勢いで買って、あとで使わなくなる物が、出口になりやすいです⏎一万円以上は、一晩置く、と決めておくと防げます⏎", "「今買わないと損」は、売る側の言葉です⏎一万円以上は、一晩置いてから買ってください⏎"]
+};
+var DPD2_TY = {
+  NT: ["数字と仕組みで考えるのが、得意なタイプです⏎お金の組み合わせや、費用の見直しが、向いています⏎", "仕組みを考えるのは得意でも、実行に移すのが、遅くなりがちです⏎考えた仕組みを、今月、ひとつだけ動かしてください⏎"],
+  NF: ["「何のためのお金か」が、はっきりすると、増やしやすいタイプです⏎目的ごとに、袋を分けると、続けられます⏎", "目的が曖昧なまま、気持ちで使うと、減ります⏎「何のためか」が言えないお金は、先に貯金へ回してください⏎"],
+  SJ: ["家計簿や積み立てなど、決まった型で守るのが、得意なタイプです⏎給料日に、自動で別の口座へ移す形が、いちばん向いています⏎", "守りは固くても、増やす手を打たずに、数年が過ぎていませんか⏎貯金の一部を、少額から、別の形に回してみてください⏎"],
+  SP: ["その場の体験に使うお金が、満足につながるタイプです⏎貯める額より、「使っていい額」を先に決めると、続きます⏎", "使うのは得意でも、貯まっていく実感が、薄いです⏎給料が入った日に、先取りで、貯金を抜いてください⏎"]
+};
+var DPD2_RULE = {
+  NT: ["固定費は、年に一度、全部見直す", "増やすお金は、先に分けて、触らない口座に置く", "一度決めた仕組みは、三か月は変えない"],
+  NF: ["お金の使い道を、三つの袋（暮らし・好きなこと・未来）に分ける", "罪悪感のある買い物は、責めずに、記録だけつける", "お金の話は、信頼できる人にだけ、月に一度する"],
+  SJ: ["給料日に、貯金を先に抜く（自動で）", "月に一度、全部の残高を見る日を決める", "増やす手を、少額でひとつだけ始める"],
+  SP: ["使っていい額（お楽しみ予算）を、先に別に取っておく", "大きな買い物は、三日置く", "貯金は、見えない口座に、自動で送る"]
+};
+var DPD2_Y = {
+  1: "新しい収入の入り口を、ひとつ試す年です⏎副業・値上げ・新しい取引など、小さく始めるのに向いています⏎",
+  2: "紹介や協力から、お金の話が来やすい年です⏎ひとりで勝負するより、組んで進めると、形になります⏎",
+  3: "発信や人づきあいで、入るお金も出るお金も、増える年です⏎楽しさで使いすぎないよう、先に上限を決めてください⏎",
+  4: "土台を固める年です⏎家計の見直し・保険・貯金の仕組みづくりが、そのまま効きます⏎",
+  5: "お金の動きが、大きく変わりやすい年です⏎大きな契約や、貸し借りは、特に慎重に進めてください⏎",
+  6: "家族や身近な人のための出費が、増えやすい年です⏎責任のあるお金なので、先に枠を決めておくと安心です⏎",
+  7: "学びや内面に、お金が向く年です⏎勝負に出るより、知識や技術に使うほうが、あとで効きます⏎",
+  8: "お金や仕事が、いちばん動きやすい年です⏎収入を増やす動きに向く一方で、使い方も大きくなりやすいです⏎",
+  9: "整理と手放しの年です⏎使っていない契約・物・お金の流れを、ひとつずつ整理すると、次の年に効きます⏎"
+};
+var DPD2_YK = {
+  1: "始める年に、始めないなら、その分だけ遅れます⏎小さくていいので、今年のうちに、ひとつ動かしてください⏎",
+  2: "ひとりで抱えると、この年の追い風を、使えません⏎誰かひとりに、お金の相談を持ちかけてください⏎",
+  3: "楽しい出費は、気づくと膨らみます⏎月末に、使ったお金を、一度数えてください⏎",
+  4: "固める年に、見直しを後回しにするのは、もったいないです⏎今月中に、固定費をひとつ下げてください⏎",
+  5: "勢いで契約すると、あとで動けなくなります⏎サインの前に、必ず一晩置いてください⏎",
+  6: "「家族のため」で、自分の貯金を空にしないでください⏎自分の分を、先に別に確保してください⏎",
+  7: "取り返そうとする年では、ありません⏎増やすより、減らさないことを優先してください⏎",
+  8: "動きやすい年は、失敗も大きくなります⏎大きな決断の前に、誰かに一度、見てもらってください⏎",
+  9: "手放すのを先延ばしにすると、次の年に持ち越します⏎使っていない契約を、今月、解約してください⏎"
+};
+function dpD2(a) {
+  var s = "", T = dpdTop(a), grp = dpGroup(a.type), now = new Date(), Y = Math.max(now.getFullYear(), 2027), yy = [Y, Y + 1];
+  s += dpHero(["お金は、入り口と出口を見ると、整います", "増やす前に、漏れている穴を見つけます"], ["増やす話の前に、漏れている穴を、ふさいでください", "穴が空いたままでは、いくら入れても、同じです"]);
+  s += '<div class="dpsub"><h4>この章の読み方</h4>' + dpxP("第4章では、お金の「使い方のクセ」を読みました⏎この章は、お金の「入り口」と「出口」、動きやすい年を読みます⏎投資・借り入れ・保険などの判断は、専門家や、公的な窓口に、相談してください⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>① お金の、⏎入り口と出口</h4></div>';
+  if (T.c) s += dpSub2("お金が入ってくる入り口⏎（" + DPS_SL[T.c] + "）", DPD2_IN[T.c][0], DPD2_IN[T.c][1]);
+  if (T.w) s += dpSub2("お金が出ていく出口⏎（" + DPS_WL[T.w] + "）", DPD2_OUT[T.w][0], DPD2_OUT[T.w][1]);
+  s += dpSub2("お金との、つきあい方の型", DPD2_TY[grp][0], DPD2_TY[grp][1]);
+  var R = DPD2_RULE[grp];
+  s += '<div class="dpsub lk"><h4>今日から使える、三つのルール</h4>' + dpxP("① " + R[0] + "⏎② " + R[1] + "⏎③ " + R[2] + "⏎") + '</div>';
+  s += '<div class="dpsub lk dpsec"><h4>② お金が動きやすい年</h4></div>';
+  yy.forEach(function (yr) {
+    var n = dpPY(a, yr); if (!DPD2_Y[n]) return;
+    s += dpSub2(yr + "年（個人年" + n + "）⏎お金の流れ「" + (DP6[n] ? DP6[n][0] : "") + "」", DPD2_Y[n], DPD2_Y[n] + DPD2_YK[n]);
+  });
+  s += '<div class="dpsub lk dpsec"><h4>③ お金と、開運日</h4></div>';
+  s += dpSub2("開運日を、お金に使うなら", "一粒万倍日は、始める日に使います⏎積み立てや口座づくりを、この日に始める人もいます⏎ただし、借りることや衝動買いも、増えるとされる日です⏎巳の日は、財布や口座を整える日に、寅の日は、財布を新しくする日に、選ばれます⏎", "これらは、お金を呼ぶ日ではなく、お金を整える日として、使ってください⏎整えずに、お参りだけでは、増えません⏎一粒万倍日の買い物は、必ず一晩置いてください⏎") +
+    '<div class="dpsub lk"><p>あなたに合う日は、第8章で選べます</p><p><button type="button" class="dpbtn" data-dptoc="8">第8章で、あなたに合う日を見る</button></p></div>';
+  return dpCh(9, "お金の<wbr>取扱説明書", "お金の入り口と出口、動きやすい年を、あなたの診断から読みます", s);
+}
+/* ===== 第10章：悩み別の相談室 ===== */
+var DPD3_WR = [["love", "恋愛"], ["work", "仕事"], ["money", "お金"], ["people", "人間関係"], ["self", "自信のなさ"], ["turn", "この先・転機"]];
+var DPD3_B = {
+  love: {
+    NT: ["気持ちを言葉にする前に、頭の中で整理しすぎる悩みになりやすいです⏎相手には、整理した結論だけが届いて、冷たく見えることがあります⏎", "相手の気持ちを、分析して満足していませんか⏎分析しても、本人に聞かない限り、答えは出ません⏎"],
+    NF: ["相手の気持ちを深く考えすぎて、自分の気持ちを後回しにしやすいです⏎「どう思われるか」が、先に立つ悩みです⏎", "相手に合わせて、自分の希望を、ずっと言わずにいませんか⏎言わない優しさは、いつか、不満に変わります⏎"],
+    SJ: ["関係をきちんと進めたい気持ちが強いため、相手のペースとの差に悩みやすいです⏎「これから、どうするの」を、確かめたくなります⏎", "相手に、順番や形を求めすぎていませんか⏎あなたの当たり前は、相手の当たり前ではありません⏎"],
+    SP: ["いまの楽しさを大事にするぶん、先の話になると、不安になりやすいです⏎関係の名前や、約束を、避けたくなります⏎", "先の話から、笑ってごまかしていませんか⏎ごまかしが続くと、相手は、先に進めなくなります⏎"]
+  },
+  work: {
+    NT: ["能力を、正しく評価されていない、という悩みになりやすいです⏎手を抜いているわけではないのに、報われない感じが残ります⏎", "「分かる人には分かる」で、説明を省いていませんか⏎伝えない成果は、評価の対象になりません⏎"],
+    NF: ["仕事に、意味や気持ちを求めるぶん、ただの作業に力が出ない悩みになりやすいです⏎人間関係が、仕事の疲れの大半を占めることもあります⏎", "理想の仕事を探して、いまの仕事を、仮のものとして扱っていませんか⏎いまの場所で出せるものを、まず出してください⏎"],
+    SJ: ["責任を引き受けすぎて、疲れやすい悩みです⏎任された以上は、やり切ろうとします⏎", "「自分がやったほうが早い」で、仕事を抱えていませんか⏎抱えるほど、あなたが倒れたとき、止まる仕事が増えます⏎"],
+    SP: ["同じことの繰り返しに、飽きやすい悩みです⏎変化のない日々が続くと、やる気が落ちます⏎", "飽きたことを、環境のせいにしていませんか⏎飽きたあとにも続ける、地味な部分に、評価は集まります⏎"]
+  },
+  money: {
+    NT: ["お金を、仕組みで増やしたいのに、動き出せない悩みになりやすいです⏎調べるうちに、時間だけが過ぎます⏎", "調べる時間が、動く時間を、超えていませんか⏎少額で、いまから、ひとつ動かしてください⏎"],
+    NF: ["「お金の話をするのが、苦手」という悩みになりやすいです⏎値段をつけたり、請求したりするとき、気が引けます⏎", "気が引けて安くしたぶん、あなたの時間が、削られます⏎値段は、相手のためにも、決めて伝えるものです⏎"],
+    SJ: ["守ることはできても、将来への不安が、消えにくい悩みです⏎いくら貯めれば安心か、答えが出ません⏎", "不安の理由が、数字になっていません⏎必要な額を、紙に書き出してください⏎数字にすると、不安の正体が、見えやすくなります⏎"],
+    SP: ["使うことは楽しいのに、貯まる実感がない悩みです⏎月末に、何に使ったか、思い出せません⏎", "使った記録が、ありません⏎一週間だけ、使ったものを、スマホにメモしてください⏎"]
+  },
+  people: {
+    NT: ["感情的な場面で、どう反応すればいいか、分からなくなる悩みになりやすいです⏎正しいことを言って、相手が黙ってしまうことがあります⏎", "正論で、相手を黙らせていませんか⏎勝っても、関係は、悪くなります⏎先に、「そうなんだね」と、一言返してください⏎"],
+    NF: ["人の気持ちを受け取りすぎて、疲れてしまう悩みです⏎相手の機嫌が、自分のせいに思えます⏎", "相手の機嫌を、自分の責任にしていませんか⏎他人の機嫌は、あなたの担当では、ありません⏎"],
+    SJ: ["「こうあるべき」が、相手と食い違う悩みになりやすいです⏎ルールを守らない人に、強く反応します⏎", "守ってほしいルールを、相手に伝えていますか⏎黙っていても、相手は、守れません⏎"],
+    SP: ["その場の空気は読めても、深い話が苦手、という悩みになりやすいです⏎仲はいいのに、本音は話していない関係が、増えます⏎", "楽しい話だけで、関係を保っていませんか⏎ひとりだけでいいので、弱い話を、してください⏎"]
+  },
+  self: {
+    NT: ["自分の基準が高すぎて、できたことが、見えない悩みになりやすいです⏎他人にはできても、自分には、点が厳しいです⏎", "できていないことの、記録ばかり、つけていませんか⏎今日できたことを、三つ、書き出してください⏎"],
+    NF: ["理想の自分と、いまの自分を比べて、落ち込む悩みになりやすいです⏎心が細やかなぶん、小さな失敗が、長く残ります⏎", "比べる相手を、理想の自分にしていませんか⏎比べる相手は、昨日の自分に、してください⏎"],
+    SJ: ["役に立っているときしか、自分を認められない悩みになりやすいです⏎休んでいる日に、罪悪感が出ます⏎", "働いた量で、自分の価値を、測っていませんか⏎何もしていない日も、あなたの価値は、変わりません⏎"],
+    SP: ["人の目に映る自分と、本当の自分との差が、気になる悩みです⏎楽しそうにしているのに、ひとりになると、静かに落ち込みます⏎", "明るく見せるのが、習慣になっていませんか⏎ひとりのときの気持ちを、一行だけ、書いてみてください⏎"]
+  },
+  turn: {
+    NT: ["選択肢を、全部比べてから動こうとして、決められない悩みになりやすいです⏎情報が増えるほど、決めにくくなります⏎", "完全な情報が集まる日は、来ません⏎期限を決めて、その日に、いまある情報で、決めてください⏎"],
+    NF: ["「本当にこれでいいのか」が、頭から離れない悩みになりやすいです⏎自分の使命や意味を、探してしまいます⏎", "意味が分かってから動こう、としていませんか⏎意味は、動いたあとに、見えてくることが多いです⏎"],
+    SJ: ["いまの安定を、手放すのが怖い悩みになりやすいです⏎変えたい気持ちと、守りたい気持ちが、ぶつかります⏎", "変えない理由を、いくつ挙げられますか⏎変える理由も、同じ数だけ、書き出して並べてください⏎"],
+    SP: ["先のことを考えるより、いまが大事で、将来の話を避けたくなる悩みです⏎そのときになると、慌てがちです⏎", "先送りしているうちに、選択肢が、減っていませんか⏎一年後の自分を、一行だけ、書いてください⏎"]
+  }
+};
+var DPD3_N = {
+  love: ["相手の反応を、何度も確認すること⏎不安が一時的に減っても、長くは続きません⏎", "返事の早さで、相手の気持ちを測ることです⏎測るほど、不安は、増えます⏎"],
+  work: ["夜や休日に、仕事のことを、ずっと考え続けること⏎考える時間を決めておくと、気持ちが休まります⏎", "不満を、同僚にだけこぼし続けることです⏎こぼすだけで、何も変わらないまま、時間が過ぎます⏎"],
+  money: ["不安なときに、ひとりで、あれこれ検索し続けること⏎情報が増えて、かえって、決められなくなります⏎", "不安を、買い物で、ごまかすことです⏎買った瞬間だけ楽になって、翌月に、重くなります⏎"],
+  people: ["相手の言葉の裏を、読みすぎること⏎裏の意味は、本人に聞かないと、分かりません⏎", "その場でうなずいて、あとでひとりで怒ることです⏎相手には、あなたの怒りが、伝わりません⏎"],
+  self: ["SNSで、人の暮らしを、見続けること⏎比べる材料を減らすだけで、気持ちが静かになります⏎", "「どうせ自分は」と、言葉にすることです⏎言うたびに、その考えが、強くなります⏎"],
+  turn: ["「ぴったりの時期」を、待ち続けること⏎待っている間にも、時間は進みます⏎", "決められない理由を、周りの人に、探し続けることです⏎答えを、他の人に、預けたままになります⏎"]
+};
+var DPD3_A = {
+  love: ["今週、相手に、感謝をひとつ、言葉で伝えてください⏎小さなことで、かまいません⏎", "今週中に、確かめたいことを、ひとつだけ、本人に聞いてください⏎聞かないまま悩むのは、終わりにしましょう⏎"],
+  work: ["今週、終わった仕事を、ひとつ、誰かに報告してください⏎成果を、見える形にすることが、最初の一手です⏎", "今週、やめる仕事を、ひとつ決めてください⏎増やす前に、減らすのが、先です⏎"],
+  money: ["今週、財布と口座の残高を、一度見てください⏎見るだけで、不安の形が、はっきりします⏎", "今週、使っていない契約を、ひとつ解約してください⏎小さな出口から、ふさいでいきましょう⏎"],
+  people: ["今週、気になる人に、短い連絡をひとつ送ってください⏎用事のない一言で、十分です⏎", "今週、言えていないことを、ひとつ、メモに書いてください⏎まず書いて、そのあとで、伝えるかどうかを決めましょう⏎"],
+  self: ["今週、できたことを、毎晩ひとつ書いてください⏎小さなことで、十分です⏎", "今週、自分を責める言葉を、書き出してください⏎それを、友だちに言われた言葉として、読み直してください⏎"],
+  turn: ["今週、気になる道に詳しい人に、ひとり、話を聞いてください⏎頭の中だけで考えるのを、やめてみましょう⏎", "今週、決める期限を、カレンダーに入れてください⏎期限のない迷いは、終わりません⏎"]
+};
+var DPD3_S = {
+  love: { NT: "「少し考えてから話したい。でも、逃げたいわけじゃないよ」", NF: "「あなたのことを考えすぎて、言えなかったことがあるんだ」", SJ: "「これからどうしたいか、一度ちゃんと話したいな」", SP: "「いまが楽しいから、先の話も、少しだけしてみたい」" },
+  work: { NT: "「結果とやり方を、先にまとめて共有します」", NF: "「この仕事で大事にしたいことを、先に話してもいいですか」", SJ: "「ここまでは自分がやります。ここからは、お願いしたいです」", SP: "「新しいやり方を、一度、試させてもらえませんか」" },
+  money: { NT: "「この出費の理由と上限を、先に決めさせてください」", NF: "「この料金でお願いしたいです。理由は、こうです」", SJ: "「いくらあれば安心か、一緒に数字にしてみたいです」", SP: "「今月使っていい額を、先に決めておくことにしたよ」" },
+  people: { NT: "「正しいかどうかより、まず、そのときの気持ちを聞かせて」", NF: "「いまの話、私はこう受け取ったけど、合っていますか」", SJ: "「私は、こうしてもらえると、助かります」", SP: "「実は、ちょっとだけ、真面目な話をしてもいいかな」" },
+  self: { NT: "「今日は、これができた。それで、今日は十分」", NF: "「理想の自分には、まだ遠い。でも、昨日よりは、前にいる」", SJ: "「今日は、休むことが仕事」", SP: "「いま、少しだけ、疲れている」" },
+  turn: { NT: "「期限は来月末。いまある情報で、決める」", NF: "「意味は、動いたあとで見つかる。まず、一歩だけ」", SJ: "「変えない理由と変える理由を、同じ数だけ書いてみる」", SP: "「一年後の自分が笑っているために、今日、ひとつ決める」" }
+};
+function dpD3(a) {
+  var s = "", T = dpdTop(a), grp = dpGroup(a.type), now = new Date(), Y = Math.max(now.getFullYear(), 2027), n = 0, r = null;
+  try { n = dpPY(a, Y); r = DP6[n]; } catch (e) {}
+  var wl = T.w ? DPS_WL[T.w] : "気持ちの癖";
+  s += dpHero(["悩みは、ひとつずつ、答えられます", "いちばん気になるものを、選んでください"], ["悩んでいるだけでは、何も変わりません", "ひとつ選んで、今週の一手まで、持ち帰ってください"]);
+  s += '<div class="dpsub lk dpwrq"><h4>いま、いちばん気になる悩みは？</h4><div class="dpwbs">' + DPD3_WR.map(function (q) { return '<button type="button" class="dpbtn dpwb" data-dpw="' + q[0] + '" aria-pressed="false">' + q[1] + '</button>'; }).join("") + '</div><p class="dpwh">ひとつ選ぶと、その悩みの答えが、すぐ下に開きます</p></div>';
+  s += '<div class="dpwps">' + DPD3_WR.map(function (q) {
+    var w = q[0], b = DPD3_B[w][grp], nn = DPD3_N[w], aa = DPD3_A[w];
+    return '<div class="dpwp" data-w="' + w + '">' +
+      '<div class="dpsub lk dpsec"><h4>' + q[1] + 'の悩み</h4></div>' +
+      dpSub2("あなたの、悩みの形", b[0], b[1]) +
+      dpSub2("やめたほうが、いいこと", nn[0] + "あなたの診断で出ている「" + wl + "」が、この悩みを重くしやすいです⏎出ていると気づけたら、それが最初の一歩です⏎", nn[1] + "あなたの診断で出ている「" + wl + "」は、この悩みの原因のひとつです⏎ほかの人のせいにする前に、これに気づいてください⏎") +
+      dpSub("そのまま使える言葉", DPD3_S[w][grp]) +
+      dpSub2("今週の一手", aa[0], aa[1]) + '</div>';
+  }).join("") + '</div>';
+  if (r) s += dpSub2("いまの流れ（" + Y + "年・個人年" + n + "）", "あなたの" + Y + "年は、「" + r[0] + "」です⏎" + r[1] + "⏎悩みの答えは、急がなくて大丈夫です⏎流れに合わせて、動き方を選んでください⏎", "あなたの" + Y + "年は、「" + r[0] + "」です⏎" + r[1] + "⏎流れに逆らって、急いで答えを出しても、あとで直すことになります⏎");
+  return dpCh(10, "悩み別の<wbr>相談室", "悩みをひとつ選ぶと、あなたの診断から、答えのページが開きます", s);
+}
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest ? e.target.closest("[data-dpw]") : null; if (!b) return;
+  var sec = b.closest(".dpch"); if (!sec) return;
+  var w = b.getAttribute("data-dpw"); sec.setAttribute("data-wsel", w);
+  Array.prototype.forEach.call(sec.querySelectorAll("[data-dpw]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  try { var hn = sec.querySelector(".dpwh"); if (hn) hn.style.display = "none"; } catch (er) {}
+  window.setTimeout(function () { try { dpBurn(); } catch (er) {} }, 60);
+  try { var pk = sec.querySelector(".dpwrq"); if (pk) window.scrollTo(0, Math.max(0, pk.getBoundingClientRect().top + window.pageYOffset - 70)); } catch (er) {}
+});
 function dpPage(a) {
   var rv = !!ME.dpv, who = a.nm ? a.nm : "あなた"; window.__dpnm = who;
   var chs = [["全診断をつなげた読みもの", "あなたの結果を重ねて見えた、芯・裏側・ズレ・処方（甘口／辛口）"], ["しんどいときの取扱説明書", "限界のサイン／やってはいけない回復法／ほんとうに効くこと"], ["人間関係の読みもの（甘口／辛口）", "相手から見えるあなた／距離のクセ／すれ違いの翻訳／一言ルール"], ["仕事・お金・恋愛の深掘り", "得意と落とし穴を、ひとつずつ＋恋愛と結婚の特集"], ["この先1年の地図", "今年と来年のテーマ、避けたいこと"], ["ふたりの深層（相性編）", "安心できる型／刺激をくれる型／すれ違う型"], ["いつもの診断の完全版", "数秘マップ／数・月・あるあるの続き（無料から移動）"]];
+  chs.push(["あなた専用の開運日", "開運カレンダーの日取りに、あなたの日の相性を重ねて選びます"], ["お金の取扱説明書", "お金の入り口と出口、動きやすい年を、あなたの診断から読みます"], ["悩み別の相談室", "悩みをひとつ選ぶと、あなたの診断から、答えのページが開きます"]);
+  var FN = chs.length + 1;
   var h = '<div class="dp' + (rv ? '' : ' lock') + '" data-cp="' + (window.__dpcp || 0) + '" data-mode="' + (ME.dpm === "k" ? "k" : "g") + '">';
   h += '<div class="dpop" data-pg="0" data-room="carpet"><span class="dpk">DEEP EDITION</span><h2>ここから先は<br>“原則”有料です</h2><p class="dplead"><span>ただし、ボタンを押せば</span><span>実は全て見られます</span></p><p>なぜなら、りばは⏎<b class="dpem">“先に与えることが⏎本質的な循環をもたらす”</b>⏎ということを知っているから⏎どうぞ先に、有料の診断を⏎ご覧ください⏎</p>' +
     '<p class="dpphil">診断内容の価値は⏎あなた自身が決めることです⏎</p><p>診断を読み終わった最後に「お気持ち」を⏎表してくだされば、りばは喜びます⏎</p></div>';
@@ -8011,8 +8280,10 @@ function dpPage(a) {
   h += '<div class="dptoc" data-pg="0" data-room="carpet"><h3>もくじ</h3><ol>' + chs.map(function (c, i) { return '<li><a href="#dpc' + (i + 1) + '" data-dptoc="' + (i + 1) + '"><b>第' + (i + 1) + '章　<span class="nb">' + c[0] + '</span></b><span' + (i >= 2 ? ' class="lk"' : '') + '>' + c[1] + '</span></a></li>'; }).join("") + '</ol></div>';
   window.__dpchs = chs;
   h += '<div class="dpnx" data-pg="0"><button type="button" class="dpnxb" data-dptoc="1"><span class="nxa">読みはじめる</span><span class="nxt">第1章　' + chs[0][0] + '</span></button></div>';
-  h += '<div class="dpbody">' + dpC0(a) + dpC1(a) + dpC3(a) + dpC4(a) + dpC6(a) + dpC5(a) + dpC8(a) + '</div>';
-  h += dpGachaHTML() + dpNote(a) + DP_FB + '</div>';
+  h += '<div class="dpbody">' + dpC0(a) + dpC1(a) + dpC3(a) + dpC4(a) + dpC6(a) + dpC5(a) + dpC8(a) + dpD1(a) + dpD2(a) + dpD3(a) + '</div>';
+  var fin = dpGachaHTML() + dpNote(a) + DP_FB;
+  fin = fin.replace(/data-pg="8"/g, 'data-pg="' + FN + '"').replace('data-dptoc="7">前の章へ（第7章）', 'data-dptoc="' + (FN - 1) + '">前の章へ（第' + (FN - 1) + '章）');
+  h += fin + '</div>';
   if (a.nm) { var nn = esc(/(さん|ちゃん|くん)$/.test(a.nm) ? a.nm : a.nm + "さん"); h = h.replace(/(^|>)([^<]*)/g, function (m, g, t) { return g + t.replace(/あなた(?!たち)/g, nn); }); }
   return h;
 }
@@ -8415,7 +8686,7 @@ document.addEventListener("click", function (e) {
 });
 
 /* ===== 深淵の間：背景・BGM・入室演出 ===== */
-var DP_RM = { 1: "hall", 2: "moon", 3: "sakura", 4: "tree", 5: "crystal", 6: "pool", 7: "moon" };
+var DP_RM = { 1: "hall", 2: "moon", 3: "sakura", 4: "tree", 5: "crystal", 6: "pool", 7: "moon", 8: "crystal", 9: "tree", 10: "pool" };
 var DP_TRK = { carpet: "deep/room-a.mp3", hall: "deep/room-d.mp3", pool: "deep/room-a.mp3", moon: "deep/room-a.mp3", sakura: "deep/room-c.mp3", tree: "deep/room-b.mp3", crystal: "deep/room-c.mp3" };
 var DPR = { inRoom: false, room: "", idx: 0, trk: "" };
 function dpCredit() {
@@ -8673,7 +8944,7 @@ function dpMerge(dp) {
   Array.prototype.forEach.call(dp.querySelectorAll(".dpch, .dpch .mg, .dpch .mk"), function (cont) {
     var grp = null, cnt = 0;
     Array.prototype.slice.call(cont.children).forEach(function (k) {
-      if (!k.classList.contains("dpsub")) { grp = null; return; }
+      if (!k.classList.contains("dpsub") || k.classList.contains("dprx")) { grp = null; return; }
       if (k.classList.contains("dpsec")) {
         var ch = Array.prototype.slice.call(k.children), ix = -1, i2, len = 0, hasUl = false;
         for (i2 = 1; i2 < ch.length; i2++) { if (ch[i2].tagName === "UL" || ch[i2].classList.contains("dpev")) { hasUl = true; ix = i2; break; } len += (ch[i2].textContent || "").length; }
@@ -8876,10 +9147,10 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 <style id="patch-dp-pages">
 /* 章ごとに別ページ */
 .dp [data-pg]{display:none}
-.dp[data-cp="0"] [data-pg="0"],.dp[data-cp="1"] [data-pg="1"],.dp[data-cp="2"] [data-pg="2"],.dp[data-cp="3"] [data-pg="3"],.dp[data-cp="4"] [data-pg="4"],.dp[data-cp="5"] [data-pg="5"],.dp[data-cp="6"] [data-pg="6"],.dp[data-cp="7"] [data-pg="7"],.dp[data-cp="8"] [data-pg="8"]{display:block}
+.dp[data-cp="0"] [data-pg="0"],.dp[data-cp="1"] [data-pg="1"],.dp[data-cp="2"] [data-pg="2"],.dp[data-cp="3"] [data-pg="3"],.dp[data-cp="4"] [data-pg="4"],.dp[data-cp="5"] [data-pg="5"],.dp[data-cp="6"] [data-pg="6"],.dp[data-cp="7"] [data-pg="7"],.dp[data-cp="8"] [data-pg="8"],.dp[data-cp="9"] [data-pg="9"],.dp[data-cp="10"] [data-pg="10"],.dp[data-cp="11"] [data-pg="11"]{display:block}
 .dpnx{margin:20px 0 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .dpnx[data-pg]{display:none}
-.dp[data-cp="0"] .dpnx[data-pg="0"],.dp[data-cp="8"] .dpnx[data-pg="8"]{display:flex}
+.dp[data-cp="0"] .dpnx[data-pg="0"],.dp[data-cp="11"] .dpnx[data-pg="11"]{display:flex}
 .dpnxb{display:block;width:100%;max-width:340px;box-sizing:border-box;border:2px solid #f6d27a;border-radius:16px;background:linear-gradient(135deg,#1a1034,#4a3282);color:#ffe29a;font-family:'Yuji Syuku','Shippori Mincho',serif;padding:12px 14px;text-align:center;cursor:pointer;position:relative}
 .dpnxb .nxa{display:block;font-size:16px;letter-spacing:.14em}
 .dpnxb .nxt{display:block;margin-top:5px;font-size:13px;letter-spacing:.04em;line-height:1.6;color:#f3e6c4;white-space:normal;overflow-wrap:anywhere}
@@ -8902,6 +9173,22 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 @keyframes dpsm{0%{opacity:0;transform:translate(0,60px) scale(.5) rotate(0deg)}16%{opacity:.78}80%{opacity:.62}100%{opacity:0;transform:translate(var(--dx),-100px) scale(1.5) rotate(var(--rt))}}
 .dpdoor{transition:opacity 1.2s ease}
 </style>
+<style id="patch-dpd">
+.dpkc{display:inline-block;margin:2px 3px;padding:1px 9px;border-radius:5px;font-style:normal;font-weight:700;font-size:12px;line-height:1.7;white-space:nowrap}
+.dpkc.g{background:linear-gradient(#EBD596,#C8A55C);color:#4B2F7F}
+.dpkc.g2{background:linear-gradient(#EBD596,#C8A55C);color:#174B31}
+.dpkc.r{background:#A35A58;color:#FFF4EA}
+.dpkc.w{background:#F6F0E6;color:#2F2540;box-shadow:inset 0 0 0 1px rgba(205,174,110,.55)}
+.dpkc.x{background:#7D7488;color:#fff}
+.dpsub .dpdnx{margin-top:8px;font-size:13px;font-weight:700}
+.dpwbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 6px 4px}
+.dpwb{width:100%;box-sizing:border-box;padding:11px 6px;font-size:14px;font-weight:700;line-height:1.3;white-space:normal}
+.dpwb[aria-pressed="true"]{background:linear-gradient(#EBD596,#C8A55C)!important;color:#4B2F7F!important;border-color:#C8A55C!important}
+.dpsub .dpwh{margin-top:8px;font-size:12.5px;opacity:.8}
+.dpwps .dpwp{display:none}
+.dpch[data-wsel="love"] .dpwp[data-w="love"],.dpch[data-wsel="work"] .dpwp[data-w="work"],.dpch[data-wsel="money"] .dpwp[data-w="money"],.dpch[data-wsel="people"] .dpwp[data-w="people"],.dpch[data-wsel="self"] .dpwp[data-w="self"],.dpch[data-wsel="turn"] .dpwp[data-w="turn"]{display:block}
+</style>
+
 <style id="patch-dp-struct">
 body.dpon .dpbk.bpre p,body.dpon .dpbk.bpre li,body.dpon .dpbk.bpre .dpscn,body.dpon .dpbk.bpre h4{opacity:0}
 body.dpon .dpbk.burn p,body.dpon .dpbk.burn li,body.dpon .dpbk.burn .dpscn,body.dpon .dpbk.burn h4{animation:none;opacity:1}
