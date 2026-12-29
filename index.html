@@ -7691,6 +7691,7 @@ document.addEventListener("click", function (e) {
   dcSet(k, v); dcApply(); if (k === "rm" || k === "tk") dcRoomNow();
   Array.prototype.forEach.call(c.parentNode.querySelectorAll(".dcchip"), function (x) { x.classList.toggle("on", x === c); });
 });
+var __tcT; document.addEventListener("input", function (e) { var t = e.target; if (t && t.classList && t.classList.contains("dptcin")) { window.__tcDraft = String(t.value || ""); clearTimeout(__tcT); __tcT = setTimeout(function () { ME.tcd = String(window.__tcDraft || "").slice(0, 200); meSave(); }, 400); var q = t.parentNode && t.parentNode.querySelector(".dptce"); if (q && String(t.value || "").trim()) q.textContent = ""; } });
 document.addEventListener("input", function (e) { var t = e.target; if (t && t.classList && t.classList.contains("dcmemo")) dcSet("memo", String(t.value || "").slice(0, 120)); });
 dcApply();
 /* ===== 深淵キャラを、メインページの自分のキャラとして反映 ===== */
@@ -7969,7 +7970,7 @@ function dpTcHTML() {
   }
   if (window.__tcStage === "confirm") return '<p class="dpl">この言葉で、封をします</p><p class="dptc">' + esc(window.__tcDraft || "").replace(/\n/g, "<br>") + '</p>' + warn + '<button type="button" class="dpbtn" data-dpn="tcback">もどって、書き直す</button><button type="button" class="dpbtn big" data-dpn="tcgo">この言葉で、封をする 💌</button>';
   return '<p class="dpl">1年後の自分に、手紙を書きます<br>いまの悩み・願い・好きなことなど、何でも大丈夫です<br>1年後に読み返すと、自分の変化が分かります</p>' +
-    '<textarea class="dptcin" maxlength="200" rows="4" placeholder="例）1年後の自分へ。いま悩んでいることは、もう解決していますか？\n例）転職するか迷っている。結局どうなった？\n例）いま好きなもの、まだ好きですか？">' + esc(window.__tcDraft || "") + '</textarea>' + warn + '<button type="button" class="dpbtn big" data-dpn="tcseal">封をする前に、読み返す 💌</button>';
+    ((window.__tcDraft != null ? window.__tcDraft : (ME.tcd || "")) ? '<p class="dpnote">✎ 書きかけの言葉が、残っています（空にしたままでは封をできません）</p>' : '') + '<textarea class="dptcin" maxlength="200" rows="4" placeholder="例）1年後の自分へ。いま悩んでいることは、もう解決していますか？\n例）転職するか迷っている。結局どうなった？\n例）いま好きなもの、まだ好きですか？">' + esc(window.__tcDraft != null ? window.__tcDraft : (ME.tcd || "")) + '</textarea><p class="dptce" role="alert"></p>' + warn + '<button type="button" class="dpbtn big" data-dpn="tcseal">封をする前に、読み返す 💌</button>';
 }
 function dpBdSel() {
   var cy = new Date().getFullYear(), o = function (lab, from, to, unit, desc) { var h = '<option value="">' + lab + '</option>', k; for (k = from; desc ? k >= to : k <= to; k += desc ? -1 : 1) h += '<option value="' + k + '">' + k + unit + '</option>'; return h; };
@@ -8038,11 +8039,11 @@ document.addEventListener("click", function (e) {
   var b = e.target.closest ? e.target.closest("[data-dpn]") : null; if (!b) return; var k = b.dataset.dpn, root = b.closest(".dpn2") || document;
   if (k === "ltopen") { dpLetterOpen(b); return; }
   if (k === "letter") { var dq = b.closest(".dp"), isK = !!dq && dq.dataset.mode === "k"; dpImgSave("手紙", (isK ? window.__dpletterK : window.__dpletter) || [], isK ? "tegami-k" : "tegami", true); return; }
-  if (k === "tcseal") { var v = ((root.querySelector(".dptcin") || {}).value || "").trim(); if (!v) return; window.__tcDraft = v; window.__tcStage = "confirm"; var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
+  if (k === "tcseal") { var ti = root.querySelector(".dptcin"), v = ((ti || {}).value || "").trim(); if (!v) { var te = root.querySelector(".dptce"); if (te) te.textContent = "空のままでは、封をできません。1年後に読む言葉を、ひとことだけでも書いてください"; if (ti) ti.focus(); return; } window.__tcDraft = v; ME.tcd = v; meSave(); window.__tcStage = "confirm"; var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
   if (k === "tcback") { window.__tcStage = "edit"; var wb = root.querySelector(".dptcb"); if (wb) wb.innerHTML = dpTcHTML(); return; }
-  if (k === "tcgo") { var dv = String(window.__tcDraft || "").trim(); if (!dv) return; ME.tc = { t: dv, at: Date.now() }; window.__tcDraft = ""; window.__tcStage = "edit"; meSave(); var wg = root.querySelector(".dptcb"); if (wg) wg.innerHTML = dpTcHTML(); return; }
-  if (k === "tcundo") { if (ME.tc && Date.now() < ME.tc.at + 24 * 36e5) { window.__tcDraft = ME.tc.t; window.__tcStage = "edit"; ME.tc = null; meSave(); } var wu = root.querySelector(".dptcb"); if (wu) wu.innerHTML = dpTcHTML(); return; }
-  if (k === "tcnew") { ME.tc = null; window.__tcDraft = ""; window.__tcStage = "edit"; meSave(); var w2 = root.querySelector(".dptcb"); if (w2) w2.innerHTML = dpTcHTML(); return; }
+  if (k === "tcgo") { var dv = String(window.__tcDraft || "").trim(); if (!dv) return; ME.tc = { t: dv, at: Date.now() }; ME.tcd = ""; window.__tcDraft = ""; window.__tcStage = "edit"; meSave(); var wg = root.querySelector(".dptcb"); if (wg) wg.innerHTML = dpTcHTML(); return; }
+  if (k === "tcundo") { if (ME.tc && Date.now() < ME.tc.at + 24 * 36e5) { window.__tcDraft = ME.tc.t; ME.tcd = ME.tc.t; window.__tcStage = "edit"; ME.tc = null; meSave(); } var wu = root.querySelector(".dptcb"); if (wu) wu.innerHTML = dpTcHTML(); return; }
+  if (k === "tcnew") { ME.tc = null; ME.tcd = ""; window.__tcDraft = ""; window.__tcStage = "edit"; meSave(); var w2 = root.querySelector(".dptcb"); if (w2) w2.innerHTML = dpTcHTML(); return; }
   if (k === "gift") {
     var nk = (root.querySelector(".dpgn").value || "").trim(), dt = dpBdVal(root), box = root.querySelector(".dpgr"), L = dt && dpGift(nk, dt);
     if (!nk || !L) { box.hidden = false; box.innerHTML = '<p class="dpnote">ニックネームと、西暦・月・日を選んでください</p>'; return; }
@@ -9353,6 +9354,7 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 .dcdel{flex:0 0 auto;border:0;background:none;color:#8a6a40;font-size:18px;line-height:1;padding:0 4px;cursor:pointer}
 .dcmore{display:block;margin:4px auto 2px;border:0;background:none;color:#6a3b00;text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer}
 .dptcw2{margin:10px 0!important;padding:8px 10px;border-radius:10px;background:rgba(190,60,40,.1);border:1px solid rgba(190,60,40,.5);color:#8a2a18;font-size:13px!important;font-weight:700;line-height:1.8}
+.dptce{margin:6px 0 0!important;color:#8a2a18!important;font-size:12.5px!important;font-weight:700;line-height:1.6}.dptce:empty{display:none}
 .dptcg{margin:10px 0 2px;padding:10px;border-radius:12px;background:rgba(214,170,80,.16);border:1px dashed #b8893a}
 .dptcg p{margin:0 0 8px!important;font-size:13px!important}
 .dcmcard .dpbtn,.dptcw .dpbtn{color:#5b2a00!important;-webkit-text-fill-color:#5b2a00!important;border:1.5px solid #8a5a10!important;background:rgba(255,253,246,.92)!important;font-weight:800;opacity:1!important;filter:none!important}
