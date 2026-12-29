@@ -8874,6 +8874,13 @@ function dpDoor() {
   var mas = dpMas("laugh", "dr").replace('loading="lazy"', 'loading="eager" decoding="async"'), masG = mas.replace('class="dpmas dr"', 'class="dpmas dr gh" aria-hidden="true"');
   var ttl = '<img class="ttl" src="deep/title.webp" alt="深淵の間" width="420" height="210" draggable="false" loading="eager" decoding="async">', ttlG = '<img class="ttl gh" src="deep/title.webp" alt="" aria-hidden="true" width="420" height="210" draggable="false" loading="eager" decoding="async">';
   d.innerHTML = sm + '<div><span class="gw gwc">' + masG + mas + '</span><small>DEEP ROOM</small><span class="gw gwt">' + ttlG + ttl + '</span><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div>' + (smkCalm() ? '' : '<i class="dpmist m1" aria-hidden="true"></i><i class="dpmist m2" aria-hidden="true"></i>') + '<em class="dpskip">タップでスキップ</em>';
+  try {
+    var sp = dcmPast(), sl = (ME.dcl || []).length, shi = document.createElement("div"); shi.className = "dpshi" + (smkCalm() ? " calm" : ""); shi.setAttribute("aria-hidden", "true");
+    shi.innerHTML = sp ? '<small>🔖 ' + (dcmAgo(sp.at) === "さっき" ? "きのう" : dcmAgo(sp.at)) + 'の、あなたより</small><span>「' + esc(sp.t).replace(/\n/g, "<br>") + '」</span>'
+      : sl ? '<small>🔖 しおりを、はさんであります</small><span>日を置いて、ここへ戻ってきます</span>'
+      : '<small>🔖 しおりは、ここに戻ってきます</small><span>手帖のひとことが、反映されます</span>';
+    d.appendChild(shi);
+  } catch (e) {}
   document.body.appendChild(d);
   /* 煙が立ちのぼるように、キャラと「深淵の間」がぼやけた状態から、少しずつ見えてくる。
      画像が読み込まれてから始める(途中で急に現れないように)。時間はゆっくり、確実に */
@@ -9355,6 +9362,12 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 .dcmore{display:block;margin:4px auto 2px;border:0;background:none;color:#6a3b00;text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer}
 .dptcw2{margin:10px 0!important;padding:8px 10px;border-radius:10px;background:rgba(190,60,40,.1);border:1px solid rgba(190,60,40,.5);color:#8a2a18;font-size:13px!important;font-weight:700;line-height:1.8}
 .dptce{margin:6px 0 0!important;color:#8a2a18!important;font-size:12.5px!important;font-weight:700;line-height:1.6}.dptce:empty{display:none}
+.dpdoor .dpshi{position:absolute;left:0;right:0;bottom:80px;width:min(84vw,300px);margin:0 auto;padding:10px 14px 11px;border-radius:14px;background:linear-gradient(160deg,rgba(40,24,56,.55),rgba(30,16,40,.45));border:1px solid rgba(243,201,105,.55);box-shadow:0 0 22px rgba(243,201,105,.2),inset 0 0 16px rgba(255,236,180,.07);text-align:center;animation:dpdin 1.6s ease 4.6s both;pointer-events:none}
+.dpdoor .dpshi.calm{animation-delay:1.8s}
+.dpdoor .dpshi small{display:block;font-size:11px;letter-spacing:.12em;color:#f3c969;margin-bottom:4px}
+.dpdoor .dpshi span{display:block;font-size:13.5px;line-height:1.7;color:#fff3d6;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.dpdoor.pre .dpshi{animation:none!important;opacity:0!important}
+@media (max-height:680px){.dpdoor .dpshi{display:none}}
 .dptcg{margin:10px 0 2px;padding:10px;border-radius:12px;background:rgba(214,170,80,.16);border:1px dashed #b8893a}
 .dptcg p{margin:0 0 8px!important;font-size:13px!important}
 .dcmcard .dpbtn,.dptcw .dpbtn{color:#5b2a00!important;-webkit-text-fill-color:#5b2a00!important;border:1.5px solid #8a5a10!important;background:rgba(255,253,246,.92)!important;font-weight:800;opacity:1!important;filter:none!important}
