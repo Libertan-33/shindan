@@ -6167,7 +6167,7 @@ function gateGo(on) {
   var g = document.getElementById("gate"); if (!g || g._go) return; g._go = true;
   /* 先に画面を閉じる：音まわりでエラーが出ても、入口で止まらないようにする */
   try { g.classList.add("out"); document.body.classList.remove("gate-on"); } catch (e) {}
-  window.GATE_DONE = true;
+  window.GATE_DONE = true; window.__gSw = Date.now() + 900;
   window.setTimeout(function () { try { g.remove(); } catch (e) {} try { document.body.classList.remove("gate-on"); } catch (e) {} }, 1100);
   window.setTimeout(function () { try { var g2 = document.getElementById("gate"); if (g2) g2.remove(); document.body.classList.remove("gate-on"); } catch (e) {} }, 2500);
   try { var c = laughCtx(); if (c && c.state !== "running") c.resume(); } catch (e) {}
@@ -6175,6 +6175,8 @@ function gateGo(on) {
   window.setTimeout(function () { try { bgmSet(on); } catch (e) {} try { if (on) lbSnd("hello"); } catch (e) {} }, 80);
   window.setTimeout(function () { try { tkCelebrate(); } catch (e) {} }, on ? 1000 : 800);
 }
+/* 入口を押した指が、そのまま後ろのキャラを押したことにならないよう、閉じた直後の操作は受け付けない */
+["click", "mousedown", "mouseup", "touchstart", "touchend", "pointerdown", "pointerup"].forEach(function (nm) { window.addEventListener(nm, function (e) { try { if (window.__gSw && Date.now() < window.__gSw && !(e.target && e.target.closest && e.target.closest("[data-gate]"))) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); } } catch (er) {} }, true); });
 document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-gate]") : null; if (b) gateGo(b.dataset.gate === "on"); });
 /* スマホでclickが取りこぼされるときのため、指を離した時点でも受け付ける（二重実行は gateGo 側で防ぐ） */
 document.addEventListener("pointerup", function (e) { try { var b = e.target && e.target.closest ? e.target.closest("[data-gate]") : null; if (b && e.pointerType !== "mouse") gateGo(b.dataset.gate === "on"); } catch (er) {} });
