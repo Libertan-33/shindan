@@ -7961,19 +7961,58 @@ function dpImgSave(title, lines, fname, rlast) {
     var u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = fname + ".png"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
   }, "image/png");
 }
+/* ===== 1年後の手紙を、メールでも届ける（任意）：送信側は Google Apps Script。URLが空のあいだは、この機能は画面に出ない ===== */
+var CAP_API = window.__capApi || "";
+function capMask(em) { var i = em.indexOf("@"), a = em.slice(0, i), d = em.slice(i); return a.slice(0, Math.min(2, a.length)) + "***" + d; }
+function capId() { var a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", r = "", i, u = new Uint8Array(24); try { crypto.getRandomValues(u); } catch (e) { for (i = 0; i < 24; i++) u[i] = Math.floor(Math.random() * 256); } for (i = 0; i < 24; i++) r += a.charAt(u[i] % 62); return r; }
+function capPost(o) {
+  var ac = typeof AbortController !== "undefined" ? new AbortController() : null, tm = ac ? setTimeout(function () { ac.abort(); }, 20000) : 0;
+  return fetch(CAP_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(o), redirect: "follow", signal: ac ? ac.signal : undefined })
+    .then(function (r) { clearTimeout(tm); return r.json(); });
+}
+function capDate(ms) { var x = new Date(ms); return x.getFullYear() + "年" + (x.getMonth() + 1) + "月" + x.getDate() + "日"; }
+function capMailHTML() {
+  var t = ME.tc; if (!CAP_API || !t) return "";
+  if (t.mail) return '<div class="dptcm done"><p>📧 メールでも、届きます<br><b>' + esc(t.mail.em) + '</b><br>' + esc(capDate(t.at + 365 * 864e5)) + ' ごろ、手紙の冒頭だけをお送りします</p><button type="button" class="dpbtn" data-dpn="tcmailx">メールでの配信を、取り消す</button><p class="dptcmm" role="status"></p></div>';
+  return '<details class="dptcm"><summary>📧 1年後、メールでも届ける（任意）</summary>' +
+    '<p>1年後の朝に、書いた言葉の「はじめだけ」がメールで届きます<br>続きは、メールのリンクから、このHPで読めます</p>' +
+    '<ul class="dptcmn"><li>メールアドレスと書いた言葉は、運営者のスプレッドシートに保存され、運営者に読まれる可能性があります</li><li>個人情報として扱い、この手紙を届ける目的にだけ使います</li><li>メールアドレスは、送信したら削除します</li><li>書いた言葉は、リンクを開くか、送信から60日たつと削除します</li><li>いつでもここから取り消せます（取り消すと、すぐ削除します）</li></ul>' +
+    '<input type="email" class="dptcmi" inputmode="email" autocomplete="email" maxlength="120" placeholder="メールアドレス" aria-label="メールアドレス">' +
+    '<label class="dptcmc"><input type="checkbox" class="dptcmk"> 上の内容を読んで、同意します</label>' +
+    '<p class="dptcmm" role="alert"></p><button type="button" class="dpbtn big" data-dpn="tcmail">メールでも届ける 📧</button></details>';
+}
 function dpTcHTML() {
+  var tn = window.__tcNote; window.__tcNote = ""; window.__tcNoteNow = tn;
   var t = ME.tc, now = Date.now(), G = 24 * 36e5, open = t && now >= t.at + 365 * 864e5, d = function (ms) { var x = new Date(ms); return x.getFullYear() + "年" + (x.getMonth() + 1) + "月" + x.getDate() + "日"; };
   var warn = '<p class="dptcw2">⚠ 封をすると、1年後まで<br>自分でも開けられません<br>書き直せるのは、封をしてから24時間だけです</p>';
   if (t && open) return '<p class="dpl">1年前の' + esc(d(t.at)) + 'に、<br>あなたが書いた言葉です</p><p class="dptc">' + esc(t.t).replace(/\n/g, "<br>") + '</p><button type="button" class="dpbtn" data-dpn="tcnew">もう一度、1年後の自分へ書く</button>';
   if (t) {
     var left = t.at + G - now, hr = Math.floor(left / 36e5), lab = hr >= 1 ? "あと約" + hr + "時間" : "あと約" + Math.max(1, Math.ceil(left / 6e4)) + "分";
-    return '<p class="dpl">封をしました<br>' + esc(d(t.at + 365 * 864e5)) + ' 以降に、<br>ここで開けられます</p><p class="dpnote">あと ' + Math.ceil((t.at + 365 * 864e5 - now) / 864e5) + ' 日</p>' +
+    return '<p class="dpl">封をしました<br>' + esc(d(t.at + 365 * 864e5)) + ' 以降に、<br>ここで開けられます</p><p class="dpnote">あと ' + Math.ceil((t.at + 365 * 864e5 - now) / 864e5) + ' 日</p>' + capMailHTML() +
       (left > 0 ? '<div class="dptcg"><p>🕊 封をしてから24時間は、<br>取り出して書き直せます<br>' + lab + '</p><button type="button" class="dpbtn" data-dpn="tcundo">取り出して、書き直す</button></div>' : '<p class="dpnote">書き直せる24時間は、すぎました<br>開けられる日まで、そっと置いておきます</p>');
   }
   if (window.__tcStage === "confirm") return '<p class="dpl">この言葉で、封をします</p><p class="dptc">' + esc(window.__tcDraft || "").replace(/\n/g, "<br>") + '</p>' + warn + '<button type="button" class="dpbtn" data-dpn="tcback">もどって、書き直す</button><button type="button" class="dpbtn big" data-dpn="tcgo">この言葉で、封をする 💌</button>';
   return '<p class="dpl">1年後の自分に、手紙を書きます<br>いまの悩み・願い・好きなことなど、何でも大丈夫です<br>1年後に読み返すと、自分の変化が分かります</p>' +
-    ((window.__tcDraft != null ? window.__tcDraft : (ME.tcd || "")) ? '<p class="dpnote">✎ 書きかけの言葉が、残っています（空にしたままでは封をできません）</p>' : '') + '<textarea class="dptcin" maxlength="200" rows="4" placeholder="例）1年後の自分へ。いま悩んでいることは、もう解決していますか？\n例）転職するか迷っている。結局どうなった？\n例）いま好きなもの、まだ好きですか？">' + esc(window.__tcDraft != null ? window.__tcDraft : (ME.tcd || "")) + '</textarea><p class="dptce" role="alert"></p>' + warn + '<button type="button" class="dpbtn big" data-dpn="tcseal">封をする前に、読み返す 💌</button>';
+    (window.__tcNoteNow ? '<p class="dpnote">' + esc(window.__tcNoteNow) + '</p>' : '') + ((window.__tcDraft != null ? window.__tcDraft : (ME.tcd || "")) ? '<p class="dpnote">✎ 書きかけの言葉が、残っています（空にしたままでは封をできません）</p>' : '') + '<textarea class="dptcin" maxlength="200" rows="4" placeholder="例）1年後の自分へ。いま悩んでいることは、もう解決していますか？\n例）転職するか迷っている。結局どうなった？\n例）いま好きなもの、まだ好きですか？">' + esc(window.__tcDraft != null ? window.__tcDraft : (ME.tcd || "")) + '</textarea><p class="dptce" role="alert"></p>' + warn + '<button type="button" class="dpbtn big" data-dpn="tcseal">封をする前に、読み返す 💌</button>';
 }
+/* メールの「続きはこちらから」で開いたとき：1年前の手紙を、ここで読めるようにする */
+(function () {
+  var m = /[?&]cap=([A-Za-z0-9]{12,40})/.exec(location.search); if (!m) return; var id = m[1];
+  function shut() { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} var o = document.getElementById("capov"); if (o) o.remove(); }
+  function show(h) { var o = document.getElementById("capov"); if (!o) { o = document.createElement("div"); o.id = "capov"; o.className = "capov"; document.body.appendChild(o); } o.innerHTML = '<div class="capcd">' + h + '<button type="button" class="capx">とじる</button></div>'; o.querySelector(".capx").onclick = shut; }
+  function letter(L) { show('<h3>💌 1年前のあなたからの手紙</h3><p class="capd">' + esc(capDate(L.reg)) + ' のあなたが、1年後の自分へ書きました</p><p class="capt">' + esc(L.text).replace(/\n/g, "<br>") + '</p><p class="capn">この手紙は、この端末に保存しました<br>保管場所からは削除しました</p>'); }
+  function go() {
+    var i, L; for (i = 0; i < (ME.capIn || []).length; i++) if (ME.capIn[i].id === id) { letter(ME.capIn[i]); return; }
+    if (ME.tc && ME.tc.mail && ME.tc.mail.id === id) { letter({ text: ME.tc.t, reg: ME.tc.at }); return; }
+    if (!CAP_API) { show('<h3>手紙を、読み込めませんでした</h3><p class="capt">時間をおいて、もう一度メールのリンクを開いてください</p>'); return; }
+    show('<h3>💌 手紙を、取りに行っています…</h3>');
+    fetch(CAP_API + "?a=get&id=" + id).then(function (r) { return r.json(); }).then(function (r) {
+      if (r && r.ok) { L = { id: id, text: String(r.text), reg: Number(r.reg) || Date.now() }; ME.capIn = (ME.capIn || []).concat([L]).slice(-5); meSave(); letter(L); try { capPost({ a: "del", id: id }).catch(function () {}); } catch (e) {} }
+      else show('<h3>手紙が、見つかりませんでした</h3><p class="capt">すでに開いたか、保管期間がすぎたようです<br>同じ端末で封をした手紙は、深淵編の「手帖」で読めます</p>');
+    }).catch(function () { show('<h3>うまく読み込めませんでした</h3><p class="capt">電波のよいところで、<br>もう一度メールのリンクを開いてください</p>'); });
+  }
+  var n = 0, iv = setInterval(function () { n++; if ((window.GATE_DONE || !document.getElementById("gate")) || n > 400) { clearInterval(iv); setTimeout(go, 1200); } }, 300);
+})();
 function dpBdSel() {
   var cy = new Date().getFullYear(), o = function (lab, from, to, unit, desc) { var h = '<option value="">' + lab + '</option>', k; for (k = from; desc ? k >= to : k <= to; k += desc ? -1 : 1) h += '<option value="' + k + '">' + k + unit + '</option>'; return h; };
   return '<div class="dpbd"><select class="dpbdy" aria-label="西暦">' + o("西暦", cy, 1900, "年", 1) + '</select><select class="dpbdm" aria-label="月">' + o("月", 1, 12, "月") + '</select><select class="dpbdd" aria-label="日">' + o("日", 1, 31, "日") + '</select></div><p class="dpbdv" aria-live="polite">西暦・月・日を、選んでください</p>';
@@ -8044,7 +8083,26 @@ document.addEventListener("click", function (e) {
   if (k === "tcseal") { var ti = root.querySelector(".dptcin"), v = ((ti || {}).value || "").trim(); if (!v) { var te = root.querySelector(".dptce"); if (te) te.textContent = "空のままでは、封をできません。1年後に読む言葉を、ひとことだけでも書いてください"; if (ti) ti.focus(); return; } window.__tcDraft = v; ME.tcd = v; meSave(); window.__tcStage = "confirm"; var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
   if (k === "tcback") { window.__tcStage = "edit"; var wb = root.querySelector(".dptcb"); if (wb) wb.innerHTML = dpTcHTML(); return; }
   if (k === "tcgo") { var dv = String(window.__tcDraft || "").trim(); if (!dv) return; ME.tc = { t: dv, at: Date.now() }; ME.tcd = ""; window.__tcDraft = ""; window.__tcStage = "edit"; meSave(); var wg = root.querySelector(".dptcb"); if (wg) wg.innerHTML = dpTcHTML(); return; }
-  if (k === "tcundo") { if (ME.tc && Date.now() < ME.tc.at + 24 * 36e5) { window.__tcDraft = ME.tc.t; ME.tcd = ME.tc.t; window.__tcStage = "edit"; ME.tc = null; meSave(); } var wu = root.querySelector(".dptcb"); if (wu) wu.innerHTML = dpTcHTML(); return; }
+  if (k === "tcundo") { if (ME.tc && Date.now() < ME.tc.at + 24 * 36e5) { if (ME.tc.mail && CAP_API) { try { capPost({ a: "cancel", id: ME.tc.mail.id }).catch(function () {}); } catch (er) {} window.__tcNote = "メールの預かりは、いったん取り消しました。封をしなおしたら、もう一度登録できます"; } window.__tcDraft = ME.tc.t; ME.tcd = ME.tc.t; window.__tcStage = "edit"; ME.tc = null; meSave(); } var wu = root.querySelector(".dptcb"); if (wu) wu.innerHTML = dpTcHTML(); return; }
+  if (k === "tcmail") {
+    var tm = b.closest(".dptcm"), em = String((tm.querySelector(".dptcmi") || {}).value || "").trim(), ck = tm.querySelector(".dptcmk"), mm = tm.querySelector(".dptcmm"), say = function (m) { if (mm) mm.textContent = m; };
+    if (!ME.tc || !CAP_API) return;
+    if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(em) || em.length > 120) { say("メールアドレスを、もう一度確認してください"); return; }
+    if (!ck || !ck.checked) { say("上の内容を読んで、「同意します」にチェックを入れてください"); return; }
+    b.disabled = true; b.textContent = "送っています…"; say("");
+    var cid = (ME.tc.mail && ME.tc.mail.id) || capId(), tcs = ME.tc;
+    capPost({ a: "reg", id: cid, email: em, text: tcs.t, at: tcs.at }).then(function (r) {
+      if (r && r.ok && ME.tc === tcs) { ME.tc.mail = { id: cid, em: capMask(em) }; meSave(); var wm = document.querySelector(".dptcb"); if (wm) wm.innerHTML = dpTcHTML(); return; }
+      b.disabled = false; b.textContent = "メールでも届ける 📧";
+      say(r && r.e === "mail" ? "メールアドレスを、もう一度確認してください" : r && r.e === "send" ? "このアドレスに確認メールを送れませんでした。入力を確かめてください" : r && r.e === "many" ? "同じアドレスでは、3通までです" : r && r.e === "full" ? "いまは受け付けを止めています。時間をおいてお試しください" : "うまく登録できませんでした。時間をおいて、もう一度お試しください");
+    }).catch(function () { b.disabled = false; b.textContent = "メールでも届ける 📧"; say("通信がうまくいきませんでした。電波のよいところで、もう一度お試しください"); });
+    return;
+  }
+  if (k === "tcmailx") {
+    if (!ME.tc || !ME.tc.mail || !CAP_API) return; var mx = b.parentNode.querySelector(".dptcmm"), id0 = ME.tc.mail.id, tc0 = ME.tc; b.disabled = true;
+    capPost({ a: "cancel", id: id0 }).then(function (r) { if (ME.tc === tc0) { delete ME.tc.mail; meSave(); } var wx = document.querySelector(".dptcb"); if (wx) wx.innerHTML = dpTcHTML(); }).catch(function () { b.disabled = false; if (mx) mx.textContent = "通信がうまくいきませんでした。もう一度お試しください"; });
+    return;
+  }
   if (k === "tcnew") { ME.tc = null; ME.tcd = ""; window.__tcDraft = ""; window.__tcStage = "edit"; meSave(); var w2 = root.querySelector(".dptcb"); if (w2) w2.innerHTML = dpTcHTML(); return; }
   if (k === "gift") {
     var nk = (root.querySelector(".dpgn").value || "").trim(), dt = dpBdVal(root), box = root.querySelector(".dpgr"), L = dt && dpGift(nk, dt);
@@ -9364,6 +9422,25 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 .dcmore{display:block;margin:4px auto 2px;border:0;background:none;color:#6a3b00;text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer}
 .dptcw2{margin:10px 0!important;padding:8px 10px;border-radius:10px;background:rgba(190,60,40,.1);border:1px solid rgba(190,60,40,.5);color:#8a2a18;font-size:13px!important;font-weight:700;line-height:1.8}
 .dptce{margin:6px 0 0!important;color:#8a2a18!important;font-size:12.5px!important;font-weight:700;line-height:1.6}.dptce:empty{display:none}
+.dptcm{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(122,63,176,.09);border:1px solid rgba(122,63,176,.4);text-align:left}
+.dptcm summary{cursor:pointer;font-weight:700;font-size:14px;color:#5a2a8a;text-align:center;list-style:none}
+.dptcm summary::-webkit-details-marker{display:none}
+.dptcm p{font-size:13px!important;line-height:1.85!important;margin:8px 0!important;text-align:center}
+.dptcm.done p{text-align:center}
+.dptcmn{margin:6px 0 10px;padding-left:1.2em;font-size:12.5px;line-height:1.8;color:#3b2610}
+.dptcmn li{margin:3px 0}
+.dptcmi{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #7a3fb0;background:#fffdf8;font-size:16px;color:#2b1a0a}
+.dptcmc{display:flex;gap:8px;align-items:flex-start;margin:10px 0 2px;font-size:13px;line-height:1.7;color:#3b2610}
+.dptcmc input{margin-top:5px;transform:scale(1.25)}
+.dptcmm{color:#8a2a18!important;font-weight:700;min-height:0}.dptcmm:empty{display:none}
+.capov{position:fixed;inset:0;z-index:100050;display:grid;place-items:center;padding:18px;background:rgba(18,8,32,.88);overflow:auto;animation:capin .9s ease both}
+@keyframes capin{from{opacity:0}to{opacity:1}}
+.capcd{width:100%;max-width:420px;box-sizing:border-box;padding:24px 20px 20px;border-radius:18px;background:#fbf3e4;border:3px solid #c9a24a;box-shadow:0 0 40px rgba(243,201,105,.3);text-align:center;color:#3b2610}
+.capcd h3{margin:0 0 8px;font-size:18px;line-height:1.6}
+.capd{margin:0 0 14px;font-size:12.5px;color:#8a4b00}
+.capt{margin:0 0 14px;padding:14px;border-radius:12px;background:#fffaf0;border:1px dashed #b8893a;font-size:15px;line-height:2;word-break:break-word}
+.capn{margin:0 0 14px;font-size:12px;line-height:1.8;color:#7a6a55}
+.capx{padding:11px 30px;border-radius:999px;border:2px solid #7a3fb0;background:#7a3fb0;color:#fff;font-weight:700;font-size:15px}
 .dpdoor .dpshi{position:absolute;left:0;right:0;bottom:80px;width:min(84vw,300px);margin:0 auto;padding:10px 14px 11px;border-radius:14px;background:linear-gradient(160deg,rgba(40,24,56,.55),rgba(30,16,40,.45));border:1px solid rgba(243,201,105,.55);box-shadow:0 0 22px rgba(243,201,105,.2),inset 0 0 16px rgba(255,236,180,.07);text-align:center;animation:dpdin 1.6s ease 4.6s both;pointer-events:none}
 .dpdoor .dpshi.calm{animation-delay:1.8s}
 .dpdoor .dpshi small{display:block;font-size:11px;letter-spacing:.12em;color:#f3c969;margin-bottom:4px}
