@@ -8948,7 +8948,7 @@ function dpDoor() {
   var ttl = '<img class="ttl" src="deep/title.webp" alt="深淵の間" width="420" height="210" draggable="false" loading="eager" decoding="async">', ttlG = '<img class="ttl gh" src="deep/title.webp" alt="" aria-hidden="true" width="420" height="210" draggable="false" loading="eager" decoding="async">';
   d.innerHTML = sm + '<div><span class="gw gwc">' + masG + mas + '</span><small>DEEP ROOM</small><span class="gw gwt">' + ttlG + ttl + '</span><p>' + esc(nm) + 'さん、ようこそ<br>' + (rep2 ? 'おかえりなさい' : 'ここからは、あなただけの部屋です') + '</p></div>' + (smkCalm() ? '' : '<i class="dpmist m1" aria-hidden="true"></i><i class="dpmist m2" aria-hidden="true"></i>') + '<em class="dpskip">タップでスキップ</em>';
   try {
-    var sp = dcmPast(), sl = (ME.dcl || []).length, shi = document.createElement("div"); shi.className = "dpshi" + (smkCalm() ? " calm" : ""); shi.setAttribute("aria-hidden", "true");
+    var sp = dcmPast(), sl = (ME.dcl || []).length, shi = document.createElement("aside"); shi.className = "dpshi" + (smkCalm() ? " calm" : ""); shi.setAttribute("aria-hidden", "true");
     shi.innerHTML = sp ? '<small>🔖 ' + (dcmAgo(sp.at) === "さっき" ? "きのう" : dcmAgo(sp.at)) + 'の、あなたより</small><span>「' + esc(sp.t).replace(/\n/g, "<br>") + '」</span>'
       : sl ? '<small>🔖 しおりを、はさんであります</small><span>日を置いて、ここへ戻ってきます</span>'
       : '<small>🔖 しおりは、ここに戻ってきます</small><span>手帖のひとことが、反映されます</span>';
@@ -8962,8 +8962,10 @@ function dpDoor() {
     if (ready) return; ready = 1; d.classList.remove("pre"); d.classList.add("go");
     var calm = smkCalm();
     window.setTimeout(function () { canSkip = 1; }, calm ? 800 : 700);
-    window.setTimeout(fin, calm ? 3500 : 6200);
-    window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { try { dpBlkOut(document.querySelector(".dpblk")); } catch (e) {} }); });
+    window.setTimeout(fin, calm ? 4500 : 10000); /* 最後の文字が出そろう前に切り替わらないよう、ふだんは「出そろってから少し置く」で閉じる。これは念のための上限 */
+    window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { try { dpBlkOut(document.querySelector(".dpblk")); } catch (e) {}
+      try { var fa = []; [].forEach.call(d.querySelectorAll(".dpmas:not(.gh), .ttl:not(.gh), small, p, .dpshi"), function (el) { el.getAnimations().forEach(function (an) { fa.push(an.finished); }); }); Promise.all(fa).then(function () { window.setTimeout(fin, calm ? 1500 : 2400); }, function () {}); } catch (e) {}
+    }); });
     /* 「深淵の間」の文字が見えはじめる瞬間(アニメーション開始から約0.8秒後)に、音の出だしを合わせる */
     if (!calm) {
       var played = 0, snd = function () { if (played) return; played = 1; try { if (!done && d.parentNode) dsndPlay("pill"); } catch (e) {} };
@@ -9448,19 +9450,6 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 @keyframes capbtn{0%,100%{transform:scale(1);box-shadow:0 4px 12px rgba(80,40,10,.25)}50%{transform:scale(1.035);box-shadow:0 6px 20px rgba(201,162,74,.65)}}
 .dptcmno{display:block;margin:12px auto 0;padding:6px 8px;background:none;border:none;color:#7a6a55;font-size:12.5px;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.dptcm.hero,.dptcmgo{animation:none}}
-/* 深淵の間の入室演出を、約8秒 → 約5秒に（文字は4.3秒ごろまでに出そろう） */
-.dpdoor.go .gwc .dpmas:not(.gh){opacity:0;animation:dpsmkc3 2s cubic-bezier(.3,.5,.3,1) .35s both!important}
-.dpdoor.go .gwc .gh{animation:dpsmkcg 1.7s ease .25s both!important}
-.dpdoor.go .gwt .ttl:not(.gh){opacity:0;animation:dpsmkt3 1.9s cubic-bezier(.3,.5,.3,1) 1.4s both!important}
-.dpdoor.go .gwt .gh{animation:dpsmkg 1.6s ease 1.25s both!important}
-.dpdoor.go small{opacity:0;animation:dpdin 1.2s ease 2.5s both!important}
-.dpdoor.go p{opacity:0;animation:dpdin 1.3s ease 3s both!important}
-.dpdoor.go .dpskip{opacity:0;animation:dpdin .7s ease .7s both!important}
-.dpdoor.go .smkov.dps i{animation:dpsm 4.4s ease-in-out calc(var(--dl) * .6) both!important}
-.dpdoor .dpmist.m1{animation:dpmst 3.2s ease-in-out .1s both}
-.dpdoor .dpmist.m2{animation:dpmst 3.2s ease-in-out 1.2s both}
-.dpdoor .dpshi{animation:dpdin 1.2s ease 3.5s both}
-.dpdoor .dpshi.calm{animation-delay:1.8s}
 .dptcm{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(122,63,176,.09);border:1px solid rgba(122,63,176,.4);text-align:left}
 .dptcm summary{cursor:pointer;font-weight:700;font-size:14px;color:#5a2a8a;text-align:center;list-style:none}
 .dptcm summary::-webkit-details-marker{display:none}
@@ -10238,4 +10227,19 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
+<style id="patch-door5">
+/* 深淵の間の入室演出を、約8秒 → 約5秒に（文字は4.3秒ごろまでに出そろう） */
+.dpdoor.go .gwc .dpmas:not(.gh){opacity:0;animation:dpsmkc3 2s cubic-bezier(.3,.5,.3,1) .35s both!important}
+.dpdoor.go .gwc .gh{animation:dpsmkcg 1.7s ease .25s both!important}
+.dpdoor.go .gwt .ttl:not(.gh){opacity:0;animation:dpsmkt3 1.9s cubic-bezier(.3,.5,.3,1) 1.4s both!important}
+.dpdoor.go .gwt .gh{animation:dpsmkg 1.6s ease 1.25s both!important}
+.dpdoor.go small{opacity:0;animation:dpdin 1.2s ease 2.5s both!important}
+.dpdoor.go p{opacity:0;animation:dpdin 1.3s ease 3s both!important}
+.dpdoor.go .dpskip{opacity:0;animation:dpdin .7s ease .7s both!important}
+.dpdoor.go .smkov.dps i{animation:dpsm 4.4s ease-in-out calc(var(--dl) * .6) both!important}
+.dpdoor .dpmist.m1{animation:dpmst 3.2s ease-in-out .1s both}
+.dpdoor .dpmist.m2{animation:dpmst 3.2s ease-in-out 1.2s both}
+.dpdoor .dpshi{animation:dpdin 1.2s ease 3.2s both}
+.dpdoor .dpshi.calm{animation-delay:1.8s}
+</style>
 </body></html>
