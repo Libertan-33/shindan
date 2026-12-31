@@ -1208,7 +1208,8 @@ body.gate-on #app *, body.gate-on .mast * { animation-play-state: paused !import
 .dp:not(.lock) .dpfz{display:none}
 .dp.lock .dpfz{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(28,20,50,0) 40%,rgba(28,20,50,.28) 100%)}
 .dp.lock .dpfz i{position:absolute;left:0;right:0;bottom:0;-webkit-backdrop-filter:blur(2.6px);backdrop-filter:blur(2.6px)}
-#dpunlock{position:fixed;left:14px;right:84px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:99970;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,215,122,.75);background:rgba(28,20,50,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#ffe9b0;font:800 14px/1.35 inherit;text-align:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 18px rgba(255,200,90,.35);animation:dpfloat 4.6s ease-in-out infinite;will-change:transform,opacity,filter}
+#dpunlock{position:fixed;left:14px;right:84px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:99970;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,215,122,.75);background:rgba(28,20,50,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#ffe9b0;font:800 14px/1.35 inherit;text-align:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 18px rgba(255,200,90,.35);animation:dpbarin 1s ease both,dpfloat 4.6s ease-in-out 1s infinite;will-change:transform,opacity,filter}
+@keyframes dpbarin{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:.7;transform:translateY(0);filter:blur(1.8px)}}
 @keyframes dpfloat{0%,100%{transform:translateY(0);opacity:.7;filter:blur(1.8px);box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 10px rgba(255,200,90,.2)}50%{transform:translateY(-9px);opacity:1;filter:blur(0);box-shadow:0 12px 22px rgba(0,0,0,.35),0 0 26px rgba(255,200,90,.6)}}
 @media (prefers-reduced-motion:reduce){#dpunlock{animation:none;opacity:.95}}
 #dpask{position:fixed;inset:0;z-index:99995;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,6,24,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -9136,7 +9137,7 @@ document.addEventListener("click", function (e) {
 function dpFloatSync() {
   try {
     var box = document.getElementById("res-self"), ub = document.getElementById("dpunlock"), tg = document.getElementById("dpblurtg");
-    var on = !!(box && !box.hidden && box.offsetParent !== null && S.page && S.page.self === "deep" && box.querySelector(".dp"));
+    var on = !!(box && !box.hidden && box.offsetParent !== null && S.page && S.page.self === "deep" && box.querySelector(".dp")) && !document.querySelector(".dpdoor, .dpblk"); /* 入室の演出が終わるまでは出さない */
     if (!on) { if (ub) ub.remove(); if (tg) tg.remove(); var q = document.getElementById("dpask"); if (q) q.remove(); return; }
     if (!ME.dpv) {
       if (!ub) { ub = document.createElement("button"); ub.id = "dpunlock"; ub.type = "button"; ub.setAttribute("data-dpask", "1"); ub.innerHTML = "深淵編は“原則”有料<small>押すと、ぼかしが取れます</small>"; document.body.appendChild(ub); }
