@@ -7962,7 +7962,7 @@ function dpImgSave(title, lines, fname, rlast) {
   }, "image/png");
 }
 /* ===== 1年後の手紙を、メールでも届ける（任意）：送信側は Google Apps Script。URLが空のあいだは、この機能は画面に出ない ===== */
-var CAP_API = window.__capApi || "";
+var CAP_API = window.__capApi || "https://script.google.com/macros/s/AKfycbyFSZ6TYe9F2bBZ9rq2HmcUqGy7Fo8oRxgo8TppH31NIv2UI3WdHsOUTHK2lmzvHN_3nA/exec";
 function capMask(em) { var i = em.indexOf("@"), a = em.slice(0, i), d = em.slice(i); return a.slice(0, Math.min(2, a.length)) + "***" + d; }
 function capId() { var a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", r = "", i, u = new Uint8Array(24); try { crypto.getRandomValues(u); } catch (e) { for (i = 0; i < 24; i++) u[i] = Math.floor(Math.random() * 256); } for (i = 0; i < 24; i++) r += a.charAt(u[i] % 62); return r; }
 function capPost(o) {
