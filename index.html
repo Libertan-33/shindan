@@ -7971,15 +7971,27 @@ function capPost(o) {
     .then(function (r) { clearTimeout(tm); return r.json(); });
 }
 function capDate(ms) { var x = new Date(ms); return x.getFullYear() + "年" + (x.getMonth() + 1) + "月" + x.getDate() + "日"; }
+function capPreview(t) {
+  var a = Array.from(String(t).replace(/\s+/g, " ").trim()), show = Math.min(15, Math.ceil(a.length / 2)), rest = a.length - show;
+  return { head: a.slice(0, show).join(""), mask: rest > 0 ? new Array(Math.min(12, Math.max(4, rest)) + 1).join("■") + "…" : "" };
+}
+function capForm() {
+  return '<input type="email" class="dptcmi" inputmode="email" autocomplete="email" maxlength="120" placeholder="メールアドレスを入力" aria-label="メールアドレス">' +
+    '<ul class="dptcmn"><li>メールアドレスと書いた言葉は、運営者のスプレッドシートに保存され、運営者に読まれる可能性があります</li><li>個人情報として扱い、この手紙を届ける目的にだけ使います</li></ul>' +
+    '<details class="dptcmd"><summary>ほかの取り扱いを見る（削除・取り消し）</summary><ul class="dptcmn"><li>メールアドレスは、送信したら削除します</li><li>書いた言葉は、リンクを開くか、送信から60日たつと削除します</li><li>いつでもここから取り消せます（取り消すと、すぐ削除します）</li></ul></details>' +
+    '<label class="dptcmc"><input type="checkbox" class="dptcmk"> 上の内容を読んで、同意します</label>' +
+    '<p class="dptcmm" role="alert"></p><button type="button" class="dpbtn big dptcmgo" data-dpn="tcmail">メールでも届ける 📧</button>';
+}
 function capMailHTML() {
   var t = ME.tc; if (!CAP_API || !t) return "";
   if (t.mail) return '<div class="dptcm done"><p>📧 メールでも、届きます<br><b>' + esc(t.mail.em) + '</b><br>' + esc(capDate(t.at + 365 * 864e5)) + ' ごろ、手紙の冒頭だけをお送りします</p><button type="button" class="dpbtn" data-dpn="tcmailx">メールでの配信を、取り消す</button><p class="dptcmm" role="status"></p></div>';
-  return '<details class="dptcm"><summary>📧 1年後、メールでも届ける（任意）</summary>' +
-    '<p>1年後の朝に、書いた言葉の「はじめだけ」がメールで届きます<br>続きは、メールのリンクから、このHPで読めます</p>' +
-    '<ul class="dptcmn"><li>メールアドレスと書いた言葉は、運営者のスプレッドシートに保存され、運営者に読まれる可能性があります</li><li>個人情報として扱い、この手紙を届ける目的にだけ使います</li><li>メールアドレスは、送信したら削除します</li><li>書いた言葉は、リンクを開くか、送信から60日たつと削除します</li><li>いつでもここから取り消せます（取り消すと、すぐ削除します）</li></ul>' +
-    '<input type="email" class="dptcmi" inputmode="email" autocomplete="email" maxlength="120" placeholder="メールアドレス" aria-label="メールアドレス">' +
-    '<label class="dptcmc"><input type="checkbox" class="dptcmk"> 上の内容を読んで、同意します</label>' +
-    '<p class="dptcmm" role="alert"></p><button type="button" class="dpbtn big" data-dpn="tcmail">メールでも届ける 📧</button></details>';
+  if (t.nm) return '<details class="dptcm"><summary>📧 やっぱり、メールでも届ける（任意）</summary>' + capForm() + '</details>';
+  var x = capPreview(t.t);
+  return '<div class="dptcm hero"><p class="dptcmh">📧 1年後の朝、<br>メールでも届けませんか？</p>' +
+    '<p class="dptcms">HPを開き忘れても大丈夫です<br>こんなメールが、あなたの元に届きます</p>' +
+    '<div class="dptcmpv"><small>1年前のあなたから、手紙が届いています</small><span>「' + esc(x.head) + '<i>' + x.mask + '</i>」</span><b>続きはこちらから 💌</b></div>' +
+    '<p class="dptcms">続きは、メールのリンクから、このHPで読めます</p>' + capForm() +
+    '<button type="button" class="dptcmno" data-dpn="tcmailno">メールはいらない（あとから選べます）</button></div>';
 }
 function dpTcHTML() {
   var tn = window.__tcNote; window.__tcNote = ""; window.__tcNoteNow = tn;
@@ -8098,6 +8110,7 @@ document.addEventListener("click", function (e) {
     }).catch(function () { b.disabled = false; b.textContent = "メールでも届ける 📧"; say("通信がうまくいきませんでした。電波のよいところで、もう一度お試しください"); });
     return;
   }
+  if (k === "tcmailno") { if (ME.tc) { ME.tc.nm = 1; meSave(); } var wn = document.querySelector(".dptcb"); if (wn) wn.innerHTML = dpTcHTML(); return; }
   if (k === "tcmailx") {
     if (!ME.tc || !ME.tc.mail || !CAP_API) return; var mx = b.parentNode.querySelector(".dptcmm"), id0 = ME.tc.mail.id, tc0 = ME.tc; b.disabled = true;
     capPost({ a: "cancel", id: id0 }).then(function (r) { if (ME.tc === tc0) { delete ME.tc.mail; meSave(); } var wx = document.querySelector(".dptcb"); if (wx) wx.innerHTML = dpTcHTML(); }).catch(function () { b.disabled = false; if (mx) mx.textContent = "通信がうまくいきませんでした。もう一度お試しください"; });
@@ -8948,8 +8961,8 @@ function dpDoor() {
   var start = function () {
     if (ready) return; ready = 1; d.classList.remove("pre"); d.classList.add("go");
     var calm = smkCalm();
-    window.setTimeout(function () { canSkip = 1; }, calm ? 800 : 1100);
-    window.setTimeout(fin, calm ? 3500 : 11500);
+    window.setTimeout(function () { canSkip = 1; }, calm ? 800 : 700);
+    window.setTimeout(fin, calm ? 3500 : 6200);
     window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { try { dpBlkOut(document.querySelector(".dpblk")); } catch (e) {} }); });
     /* 「深淵の間」の文字が見えはじめる瞬間(アニメーション開始から約0.8秒後)に、音の出だしを合わせる */
     if (!calm) {
@@ -8957,11 +8970,11 @@ function dpDoor() {
       var gh = d.querySelector(".gwt .gh");
       var tick = function () {
         if (played || done || !d.parentNode) return;
-        try { var an = gh && gh.getAnimations().filter(function (x) { return x.animationName === "dpsmkg"; })[0]; if (an && an.currentTime >= 3100) { snd(); return; } } catch (e) {}
+        try { var an = gh && gh.getAnimations().filter(function (x) { return x.animationName === "dpsmkg"; })[0]; if (an && an.currentTime >= 1900) { snd(); return; } } catch (e) {}
         window.requestAnimationFrame(tick);
       };
       window.requestAnimationFrame(tick);
-      window.setTimeout(snd, 6000);
+      window.setTimeout(snd, 3800);
     }
   };
   d.addEventListener("click", function () { if (canSkip) fin(); });
@@ -9422,6 +9435,32 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 .dcmore{display:block;margin:4px auto 2px;border:0;background:none;color:#6a3b00;text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer}
 .dptcw2{margin:10px 0!important;padding:8px 10px;border-radius:10px;background:rgba(190,60,40,.1);border:1px solid rgba(190,60,40,.5);color:#8a2a18;font-size:13px!important;font-weight:700;line-height:1.8}
 .dptce{margin:6px 0 0!important;color:#8a2a18!important;font-size:12.5px!important;font-weight:700;line-height:1.6}.dptce:empty{display:none}
+.dptcm.hero{padding:16px 14px 14px;border:2px solid #c9a24a;background:linear-gradient(165deg,rgba(122,63,176,.16),rgba(243,201,105,.18));box-shadow:0 0 0 0 rgba(201,162,74,.5);animation:capglow 2.8s ease-in-out infinite}
+@keyframes capglow{0%,100%{box-shadow:0 0 0 0 rgba(201,162,74,.45),0 0 14px rgba(201,162,74,.25)}50%{box-shadow:0 0 0 7px rgba(201,162,74,0),0 0 26px rgba(201,162,74,.5)}}
+.dptcm .dptcmh{font-size:17px!important;font-weight:700;line-height:1.7!important;color:#5a2a8a;margin:0 0 6px!important}
+.dptcm .dptcms{font-size:13px!important;color:#3b2610;margin:6px 0!important}
+.dptcmpv{margin:10px 0;padding:12px 12px 14px;border-radius:12px;background:#fffaf0;border:1.5px solid #c9a24a;text-align:center;box-shadow:0 3px 10px rgba(80,40,10,.12)}
+.dptcmpv small{display:block;font-size:11px;color:#8a4b00;letter-spacing:.06em;margin-bottom:6px}
+.dptcmpv span{display:block;font-size:14.5px;line-height:1.9;color:#2b1a0a}
+.dptcmpv i{font-style:normal;color:#b8893a;letter-spacing:.1em}
+.dptcmpv b{display:inline-block;margin-top:9px;padding:7px 18px;border-radius:999px;background:#7a3fb0;color:#fff;font-size:12.5px}
+.dptcmgo{margin-top:10px;animation:capbtn 2.2s ease-in-out infinite}
+@keyframes capbtn{0%,100%{transform:scale(1);box-shadow:0 4px 12px rgba(80,40,10,.25)}50%{transform:scale(1.035);box-shadow:0 6px 20px rgba(201,162,74,.65)}}
+.dptcmno{display:block;margin:12px auto 0;padding:6px 8px;background:none;border:none;color:#7a6a55;font-size:12.5px;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.dptcm.hero,.dptcmgo{animation:none}}
+/* 深淵の間の入室演出を、約8秒 → 約5秒に（文字は4.3秒ごろまでに出そろう） */
+.dpdoor.go .gwc .dpmas:not(.gh){opacity:0;animation:dpsmkc3 2s cubic-bezier(.3,.5,.3,1) .35s both!important}
+.dpdoor.go .gwc .gh{animation:dpsmkcg 1.7s ease .25s both!important}
+.dpdoor.go .gwt .ttl:not(.gh){opacity:0;animation:dpsmkt3 1.9s cubic-bezier(.3,.5,.3,1) 1.4s both!important}
+.dpdoor.go .gwt .gh{animation:dpsmkg 1.6s ease 1.25s both!important}
+.dpdoor.go small{opacity:0;animation:dpdin 1.2s ease 2.5s both!important}
+.dpdoor.go p{opacity:0;animation:dpdin 1.3s ease 3s both!important}
+.dpdoor.go .dpskip{opacity:0;animation:dpdin .7s ease .7s both!important}
+.dpdoor.go .smkov.dps i{animation:dpsm 4.4s ease-in-out calc(var(--dl) * .6) both!important}
+.dpdoor .dpmist.m1{animation:dpmst 3.2s ease-in-out .1s both}
+.dpdoor .dpmist.m2{animation:dpmst 3.2s ease-in-out 1.2s both}
+.dpdoor .dpshi{animation:dpdin 1.2s ease 3.5s both}
+.dpdoor .dpshi.calm{animation-delay:1.8s}
 .dptcm{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(122,63,176,.09);border:1px solid rgba(122,63,176,.4);text-align:left}
 .dptcm summary{cursor:pointer;font-weight:700;font-size:14px;color:#5a2a8a;text-align:center;list-style:none}
 .dptcm summary::-webkit-details-marker{display:none}
@@ -9429,6 +9468,7 @@ refSync = function () { refSync0(); window.setTimeout(refMsCheck, 2500); };
 .dptcm.done p{text-align:center}
 .dptcmn{margin:6px 0 10px;padding-left:1.2em;font-size:12.5px;line-height:1.8;color:#3b2610}
 .dptcmn li{margin:3px 0}
+.dptcmd{margin:2px 0 6px}.dptcmd summary{font-size:12.5px;color:#5a2a8a;text-decoration:underline;cursor:pointer;list-style:none;text-align:left;padding:2px 0}.dptcmd summary::-webkit-details-marker{display:none}.dptcmd .dptcmn{margin-top:4px}
 .dptcmi{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #7a3fb0;background:#fffdf8;font-size:16px;color:#2b1a0a}
 .dptcmc{display:flex;gap:8px;align-items:flex-start;margin:10px 0 2px;font-size:13px;line-height:1.7;color:#3b2610}
 .dptcmc input{margin-top:5px;transform:scale(1.25)}
