@@ -7536,7 +7536,7 @@ function dpC8(a) {
   } catch (e7) {}
   s += scx + nmk;
   try { s += dpPinnSec(a); } catch (er6) {}
-  return dpCh(7, "いつもの診断の<wbr>完全版", "無料の画面から移した、いちばん詳しい読み", s);
+  return dpCh(7, "数秘の、<wbr>くわしい読み解き", "数秘を軸に、月と四柱推命まで重ねた、いちばん詳しい読みです", s);
 }
 /* 第7章 */
 var DP7 = [
@@ -8486,7 +8486,7 @@ function dpD4(a) {
 }
 function dpPage(a) {
   var rv = !!ME.dpv, who = a.nm ? a.nm : "あなた"; window.__dpnm = who;
-  var chs = [["全診断をつなげた読みもの", "あなたの結果を重ねて見えた、芯・裏側・ズレ・処方（甘口／辛口）"], ["しんどいときの取扱説明書", "限界のサイン／やってはいけない回復法／ほんとうに効くこと"], ["人間関係の読みもの（甘口／辛口）", "相手から見えるあなた／距離のクセ／すれ違いの翻訳／一言ルール"], ["仕事・お金・恋愛の深掘り", "得意と落とし穴を、ひとつずつ＋恋愛と結婚の特集"], ["この先1年の地図", "今年と来年のテーマ、避けたいこと"], ["ふたりの深層（相性編）", "安心できる型／刺激をくれる型／すれ違う型"], ["いつもの診断の完全版", "数秘マップ／数・月・あるあるの続き（無料から移動）"]];
+  var chs = [["全診断をつなげた読みもの", "あなたの結果を重ねて見えた、芯・裏側・ズレ・処方（甘口／辛口）"], ["しんどいときの取扱説明書", "限界のサイン／やってはいけない回復法／ほんとうに効くこと"], ["人間関係の読みもの（甘口／辛口）", "相手から見えるあなた／距離のクセ／すれ違いの翻訳／一言ルール"], ["仕事・お金・恋愛の深掘り", "得意と落とし穴を、ひとつずつ＋恋愛と結婚の特集"], ["この先1年の地図", "今年と来年のテーマ、避けたいこと"], ["ふたりの深層（相性編）", "安心できる型／刺激をくれる型／すれ違う型"], ["数秘の、くわしい読み解き", "数秘マップ／場面別の数秘／月・四柱推命・あるあるまで"]];
   chs.push(["あなた専用の開運日", "開運カレンダーの日取りに、あなたの日の相性を重ねて選びます"], ["お金の取扱説明書", "お金の入り口と出口、動きやすい年を、あなたの診断から読みます"], ["悩み別の相談室", "悩みをひとつ選ぶと、あなたの診断から、答えのページが開きます"], ["一日の過ごし方", "あなたに合う時間帯と、休み方・集中の使い方を、診断から読みます"]);
   var FN = chs.length + 1;
   var h = '<div class="dp' + (rv ? '' : ' lock') + '" data-cp="' + (window.__dpcp || 0) + '" data-mode="' + (ME.dpm === "k" ? "k" : "g") + '">';
@@ -9161,8 +9161,8 @@ function dpLockify(root) {
       if (kids[i].classList.contains("mg") && kids[i + 1] && kids[i + 1].classList.contains("mk")) { b.push(kids[i + 1]); i++; }
       blocks.push(b);
     }
-    var K = 1; if (blocks.length <= K) return;
-    blocks.forEach(function (bl, ix) { bl.forEach(function (e) { e.classList.remove("lk", "dpfade", "dphide"); if (ix === K) { e.classList.add("dpfade"); var fz = document.createElement("div"); fz.className = "dpfz"; fz.setAttribute("aria-hidden", "true"); for (var q = 0; q < 9; q++) { var li = document.createElement("i"); li.style.top = (46 + q * 6) + "%"; fz.appendChild(li); } e.appendChild(fz); } else if (ix > K) e.classList.add("dphide"); }); });
+    var K = sec.id === "dpc7" ? 0 : 1; if (blocks.length <= K) return;
+    blocks.forEach(function (bl, ix) { bl.forEach(function (e) { e.classList.remove("lk", "dpfade", "dphide"); if (ix === K) { e.classList.add("dpfade"); if (K === 0) e.classList.add("dpfade7"); var fz = document.createElement("div"); fz.className = "dpfz"; fz.setAttribute("aria-hidden", "true"); for (var q = 0; q < 9; q++) { var li = document.createElement("i"); li.style.top = (46 + q * 6) + "%"; fz.appendChild(li); } e.appendChild(fz); } else if (ix > K) e.classList.add("dphide"); }); });
     if (opp) opp.classList.add("dphide");
   });
 }
@@ -10242,5 +10242,14 @@ body[data-dfs=s] .dictsh{zoom:.92}body[data-dfs=l] .dictsh{zoom:1.12}body[data-d
 .dpdoor .dpmist.m2{animation:dpmst 3.2s ease-in-out 1.2s both}
 .dpdoor .dpshi{animation:dpdin 1.2s ease 3.2s both}
 .dpdoor .dpshi.calm{animation-delay:1.8s}
+</style>
+<style id="patch-lock7">
+.dp.lock .dpfade.dpfade7{max-height:12.5em;-webkit-mask-image:linear-gradient(to bottom,#000 14%,transparent 88%);mask-image:linear-gradient(to bottom,#000 14%,transparent 88%)}
+.dp.lock .dpfade7 .dpfz{background:linear-gradient(to bottom,rgba(28,20,50,0) 6%,rgba(28,20,50,.42) 100%)}
+.dp.lock .dpfade7 .dpfz::before{content:"";position:absolute;inset:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to bottom,transparent 30%,#000 80%);mask-image:linear-gradient(to bottom,transparent 30%,#000 80%)}
+.dp.lock .dpltb .dpletter{position:relative;max-height:6.4em;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to bottom,#000 22%,transparent 96%);mask-image:linear-gradient(to bottom,#000 22%,transparent 96%)}
+.dp.lock .dpltb .dpletter::after{content:"";position:absolute;inset:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to bottom,transparent 14%,#000 62%);mask-image:linear-gradient(to bottom,transparent 14%,#000 62%)}
+.dp.lock .dpltb [data-dpn="letter"]{display:none}
+.dp.lock .dpltb::after{content:"つづきは、ぼかしを取ると読めます";display:block;margin:8px 0 2px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.04em;color:#7a5520}
 </style>
 </body></html>
