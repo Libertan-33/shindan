@@ -80,7 +80,7 @@ body.dpon .dppw .dpbtn{margin-top:8px}
 <title>ワタス解体新書</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Zen+Maru+Gothic:wght@500;700;900&family=Mochiy+Pop+One&family=Yomogi&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Zen+Maru+Gothic:wght@500;700;900&family=Mochiy+Pop+One&family=Yomogi&family=Zen+Kurenaido&family=Quicksand:wght@500;700&display=swap">
 <style>
 /* Layout: centered single column on a lavender / greige / gold wash with slow drifting orbs. Three sources colour-coded: mind(teal) / number(gold) / star(violet). */
 :root {
@@ -7965,9 +7965,10 @@ function dpCardLines(a) {
 }
 function dpCardImg(src) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(i); }; i.onerror = function () { r(null); }; i.src = src; }); }
 function dpCardBuild(a) {
-  var W = 1820, H = 1100, G = 70, M = 60, CW = W + M * 2, CH = M * 2 + H * 2 + G, ff = "'Yomogi','Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif";
-  var fl = Promise.resolve(); try { if (document.fonts && document.fonts.load) fl = Promise.race([Promise.all([document.fonts.load('60px "Yomogi"'), document.fonts.load('60px "Zen Maru Gothic"')]), new Promise(function (r) { setTimeout(r, 2500); })]); } catch (e) {}
-  return Promise.all([fl, dpCardImg(CHR[pickChar(a)].s), dpCardImg("deep/qr.png")]).then(function (R) {
+  var W = 1820, H = 1100, G = 70, M = 60, CW = W + M * 2, CH = M * 2 + H * 2 + G, ff = "'Zen Kurenaido','Yomogi','Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif";
+  var fl = Promise.resolve(), ftx = "ワタス紹介カード私はこんな人ですニックネーム星座数秘ワタス解体新書で作りました" + "MBTI0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" + String(a.type || "") + String(a.lp) + String(a.nm || "") + String((a.sg && a.sg[1]) || "") + String((a.mb && a.mb[0]) || "") + dpCardLines(a).join("");
+  try { if (document.fonts && document.fonts.load) fl = Promise.race([document.fonts.load('60px "Zen Kurenaido"', ftx), new Promise(function (r) { setTimeout(r, 4000); })]); } catch (e) {}
+  return Promise.all([fl, dpCardImg("deep/card-mas.webp"), dpCardImg("deep/qr.png")]).then(function (R) {
     var ch = R[1], qr = R[2], cv = document.createElement("canvas"), c; cv.width = CW; cv.height = CH; c = cv.getContext("2d");
     c.fillStyle = "#f2efe9"; c.fillRect(0, 0, CW, CH); c.textBaseline = "middle";
     var card = function (y) { c.save(); c.shadowColor = "rgba(0,0,0,.22)"; c.shadowBlur = 24; c.shadowOffsetY = 6; c.fillStyle = "#fff"; c.fillRect(M, y, W, H); c.restore(); c.strokeStyle = "#6a6a6a"; c.lineWidth = 3; c.strokeRect(M + 1.5, y + 1.5, W - 3, H - 3); };
@@ -7984,9 +7985,8 @@ function dpCardBuild(a) {
     }
     if (qr) { c.imageSmoothingEnabled = false; c.drawImage(qr, M + 81, y0 + 704, 256, 256); c.imageSmoothingEnabled = true; }
     if (ch && ch.naturalWidth) {
-      var bw = 700, bh = 940, sc = Math.min(bw / ch.naturalWidth, bh / ch.naturalHeight), dw = ch.naturalWidth * sc, dh = ch.naturalHeight * sc, dx = M + 1090 + (bw - dw) / 2, dy = y0 + 1020 - dh;
-      c.fillStyle = "rgba(0,0,0,.13)"; c.beginPath(); c.ellipse(dx + dw / 2, y0 + 1020, dw * .36, 20, 0, 0, Math.PI * 2); c.fill();
-      c.drawImage(ch, dx, dy, dw, dh);
+      var bw = 720, bh = 940, sc = Math.min(bw / ch.naturalWidth, bh / ch.naturalHeight), dw = ch.naturalWidth * sc, dh = ch.naturalHeight * sc, dx = M + W - 24 - dw, dy = y0 + H - 20 - dh;
+      c.save(); c.globalCompositeOperation = "multiply"; c.drawImage(ch, dx, dy, dw, dh); c.restore();
     }
     var y1 = M + H + G; card(y1);
     c.fillStyle = "#3a3a3a"; c.textAlign = "center"; c.font = "62px " + ff; var tt = "私はこんな人です", tw = c.measureText(tt).width; c.fillText(tt, M + W / 2, y1 + 104);
