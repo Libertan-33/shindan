@@ -7944,6 +7944,67 @@ function dpGift(nick, date) {
   });
   return O;
 }
+/* ===== ワタス紹介カード（名刺サイズ・表と裏） ===== */
+var DPCD_H = { EI: { E: "話したことに、その場で反応をもらえる", I: "予定のあとに、ひとりで戻れる時間をもらえる" }, SN: { S: "具体例や数字をつけて、説明してもらえる", N: "先の見通しや、その話の意味まで教えてもらえる" }, TF: { T: "理由を、順番に説明してもらえる", F: "結論の前に、気持ちを受け止めてもらえる" }, JP: { J: "予定や段取りを、先に共有してもらえる", P: "決めきらず、選ぶ余地を残してもらえる" } };
+var DPCD_T = { EI: { E: "ひとりで黙って作業する時間が、長く続く", I: "予定が、立て続けに入る" }, SN: { S: "「なんとなく」「そのうち」で、話が進む", N: "細かい手順だけを、何度も確認される" }, TF: { T: "気持ちだけで、押し切られる", F: "正論だけで、片づけられる" }, JP: { J: "直前に、予定を変えられる", P: "先のことまで、細かく決めるよう迫られる" } };
+var DPCD_EL = { "火": "熱い言葉で、目標を応援される", "地": "実用的で、長く使えるものをもらう", "風": "新しい体験や、ちょっと珍しいものを教えてもらう", "水": "気持ちのこもった、手書きのことばをもらう" };
+function dpCardLines(a) {
+  var t = String(a.type || "INFJ"), g = DPG_LB[a.lb] || DPG_LB[1], ei = t.charAt(0), sn = t.charAt(1), tf = t.charAt(2), jp = t.charAt(3);
+  return [
+    "ワタスは、" + g[0] + "と言われると喜びます",
+    "ワタスは、" + g[1] + "があると疲れます",
+    "ワタスは、" + DPCD_H.EI[ei] + "と喜びます",
+    "ワタスは、" + DPCD_T.EI[ei] + "と疲れます",
+    "ワタスは、" + DPCD_H.SN[sn] + "と喜びます",
+    "ワタスは、" + DPCD_T.SN[sn] + "と疲れます",
+    "ワタスは、" + DPCD_H.TF[tf] + "と喜びます",
+    "ワタスは、" + DPCD_T.TF[tf] + "と疲れます",
+    "ワタスは、" + (DPCD_EL[a.sEl] || DPCD_EL["地"]) + "と喜びます",
+    "ワタスは、" + DPCD_T.JP[jp] + "と疲れます"
+  ];
+}
+function dpCardImg(src) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(i); }; i.onerror = function () { r(null); }; i.src = src; }); }
+function dpCardBuild(a) {
+  var W = 1820, H = 1100, G = 70, M = 60, CW = W + M * 2, CH = M * 2 + H * 2 + G, ff = "'Yomogi','Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif";
+  var fl = Promise.resolve(); try { if (document.fonts && document.fonts.load) fl = Promise.race([Promise.all([document.fonts.load('60px "Yomogi"'), document.fonts.load('60px "Zen Maru Gothic"')]), new Promise(function (r) { setTimeout(r, 2500); })]); } catch (e) {}
+  return Promise.all([fl, dpCardImg(CHR[pickChar(a)].s), dpCardImg("deep/qr.png")]).then(function (R) {
+    var ch = R[1], qr = R[2], cv = document.createElement("canvas"), c; cv.width = CW; cv.height = CH; c = cv.getContext("2d");
+    c.fillStyle = "#f2efe9"; c.fillRect(0, 0, CW, CH); c.textBaseline = "middle";
+    var card = function (y) { c.save(); c.shadowColor = "rgba(0,0,0,.22)"; c.shadowBlur = 24; c.shadowOffsetY = 6; c.fillStyle = "#fff"; c.fillRect(M, y, W, H); c.restore(); c.strokeStyle = "#6a6a6a"; c.lineWidth = 3; c.strokeRect(M + 1.5, y + 1.5, W - 3, H - 3); };
+    var fit = function (txt, fs, mx, min) { c.font = fs + "px " + ff; while (c.measureText(txt).width > mx && fs > min) { fs -= 2; c.font = fs + "px " + ff; } return fs; };
+    var y0 = M, nick = String(a.nm || "").trim() || "ワタス", rows = [["ニックネーム", nick], ["星座", (a.sg && a.sg[1]) || ""], ["MBTI", a.type + "（" + ((a.mb && a.mb[0]) || "") + "）"], ["数秘", String(a.lp)]], i;
+    card(y0); c.fillStyle = "#3a3a3a"; c.textAlign = "left"; c.font = "92px " + ff; c.fillText("ワタス紹介カード", M + 108, y0 + 128);
+    c.strokeStyle = "#3a3a3a"; c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.moveTo(M + 90, y0 + 188); c.lineTo(M + 975, y0 + 188); c.stroke();
+    for (i = 0; i < rows.length; i++) {
+      var cy = y0 + 292 + i * 112;
+      c.fillStyle = "#3a3a3a"; c.textAlign = "center"; c.font = "38px " + ff; c.fillText(rows[i][0], M + 290, cy);
+      c.strokeStyle = "#3a3a3a"; c.lineWidth = 3; c.beginPath(); c.moveTo(M + 477, cy - 26); c.lineTo(M + 477, cy + 26); c.stroke();
+      c.textAlign = "left"; var fs = fit(rows[i][1], i === 0 ? 76 : 62, 470, 34); c.font = fs + "px " + ff; c.fillText(rows[i][1], M + 556, cy + 2);
+      c.strokeStyle = "#777"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(M + 128, cy + 57); c.lineTo(M + 1040, cy + 57); c.stroke();
+    }
+    if (qr) { c.imageSmoothingEnabled = false; c.drawImage(qr, M + 81, y0 + 704, 256, 256); c.imageSmoothingEnabled = true; }
+    if (ch && ch.naturalWidth) {
+      var bw = 700, bh = 940, sc = Math.min(bw / ch.naturalWidth, bh / ch.naturalHeight), dw = ch.naturalWidth * sc, dh = ch.naturalHeight * sc, dx = M + 1090 + (bw - dw) / 2, dy = y0 + 1020 - dh;
+      c.fillStyle = "rgba(0,0,0,.13)"; c.beginPath(); c.ellipse(dx + dw / 2, y0 + 1020, dw * .36, 20, 0, 0, Math.PI * 2); c.fill();
+      c.drawImage(ch, dx, dy, dw, dh);
+    }
+    var y1 = M + H + G; card(y1);
+    c.fillStyle = "#3a3a3a"; c.textAlign = "center"; c.font = "62px " + ff; var tt = "私はこんな人です", tw = c.measureText(tt).width; c.fillText(tt, M + W / 2, y1 + 104);
+    c.strokeStyle = "#3a3a3a"; c.lineWidth = 3; c.beginPath(); c.moveTo(M + W / 2 - tw / 2 - 170, y1 + 106); c.lineTo(M + W / 2 - tw / 2 - 40, y1 + 106); c.moveTo(M + W / 2 + tw / 2 + 40, y1 + 106); c.lineTo(M + W / 2 + tw / 2 + 170, y1 + 106); c.stroke();
+    var L = dpCardLines(a), left = M + 130, maxW = W - 260 - 60, top = y1 + 200, bot = y1 + H - 96, fz = 54, lay, tot;
+    var wrap = function (t, mx) { var out = [], cur = "", k, ch2, no = "、。」）』！？"; for (k = 0; k < t.length; k++) { ch2 = t.charAt(k); if (cur && c.measureText(cur + ch2).width > mx && no.indexOf(ch2) < 0) { out.push(cur); cur = ""; } cur += ch2; } if (cur) out.push(cur); return out; };
+    for (; fz >= 30; fz -= 2) { c.font = fz + "px " + ff; lay = L.map(function (t) { return wrap(t, maxW); }); tot = 0; lay.forEach(function (w) { tot += w.length * fz * 1.5 + fz * .34; }); if (tot <= bot - top) break; }
+    c.textAlign = "left"; c.fillStyle = "#3a3a3a"; var yy = top;
+    lay.forEach(function (w) { c.beginPath(); c.arc(left + fz * .14, yy + fz * .75, fz * .11, 0, Math.PI * 2); c.fill(); w.forEach(function (ln, j) { c.fillText(ln, left + fz * .7, yy + fz * .75 + j * fz * 1.5); }); yy += w.length * fz * 1.5 + fz * .34; });
+    c.fillStyle = "#9a9a9a"; c.textAlign = "right"; c.font = "26px " + ff; c.fillText("ワタス解体新書で作りました", M + W - 40, y1 + H - 36);
+    return cv;
+  });
+}
+function dpCardSend() {
+  var b = window.__dpcardBlob; if (!b) return; var f; try { f = new File([b], "watasu-card.png", { type: "image/png" }); } catch (e) { f = null; }
+  if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: "ワタス紹介カード" }).catch(function () {}); return; }
+  var u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = "watasu-card.png"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
+}
 function dpImgSave(title, lines, fname, rlast) {
   var W = 900, P = 70, fs = 40, cv = document.createElement("canvas"), c = cv.getContext("2d"), mx = 0;
   var dft = dcGet("ft"), ff = dft === "brush" ? "'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN',serif" : dft === "gothic" ? "'Zen Maru Gothic','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" : "'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif";
@@ -8081,17 +8142,31 @@ function dpLetterOpen(btn) {
 function dpNote(a) {
   var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
   var w = DPW[dpPM(a, y, m)] || DPW[1], w2 = DPW[dpPM(a, ny, nm)] || DPW[1], lt = dpLetter(a), ltk = dpLetterK(a);
-  window.__dpletter = lt; window.__dpletterK = ltk;
+  window.__dpletter = lt; window.__dpletterK = ltk; window.__dpcardA = a;
   return '<div class="dpn2" data-pg="8" data-room="hall"><h3>' + dpNm(a.nm) + 'の手帖</h3><p class="dpl">深淵編を読んだ人への、おまけです</p>' + dcNoteHTML() +
     '<div class="dpncard"><h4>🌙 今月の合言葉</h4><p class="dpwd">「' + esc(w[0]) + '」</p><p>' + esc(m) + '月の小さな行動<br>' + esc(w[1]) + '</p><p class="dpnote">来月1日に、新しい合言葉が出ます<br>来月は「' + esc(w2[0]) + '」</p></div>' +
     '<div class="dpncard dpltcard"><h4>💌 ' + dpNm(a.nm) + 'への手紙</h4>' + dpLetterDoor(a) + '<div class="dpltb"' + (window.__dpLtOpen ? '' : ' hidden') + '><p class="dpletter mg">' + dpLtHtml(lt) + '</p><p class="dpletter mk">' + dpLtHtml(ltk) + '</p><button type="button" class="dpbtn" data-dpn="letter">画像で保存・送る</button></div></div>' +
     '<div class="dpncard dptcw"><h4>⏳ 1年後の自分へ</h4><div class="dptcb">' + dpTcHTML() + '</div></div>' +
+    '<div class="dpncard dpcdw lk"><h4>🪪 ワタス紹介カード</h4><p>名刺サイズの、自己紹介カードです<br>表は、診断結果のプロフィール<br>裏は、「喜ぶこと・疲れること」を10個<br>LINEなどで、そのまま送れます</p><button type="button" class="dpbtn big gold" data-dpn="cardmake">つくる 🪪</button><div class="dpcdr" hidden></div></div>' +
     '<div class="dpncard"><h4>🎁 大切な人への取扱説明書</h4><p>ニックネームと誕生日を入れると<br>その人の取扱説明書ができます<br>誕生日は、保存も表示もしません</p>' +
     '<label>ニックネーム<input type="text" class="dpgn" maxlength="12" autocomplete="off"></label><div class="dpgdl">誕生日（西暦・月・日）</div>' + dpBdSel() + '' +
     '<button type="button" class="dpbtn big gold" data-dpn="gift">つくる 🎁</button><div class="dpgr" hidden></div></div></div>';
 }
 document.addEventListener("click", function (e) {
   var b = e.target.closest ? e.target.closest("[data-dpn]") : null; if (!b) return; var k = b.dataset.dpn, root = b.closest(".dpn2") || document;
+  if (k === "cardmake") {
+    var ca = window.__dpcardA, cr = root.querySelector(".dpcdr"); if (!ca || !cr || b.disabled) return;
+    b.disabled = true; b.textContent = "つくっています…";
+    dpCardBuild(ca).then(function (cv) {
+      cv.toBlob(function (bl) {
+        window.__dpcardBlob = bl; b.disabled = false; b.textContent = "つくりなおす 🪪";
+        cr.hidden = false; cr.innerHTML = '<img class="dpcdimg" alt="ワタス紹介カード（表と裏）"><div class="dpgb"><button type="button" class="dpbtn" data-dpn="cardsend">LINEなどで送る・保存</button></div><p class="dpnote">送れないときは、画像を長押しして保存してください</p>';
+        cr.querySelector("img").src = cv.toDataURL("image/png");
+      }, "image/png");
+    }).catch(function () { b.disabled = false; b.textContent = "つくる 🪪"; cr.hidden = false; cr.innerHTML = '<p class="dpnote">うまくつくれませんでした　もう一度お試しください</p>'; });
+    return;
+  }
+  if (k === "cardsend") { dpCardSend(); return; }
   if (k === "ltopen") { dpLetterOpen(b); return; }
   if (k === "letter") { var dq = b.closest(".dp"), isK = !!dq && dq.dataset.mode === "k"; dpImgSave("手紙", (isK ? window.__dpletterK : window.__dpletter) || [], isK ? "tegami-k" : "tegami", true); return; }
   if (k === "tcseal") { var ti = root.querySelector(".dptcin"), v = ((ti || {}).value || "").trim(); if (!v) { var te = root.querySelector(".dptce"); if (te) te.textContent = "空のままでは、封をできません。1年後に読む言葉を、ひとことだけでも書いてください"; if (ti) ti.focus(); return; } window.__tcDraft = v; ME.tcd = v; meSave(); window.__tcStage = "confirm"; var w = root.querySelector(".dptcb"); if (w) w.innerHTML = dpTcHTML(); return; }
@@ -10274,4 +10349,5 @@ function go(){try{
 a.addEventListener("click",go);a.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
 }catch(e){}})();
 </script>
+<style id="patch-card">.dpcdimg{display:block;width:100%;height:auto;margin:12px 0 4px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.25);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}.dpcdr .dpgb{margin-top:8px}.dpcdw p{margin:0 0 10px}</style>
 </body></html>
