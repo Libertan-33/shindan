@@ -7579,10 +7579,11 @@ function dpGxAug() {
     var cs = g.querySelector(".gxc.sel");
     if (cs) { cs.classList.remove("sel"); var pb = cs.querySelector("[data-gxpick]"); if (pb) { pb.disabled = false; pb.className = "btn ghost"; pb.textContent = "このキャラにする"; } }
   }
-  var hd = document.createElement("p"); hd.className = "gxs dkh"; hd.style.cssText = "grid-column:1/-1;margin:10px 0 0;font-weight:900;color:#8a1625"; hd.textContent = "🕯 深淵編で手に入れたキャラ"; g.appendChild(hd);
+  var hd = document.createElement("p"); hd.className = "gxs dkh"; hd.style.cssText = "grid-column:1/-1;margin:2px 0 0;font-weight:900;color:#8a1625"; hd.textContent = "🕯 深淵編で手に入れたキャラ"; g.insertBefore(hd, g.firstChild);
   var c = document.createElement("div"); c.className = "gxc dk" + (on ? " sel" : ""); c.dataset.dk = String(i);
   c.innerHTML = '<div class="gxi"><img alt="" src="chars/deep/' + DK[i][0] + '.webp"><span class="rkb r4">深淵限定</span></div><small>' + esc(DK[i][1]) + '</small><button type="button" class="btn ' + (on ? '' : 'ghost') + '" data-dkpick="' + i + '"' + (on ? ' disabled' : '') + '>' + (on ? 'いまのキャラ' : 'このキャラにする') + '</button>';
-  g.appendChild(c);
+  g.insertBefore(c, hd.nextSibling);
+  var hd2 = document.createElement("p"); hd2.className = "gxs dkh"; hd2.style.cssText = "grid-column:1/-1;margin:12px 0 0;font-weight:900"; hd2.textContent = "🎰 ガチャで出たキャラ"; g.insertBefore(hd2, c.nextSibling);
 }
 document.addEventListener("click", function (e) {
   var T = e.target && e.target.closest ? e.target : null; if (!T) return;
