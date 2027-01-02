@@ -8185,7 +8185,7 @@ document.addEventListener("click", function (e) {
       if (r && r.ok && ME.tc === tcs) { ME.tc.mail = { id: cid, em: capMask(em) }; meSave(); var wm = document.querySelector(".dptcb"); if (wm) wm.innerHTML = dpTcHTML(); return; }
       b.disabled = false; b.textContent = "メールでも届ける 📧";
       say(r && r.e === "mail" ? "メールアドレスを、もう一度確認してください" : r && r.e === "send" ? "このアドレスに確認メールを送れませんでした。入力を確かめてください" : r && r.e === "many" ? "同じアドレスでは、3通までです" : r && r.e === "full" ? "いまは受け付けを止めています。時間をおいてお試しください" : "うまく登録できませんでした。時間をおいて、もう一度お試しください");
-    }).catch(function () { b.disabled = false; b.textContent = "メールでも届ける 📧"; say("通信がうまくいきませんでした。電波のよいところで、もう一度お試しください"); });
+    }).catch(function (er) { b.disabled = false; b.textContent = "メールでも届ける 📧"; var cd = er && er.name === "AbortError" ? "time" : er && er.name === "SyntaxError" ? "page" : "net"; say("通信がうまくいきませんでした。電波のよいところで、もう一度お試しください（エラー：" + cd + "）"); });
     return;
   }
   if (k === "tcmailno") { if (ME.tc) { ME.tc.nm = 1; meSave(); } var wn = document.querySelector(".dptcb"); if (wn) wn.innerHTML = dpTcHTML(); return; }
