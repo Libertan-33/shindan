@@ -5305,7 +5305,7 @@ function bvClear(el) {
 }
 window.addEventListener("load", function () { try { bvEl(); } catch (e) {} });
 function smokeCover(cb) {
-  if (smkCalm()) { cb(); return; }
+  if (smkCalm()) { window.setTimeout(function () { try { cb(); } catch (e) {} }, 0); return; } /* 動きを減らす設定の端末：click() の最中に入れ子で押し直すと無視されるため、ひと呼吸おいてから実行する */
   SMK_BUSY = true; var el = bvBuild("in");
   window.setTimeout(function () {
     try { cb(); } catch (e) {}
